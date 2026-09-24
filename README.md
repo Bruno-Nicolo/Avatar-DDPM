@@ -116,3 +116,7 @@ Do not spend the budget on a broad hyperparameter sweep. A small number of justi
 ## Notes
 
 You are encouraged to utilize existing deep learning libraries such as TensorFlow or PyTorch for implementing the model. Make sure to properly document your code and provide clear explanations in the report to demonstrate your understanding of the concepts and techniques used.
+
+## Implementation
+
+The project is being built incrementally. [Module 1: data preparation](docs/data.md) documents the dataset source, isolated Python environment, reproducible split, image transform, and verification commands.
