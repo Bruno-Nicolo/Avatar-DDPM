@@ -12,6 +12,11 @@ import numpy as np
 from PIL import Image, ImageOps
 
 
+IMAGE_SIZE = 32
+SPLIT_SEED = 42
+MIN_OOD_EXAMPLES = 50
+
+
 # Variant counts are part of the published Cartoon Set 1.0 metadata schema.
 ATTRIBUTE_VARIANTS = {
     "chin_length": 3,
@@ -97,7 +102,7 @@ def choose_heldout_combinations(
     counts = Counter(
         (record.attributes["face_color"], record.attributes["face_shape"])
         for record in records
-    ) # Count how many records exist for each (face_color, face_shape) pair
+    )
     candidates = sorted(
         (pair for pair, count in counts.items() if count >= min_examples),
         key=lambda pair: (-counts[pair], pair),
@@ -146,7 +151,16 @@ def assign_splits(
     return assignments
 
 
-def load_image(image_path: Path, size: int = 32) -> Image.Image:
+def load_split(data_root: Path) -> tuple[list[AvatarRecord], list[tuple[int, int]], dict[str, str]]:
+    """Rebuild the saved split definition from the same source dataset."""
+
+    records = discover_records(data_root)
+    heldout = choose_heldout_combinations(records, MIN_OOD_EXAMPLES)
+    assignments = assign_splits(records, heldout, SPLIT_SEED)
+    return records, heldout, assignments
+
+
+def load_image(image_path: Path, size: int = IMAGE_SIZE) -> Image.Image:
     """Composite transparency on white, resize, and return an RGB image."""
 
     with Image.open(image_path) as source:
@@ -156,7 +170,7 @@ def load_image(image_path: Path, size: int = 32) -> Image.Image:
         return canvas.convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
 
 
-def load_normalized_image(image_path: Path, size: int = 32) -> np.ndarray:
+def load_normalized_image(image_path: Path, size: int = IMAGE_SIZE) -> np.ndarray:
     """Return float32 channels-first pixels in [-1, 1] for a DDPM."""
 
     rgb = np.asarray(load_image(image_path, size), dtype=np.float32)

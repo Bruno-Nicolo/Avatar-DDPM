@@ -1,8 +1,10 @@
 """Small checks for the split boundary and pixel contract."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
@@ -15,9 +17,34 @@ from avatar_diffusion.data import (
     load_normalized_image,
     read_attributes,
 )
+from avatar_diffusion.prepare_data import prepare as prepare_data
 
 
 class DataTests(unittest.TestCase):
+    def test_preparation_saves_exact_splits_and_training_vocabulary(self) -> None:
+        train_attributes = {name: 0 for name in ATTRIBUTE_VARIANTS}
+        validation_attributes = dict(train_attributes, eye_color=1)
+        records = [
+            AvatarRecord("train.png", train_attributes),
+            AvatarRecord("validation.png", validation_attributes),
+        ]
+        assignments = {"train": "train", "validation": "validation"}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            with patch("avatar_diffusion.prepare_data.load_split", return_value=(records, [(0, 4)], assignments)):
+                prepare_data(output / "raw", output)
+                first_bytes = (output / "manifest.json").read_bytes()
+                first_vocab = (output / "vocab.json").read_bytes()
+                prepare_data(output / "raw", output)
+            self.assertEqual(first_bytes, (output / "manifest.json").read_bytes())
+            self.assertEqual(first_vocab, (output / "vocab.json").read_bytes())
+            manifest = json.loads(first_bytes)
+            self.assertEqual([row["split"] for row in manifest["records"]], ["train", "validation"])
+            self.assertEqual(manifest["preprocessing"]["image_size"], 32)
+
+            vocabulary = json.loads((output / "vocab.json").read_text())
+            self.assertNotIn("blue", vocabulary["tokens"])
+
     def test_heldout_pairs_never_enter_training_or_ordinary_tests(self) -> None:
         records = []
         for color in range(4):

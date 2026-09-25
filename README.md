@@ -119,4 +119,4 @@ You are encouraged to utilize existing deep learning libraries such as TensorFlo
 
 ## Implementation
 
-The project is being built incrementally. [Module 1: data preparation](docs/data.md) documents the dataset source, isolated Python environment, reproducible split, image transform, and verification commands. [Module 2: captions and tokenizer](docs/text.md) documents the deterministic text representation and training-only vocabulary.
+The project is being built incrementally. One preparation command creates the reproducible split manifest and training-only vocabulary. [Data preparation](docs/data.md) documents the dataset and image transform; [captions and tokenizer](docs/text.md) documents the text representation.
