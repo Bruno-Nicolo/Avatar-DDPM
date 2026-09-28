@@ -124,3 +124,5 @@ The project is being built incrementally. One preparation command creates the re
 The [saved unconditional baseline](checkpoints/unconditional-32x32-step5000/README.md) includes the trained 5,000-step checkpoint, metrics, samples, and instructions for inference or continuation.
 
 The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from scratch, cross-attention, prompt-and-seed inference, and a paired caption–image overfit check. The [saved conditional checkpoint](checkpoints/conditional-32x32-step8000/README.md) preserves the successful four-pair test.
+
+[Conditional control evaluation](docs/conditioning-evaluation.md) checks ordinary and compositional prompts with paired fixed-seed text edits and an independently trained attribute judge.

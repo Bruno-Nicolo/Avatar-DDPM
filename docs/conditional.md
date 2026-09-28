@@ -96,3 +96,5 @@ The command saves a native 32×32 PNG. For this tiny experiment, use an exact tr
 ## Verification
 
 The test suite checks that padding cannot affect valid token representations, gradients reach the text encoder and cross-attention, changing text affects fixed-seed samples, and conditional training resumes exactly. The unconditional continuation tests remain active.
+
+The [ordinary and compositional conditioning evaluation](conditioning-evaluation.md) of the 5,000-step full-split model finds weak control despite a slightly lower validation noise MSE than the unconditional baseline.

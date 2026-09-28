@@ -1,0 +1,3234 @@
+{
+  "checkpoint_sha256": "21bc317a38ba53c9ff650bb90f12c66f0ce966969f81dfd7d7bd2e2466e86520",
+  "attribute_probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "selection_seed": 42,
+  "generation_seeds": [
+    0,
+    1
+  ],
+  "heldout_pairs": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "attribute_probe_selected_epoch": 10,
+  "attribute_probe_validation": {
+    "count": 969,
+    "face_color_accuracy": 0.9865841073271414,
+    "face_shape_accuracy": 0.7265221878224974
+  },
+  "real_accuracy": {
+    "test": {
+      "count": 971,
+      "face_color_accuracy": 0.9835221421215242,
+      "face_shape_accuracy": 0.7518022657054583
+    },
+    "compositional_ood": {
+      "count": 303,
+      "face_color_accuracy": 0.9867986798679867,
+      "face_shape_accuracy": 0.3333333333333333
+    },
+    "ood_0_4": {
+      "count": 152,
+      "face_color_accuracy": 1.0,
+      "face_shape_accuracy": 0.3815789473684211
+    },
+    "ood_4_6": {
+      "count": 151,
+      "face_color_accuracy": 0.9735099337748344,
+      "face_shape_accuracy": 0.2847682119205298
+    }
+  },
+  "generated": {
+    "ordinary_test": {
+      "prompts": 32,
+      "samples": 128,
+      "original_color_accuracy": 0.109375,
+      "original_shape_accuracy": 0.25,
+      "color_edit_target_accuracy": 0.125,
+      "shape_edit_target_accuracy": 0.15625,
+      "color_edit_prediction_change_rate": 0.03125,
+      "shape_edit_prediction_change_rate": 0.0,
+      "mean_color_edit_rmse": 0.009485035228863126,
+      "mean_shape_edit_rmse": 0.005091915785669698,
+      "mean_seed_change_rmse": 0.12940281932242215,
+      "original_predicted_color_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 23,
+        "3": 9,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      },
+      "original_predicted_shape_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 32,
+        "5": 0,
+        "6": 0
+      }
+    },
+    "ood_0_4": {
+      "prompts": 16,
+      "samples": 64,
+      "original_color_accuracy": 0.0,
+      "original_shape_accuracy": 0.5,
+      "color_edit_target_accuracy": 0.0,
+      "shape_edit_target_accuracy": 0.0,
+      "color_edit_prediction_change_rate": 0.0,
+      "shape_edit_prediction_change_rate": 0.0,
+      "mean_color_edit_rmse": 0.0041030306747416034,
+      "mean_shape_edit_rmse": 0.002246350828499999,
+      "mean_seed_change_rmse": 0.13024072162806988,
+      "original_predicted_color_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 9,
+        "3": 7,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      },
+      "original_predicted_shape_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 16,
+        "5": 0,
+        "6": 0
+      }
+    },
+    "ood_4_6": {
+      "prompts": 16,
+      "samples": 64,
+      "original_color_accuracy": 0.0,
+      "original_shape_accuracy": 0.0,
+      "color_edit_target_accuracy": 0.0,
+      "shape_edit_target_accuracy": 0.0,
+      "color_edit_prediction_change_rate": 0.0,
+      "shape_edit_prediction_change_rate": 0.0,
+      "mean_color_edit_rmse": 0.0034481041657272726,
+      "mean_shape_edit_rmse": 0.004796624707523733,
+      "mean_seed_change_rmse": 0.12804616428911686,
+      "original_predicted_color_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 7,
+        "3": 9,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      },
+      "original_predicted_shape_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 16,
+        "5": 0,
+        "6": 0
+      }
+    }
+  },
+  "sampling_seconds": 105.72925675000079,
+  "seconds_per_sample": 0.41300490917969057,
+  "model_parameters": 413635,
+  "attribute_probe_parameters": 358290,
+  "process_peak_rss_mib": 284.765625,
+  "rows": [
+    {
+      "group": "ordinary_test",
+      "image": "cs11025629885028294644.png",
+      "requested": {
+        "face_color": 1,
+        "face_shape": 4
+      },
+      "edited_color": 2,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, subtle eyelids, feathered eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, wide eyebrow spacing, upward slanting eyes, dark brown skin, an angular face, a chin beard, dark sunglasses, pink glasses frames, short curly hair, chestnut brown hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, subtle eyelids, feathered eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, wide eyebrow spacing, upward slanting eyes, medium brown skin, an angular face, a chin beard, dark sunglasses, pink glasses frames, short curly hair, chestnut brown hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, subtle eyelids, feathered eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, wide eyebrow spacing, upward slanting eyes, dark brown skin, a round face, a chin beard, dark sunglasses, pink glasses frames, short curly hair, chestnut brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.009347512386739254,
+      "shape_edit_rmse": 0.0023000026121735573,
+      "seed_change_rmse": 0.1391073614358902,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10184908475735537666.png",
+      "requested": {
+        "face_color": 9,
+        "face_shape": 1
+      },
+      "edited_color": 10,
+      "edited_shape": 2,
+      "captions": [
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, defined eyelids, broad arched eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, pale peach skin, an oval face, a thick beard, no glasses, red glasses frames, loose wavy hair, pale blond hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, defined eyelids, broad arched eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, very pale skin, an oval face, a thick beard, no glasses, red glasses frames, loose wavy hair, pale blond hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, defined eyelids, broad arched eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, pale peach skin, a narrow face, a thick beard, no glasses, red glasses frames, loose wavy hair, pale blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.002116506453603506,
+      "shape_edit_rmse": 0.0036573170218616724,
+      "seed_change_rmse": 0.11441706120967865,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        true
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10049269771651428464.png",
+      "requested": {
+        "face_color": 2,
+        "face_shape": 4
+      },
+      "edited_color": 3,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, medium brown skin, an angular face, a mustache and goatee, no glasses, pink glasses frames, hair in a high bun, chestnut brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, warm brown skin, an angular face, a mustache and goatee, no glasses, pink glasses frames, hair in a high bun, chestnut brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, medium brown skin, a round face, a mustache and goatee, no glasses, pink glasses frames, hair in a high bun, chestnut brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.002883786102756858,
+      "shape_edit_rmse": 0.0034429258666932583,
+      "seed_change_rmse": 0.13801445066928864,
+      "original_color_correct": [
+        true,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs11171979812199652435.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 4
+      },
+      "edited_color": 7,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, feathered eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, peach skin, an angular face, no facial hair, round tinted glasses, black glasses frames, curly pigtails, silver white hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, feathered eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, fair beige skin, an angular face, no facial hair, round tinted glasses, black glasses frames, curly pigtails, silver white hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, feathered eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, peach skin, a round face, no facial hair, round tinted glasses, black glasses frames, curly pigtails, silver white hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.020716117694973946,
+      "shape_edit_rmse": 0.0034849948715418577,
+      "seed_change_rmse": 0.13929449021816254,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs1045173966133567869.png",
+      "requested": {
+        "face_color": 5,
+        "face_shape": 3
+      },
+      "edited_color": 6,
+      "edited_shape": 4,
+      "captions": [
+        "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, brown eyes, close eyebrow spacing, level eye slant, light tan skin, a rounded oval face, no facial hair, no glasses, black glasses frames, hair in a high bun, slate gray hair.",
+        "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, brown eyes, close eyebrow spacing, level eye slant, peach skin, a rounded oval face, no facial hair, no glasses, black glasses frames, hair in a high bun, slate gray hair.",
+        "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, brown eyes, close eyebrow spacing, level eye slant, light tan skin, an angular face, no facial hair, no glasses, black glasses frames, hair in a high bun, slate gray hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.014400700107216835,
+      "shape_edit_rmse": 0.016546979546546936,
+      "seed_change_rmse": 0.1419031322002411,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10404409091992642206.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 4
+      },
+      "edited_color": 7,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, thick eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, peach skin, an angular face, light beard stubble, no glasses, cream glasses frames, loose wavy hair, golden blond hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, thick eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, fair beige skin, an angular face, light beard stubble, no glasses, cream glasses frames, loose wavy hair, golden blond hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, thick eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, peach skin, a round face, light beard stubble, no glasses, cream glasses frames, loose wavy hair, golden blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.00715802563354373,
+      "shape_edit_rmse": 0.00146197690628469,
+      "seed_change_rmse": 0.11395394057035446,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10371261664241238139.png",
+      "requested": {
+        "face_color": 8,
+        "face_shape": 4
+      },
+      "edited_color": 9,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a medium length chin, inward angled eyes, no visible eyelashes, subtle eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, brown eyes, close eyebrow spacing, downward slanting eyes, light beige skin, an angular face, no facial hair, dark sunglasses, cream glasses frames, a wavy bob, chestnut brown hair.",
+        "a cartoon avatar with a medium length chin, inward angled eyes, no visible eyelashes, subtle eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, brown eyes, close eyebrow spacing, downward slanting eyes, pale peach skin, an angular face, no facial hair, dark sunglasses, cream glasses frames, a wavy bob, chestnut brown hair.",
+        "a cartoon avatar with a medium length chin, inward angled eyes, no visible eyelashes, subtle eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, brown eyes, close eyebrow spacing, downward slanting eyes, light beige skin, a round face, no facial hair, dark sunglasses, cream glasses frames, a wavy bob, chestnut brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.007369017694145441,
+      "shape_edit_rmse": 0.002123286249116063,
+      "seed_change_rmse": 0.1315985769033432,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10224895620369041539.png",
+      "requested": {
+        "face_color": 10,
+        "face_shape": 5
+      },
+      "edited_color": 0,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, gray eyes, wide eyebrow spacing, level eye slant, very pale skin, a round face, a thick beard, no glasses, black glasses frames, loose wavy hair, dark brown hair.",
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, gray eyes, wide eyebrow spacing, level eye slant, deep brown skin, a round face, a thick beard, no glasses, black glasses frames, loose wavy hair, dark brown hair.",
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, gray eyes, wide eyebrow spacing, level eye slant, very pale skin, a broad face, a thick beard, no glasses, black glasses frames, loose wavy hair, dark brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.02121727354824543,
+      "shape_edit_rmse": 0.0009611221612431109,
+      "seed_change_rmse": 0.13172070682048798,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs1116425016637257150.png",
+      "requested": {
+        "face_color": 1,
+        "face_shape": 3
+      },
+      "edited_color": 2,
+      "edited_shape": 4,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, gently curved eyebrows, light eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, close eyebrow spacing, downward slanting eyes, dark brown skin, a rounded oval face, a thin mustache, round wire glasses, cream glasses frames, a wavy bob, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, gently curved eyebrows, light eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, close eyebrow spacing, downward slanting eyes, medium brown skin, a rounded oval face, a thin mustache, round wire glasses, cream glasses frames, a wavy bob, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, gently curved eyebrows, light eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, close eyebrow spacing, downward slanting eyes, dark brown skin, an angular face, a thin mustache, round wire glasses, cream glasses frames, a wavy bob, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.010089579969644547,
+      "shape_edit_rmse": 0.016167355701327324,
+      "seed_change_rmse": 0.1331256628036499,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10175574072095387677.png",
+      "requested": {
+        "face_color": 10,
+        "face_shape": 3
+      },
+      "edited_color": 0,
+      "edited_shape": 4,
+      "captions": [
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, green eyes, close eyebrow spacing, downward slanting eyes, very pale skin, a rounded oval face, no facial hair, no glasses, navy blue glasses frames, a wavy bob, silver white hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, green eyes, close eyebrow spacing, downward slanting eyes, deep brown skin, a rounded oval face, no facial hair, no glasses, navy blue glasses frames, a wavy bob, silver white hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, green eyes, close eyebrow spacing, downward slanting eyes, very pale skin, an angular face, no facial hair, no glasses, navy blue glasses frames, a wavy bob, silver white hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.020160770043730736,
+      "shape_edit_rmse": 0.016246136277914047,
+      "seed_change_rmse": 0.12944501638412476,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs11080581826165460096.png",
+      "requested": {
+        "face_color": 10,
+        "face_shape": 6
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, softly arched eyebrows, bold eyebrow strokes, very thick eyebrows, wide eyebrows, black eyes, wide eyebrow spacing, upward slanting eyes, very pale skin, a broad face, a short mustache, no glasses, pink glasses frames, loose wavy hair, dark brown hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, softly arched eyebrows, bold eyebrow strokes, very thick eyebrows, wide eyebrows, black eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, a broad face, a short mustache, no glasses, pink glasses frames, loose wavy hair, dark brown hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, softly arched eyebrows, bold eyebrow strokes, very thick eyebrows, wide eyebrows, black eyes, wide eyebrow spacing, upward slanting eyes, very pale skin, a pointed face, a short mustache, no glasses, pink glasses frames, loose wavy hair, dark brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.02094428241252899,
+      "shape_edit_rmse": 0.005459882318973541,
+      "seed_change_rmse": 0.12823647260665894,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs11169539706056107824.png",
+      "requested": {
+        "face_color": 8,
+        "face_shape": 1
+      },
+      "edited_color": 9,
+      "edited_shape": 2,
+      "captions": [
+        "a cartoon avatar with a long chin, level eyes, visible eyelashes, defined eyelids, curved eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, light beige skin, an oval face, a faint mustache, heart shaped sunglasses, cream glasses frames, long straight hair, auburn hair.",
+        "a cartoon avatar with a long chin, level eyes, visible eyelashes, defined eyelids, curved eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, pale peach skin, an oval face, a faint mustache, heart shaped sunglasses, cream glasses frames, long straight hair, auburn hair.",
+        "a cartoon avatar with a long chin, level eyes, visible eyelashes, defined eyelids, curved eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, light beige skin, a narrow face, a faint mustache, heart shaped sunglasses, cream glasses frames, long straight hair, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.006571546662598848,
+      "shape_edit_rmse": 0.004394812509417534,
+      "seed_change_rmse": 0.12505288422107697,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        true
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs11416647219307298996.png",
+      "requested": {
+        "face_color": 10,
+        "face_shape": 0
+      },
+      "edited_color": 0,
+      "edited_shape": 1,
+      "captions": [
+        "a cartoon avatar with a medium length chin, outward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, thin eyebrows, narrow eyebrows, green eyes, close eyebrow spacing, upward slanting eyes, very pale skin, a pointed face, no facial hair, heart shaped sunglasses, gray glasses frames, short spiky hair, black hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, thin eyebrows, narrow eyebrows, green eyes, close eyebrow spacing, upward slanting eyes, deep brown skin, a pointed face, no facial hair, heart shaped sunglasses, gray glasses frames, short spiky hair, black hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, thin eyebrows, narrow eyebrows, green eyes, close eyebrow spacing, upward slanting eyes, very pale skin, an oval face, no facial hair, heart shaped sunglasses, gray glasses frames, short spiky hair, black hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.023446006700396538,
+      "shape_edit_rmse": 0.006696666125208139,
+      "seed_change_rmse": 0.1271248161792755,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10847075709128917555.png",
+      "requested": {
+        "face_color": 7,
+        "face_shape": 4
+      },
+      "edited_color": 8,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, rounded eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, green eyes, close eyebrow spacing, level eye slant, fair beige skin, an angular face, light beard stubble, no glasses, navy blue glasses frames, short side swept hair, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, rounded eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, green eyes, close eyebrow spacing, level eye slant, light beige skin, an angular face, light beard stubble, no glasses, navy blue glasses frames, short side swept hair, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, rounded eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, green eyes, close eyebrow spacing, level eye slant, fair beige skin, a round face, light beard stubble, no glasses, navy blue glasses frames, short side swept hair, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.004442046862095594,
+      "shape_edit_rmse": 0.0021997226867824793,
+      "seed_change_rmse": 0.1276264488697052,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10148882234848536858.png",
+      "requested": {
+        "face_color": 5,
+        "face_shape": 4
+      },
+      "edited_color": 6,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, subtle eyelids, straight eyebrows, light eyebrow strokes, thin eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, level eye slant, light tan skin, an angular face, a short beard, round colored glasses, navy blue glasses frames, short curly hair, black hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, subtle eyelids, straight eyebrows, light eyebrow strokes, thin eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, level eye slant, peach skin, an angular face, a short beard, round colored glasses, navy blue glasses frames, short curly hair, black hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, subtle eyelids, straight eyebrows, light eyebrow strokes, thin eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, level eye slant, light tan skin, a round face, a short beard, round colored glasses, navy blue glasses frames, short curly hair, black hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.012657257728278637,
+      "shape_edit_rmse": 0.002572511089965701,
+      "seed_change_rmse": 0.13701346516609192,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10924431445302832993.png",
+      "requested": {
+        "face_color": 8,
+        "face_shape": 5
+      },
+      "edited_color": 9,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, thick rounded eyebrows, bold eyebrow strokes, thin eyebrows, wide eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, light beige skin, a round face, no facial hair, no glasses, gray glasses frames, hair in a high bun, copper hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, thick rounded eyebrows, bold eyebrow strokes, thin eyebrows, wide eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, pale peach skin, a round face, no facial hair, no glasses, gray glasses frames, hair in a high bun, copper hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, thick rounded eyebrows, bold eyebrow strokes, thin eyebrows, wide eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, light beige skin, a broad face, no facial hair, no glasses, gray glasses frames, hair in a high bun, copper hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.012357346713542938,
+      "shape_edit_rmse": 0.001089247758500278,
+      "seed_change_rmse": 0.12596605718135834,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10679866458396719142.png",
+      "requested": {
+        "face_color": 8,
+        "face_shape": 0
+      },
+      "edited_color": 9,
+      "edited_shape": 1,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, gently curved eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, light beige skin, a pointed face, no facial hair, no glasses, yellow glasses frames, loose wavy hair, chestnut brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, gently curved eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, pale peach skin, a pointed face, no facial hair, no glasses, yellow glasses frames, loose wavy hair, chestnut brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, gently curved eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, light beige skin, an oval face, no facial hair, no glasses, yellow glasses frames, loose wavy hair, chestnut brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.00814045313745737,
+      "shape_edit_rmse": 0.0062758889980614185,
+      "seed_change_rmse": 0.12914927303791046,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10061681757792521896.png",
+      "requested": {
+        "face_color": 3,
+        "face_shape": 3
+      },
+      "edited_color": 4,
+      "edited_shape": 4,
+      "captions": [
+        "a cartoon avatar with a long chin, outward angled eyes, no visible eyelashes, subtle eyelids, softly arched eyebrows, light eyebrow strokes, thick eyebrows, narrow eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, warm brown skin, a rounded oval face, a short mustache, no glasses, red glasses frames, short curly hair, slate gray hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, no visible eyelashes, subtle eyelids, softly arched eyebrows, light eyebrow strokes, thick eyebrows, narrow eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, golden tan skin, a rounded oval face, a short mustache, no glasses, red glasses frames, short curly hair, slate gray hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, no visible eyelashes, subtle eyelids, softly arched eyebrows, light eyebrow strokes, thick eyebrows, narrow eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, warm brown skin, an angular face, a short mustache, no glasses, red glasses frames, short curly hair, slate gray hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.009058858267962933,
+      "shape_edit_rmse": 0.014878172427415848,
+      "seed_change_rmse": 0.14387096464633942,
+      "original_color_correct": [
+        true,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10052847777631991407.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 6
+      },
+      "edited_color": 7,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, feathered eyebrows, light eyebrow strokes, very thin eyebrows, wide eyebrows, blue eyes, wide eyebrow spacing, downward slanting eyes, peach skin, a broad face, a small goatee, no glasses, cream glasses frames, long straight hair, copper hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, feathered eyebrows, light eyebrow strokes, very thin eyebrows, wide eyebrows, blue eyes, wide eyebrow spacing, downward slanting eyes, fair beige skin, a broad face, a small goatee, no glasses, cream glasses frames, long straight hair, copper hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, feathered eyebrows, light eyebrow strokes, very thin eyebrows, wide eyebrows, blue eyes, wide eyebrow spacing, downward slanting eyes, peach skin, a pointed face, a small goatee, no glasses, cream glasses frames, long straight hair, copper hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.014171810820698738,
+      "shape_edit_rmse": 0.005497578997164965,
+      "seed_change_rmse": 0.12395942956209183,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10159265833721957927.png",
+      "requested": {
+        "face_color": 7,
+        "face_shape": 0
+      },
+      "edited_color": 8,
+      "edited_shape": 1,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, short arched eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, fair beige skin, a pointed face, a chin tuft, no glasses, cream glasses frames, a wavy bob, silver white hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, short arched eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, light beige skin, a pointed face, a chin tuft, no glasses, cream glasses frames, a wavy bob, silver white hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, short arched eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, fair beige skin, an oval face, a chin tuft, no glasses, cream glasses frames, a wavy bob, silver white hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.005352163687348366,
+      "shape_edit_rmse": 0.002436337759718299,
+      "seed_change_rmse": 0.14109808206558228,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10362004603923074691.png",
+      "requested": {
+        "face_color": 9,
+        "face_shape": 0
+      },
+      "edited_color": 10,
+      "edited_shape": 1,
+      "captions": [
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, upward slanting eyes, pale peach skin, a pointed face, no facial hair, dark sunglasses, yellow glasses frames, short side swept hair, auburn hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, upward slanting eyes, very pale skin, a pointed face, no facial hair, dark sunglasses, yellow glasses frames, short side swept hair, auburn hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, upward slanting eyes, pale peach skin, an oval face, no facial hair, dark sunglasses, yellow glasses frames, short side swept hair, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0036755134351551533,
+      "shape_edit_rmse": 0.006327763199806213,
+      "seed_change_rmse": 0.12603943049907684,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10390786464207475048.png",
+      "requested": {
+        "face_color": 2,
+        "face_shape": 0
+      },
+      "edited_color": 3,
+      "edited_shape": 1,
+      "captions": [
+        "a cartoon avatar with a medium length chin, outward angled eyes, no visible eyelashes, subtle eyelids, softly arched eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, medium brown skin, a pointed face, a small goatee, heart shaped sunglasses, pink glasses frames, a wavy bob, black hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, no visible eyelashes, subtle eyelids, softly arched eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, warm brown skin, a pointed face, a small goatee, heart shaped sunglasses, pink glasses frames, a wavy bob, black hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, no visible eyelashes, subtle eyelids, softly arched eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, medium brown skin, an oval face, a small goatee, heart shaped sunglasses, pink glasses frames, a wavy bob, black hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.003068610792979598,
+      "shape_edit_rmse": 0.004796251654624939,
+      "seed_change_rmse": 0.13153430819511414,
+      "original_color_correct": [
+        true,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10787099237632575405.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 1
+      },
+      "edited_color": 7,
+      "edited_shape": 2,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, medium eyebrow spacing, downward slanting eyes, peach skin, an oval face, a thin mustache, no glasses, navy blue glasses frames, a wavy bob, auburn hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, medium eyebrow spacing, downward slanting eyes, fair beige skin, an oval face, a thin mustache, no glasses, navy blue glasses frames, a wavy bob, auburn hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, medium eyebrow spacing, downward slanting eyes, peach skin, a narrow face, a thin mustache, no glasses, navy blue glasses frames, a wavy bob, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.014875173568725586,
+      "shape_edit_rmse": 0.00399733753874898,
+      "seed_change_rmse": 0.13545706868171692,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        true
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10953261857311466551.png",
+      "requested": {
+        "face_color": 8,
+        "face_shape": 4
+      },
+      "edited_color": 9,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, low curved eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, brown eyes, close eyebrow spacing, upward slanting eyes, light beige skin, an angular face, no facial hair, no glasses, gray glasses frames, short curly hair, copper hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, low curved eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, brown eyes, close eyebrow spacing, upward slanting eyes, pale peach skin, an angular face, no facial hair, no glasses, gray glasses frames, short curly hair, copper hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, low curved eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, brown eyes, close eyebrow spacing, upward slanting eyes, light beige skin, a round face, no facial hair, no glasses, gray glasses frames, short curly hair, copper hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.007221224717795849,
+      "shape_edit_rmse": 0.002050446579232812,
+      "seed_change_rmse": 0.12233462184667587,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10049909086450838937.png",
+      "requested": {
+        "face_color": 7,
+        "face_shape": 4
+      },
+      "edited_color": 8,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, sparse eyebrows, bold eyebrow strokes, thin eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, downward slanting eyes, fair beige skin, an angular face, a thin mustache, oversized glasses, cream glasses frames, a close buzz cut, chestnut brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, sparse eyebrows, bold eyebrow strokes, thin eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, downward slanting eyes, light beige skin, an angular face, a thin mustache, oversized glasses, cream glasses frames, a close buzz cut, chestnut brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, sparse eyebrows, bold eyebrow strokes, thin eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, downward slanting eyes, fair beige skin, a round face, a thin mustache, oversized glasses, cream glasses frames, a close buzz cut, chestnut brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.005117884371429682,
+      "shape_edit_rmse": 0.0027775948401540518,
+      "seed_change_rmse": 0.1345519870519638,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10869124645299214362.png",
+      "requested": {
+        "face_color": 8,
+        "face_shape": 4
+      },
+      "edited_color": 9,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, black eyes, medium eyebrow spacing, level eye slant, light beige skin, an angular face, no facial hair, dark sunglasses, gray glasses frames, short side swept hair, pale blond hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, black eyes, medium eyebrow spacing, level eye slant, pale peach skin, an angular face, no facial hair, dark sunglasses, gray glasses frames, short side swept hair, pale blond hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, black eyes, medium eyebrow spacing, level eye slant, light beige skin, a round face, no facial hair, dark sunglasses, gray glasses frames, short side swept hair, pale blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.004907658789306879,
+      "shape_edit_rmse": 0.0013458174653351307,
+      "seed_change_rmse": 0.11125988513231277,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10318367279685055324.png",
+      "requested": {
+        "face_color": 3,
+        "face_shape": 5
+      },
+      "edited_color": 4,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, warm brown skin, a round face, a faint mustache, no glasses, pink glasses frames, a wavy bob, copper hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, golden tan skin, a round face, a faint mustache, no glasses, pink glasses frames, a wavy bob, copper hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, warm brown skin, a broad face, a faint mustache, no glasses, pink glasses frames, a wavy bob, copper hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.007453680969774723,
+      "shape_edit_rmse": 0.001045429497025907,
+      "seed_change_rmse": 0.1282980740070343,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs11127058660950110377.png",
+      "requested": {
+        "face_color": 2,
+        "face_shape": 3
+      },
+      "edited_color": 3,
+      "edited_shape": 4,
+      "captions": [
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, sparse eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, level eye slant, medium brown skin, a rounded oval face, no facial hair, no glasses, cream glasses frames, hair in a high bun, golden blond hair.",
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, sparse eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, level eye slant, warm brown skin, a rounded oval face, no facial hair, no glasses, cream glasses frames, hair in a high bun, golden blond hair.",
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, sparse eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, level eye slant, medium brown skin, an angular face, no facial hair, no glasses, cream glasses frames, hair in a high bun, golden blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0015462253941223025,
+      "shape_edit_rmse": 0.010803477838635445,
+      "seed_change_rmse": 0.11356670409440994,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs1104310114823484767.png",
+      "requested": {
+        "face_color": 3,
+        "face_shape": 4
+      },
+      "edited_color": 4,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, gently curved eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, green eyes, wide eyebrow spacing, downward slanting eyes, warm brown skin, an angular face, a chinstrap beard, no glasses, red glasses frames, short curly hair, auburn hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, gently curved eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, green eyes, wide eyebrow spacing, downward slanting eyes, golden tan skin, an angular face, a chinstrap beard, no glasses, red glasses frames, short curly hair, auburn hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, gently curved eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, green eyes, wide eyebrow spacing, downward slanting eyes, warm brown skin, a round face, a chinstrap beard, no glasses, red glasses frames, short curly hair, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.014506679028272629,
+      "shape_edit_rmse": 0.002300398889929056,
+      "seed_change_rmse": 0.13277079164981842,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs11111259431298458217.png",
+      "requested": {
+        "face_color": 2,
+        "face_shape": 4
+      },
+      "edited_color": 3,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a medium length chin, inward angled eyes, no visible eyelashes, defined eyelids, short arched eyebrows, light eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, medium eyebrow spacing, downward slanting eyes, medium brown skin, an angular face, a full beard, oval sunglasses, navy blue glasses frames, a spiky afro, auburn hair.",
+        "a cartoon avatar with a medium length chin, inward angled eyes, no visible eyelashes, defined eyelids, short arched eyebrows, light eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, medium eyebrow spacing, downward slanting eyes, warm brown skin, an angular face, a full beard, oval sunglasses, navy blue glasses frames, a spiky afro, auburn hair.",
+        "a cartoon avatar with a medium length chin, inward angled eyes, no visible eyelashes, defined eyelids, short arched eyebrows, light eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, medium eyebrow spacing, downward slanting eyes, medium brown skin, a round face, a full beard, oval sunglasses, navy blue glasses frames, a spiky afro, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.002061924198642373,
+      "shape_edit_rmse": 0.002672711620107293,
+      "seed_change_rmse": 0.13326604664325714,
+      "original_color_correct": [
+        true,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10676012318926181069.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 6
+      },
+      "edited_color": 1,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, flat eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, deep brown skin, a broad face, a chin tuft, no glasses, cream glasses frames, short side swept hair, auburn hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, flat eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, dark brown skin, a broad face, a chin tuft, no glasses, cream glasses frames, short side swept hair, auburn hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, flat eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, deep brown skin, a pointed face, a chin tuft, no glasses, cream glasses frames, short side swept hair, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.004109323024749756,
+      "shape_edit_rmse": 0.005585927981883287,
+      "seed_change_rmse": 0.1317732185125351,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ordinary_test",
+      "image": "cs10365047581263151143.png",
+      "requested": {
+        "face_color": 2,
+        "face_shape": 4
+      },
+      "edited_color": 3,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, defined eyelids, high arched eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, green eyes, close eyebrow spacing, downward slanting eyes, medium brown skin, an angular face, a chin tuft, round colored glasses, navy blue glasses frames, hair in a high bun, pale blond hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, defined eyelids, high arched eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, green eyes, close eyebrow spacing, downward slanting eyes, warm brown skin, an angular face, a chin tuft, round colored glasses, navy blue glasses frames, hair in a high bun, pale blond hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, defined eyelids, high arched eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, green eyes, close eyebrow spacing, downward slanting eyes, medium brown skin, a round face, a chin tuft, round colored glasses, navy blue glasses frames, hair in a high bun, pale blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0023761664051562548,
+      "shape_edit_rmse": 0.0013452301500365138,
+      "seed_change_rmse": 0.11835978925228119,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs11055178259817878888.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, downward slanting eyes, deep brown skin, an angular face, a chinstrap beard, round wire glasses, cream glasses frames, hair in a high bun, dark brown hair.",
+        "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, downward slanting eyes, dark brown skin, an angular face, a chinstrap beard, round wire glasses, cream glasses frames, hair in a high bun, dark brown hair.",
+        "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, downward slanting eyes, deep brown skin, a round face, a chinstrap beard, round wire glasses, cream glasses frames, hair in a high bun, dark brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 5,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.004178980831056833,
+      "shape_edit_rmse": 0.0030388503801077604,
+      "seed_change_rmse": 0.14242883026599884,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs11493049696035072013.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, black eyes, close eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, a small chin patch, no glasses, cream glasses frames, a spiky afro, chestnut brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, black eyes, close eyebrow spacing, upward slanting eyes, dark brown skin, an angular face, a small chin patch, no glasses, cream glasses frames, a spiky afro, chestnut brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, black eyes, close eyebrow spacing, upward slanting eyes, deep brown skin, a round face, a small chin patch, no glasses, cream glasses frames, a spiky afro, chestnut brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 5,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.004805012606084347,
+      "shape_edit_rmse": 0.002061449224129319,
+      "seed_change_rmse": 0.1360631287097931,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10687240138940586387.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, level eyes, visible eyelashes, subtle eyelids, angled eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, deep brown skin, an angular face, a small chin patch, round wire glasses, yellow glasses frames, loose wavy hair, honey blond hair.",
+        "a cartoon avatar with a long chin, level eyes, visible eyelashes, subtle eyelids, angled eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, dark brown skin, an angular face, a small chin patch, round wire glasses, yellow glasses frames, loose wavy hair, honey blond hair.",
+        "a cartoon avatar with a long chin, level eyes, visible eyelashes, subtle eyelids, angled eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, deep brown skin, a round face, a small chin patch, round wire glasses, yellow glasses frames, loose wavy hair, honey blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.003737006103619933,
+      "shape_edit_rmse": 0.0019237297819927335,
+      "seed_change_rmse": 0.12018473446369171,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10015485313696817801.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, level eye slant, deep brown skin, an angular face, a chin beard, no glasses, black glasses frames, long straight hair, auburn hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, level eye slant, dark brown skin, an angular face, a chin beard, no glasses, black glasses frames, long straight hair, auburn hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, level eye slant, deep brown skin, a round face, a chin beard, no glasses, black glasses frames, long straight hair, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 5,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.004162207245826721,
+      "shape_edit_rmse": 0.0026787319220602512,
+      "seed_change_rmse": 0.13521802425384521,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10426695514913314374.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, gray eyes, wide eyebrow spacing, level eye slant, deep brown skin, an angular face, no facial hair, no glasses, black glasses frames, short curly hair, copper hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, gray eyes, wide eyebrow spacing, level eye slant, dark brown skin, an angular face, no facial hair, no glasses, black glasses frames, short curly hair, copper hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, gray eyes, wide eyebrow spacing, level eye slant, deep brown skin, a round face, no facial hair, no glasses, black glasses frames, short curly hair, copper hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.005103283561766148,
+      "shape_edit_rmse": 0.0021586890798062086,
+      "seed_change_rmse": 0.12674091756343842,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10961107736284270247.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, close eyebrow spacing, downward slanting eyes, deep brown skin, an angular face, no facial hair, no glasses, black glasses frames, a wavy bob, slate gray hair.",
+        "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, close eyebrow spacing, downward slanting eyes, dark brown skin, an angular face, no facial hair, no glasses, black glasses frames, a wavy bob, slate gray hair.",
+        "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, close eyebrow spacing, downward slanting eyes, deep brown skin, a round face, no facial hair, no glasses, black glasses frames, a wavy bob, slate gray hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0045031532645225525,
+      "shape_edit_rmse": 0.0032084351405501366,
+      "seed_change_rmse": 0.14875397086143494,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10810704967311953474.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, level eye slant, deep brown skin, an angular face, a full beard, no glasses, black glasses frames, a wavy bob, golden blond hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, level eye slant, dark brown skin, an angular face, a full beard, no glasses, black glasses frames, a wavy bob, golden blond hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, defined eyelids, softly arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, level eye slant, deep brown skin, a round face, a full beard, no glasses, black glasses frames, a wavy bob, golden blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.003329462604597211,
+      "shape_edit_rmse": 0.0014344711089506745,
+      "seed_change_rmse": 0.11771119385957718,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10417901414881381424.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, low curved eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, black eyes, medium eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, a small goatee, heart shaped sunglasses, black glasses frames, short side swept hair, golden blond hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, low curved eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, black eyes, medium eyebrow spacing, upward slanting eyes, dark brown skin, an angular face, a small goatee, heart shaped sunglasses, black glasses frames, short side swept hair, golden blond hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, low curved eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, black eyes, medium eyebrow spacing, upward slanting eyes, deep brown skin, a round face, a small goatee, heart shaped sunglasses, black glasses frames, short side swept hair, golden blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.00265461765229702,
+      "shape_edit_rmse": 0.00100285978987813,
+      "seed_change_rmse": 0.11260304600000381,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10557909380186958065.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, high arched eyebrows, light eyebrow strokes, very thin eyebrows, wide eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, a thin mustache, no glasses, gray glasses frames, a wavy bob, silver white hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, high arched eyebrows, light eyebrow strokes, very thin eyebrows, wide eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, dark brown skin, an angular face, a thin mustache, no glasses, gray glasses frames, a wavy bob, silver white hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, high arched eyebrows, light eyebrow strokes, very thin eyebrows, wide eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, a round face, a thin mustache, no glasses, gray glasses frames, a wavy bob, silver white hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.003405358176678419,
+      "shape_edit_rmse": 0.002643168903887272,
+      "seed_change_rmse": 0.13969551026821136,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10804347647207585657.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, thick rounded eyebrows, light eyebrow strokes, thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, oval glasses, navy blue glasses frames, curly pigtails, pale blond hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, thick rounded eyebrows, light eyebrow strokes, thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, dark brown skin, an angular face, no facial hair, oval glasses, navy blue glasses frames, curly pigtails, pale blond hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, thick rounded eyebrows, light eyebrow strokes, thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, deep brown skin, a round face, no facial hair, oval glasses, navy blue glasses frames, curly pigtails, pale blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0052173929288983345,
+      "shape_edit_rmse": 0.0014170572394505143,
+      "seed_change_rmse": 0.11520068347454071,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10291578778263322443.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, defined eyelids, thick rounded eyebrows, bold eyebrow strokes, thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, downward slanting eyes, deep brown skin, an angular face, no facial hair, oval glasses, yellow glasses frames, short curly hair, slate gray hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, defined eyelids, thick rounded eyebrows, bold eyebrow strokes, thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, downward slanting eyes, dark brown skin, an angular face, no facial hair, oval glasses, yellow glasses frames, short curly hair, slate gray hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, defined eyelids, thick rounded eyebrows, bold eyebrow strokes, thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, downward slanting eyes, deep brown skin, a round face, no facial hair, oval glasses, yellow glasses frames, short curly hair, slate gray hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.004579111468046904,
+      "shape_edit_rmse": 0.0031589579302817583,
+      "seed_change_rmse": 0.1449303925037384,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10267052020921530082.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, high arched eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, oval sunglasses, pink glasses frames, a wavy bob, black hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, high arched eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, dark brown skin, an angular face, no facial hair, oval sunglasses, pink glasses frames, a wavy bob, black hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, high arched eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, deep brown skin, a round face, no facial hair, oval sunglasses, pink glasses frames, a wavy bob, black hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0034000729210674763,
+      "shape_edit_rmse": 0.0026145356241613626,
+      "seed_change_rmse": 0.13665978610515594,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10876453869830453277.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, deep brown skin, an angular face, a thin mustache, no glasses, navy blue glasses frames, a wavy bob, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, dark brown skin, an angular face, a thin mustache, no glasses, navy blue glasses frames, a wavy bob, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, deep brown skin, a round face, a thin mustache, no glasses, navy blue glasses frames, a wavy bob, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0047332411631941795,
+      "shape_edit_rmse": 0.0018759663216769695,
+      "seed_change_rmse": 0.12899814546108246,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10270089153773914948.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, thick rounded eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, dark sunglasses, pink glasses frames, long straight hair, golden blond hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, thick rounded eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, dark brown skin, an angular face, no facial hair, dark sunglasses, pink glasses frames, long straight hair, golden blond hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, thick rounded eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, deep brown skin, a round face, no facial hair, dark sunglasses, pink glasses frames, long straight hair, golden blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0033081865403801203,
+      "shape_edit_rmse": 0.001448905561119318,
+      "seed_change_rmse": 0.1150088757276535,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10840683351413338545.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, thick rounded eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, a thin mustache, no glasses, navy blue glasses frames, a wavy bob, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, thick rounded eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, upward slanting eyes, dark brown skin, an angular face, a thin mustache, no glasses, navy blue glasses frames, a wavy bob, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, thick rounded eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, close eyebrow spacing, upward slanting eyes, deep brown skin, a round face, a thin mustache, no glasses, navy blue glasses frames, a wavy bob, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.003383306320756674,
+      "shape_edit_rmse": 0.0025518464390188456,
+      "seed_change_rmse": 0.12899185717105865,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_0_4",
+      "image": "cs10812732639162160701.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, close eyebrow spacing, level eye slant, deep brown skin, an angular face, a small goatee, no glasses, cream glasses frames, short side swept hair, black hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, close eyebrow spacing, level eye slant, dark brown skin, an angular face, a small goatee, no glasses, cream glasses frames, short side swept hair, black hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, thick eyebrows, wide eyebrows, black eyes, close eyebrow spacing, level eye slant, deep brown skin, a round face, a small goatee, no glasses, cream glasses frames, short side swept hair, black hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0051480974070727825,
+      "shape_edit_rmse": 0.002723958808928728,
+      "seed_change_rmse": 0.1346624493598938,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10656160703860055946.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, curved eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, blue eyes, wide eyebrow spacing, downward slanting eyes, golden tan skin, a broad face, a chin beard, no glasses, black glasses frames, short curly hair, auburn hair.",
+        "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, curved eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, blue eyes, wide eyebrow spacing, downward slanting eyes, light tan skin, a broad face, a chin beard, no glasses, black glasses frames, short curly hair, auburn hair.",
+        "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, curved eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, blue eyes, wide eyebrow spacing, downward slanting eyes, golden tan skin, a pointed face, a chin beard, no glasses, black glasses frames, short curly hair, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0026021492667496204,
+      "shape_edit_rmse": 0.0059516956098377705,
+      "seed_change_rmse": 0.13145335018634796,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10117571590568609131.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, downward slanting eyes, golden tan skin, a broad face, no facial hair, no glasses, pink glasses frames, short side swept hair, chestnut brown hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, downward slanting eyes, light tan skin, a broad face, no facial hair, no glasses, pink glasses frames, short side swept hair, chestnut brown hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, downward slanting eyes, golden tan skin, a pointed face, no facial hair, no glasses, pink glasses frames, short side swept hair, chestnut brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.004124661907553673,
+      "shape_edit_rmse": 0.005622172262519598,
+      "seed_change_rmse": 0.1255103349685669,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs11153053244694004017.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, subtle eyelids, short arched eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a broad face, a chinstrap beard, oval glasses, gray glasses frames, a close buzz cut, copper hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, subtle eyelids, short arched eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, wide eyebrow spacing, upward slanting eyes, light tan skin, a broad face, a chinstrap beard, oval glasses, gray glasses frames, a close buzz cut, copper hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, subtle eyelids, short arched eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a pointed face, a chinstrap beard, oval glasses, gray glasses frames, a close buzz cut, copper hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.001978157088160515,
+      "shape_edit_rmse": 0.004707830026745796,
+      "seed_change_rmse": 0.12721005082130432,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs11385766627408421941.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, defined eyelids, gently curved eyebrows, light eyebrow strokes, thin eyebrows, wide eyebrows, gray eyes, close eyebrow spacing, upward slanting eyes, golden tan skin, a broad face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, slate gray hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, defined eyelids, gently curved eyebrows, light eyebrow strokes, thin eyebrows, wide eyebrows, gray eyes, close eyebrow spacing, upward slanting eyes, light tan skin, a broad face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, slate gray hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, defined eyelids, gently curved eyebrows, light eyebrow strokes, thin eyebrows, wide eyebrows, gray eyes, close eyebrow spacing, upward slanting eyes, golden tan skin, a pointed face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, slate gray hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.003860828932374716,
+      "shape_edit_rmse": 0.003718218533322215,
+      "seed_change_rmse": 0.1376774162054062,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10294214712031896631.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a long chin, outward angled eyes, no visible eyelashes, defined eyelids, low curved eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, medium eyebrow spacing, level eye slant, golden tan skin, a broad face, a short mustache, no glasses, black glasses frames, long straight hair, slate gray hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, no visible eyelashes, defined eyelids, low curved eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, medium eyebrow spacing, level eye slant, light tan skin, a broad face, a short mustache, no glasses, black glasses frames, long straight hair, slate gray hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, no visible eyelashes, defined eyelids, low curved eyebrows, light eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, medium eyebrow spacing, level eye slant, golden tan skin, a pointed face, a short mustache, no glasses, black glasses frames, long straight hair, slate gray hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0032936744391918182,
+      "shape_edit_rmse": 0.002725924365222454,
+      "seed_change_rmse": 0.14237754046916962,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10947561470204182436.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, green eyes, medium eyebrow spacing, level eye slant, golden tan skin, a broad face, no facial hair, oversized glasses, gray glasses frames, hair in a high bun, dark brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, green eyes, medium eyebrow spacing, level eye slant, light tan skin, a broad face, no facial hair, oversized glasses, gray glasses frames, hair in a high bun, dark brown hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, green eyes, medium eyebrow spacing, level eye slant, golden tan skin, a pointed face, no facial hair, oversized glasses, gray glasses frames, hair in a high bun, dark brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0027176006697118282,
+      "shape_edit_rmse": 0.006028785835951567,
+      "seed_change_rmse": 0.13409216701984406,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10224331010881386349.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, subtle eyelids, sparse eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, level eye slant, golden tan skin, a broad face, a chin tuft, no glasses, black glasses frames, short curly hair, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, subtle eyelids, sparse eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, level eye slant, light tan skin, a broad face, a chin tuft, no glasses, black glasses frames, short curly hair, auburn hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, subtle eyelids, sparse eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, level eye slant, golden tan skin, a pointed face, a chin tuft, no glasses, black glasses frames, short curly hair, auburn hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0050842128694057465,
+      "shape_edit_rmse": 0.005467776674777269,
+      "seed_change_rmse": 0.1314334273338318,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs11420055403203276092.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, low curved eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, level eye slant, golden tan skin, a broad face, no facial hair, no glasses, black glasses frames, a wavy bob, black hair.",
+        "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, low curved eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, level eye slant, light tan skin, a broad face, no facial hair, no glasses, black glasses frames, a wavy bob, black hair.",
+        "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, low curved eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, level eye slant, golden tan skin, a pointed face, no facial hair, no glasses, black glasses frames, a wavy bob, black hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.004684886895120144,
+      "shape_edit_rmse": 0.005620439071208239,
+      "seed_change_rmse": 0.13521313667297363,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10721407943560925198.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a broad face, a full beard, no glasses, pink glasses frames, short side swept hair, slate gray hair.",
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, light tan skin, a broad face, a full beard, no glasses, pink glasses frames, short side swept hair, slate gray hair.",
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a pointed face, a full beard, no glasses, pink glasses frames, short side swept hair, slate gray hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0040473188273608685,
+      "shape_edit_rmse": 0.003472246928140521,
+      "seed_change_rmse": 0.137514129281044,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10892930098332880074.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, curved eyebrows, light eyebrow strokes, thin eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, golden tan skin, a broad face, a small goatee, oversized glasses, black glasses frames, a side ponytail, silver white hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, curved eyebrows, light eyebrow strokes, thin eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, light tan skin, a broad face, a small goatee, oversized glasses, black glasses frames, a side ponytail, silver white hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, curved eyebrows, light eyebrow strokes, thin eyebrows, wide eyebrows, blue eyes, close eyebrow spacing, downward slanting eyes, golden tan skin, a pointed face, a small goatee, oversized glasses, black glasses frames, a side ponytail, silver white hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0052054994739592075,
+      "shape_edit_rmse": 0.0033334321342408657,
+      "seed_change_rmse": 0.14222048223018646,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs11462470151148644108.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, black eyes, close eyebrow spacing, downward slanting eyes, golden tan skin, a broad face, light beard stubble, round tinted glasses, pink glasses frames, long straight hair, golden blond hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, black eyes, close eyebrow spacing, downward slanting eyes, light tan skin, a broad face, light beard stubble, round tinted glasses, pink glasses frames, long straight hair, golden blond hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, black eyes, close eyebrow spacing, downward slanting eyes, golden tan skin, a pointed face, light beard stubble, round tinted glasses, pink glasses frames, long straight hair, golden blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0035727808717638254,
+      "shape_edit_rmse": 0.0049121142365038395,
+      "seed_change_rmse": 0.11714630573987961,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs1048543975810616006.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, gently curved eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a broad face, a small chin patch, oversized glasses, pink glasses frames, short curly hair, dark brown hair.",
+        "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, gently curved eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, light tan skin, a broad face, a small chin patch, oversized glasses, pink glasses frames, short curly hair, dark brown hair.",
+        "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, gently curved eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a pointed face, a small chin patch, oversized glasses, pink glasses frames, short curly hair, dark brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.003955231048166752,
+      "shape_edit_rmse": 0.005028083920478821,
+      "seed_change_rmse": 0.12765072286128998,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10180230621814038247.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, subtle eyelids, short arched eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, level eye slant, golden tan skin, a broad face, no facial hair, no glasses, red glasses frames, a side ponytail, honey blond hair.",
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, subtle eyelids, short arched eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, level eye slant, light tan skin, a broad face, no facial hair, no glasses, red glasses frames, a side ponytail, honey blond hair.",
+        "a cartoon avatar with a long chin, level eyes, no visible eyelashes, subtle eyelids, short arched eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, green eyes, wide eyebrow spacing, level eye slant, golden tan skin, a pointed face, no facial hair, no glasses, red glasses frames, a side ponytail, honey blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0018524080514907837,
+      "shape_edit_rmse": 0.004922712687402964,
+      "seed_change_rmse": 0.11189667135477066,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10586232912421281676.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, gray eyes, medium eyebrow spacing, downward slanting eyes, golden tan skin, a broad face, a chinstrap beard, thin framed glasses, black glasses frames, loose wavy hair, golden blond hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, gray eyes, medium eyebrow spacing, downward slanting eyes, light tan skin, a broad face, a chinstrap beard, thin framed glasses, black glasses frames, loose wavy hair, golden blond hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, gray eyes, medium eyebrow spacing, downward slanting eyes, golden tan skin, a pointed face, a chinstrap beard, thin framed glasses, black glasses frames, loose wavy hair, golden blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0036348651628941298,
+      "shape_edit_rmse": 0.005046594887971878,
+      "seed_change_rmse": 0.11824123561382294,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10703980061083927393.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, softly arched eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, medium eyebrow spacing, upward slanting eyes, golden tan skin, a broad face, no facial hair, no glasses, pink glasses frames, loose wavy hair, honey blond hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, softly arched eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, medium eyebrow spacing, upward slanting eyes, light tan skin, a broad face, no facial hair, no glasses, pink glasses frames, loose wavy hair, honey blond hair.",
+        "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, softly arched eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, medium eyebrow spacing, upward slanting eyes, golden tan skin, a pointed face, no facial hair, no glasses, pink glasses frames, loose wavy hair, honey blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0027388178277760744,
+      "shape_edit_rmse": 0.00520875072106719,
+      "seed_change_rmse": 0.1157948225736618,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "ood_4_6",
+      "image": "cs10600078137459523774.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 6
+      },
+      "edited_color": 5,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, black eyes, medium eyebrow spacing, level eye slant, golden tan skin, a broad face, no facial hair, no glasses, gray glasses frames, a wavy bob, golden blond hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, black eyes, medium eyebrow spacing, level eye slant, light tan skin, a broad face, no facial hair, no glasses, gray glasses frames, a wavy bob, golden blond hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, curved eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, black eyes, medium eyebrow spacing, level eye slant, golden tan skin, a pointed face, no facial hair, no glasses, gray glasses frames, a wavy bob, golden blond hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 7,
+          "face_shape": 1
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.0018165733199566603,
+      "shape_edit_rmse": 0.004979217424988747,
+      "seed_change_rmse": 0.11330683529376984,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    }
+  ]
+}

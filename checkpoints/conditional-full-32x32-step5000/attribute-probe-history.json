@@ -1,0 +1,92 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 3.1802494512385615,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.6274509803921569,
+      "face_shape_accuracy": 0.14447884416924664
+    }
+  },
+  {
+    "epoch": 2,
+    "train_loss": 2.3326934471993437,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9391124871001032,
+      "face_shape_accuracy": 0.18059855521155832
+    }
+  },
+  {
+    "epoch": 3,
+    "train_loss": 2.130796536536227,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9669762641898865,
+      "face_shape_accuracy": 0.21981424148606812
+    }
+  },
+  {
+    "epoch": 4,
+    "train_loss": 1.8502413210709623,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.8844169246646026,
+      "face_shape_accuracy": 0.23323013415892674
+    }
+  },
+  {
+    "epoch": 5,
+    "train_loss": 1.6384960127135013,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9422084623323014,
+      "face_shape_accuracy": 0.31166150670794635
+    }
+  },
+  {
+    "epoch": 6,
+    "train_loss": 1.3638901087493032,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9793601651186791,
+      "face_shape_accuracy": 0.45614035087719296
+    }
+  },
+  {
+    "epoch": 7,
+    "train_loss": 1.1270426308139017,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9339525283797729,
+      "face_shape_accuracy": 0.6068111455108359
+    }
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.9112565481771863,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9803921568627451,
+      "face_shape_accuracy": 0.6615067079463365
+    }
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.7374533176022552,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9473684210526315,
+      "face_shape_accuracy": 0.5531475748194015
+    }
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.6256410446965511,
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9865841073271414,
+      "face_shape_accuracy": 0.7265221878224974
+    }
+  }
+]

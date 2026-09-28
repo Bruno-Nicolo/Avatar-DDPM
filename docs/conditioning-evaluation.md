@@ -1,0 +1,63 @@
+# Conditional control on ordinary and compositional prompts
+
+This evaluation follows the [conditional training run](conditional.md). It measures whether changing text changes generated 32×32 pixels and the two attributes that define the held-out split. A lower DDPM noise MSE alone is insufficient evidence of prompt control.
+
+## Independent attribute judge
+
+`avatar_diffusion.attribute_probe` trains a small CNN **from random initialization** to predict `face_color` (11 variants) and `face_shape` (7 variants) from real 32×32 images. Its supervision comes from the source CSVs of the **training split only**. Validation images select the best of ten fixed epochs by the sum of the two accuracies; ordinary test and compositional OOD images are loaded only after that checkpoint is fixed. No pretrained image features are used.
+
+```sh
+.venv/bin/python -m avatar_diffusion.attribute_probe --epochs 10
+```
+
+The selected epoch was 10. On the 969 real validation images, the judge correctly predicts face color for 98.66% and face shape for 72.65%. Face-shape judgments on generated samples must be interpreted in light of this weaker reference accuracy. The evaluator also reports accuracy on all real ordinary test and OOD images; those results reveal whether the judge transfers to the held-out combinations before its scores are used for model comparison.
+
+## Paired prompt intervention
+
+```sh
+.venv/bin/python -m avatar_diffusion.evaluate_conditioning \
+  --checkpoint data/runs/conditional-full/checkpoint.pt \
+  --probe data/runs/attribute-probe/probe.pt \
+  --ordinary 32 --per-ood-pair 16
+```
+
+The command selects 32 ordinary test records and 16 records from **each** held-out color–shape pair using Python RNG seed 42 and sorted split IDs. Source metadata yields each structured caption. The evaluator builds two new captions by changing just face color or just face shape to the next variant whose pair appears in training. Everything else in the sentence remains identical.
+
+For each selected record, it generates four images: the original caption with seeds 0 and 1, a color edit with seed 0, and a shape edit with seed 0. Thus every text intervention shares its entire DDPM noise stream with the original. It reports the fraction of generated images whose judged attribute matches the caption, the fraction of edits that change the judge's prediction, and pixel RMSE for each edit versus the seed change. Original-caption accuracy uses both seeds; edit accuracy uses one seed per prompt. These are sampled estimates, not exhaustive test-set scores. The manifest and checkpoint hashes, selected IDs, captions, labels, judge predictions, and individual pixel distances are saved in the JSON output.
+
+The judge was trained on real images. Its accuracy on real test/OOD images does **not** guarantee that its predictions are calibrated on generated images. The paired pixel distances provide a separate, classifier-free measure of text sensitivity, but do not identify whether the change is semantically correct. The contact sheet shows the real source, both original seeds, and paired edits for four prompts per group.
+
+The generated samples are saved under `data/runs/conditioning-evaluation/`, which is ignored by Git. Re-run the evaluation to reproduce the same prompt and seed choices with the same checkpoint and environment.
+
+## Scope relative to the assignment
+
+This step evaluates conditioning on both ordinary and held-out color–shape prompt subsets. It does not claim compositional success from noise MSE or from the four-image memorization test. FID/KID, broader diversity estimates, and report-ready quality comparisons remain separate required work.
+
+## Measured result (2026-09-28)
+
+The evaluation used the completed CPU checkpoint at step 5,000 (413,635 parameters). It generated 256 samples from 64 selected source records in 105.73 seconds, or 0.413 seconds per image. The source split contains 971 ordinary test and 303 OOD images; the metrics below use the selected subsets of 32, 16, and 16 prompts. No test or OOD image was used to fit or select either model.
+
+| Real-image judge accuracy | Ordinary test (971) | OOD pair (0,4), 152 | OOD pair (4,6), 151 |
+| --- | ---: | ---: | ---: |
+| Face color | 98.35% | 100.00% | 97.35% |
+| Face shape | 75.18% | 38.16% | 28.48% |
+
+Color judgments remain reliable on real images in both held-out pairs. Shape judgments on OOD images are too inaccurate to serve as a dependable success or failure rate for generated OOD shapes. They are retained in the machine-readable results with this limitation.
+
+| Generated diagnostic | Ordinary (32 prompts) | OOD (0,4), 16 prompts | OOD (4,6), 16 prompts |
+| --- | ---: | ---: | ---: |
+| Original prompt: judged color match, two seeds | 10.94% | 0% | 0% |
+| Original prompt: judged shape match, two seeds | 25.00% | 50.00% | 0% |
+| Color edit changes judged color, seed 0 | 3.13% | 0% | 0% |
+| Shape edit changes judged shape, seed 0 | 0% | 0% | 0% |
+| Mean color-edit pixel RMSE | 0.00949 | 0.00410 | 0.00345 |
+| Mean shape-edit pixel RMSE | 0.00509 | 0.00225 | 0.00480 |
+| Mean seed-change pixel RMSE | 0.12940 | 0.13024 | 0.12805 |
+
+Pixel RMSE uses RGB values in `[0,1]`. The face-color judge calls all 64 seed-0 original generations color 2 or 3; it calls all 64 shape 4. This concentration, the near-zero response to single-attribute edits, and the much larger response to seed changes support the conclusion that the 5,000-step model has weak text control. The OOD face-shape accuracy numbers above are not evidence that the model generalizes to those combinations.
+
+The result is a negative answer for this checkpoint and sampling protocol, not proof that the architecture can never learn composition. The four-image test showed it can memorize caption–image pairs; this full-split test shows that this training run mainly captures the marginal avatar distribution. The appropriate next change is a focused conditioning intervention tested first on a small subset, followed by a new full run only if fixed-seed prompt sensitivity improves.
+
+Files: `data/runs/conditioning-evaluation/metrics.json` contains all selected IDs, captions, predictions, and measured distances; `examples.png` shows paired outputs; `samples.pt` preserves the 256 generated tensors. The judge checkpoint and validation history are under `data/runs/attribute-probe/`.
+
+The [versioned full-split checkpoint and evaluation](../checkpoints/conditional-full-32x32-step5000/README.md) preserve this negative result for comparisons with later conditioning mechanisms.
