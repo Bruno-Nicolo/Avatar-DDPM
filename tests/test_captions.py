@@ -16,6 +16,21 @@ class CaptionTests(unittest.TestCase):
         self.assertFalse(any(character.isdigit() for character in caption))
         self.assertEqual(caption, caption_from_attributes(dict(reversed(list(attributes.items())))))
 
+    def test_face_pair_captions_recombine_training_words(self) -> None:
+        def caption(color, shape):
+            attributes = {name: 0 for name in ATTRIBUTE_VARIANTS}
+            attributes["face_color"], attributes["face_shape"] = color, shape
+            return caption_from_attributes(attributes, ("face_color", "face_shape"))
+
+        training = [caption(0, 0), caption(4, 0), caption(4, 4), caption(0, 6)]
+        vocabulary = Vocabulary.from_training_captions(training)
+        heldout = caption(0, 4)
+        self.assertEqual(heldout, "a cartoon avatar with deep brown skin, an angular face.")
+        ids, mask = vocabulary.encode(heldout)
+        self.assertEqual(mask.sum(), 14)
+        self.assertNotIn(vocabulary.token_to_id["<unk>"], ids[mask])
+        self.assertNotIn("chin", heldout)
+
     def test_labels_cover_every_variant_and_keep_ood_values_distinct(self) -> None:
         self.assertEqual(ATTRIBUTE_LABELS.keys(), ATTRIBUTE_VARIANTS.keys())
         for name, variants in ATTRIBUTE_VARIANTS.items():

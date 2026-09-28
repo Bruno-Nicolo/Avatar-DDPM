@@ -15,7 +15,7 @@ from avatar_diffusion.captions import caption_from_attributes
 class AvatarDataset(Dataset):
     """Decode one train/validation image at a time using the existing pixel transform."""
 
-    def __init__(self, manifest_path: Path, data_root: Path, split: str, limit: int | None = None, vocabulary=None):
+    def __init__(self, manifest_path: Path, data_root: Path, split: str, limit: int | None = None, vocabulary=None, caption_fields: tuple[str, ...] | None = None):
         if split not in ("train", "validation"):
             raise ValueError("Training tools may only read train and validation splits")
         manifest = json.loads(manifest_path.read_text())
@@ -33,7 +33,7 @@ class AvatarDataset(Dataset):
         self.captions = None
         self.encoded = None
         if vocabulary is not None:
-            self.captions = [caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")))
+            self.captions = [caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")), caption_fields)
                              for name in self.names]
             self.encoded = [tuple(torch.from_numpy(value) for value in vocabulary.encode(caption))
                             for caption in self.captions]

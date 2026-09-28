@@ -19,15 +19,18 @@ SPECIAL_TOKENS = ("<pad>", "<unk>", "<bos>", "<eos>")
 TOKEN_PATTERN = re.compile(r"[a-z]+|[,.]")
 
 
-def caption_from_attributes(attributes: dict[str, int]) -> str:
-    """Describe all 18 metadata values with fixed visual phrases."""
+def caption_from_attributes(attributes: dict[str, int], fields: tuple[str, ...] | None = None) -> str:
+    """Describe selected metadata fields in their fixed visual phrases."""
 
     if attributes.keys() != ATTRIBUTE_VARIANTS.keys():
         raise ValueError("Caption attributes must contain exactly the 18 Cartoon Set fields")
+    selected = tuple(ATTRIBUTE_VARIANTS) if fields is None else fields
+    if not selected or len(selected) != len(set(selected)) or set(selected) - ATTRIBUTE_VARIANTS.keys():
+        raise ValueError("Caption fields must be unique, nonempty Cartoon Set attributes")
     parts = []
-    for name, variants in ATTRIBUTE_VARIANTS.items():
+    for name in selected:
         value = attributes[name]
-        if not 0 <= value < variants:
+        if not 0 <= value < ATTRIBUTE_VARIANTS[name]:
             raise ValueError(f"Invalid {name} value: {value!r}")
         parts.append(ATTRIBUTE_LABELS[name][value])
     return "a cartoon avatar with " + ", ".join(parts) + "."

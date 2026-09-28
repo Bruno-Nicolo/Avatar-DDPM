@@ -62,12 +62,16 @@ class UNet(nn.Module):
             raise ValueError("Expected images with shape (batch, 3, 32, 32)")
         time = self.time(timestep_embedding(timesteps, self.input.out_channels))
         positioned = torch.cat((image, self.coordinates.expand(image.shape[0], -1, -1, -1)), dim=1)
-        high = self.down32(self.input(positioned), time)
-        low = self.down16(self.downsample(high), time)
-        middle = self.condition(self.middle(self.downsample(low), time), context)
-        low = self.up16(torch.cat((F.interpolate(middle, scale_factor=2, mode="nearest"), low), dim=1), time)
-        high = self.up32(torch.cat((F.interpolate(low, scale_factor=2, mode="nearest"), high), dim=1), time)
+        high = self.apply_block("down32", self.input(positioned), time, context)
+        low = self.apply_block("down16", self.downsample(high), time, context)
+        middle = self.condition(self.apply_block("middle", self.downsample(low), time, context), context)
+        low = self.apply_block("up16", torch.cat((F.interpolate(middle, scale_factor=2, mode="nearest"), low), dim=1), time, context)
+        high = self.apply_block("up32", torch.cat((F.interpolate(low, scale_factor=2, mode="nearest"), high), dim=1), time, context)
         return self.output(high)
+
+    def apply_block(self, name, features, time, context):
+        """Apply a named U-Net block; conditional models may modulate its output."""
+        return getattr(self, name)(features, time)
 
     def condition(self, features, context):
         """Leave the unconditional baseline features unchanged."""

@@ -8,7 +8,7 @@ from PIL import Image
 
 from avatar_diffusion.captions import Vocabulary
 from avatar_diffusion.ddpm import DDPM
-from avatar_diffusion.text_encoder import ConditionalUNet
+from avatar_diffusion.text_encoder import ConditionalUNet, MultiScaleConditionalUNet
 
 
 def load_model(path: Path):
@@ -17,8 +17,12 @@ def load_model(path: Path):
     config = saved["config"]
     text = config["text"]
     vocabulary = Vocabulary(tuple(text["tokens"]), text["max_length"])
-    model = DDPM(ConditionalUNet(len(vocabulary.tokens), vocabulary.max_length,
-                                config["base_channels"]), config["timesteps"])
+    architecture = {
+        "cross_attention_8x8": ConditionalUNet,
+        "cross_attention_8x8_film_16x32": MultiScaleConditionalUNet,
+    }[text["conditioning"]]
+    model = DDPM(architecture(len(vocabulary.tokens), vocabulary.max_length,
+                              config["base_channels"]), config["timesteps"])
     model.load_state_dict(saved["model"])
     return model.eval(), vocabulary, saved
 

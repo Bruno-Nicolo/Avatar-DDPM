@@ -39,7 +39,13 @@ class ReproducibilityTests(unittest.TestCase):
     def test_conditional_resume_matches_uninterrupted_training_exactly(self) -> None:
         self.check_resume(True)
 
-    def check_resume(self, conditional) -> None:
+    def test_multiscale_resume_matches_uninterrupted_training_exactly(self) -> None:
+        self.check_resume(True, "multiscale-film")
+
+    def test_face_pair_resume_matches_uninterrupted_training_exactly(self) -> None:
+        self.check_resume(True, "multiscale-film", "face-pair")
+
+    def check_resume(self, conditional, conditioning="attention", caption_style="full") -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             pixels = np.full((32, 32, 3), 255, dtype=np.uint8)
@@ -62,9 +68,11 @@ class ReproducibilityTests(unittest.TestCase):
                 for name in ("a", "b", "v"):
                     (root / f"{name}.csv").write_text("\n".join(
                         f"{key},{attributes[key]},{count}" for key, count in ATTRIBUTE_VARIANTS.items()))
-                vocab = Vocabulary.from_training_captions([caption_from_attributes(attributes)])
+                fields = ("face_color", "face_shape") if caption_style == "face-pair" else None
+                vocab = Vocabulary.from_training_captions([caption_from_attributes(attributes, fields)])
                 (root / "vocab.json").write_text(json.dumps({"tokens": vocab.tokens, "max_length": vocab.max_length}))
-                common += ["--conditional", "--vocab", str(root / "vocab.json")]
+                common += ["--conditional", "--conditioning", conditioning,
+                           "--caption-style", caption_style, "--vocab", str(root / "vocab.json")]
 
             def run(output, steps, resume=None, extra=()):
                 args = common + ["--output", str(root / output), "--steps", str(steps)]

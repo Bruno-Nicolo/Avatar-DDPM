@@ -5,7 +5,7 @@ import unittest
 import torch
 
 from avatar_diffusion.ddpm import DDPM
-from avatar_diffusion.text_encoder import ConditionalUNet, TextEncoder
+from avatar_diffusion.text_encoder import ConditionalUNet, MultiScaleConditionalUNet, TextEncoder
 
 
 class ConditioningTests(unittest.TestCase):
@@ -37,6 +37,20 @@ class ConditioningTests(unittest.TestCase):
             short = ids[:, :3]
             unpadded = model(image, timesteps, model.encode_text(short, short != 0))
         torch.testing.assert_close(padded, unpadded, atol=1e-6, rtol=1e-5)
+
+    def test_multiscale_text_modulates_high_resolution_features(self):
+        model = MultiScaleConditionalUNet(20, 6, 8)
+        ids = torch.tensor([[2, 5, 3, 0, 0, 0]])
+        image = torch.randn(1, 3, 32, 32)
+        context = model.encode_text(ids, ids != 0)
+        output = model(image, torch.tensor([10]), context)
+        output.square().mean().backward()
+        for projection in model.films.values():
+            self.assertGreater(projection.weight.grad.abs().sum().item(), 0)
+        with torch.no_grad():
+            model.films["down32"].bias[0] = 0.5
+            changed = model(image, torch.tensor([10]), model.encode_text(ids, ids != 0))
+        self.assertFalse(torch.equal(output, changed))
 
     def test_text_receives_gradients_and_controls_seeded_samples(self):
         model = DDPM(ConditionalUNet(20, 6, 8), 25)

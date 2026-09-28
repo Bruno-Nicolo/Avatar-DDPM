@@ -16,17 +16,23 @@ from PIL import Image, ImageDraw
 from avatar_diffusion.attribute_probe import AttributeProbe, accuracy, load_split, split_names
 from avatar_diffusion.captions import caption_from_attributes
 from avatar_diffusion.data import load_normalized_image, read_attributes
+from avatar_diffusion.dataset import AvatarDataset
 from avatar_diffusion.sample_conditional import load_model, sample_prompt
 from avatar_diffusion.training_metrics import memory_usage
 
 
-def choose_prompts(manifest: dict, data_root: Path, seed: int, ordinary: int, per_ood_pair: int):
+def choose_prompts(manifest: dict, data_root: Path, seed: int, ordinary: int, per_ood_pair: int,
+                   excluded: set[str] | None = None):
     """Select reproducible random IDs, balanced across the two held-out pairs."""
     rng = random.Random(seed)
-    selected = [("ordinary_test", name) for name in rng.sample(split_names(manifest, "test"), ordinary)]
+    excluded = excluded or set()
+    ordinary_pool = [name for name in split_names(manifest, "test") if name not in excluded]
+    selected = [("ordinary_test", name) for name in rng.sample(ordinary_pool, ordinary)]
     heldout = [tuple(pair) for pair in manifest["split"]["heldout_pairs"]]
     ood_by_pair = defaultdict(list)
     for name in split_names(manifest, "compositional_ood"):
+        if name in excluded:
+            continue
         attrs = read_attributes((data_root / name).with_suffix(".csv"))
         ood_by_pair[attrs["face_color"], attrs["face_shape"]].append(name)
     if set(ood_by_pair) != set(heldout):
@@ -37,14 +43,44 @@ def choose_prompts(manifest: dict, data_root: Path, seed: int, ordinary: int, pe
     return selected
 
 
-def alternate(value: int, count: int, other: int, pairs: set[tuple[int, int]], field: str):
-    """Pick the next single-attribute variant whose pair occurs in training."""
-    for distance in range(1, count):
-        candidate = (value + distance) % count
-        pair = (candidate, other) if field == "face_color" else (other, candidate)
-        if pair in pairs:
-            return candidate
-    raise ValueError(f"No in-distribution {field} edit available")
+def alternate(value: int, count: int, other: int, pairs: set[tuple[int, int]], field: str,
+              policy: str = "adjacent"):
+    """Choose a training-seen single-attribute edit, nearest cyclically or farthest in index."""
+    candidates = [candidate for candidate in range(count) if candidate != value and
+                  ((candidate, other) if field == "face_color" else (other, candidate)) in pairs]
+    if not candidates:
+        raise ValueError(f"No in-distribution {field} edit available")
+    if policy == "adjacent":
+        return min(candidates, key=lambda candidate: (candidate - value) % count)
+    if policy == "distant":
+        return max(candidates, key=lambda candidate: abs(candidate - value))
+    raise ValueError(f"Unknown edit policy: {policy}")
+
+
+@torch.no_grad()
+def validation_caption_effect(model, dataset: AvatarDataset, seed: int = 10_042):
+    """Compare fixed-corruption noise MSE under correct versus cycled captions."""
+    correct_error = shuffled_error = 0.0
+    pixels = 0
+    for start in range(0, len(dataset), 16):
+        batch = [dataset[index] for index in range(start, min(start + 16, len(dataset)))]
+        clean, ids, valid = (torch.stack([item[field] for item in batch]) for field in range(3))
+        context = model.denoiser.encode_text(ids, valid)
+        shifted = (context[0].roll(1, 0), context[1].roll(1, 0))
+        steps, noises = [], []
+        for index in range(start, start + len(batch)):
+            generator = torch.Generator().manual_seed(seed + index)
+            steps.append(torch.randint(len(model.betas), (1,), generator=generator))
+            noises.append(torch.randn((3, 32, 32), generator=generator))
+        timesteps, noise = torch.cat(steps), torch.stack(noises)
+        corrupted = model.noisy_image(clean, timesteps, noise)
+        correct_error += (model.predict(corrupted, timesteps, context) - noise).square().double().sum().item()
+        shuffled_error += (model.predict(corrupted, timesteps, shifted) - noise).square().double().sum().item()
+        pixels += noise.numel()
+    return {"validation_images": len(dataset), "corruption_seed": seed,
+            "correct_caption_noise_mse": correct_error / pixels,
+            "shuffled_caption_noise_mse": shuffled_error / pixels,
+            "shuffled_to_correct_mse_ratio": shuffled_error / correct_error}
 
 
 def _pixels(image: torch.Tensor) -> Image.Image:
@@ -75,9 +111,29 @@ def save_examples(rows: list[dict], images: torch.Tensor, targets: list[torch.Te
     sheet.save(path)
 
 
+def verify_probe_manifest(manifest: dict, probe_manifest: dict, probe_hash: str):
+    """Allow a training-only pilot subset with the same untouched test/OOD records."""
+    if manifest == probe_manifest:
+        return
+    pilot = manifest.get("pilot_subset")
+    if pilot is None or pilot["source_manifest_sha256"] != probe_hash:
+        raise ValueError("Attribute probe and model use unrelated manifests")
+    original = {row["image"]: row["split"] for row in probe_manifest["records"]}
+    selected = {row["image"]: row["split"] for row in manifest["records"]}
+    if any(original.get(name) != split for name, split in selected.items()):
+        raise ValueError("Pilot manifest changed source split assignments")
+    for split in ("test", "compositional_ood"):
+        source_ids = {name for name, value in original.items() if value == split}
+        pilot_ids = {name for name, value in selected.items() if value == split}
+        if source_ids != pilot_ids:
+            raise ValueError("Pilot manifest changed held-out evaluation records")
+
+
 def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root: Path,
-             output: Path, ordinary: int = 32, per_ood_pair: int = 16, selection_seed: int = 42):
-    if ordinary < 1 or per_ood_pair < 1:
+             output: Path, ordinary: int = 32, per_ood_pair: int = 16, selection_seed: int = 42,
+             probe_manifest_path: Path | None = None, validation_only: bool = False,
+             exclude_metrics: tuple[Path, ...] = (), color_edit: str = "adjacent"):
+    if ordinary < 1 or (not validation_only and per_ood_pair < 1):
         raise ValueError("Prompt counts must be positive")
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
@@ -86,12 +142,20 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
     manifest = json.loads(manifest_bytes)
     model, vocabulary, saved = load_model(checkpoint)
     probe_snapshot = torch.load(probe_path, map_location="cpu", weights_only=True)
-    if saved["config"]["manifest_sha256"] != manifest_hash or probe_snapshot["manifest_sha256"] != manifest_hash:
-        raise ValueError("Model, attribute probe, and manifest must use the same split")
+    probe_manifest_path = probe_manifest_path or manifest_path
+    probe_manifest_bytes = probe_manifest_path.read_bytes()
+    probe_hash = hashlib.sha256(probe_manifest_bytes).hexdigest()
+    if saved["config"]["manifest_sha256"] != manifest_hash or probe_snapshot["manifest_sha256"] != probe_hash:
+        raise ValueError("Model or attribute probe manifest differs from its saved configuration")
+    verify_probe_manifest(manifest, json.loads(probe_manifest_bytes), probe_hash)
     probe = AttributeProbe().eval()
     probe.load_state_dict(probe_snapshot["model"])
+    fields = ("face_color", "face_shape") if saved["config"]["text"].get("caption_style", "full") == "face-pair" else None
+    validation = AvatarDataset(manifest_path, data_root, "validation", vocabulary=vocabulary, caption_fields=fields)
+    caption_effect = validation_caption_effect(model, validation)
     real_accuracy = {}
-    for split in ("test", "compositional_ood"):
+    measured_splits = ("validation",) if validation_only else ("test", "compositional_ood")
+    for split in measured_splits:
         images, labels = load_split(manifest, data_root, split)
         real_accuracy[split] = accuracy(probe, images, labels)
         if split == "compositional_ood":
@@ -101,16 +165,23 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
     train_pairs = {(attrs["face_color"], attrs["face_shape"])
                    for name in split_names(manifest, "train")
                    for attrs in (read_attributes((data_root / name).with_suffix(".csv")),)}
-    selected = choose_prompts(manifest, data_root, selection_seed, ordinary, per_ood_pair)
+    excluded = {row["image"] for path in exclude_metrics
+                for row in json.loads(path.read_text())["rows"]}
+    if validation_only:
+        selected = [("validation", name) for name in random.Random(selection_seed).sample(
+            split_names(manifest, "validation"), ordinary)]
+    else:
+        selected = choose_prompts(manifest, data_root, selection_seed, ordinary, per_ood_pair, excluded)
     rows, generations, targets = [], [], []
     started = time.perf_counter()
     for index, (group, name) in enumerate(selected):
         attrs = read_attributes((data_root / name).with_suffix(".csv"))
-        color = alternate(attrs["face_color"], 11, attrs["face_shape"], train_pairs, "face_color")
+        color = alternate(attrs["face_color"], 11, attrs["face_shape"], train_pairs,
+                          "face_color", color_edit)
         shape = alternate(attrs["face_shape"], 7, attrs["face_color"], train_pairs, "face_shape")
         color_attrs, shape_attrs = attrs.copy(), attrs.copy()
         color_attrs["face_color"], shape_attrs["face_shape"] = color, shape
-        captions = [caption_from_attributes(item) for item in (attrs, color_attrs, shape_attrs)]
+        captions = [caption_from_attributes(item, fields) for item in (attrs, color_attrs, shape_attrs)]
         # Four images per ID: two seeds for the original; same first seed for each edit.
         for prompt, seed in ((captions[0], 0), (captions[0], 1), (captions[1], 0), (captions[2], 0)):
             generations.append(sample_prompt(model, vocabulary, prompt, seed))
@@ -170,10 +241,14 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
     groups = list(dict.fromkeys(row["group"] for row in rows))
     result = {"checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
               "attribute_probe_sha256": hashlib.sha256(probe_path.read_bytes()).hexdigest(),
-              "manifest_sha256": manifest_hash, "selection_seed": selection_seed,
+              "manifest_sha256": manifest_hash, "probe_manifest_sha256": probe_hash,
+              "selection_seed": selection_seed, "excluded_source_ids": len(excluded),
+              "color_edit": color_edit,
               "generation_seeds": [0, 1], "heldout_pairs": manifest["split"]["heldout_pairs"],
+              "selection_split": "validation" if validation_only else "ordinary_test_and_compositional_ood",
               "attribute_probe_selected_epoch": probe_snapshot["selected_epoch"],
               "attribute_probe_validation": probe_snapshot["validation"],
+              "validation_caption_effect": caption_effect,
               "real_accuracy": real_accuracy,
               "generated": {group: summarize([row for row in rows if row["group"] == group]) for group in groups},
               "sampling_seconds": sampling_seconds,
@@ -194,14 +269,21 @@ def main():
     parser.add_argument("--checkpoint", type=Path, default=Path("data/runs/conditional-full/checkpoint.pt"))
     parser.add_argument("--probe", type=Path, default=Path("data/runs/attribute-probe/probe.pt"))
     parser.add_argument("--manifest", type=Path, default=Path("data/prepared/manifest.json"))
+    parser.add_argument("--probe-manifest", type=Path, help="Original manifest used to fit the judge when evaluating a pilot subset")
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, default=Path("data/runs/conditioning-evaluation"))
     parser.add_argument("--ordinary", type=int, default=32)
     parser.add_argument("--per-ood-pair", type=int, default=16)
     parser.add_argument("--selection-seed", type=int, default=42)
+    parser.add_argument("--validation-only", action="store_true", help="Use held-out validation prompts for development checks")
+    parser.add_argument("--color-edit", choices=("adjacent", "distant"), default="adjacent",
+                        help="Choose the next or most distant seen face-color variant")
+    parser.add_argument("--exclude-metrics", type=Path, action="append", default=[],
+                        help="Exclude source IDs already inspected in a previous evaluation JSON")
     args = parser.parse_args()
     evaluate(args.checkpoint, args.probe, args.manifest, args.data_root,
-             args.output, args.ordinary, args.per_ood_pair, args.selection_seed)
+             args.output, args.ordinary, args.per_ood_pair, args.selection_seed,
+             args.probe_manifest, args.validation_only, tuple(args.exclude_metrics), args.color_edit)
 
 
 if __name__ == "__main__":

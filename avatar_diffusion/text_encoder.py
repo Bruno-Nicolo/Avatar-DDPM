@@ -53,3 +53,29 @@ class ConditionalUNet(UNet):
         attended, _ = self.cross_attention(self.query_norm(queries), tokens, tokens,
                                            key_padding_mask=~valid, need_weights=False)
         return (queries + attended).transpose(1, 2).reshape_as(features)
+
+
+class MultiScaleConditionalUNet(ConditionalUNet):
+    """Modulate high-resolution residual features with pooled text and retain 8×8 attention."""
+
+    def __init__(self, vocabulary_size: int, max_length: int, base_channels: int = 32):
+        super().__init__(vocabulary_size, max_length, base_channels)
+        c = base_channels
+        self.films = nn.ModuleDict({
+            "down32": nn.Linear(64, 2 * c),
+            "down16": nn.Linear(64, 4 * c),
+            "up16": nn.Linear(64, 2 * c),
+            "up32": nn.Linear(64, 2 * c),
+        })
+        for projection in self.films.values():
+            nn.init.zeros_(projection.weight)
+            nn.init.zeros_(projection.bias)
+
+    def apply_block(self, name, features, time, context):
+        hidden = super().apply_block(name, features, time, context)
+        if name == "middle":
+            return hidden
+        tokens, valid = context
+        pooled = (tokens * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
+        scale, shift = self.films[name](pooled).chunk(2, dim=1)
+        return hidden * (1 + scale[:, :, None, None]) + shift[:, :, None, None]

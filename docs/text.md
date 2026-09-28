@@ -29,3 +29,5 @@ The [conditional model](conditional.md) converts the ID and mask arrays into ten
 ```
 
 The text tests check label coverage, numeric-free captions, distinct OOD attribute phrases, stable caption order, padding, and a validation-only color word that must stay outside the vocabulary.
+
+The [focused conditioning pilot](conditioning-intervention.md) additionally fits a separate training-only vocabulary for short face-color/face-shape captions. It preserves the full-caption vocabulary and all saved baseline checkpoints.

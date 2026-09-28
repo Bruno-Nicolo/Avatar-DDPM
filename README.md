@@ -126,3 +126,7 @@ The [saved unconditional baseline](checkpoints/unconditional-32x32-step5000/READ
 The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from scratch, cross-attention, prompt-and-seed inference, and a paired caption–image overfit check. The [saved conditional checkpoint](checkpoints/conditional-32x32-step8000/README.md) preserves the successful four-pair test.
 
 [Conditional control evaluation](docs/conditioning-evaluation.md) checks ordinary and compositional prompts with paired fixed-seed text edits and an independently trained attribute judge.
+
+The [multiscale conditioning pilot](docs/conditioning-intervention.md) compares a targeted U-Net text intervention against the attention-only conditional model before another full training run.
+
+The [saved conditioning pilot](checkpoints/conditioning-pilot-face-pair-step5500/README.md) records the selected 5,500-step checkpoint, comparison checkpoints, validation metrics, and the decision to delay another full run until face-shape control improves.

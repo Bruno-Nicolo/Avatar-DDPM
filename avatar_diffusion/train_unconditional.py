@@ -15,7 +15,7 @@ from torch.utils.data import DataLoader
 from avatar_diffusion.dataset import AvatarDataset, EpochBatchSampler
 from avatar_diffusion.ddpm import DDPM, UNet
 from avatar_diffusion.captions import Vocabulary
-from avatar_diffusion.text_encoder import ConditionalUNet
+from avatar_diffusion.text_encoder import ConditionalUNet, MultiScaleConditionalUNet
 from avatar_diffusion.reproducibility import configure, environment, capture_rng, restore_rng
 from avatar_diffusion.training_metrics import memory_usage, sample_grid, validation_loss, prepare_batch
 
@@ -34,9 +34,12 @@ def train(args: argparse.Namespace) -> dict:
         device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     else:
         device = torch.device(args.device)
+    if not args.conditional and (args.conditioning != "attention" or args.caption_style != "full"):
+        raise ValueError("Text-conditioning options require --conditional")
     vocabulary = Vocabulary.load(args.vocab) if args.conditional else None
-    train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images, vocabulary)
-    validation_data = AvatarDataset(args.manifest, args.data_root, "validation", args.validation_images, vocabulary)
+    caption_fields = ("face_color", "face_shape") if args.caption_style == "face-pair" else None
+    train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images, vocabulary, caption_fields)
+    validation_data = AvatarDataset(args.manifest, args.data_root, "validation", args.validation_images, vocabulary, caption_fields)
     if set(train_data.names) & set(validation_data.names):
         raise ValueError("Train and validation splits overlap")
     arguments = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
@@ -57,9 +60,14 @@ def train(args: argparse.Namespace) -> dict:
         "loader": {"workers": 0, "shuffle": "seed_plus_epoch", "drop_last": False},
     }
     if vocabulary is not None:
+        conditioning = {"attention": "cross_attention_8x8",
+                        "multiscale-film": "cross_attention_8x8_film_16x32"}[args.conditioning]
         config["text"] = {"tokens": list(vocabulary.tokens), "max_length": vocabulary.max_length,
-                          "width": 64, "layers": 2, "heads": 4, "conditioning": "cross_attention_8x8"}
-        denoiser = ConditionalUNet(len(vocabulary.tokens), vocabulary.max_length, args.base_channels)
+                          "width": 64, "layers": 2, "heads": 4, "conditioning": conditioning}
+        architecture = ConditionalUNet if args.conditioning == "attention" else MultiScaleConditionalUNet
+        if args.caption_style != "full":
+            config["text"]["caption_style"] = args.caption_style
+        denoiser = architecture(len(vocabulary.tokens), vocabulary.max_length, args.base_channels)
     else:
         denoiser = UNet(args.base_channels)
     model = DDPM(denoiser, args.timesteps).to(device)
@@ -209,6 +217,8 @@ def train(args: argparse.Namespace) -> dict:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--conditional", action="store_true", help="Train text encoder and cross-attention from scratch")
+    parser.add_argument("--conditioning", choices=("attention", "multiscale-film"), default="attention")
+    parser.add_argument("--caption-style", choices=("full", "face-pair"), default="full")
     parser.add_argument("--vocab", type=Path, default=Path("data/prepared/vocab.json"))
     parser.add_argument("--manifest", type=Path, default=Path("data/prepared/manifest.json"))
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))

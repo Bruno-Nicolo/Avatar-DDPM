@@ -31,9 +31,17 @@ class ConditioningEvaluationTests(unittest.TestCase):
             self.assertEqual([group for group, _ in first],
                              ["ordinary_test"] * 2 + ["ood_0_4"] * 2 + ["ood_4_6"] * 2)
             self.assertEqual(len({name for _, name in first}), 6)
+            excluded = {name for _, name in first}
+            remaining = choose_prompts(manifest, root, 42, ordinary=1, per_ood_pair=1,
+                                       excluded=excluded)
+            self.assertTrue(all(name not in excluded for _, name in remaining))
             seen = {(0, 0), (1, 0), (0, 1)}
             self.assertEqual(alternate(0, 11, 0, seen, "face_color"), 1)
+            self.assertEqual(alternate(0, 11, 0, seen, "face_color", "distant"), 1)
             self.assertEqual(alternate(0, 7, 0, seen, "face_shape"), 1)
+            self.assertEqual(alternate(1, 11, 0, seen, "face_color", "distant"), 0)
+            with self.assertRaisesRegex(ValueError, "Unknown edit policy"):
+                alternate(0, 11, 0, seen, "face_color", "invalid")
             with self.assertRaises(ValueError):
                 alternate(0, 11, 6, seen, "face_color")
 
