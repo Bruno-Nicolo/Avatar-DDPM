@@ -20,7 +20,7 @@ For the current split, 7,757 training captions produce 135 vocabulary entries an
 
 `prepare_data` computes the split once, saves the manifest, and fits `data/prepared/vocab.json` from training records in the same run. The text encoder will load its token IDs and padded length from this file.
 
-The next module will convert the ID and mask arrays into tensors for a text encoder trained from scratch. The encoder will provide token representations to cross-attention in the U-Net. Words used in the captions, including `blue`, have a learned token, but a free-form prompt is still outside the structured caption format used for training. A glasses-color phrase may describe metadata that is not visible when an avatar has no glasses.
+The [conditional model](conditional.md) converts the ID and mask arrays into tensors for a two-layer Transformer trained from scratch. Its token representations feed cross-attention in the U-Net. Words used in the captions, including `blue`, have a learned token, but a free-form prompt is still outside the structured caption format used for training. A glasses-color phrase may describe metadata that is not visible when an avatar has no glasses.
 
 ## Verification
 

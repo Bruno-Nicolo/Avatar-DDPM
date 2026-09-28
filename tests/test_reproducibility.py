@@ -34,6 +34,12 @@ def assert_state_equal(test: unittest.TestCase, left, right) -> None:
 
 class ReproducibilityTests(unittest.TestCase):
     def test_resume_matches_uninterrupted_training_exactly(self) -> None:
+        self.check_resume(False)
+
+    def test_conditional_resume_matches_uninterrupted_training_exactly(self) -> None:
+        self.check_resume(True)
+
+    def check_resume(self, conditional) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             pixels = np.full((32, 32, 3), 255, dtype=np.uint8)
@@ -48,6 +54,17 @@ class ReproducibilityTests(unittest.TestCase):
             common = ["--manifest", str(root / "manifest.json"), "--data-root", str(root),
                       "--images", "2", "--batch-size", "1", "--base-channels", "8",
                       "--timesteps", "25", "--device", "cpu", "--threads", "1", "--checkpoint-every", "2", "--eval-every", "2", "--samples", "2"]
+
+            if conditional:
+                from avatar_diffusion.captions import Vocabulary, caption_from_attributes
+                from avatar_diffusion.data import ATTRIBUTE_VARIANTS
+                attributes = {name: 0 for name in ATTRIBUTE_VARIANTS}
+                for name in ("a", "b", "v"):
+                    (root / f"{name}.csv").write_text("\n".join(
+                        f"{key},{attributes[key]},{count}" for key, count in ATTRIBUTE_VARIANTS.items()))
+                vocab = Vocabulary.from_training_captions([caption_from_attributes(attributes)])
+                (root / "vocab.json").write_text(json.dumps({"tokens": vocab.tokens, "max_length": vocab.max_length}))
+                common += ["--conditional", "--vocab", str(root / "vocab.json")]
 
             def run(output, steps, resume=None, extra=()):
                 args = common + ["--output", str(root / output), "--steps", str(steps)]
@@ -68,6 +85,13 @@ class ReproducibilityTests(unittest.TestCase):
             self.assertEqual((root / "full/samples/step-000006.png").read_bytes(), (root / "resumed/samples/step-000006.png").read_bytes())
             with self.assertRaisesRegex(ValueError, "configuration"):
                 run("bad", 6, "partial", ["--learning-rate", "0.001"])
+            if conditional:
+                metadata_path = root / "a.csv"
+                original = metadata_path.read_text()
+                metadata_path.write_text(original.replace("hair_color,0,10", "hair_color,1,10"))
+                with self.assertRaisesRegex(ValueError, "training data"):
+                    run("bad-metadata", 6, "partial")
+                metadata_path.write_text(original)
             pixels[0, 0] = 0
             Image.fromarray(pixels).save(root / "a.png")
             with self.assertRaisesRegex(ValueError, "training data"):

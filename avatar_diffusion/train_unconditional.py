@@ -1,4 +1,4 @@
-"""Train the unconditional 32×32 DDPM on the saved train/validation splits."""
+"""Train the unconditional or text-conditioned 32×32 DDPM on the saved train/validation splits."""
 
 from __future__ import annotations
 
@@ -14,8 +14,10 @@ from torch.utils.data import DataLoader
 
 from avatar_diffusion.dataset import AvatarDataset, EpochBatchSampler
 from avatar_diffusion.ddpm import DDPM, UNet
+from avatar_diffusion.captions import Vocabulary
+from avatar_diffusion.text_encoder import ConditionalUNet
 from avatar_diffusion.reproducibility import configure, environment, capture_rng, restore_rng
-from avatar_diffusion.training_metrics import memory_usage, sample_grid, validation_loss
+from avatar_diffusion.training_metrics import memory_usage, sample_grid, validation_loss, prepare_batch
 
 
 CHECKPOINT_VERSION = 3
@@ -32,8 +34,9 @@ def train(args: argparse.Namespace) -> dict:
         device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     else:
         device = torch.device(args.device)
-    train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images)
-    validation_data = AvatarDataset(args.manifest, args.data_root, "validation", args.validation_images)
+    vocabulary = Vocabulary.load(args.vocab) if args.conditional else None
+    train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images, vocabulary)
+    validation_data = AvatarDataset(args.manifest, args.data_root, "validation", args.validation_images, vocabulary)
     if set(train_data.names) & set(validation_data.names):
         raise ValueError("Train and validation splits overlap")
     arguments = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
@@ -53,7 +56,13 @@ def train(args: argparse.Namespace) -> dict:
         "sample_seeds": list(range(args.seed + 20_000, args.seed + 20_000 + args.samples)),
         "loader": {"workers": 0, "shuffle": "seed_plus_epoch", "drop_last": False},
     }
-    model = DDPM(UNet(args.base_channels), args.timesteps).to(device)
+    if vocabulary is not None:
+        config["text"] = {"tokens": list(vocabulary.tokens), "max_length": vocabulary.max_length,
+                          "width": 64, "layers": 2, "heads": 4, "conditioning": "cross_attention_8x8"}
+        denoiser = ConditionalUNet(len(vocabulary.tokens), vocabulary.max_length, args.base_channels)
+    else:
+        denoiser = UNet(args.base_channels)
+    model = DDPM(denoiser, args.timesteps).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate,
                                   betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01)
     training_generator = torch.Generator().manual_seed(args.seed)
@@ -86,6 +95,13 @@ def train(args: argparse.Namespace) -> dict:
     (args.output / "samples").mkdir(exist_ok=True)
     (args.output / "config.json").write_text(json.dumps({"config": config, "arguments": arguments}, indent=2) + "\n")
 
+    if vocabulary is not None:
+        (args.output / "sample-prompts.json").write_text(json.dumps([
+            {"seed": seed, "image": validation_data.names[i % len(validation_data)],
+             "caption": validation_data.captions[i % len(validation_data)]}
+            for i, seed in enumerate(config["sample_seeds"])
+        ], indent=2) + "\n")
+
     def save_checkpoint(path: Path) -> None:
         snapshot = {
             "format_version": CHECKPOINT_VERSION, "model": model.state_dict(), "optimizer": optimizer.state_dict(),
@@ -106,7 +122,7 @@ def train(args: argparse.Namespace) -> dict:
         loss = validation_loss(model, validation_data, args.batch_size, config["validation_seed"], device)
         validation_seconds = time.perf_counter() - started
         sampling_seconds = sample_grid(model, config["sample_seeds"], device,
-                                       args.output / "samples" / f"step-{step:06d}.png")
+                                       args.output / "samples" / f"step-{step:06d}.png", validation_data.encoded)
         validations.append({"step": step, "mse": loss, "validation_seconds": validation_seconds,
                             "sampling_seconds": sampling_seconds, **memory_usage(device)})
         print(f"validation step={step} mse={loss:.6f} seconds={validation_seconds:.2f}", flush=True)
@@ -137,10 +153,10 @@ def train(args: argparse.Namespace) -> dict:
             clean = next(iterator)
         data_seconds = time.perf_counter() - started
         started = time.perf_counter()
-        clean = clean.to(device)
+        clean, context = prepare_batch(model, clean, device)
         timesteps = torch.randint(args.timesteps, (len(clean),), generator=training_generator).to(device)
         noise = torch.randn(clean.shape, generator=training_generator).to(device)
-        loss = model.loss(clean, timesteps, noise)
+        loss = model.loss(clean, timesteps, noise, context)
         if not torch.isfinite(loss).item():
             raise FloatingPointError(f"Non-finite training loss at step {step + 1}")
         optimizer.zero_grad(set_to_none=True)
@@ -192,6 +208,8 @@ def train(args: argparse.Namespace) -> dict:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--conditional", action="store_true", help="Train text encoder and cross-attention from scratch")
+    parser.add_argument("--vocab", type=Path, default=Path("data/prepared/vocab.json"))
     parser.add_argument("--manifest", type=Path, default=Path("data/prepared/manifest.json"))
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, default=Path("data/runs/unconditional-baseline"))

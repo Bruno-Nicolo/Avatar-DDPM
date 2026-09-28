@@ -8,13 +8,14 @@ from pathlib import Path
 import torch
 from torch.utils.data import Dataset, Sampler
 
-from avatar_diffusion.data import IMAGE_SIZE, load_normalized_image
+from avatar_diffusion.data import IMAGE_SIZE, load_normalized_image, read_attributes
+from avatar_diffusion.captions import caption_from_attributes
 
 
 class AvatarDataset(Dataset):
     """Decode one train/validation image at a time using the existing pixel transform."""
 
-    def __init__(self, manifest_path: Path, data_root: Path, split: str, limit: int | None = None):
+    def __init__(self, manifest_path: Path, data_root: Path, split: str, limit: int | None = None, vocabulary=None):
         if split not in ("train", "validation"):
             raise ValueError("Training tools may only read train and validation splits")
         manifest = json.loads(manifest_path.read_text())
@@ -29,12 +30,20 @@ class AvatarDataset(Dataset):
         if not self.names or len(self.names) != len(set(self.names)):
             raise ValueError(f"Empty or duplicate {split} image list")
         self.data_root = data_root
+        self.captions = None
+        self.encoded = None
+        if vocabulary is not None:
+            self.captions = [caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")))
+                             for name in self.names]
+            self.encoded = [tuple(torch.from_numpy(value) for value in vocabulary.encode(caption))
+                            for caption in self.captions]
 
     def __len__(self) -> int:
         return len(self.names)
 
-    def __getitem__(self, index: int) -> torch.Tensor:
-        return torch.from_numpy(load_normalized_image(self.data_root / self.names[index]))
+    def __getitem__(self, index: int) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        image = torch.from_numpy(load_normalized_image(self.data_root / self.names[index]))
+        return image if self.encoded is None else (image, *self.encoded[index])
 
     def fingerprint(self) -> str:
         """Hash selected source contents without caching decoded images or reading test files."""
@@ -42,6 +51,8 @@ class AvatarDataset(Dataset):
         for name in self.names:
             digest.update(name.encode() + b"\0")
             digest.update(hashlib.sha256((self.data_root / name).read_bytes()).digest())
+            if self.encoded is not None:
+                digest.update(hashlib.sha256((self.data_root / name).with_suffix(".csv").read_bytes()).digest())
         return digest.hexdigest()
 
 

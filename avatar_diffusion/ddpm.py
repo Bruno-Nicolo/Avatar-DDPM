@@ -1,4 +1,4 @@
-"""Unconditional pixel-space DDPM for 32×32 RGB images."""
+"""Pixel-space DDPM for 32×32 RGB images."""
 
 from __future__ import annotations
 
@@ -57,17 +57,23 @@ class UNet(nn.Module):
         self.output = nn.Sequential(nn.GroupNorm(8, c), nn.SiLU(), nn.Conv2d(c, 3, 3, padding=1))
         self.downsample = nn.AvgPool2d(2)
 
-    def forward(self, image: torch.Tensor, timesteps: torch.Tensor) -> torch.Tensor:
+    def forward(self, image: torch.Tensor, timesteps: torch.Tensor, context=None) -> torch.Tensor:
         if image.ndim != 4 or image.shape[1:] != (3, 32, 32):
             raise ValueError("Expected images with shape (batch, 3, 32, 32)")
         time = self.time(timestep_embedding(timesteps, self.input.out_channels))
         positioned = torch.cat((image, self.coordinates.expand(image.shape[0], -1, -1, -1)), dim=1)
         high = self.down32(self.input(positioned), time)
         low = self.down16(self.downsample(high), time)
-        middle = self.middle(self.downsample(low), time)
+        middle = self.condition(self.middle(self.downsample(low), time), context)
         low = self.up16(torch.cat((F.interpolate(middle, scale_factor=2, mode="nearest"), low), dim=1), time)
         high = self.up32(torch.cat((F.interpolate(low, scale_factor=2, mode="nearest"), high), dim=1), time)
         return self.output(high)
+
+    def condition(self, features, context):
+        """Leave the unconditional baseline features unchanged."""
+        if context is not None:
+            raise ValueError("Use a conditional denoiser for text context")
+        return features
 
 
 class DDPM(nn.Module):
@@ -101,13 +107,19 @@ class DDPM(nn.Module):
         cumulative = self.cumulative_alphas[timesteps, None, None, None]
         return cumulative.sqrt() * clean + (1 - cumulative).sqrt() * noise
 
-    def loss(self, clean: torch.Tensor, timesteps: torch.Tensor, noise: torch.Tensor) -> torch.Tensor:
+    def loss(self, clean: torch.Tensor, timesteps: torch.Tensor, noise: torch.Tensor, context=None) -> torch.Tensor:
         """Mean squared error between injected and predicted Gaussian noise."""
 
-        return F.mse_loss(self.denoiser(self.noisy_image(clean, timesteps, noise), timesteps), noise)
+        return F.mse_loss(self.predict(self.noisy_image(clean, timesteps, noise), timesteps, context), noise)
+
+    def predict(self, image, timesteps, context=None):
+        """Predict noise with optional encoded text and its validity mask."""
+        if context is None:
+            return self.denoiser(image, timesteps)
+        return self.denoiser(image, timesteps, context)
 
     @torch.no_grad()
-    def sample(self, count: int, device: torch.device, generator: torch.Generator | None = None) -> torch.Tensor:
+    def sample(self, count: int, device: torch.device, generator: torch.Generator | None = None, context=None) -> torch.Tensor:
         """Run the learned reverse chain from Gaussian noise to clipped RGB pixels."""
 
         noise_device = generator.device if generator is not None else device
@@ -116,7 +128,7 @@ class DDPM(nn.Module):
             timesteps = torch.full((count,), step, device=device, dtype=torch.long)
             cumulative = self.cumulative_alphas[step]
             predicted_clean = (
-                image - (1 - cumulative).sqrt() * self.denoiser(image, timesteps)
+                image - (1 - cumulative).sqrt() * self.predict(image, timesteps, context)
             ) / cumulative.sqrt()
             predicted_clean = predicted_clean.clamp(-1, 1)
             mean = (

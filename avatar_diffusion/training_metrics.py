@@ -11,6 +11,14 @@ from torch.utils.data import DataLoader
 from avatar_diffusion.dataset import AvatarDataset
 
 
+def prepare_batch(model, batch, device):
+    """Move pixels and optional caption tensors, encoding text once per batch."""
+    if isinstance(batch, torch.Tensor):
+        return batch.to(device), None
+    clean, ids, valid = (value.to(device) for value in batch)
+    return clean, model.denoiser.encode_text(ids, valid)
+
+
 @torch.no_grad()
 def validation_loss(model, dataset: AvatarDataset, batch_size: int, seed: int, device: torch.device) -> float:
     """Average noise MSE over all validation pixels, with one fixed corruption per ID.
@@ -24,16 +32,16 @@ def validation_loss(model, dataset: AvatarDataset, batch_size: int, seed: int, d
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=0,
                         generator=torch.Generator().manual_seed(seed))
     try:
-        for clean in loader:
+        for batch in loader:
+            clean, context = prepare_batch(model, batch, device)
             steps, noises = [], []
             for index in range(offset, offset + len(clean)):
                 generator = torch.Generator().manual_seed(seed + index)
                 steps.append(torch.randint(len(model.betas), (1,), generator=generator))
                 noises.append(torch.randn((3, 32, 32), generator=generator))
-            clean = clean.to(device)
             timesteps = torch.cat(steps).to(device)
             noise = torch.stack(noises).to(device)
-            prediction = model.denoiser(model.noisy_image(clean, timesteps, noise), timesteps)
+            prediction = model.predict(model.noisy_image(clean, timesteps, noise), timesteps, context)
             total_error += (prediction - noise).square().cpu().double().sum().item()
             total_pixels += clean.numel()
             offset += len(clean)
@@ -46,7 +54,7 @@ def validation_loss(model, dataset: AvatarDataset, batch_size: int, seed: int, d
 
 
 @torch.no_grad()
-def sample_grid(model, seeds: list[int], device: torch.device, path) -> float:
+def sample_grid(model, seeds: list[int], device: torch.device, path, encoded_captions=None) -> float:
     """Generate the same independently seeded samples at every evaluation."""
     import time
     was_training = model.training
@@ -56,7 +64,11 @@ def sample_grid(model, seeds: list[int], device: torch.device, path) -> float:
     grid = Image.new("RGB", (columns * 96, math.ceil(len(seeds) / columns) * 96), "white")
     try:
         for index, seed in enumerate(seeds):
-            image = model.sample(1, device, generator=torch.Generator().manual_seed(seed))[0]
+            context = None
+            if encoded_captions is not None:
+                ids, valid = encoded_captions[index % len(encoded_captions)]
+                context = model.denoiser.encode_text(ids[None].to(device), valid[None].to(device))
+            image = model.sample(1, device, generator=torch.Generator().manual_seed(seed), context=context)[0]
             pixels = ((image.cpu().clamp(-1, 1) + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
             grid.paste(Image.fromarray(pixels).resize((96, 96), Image.Resampling.NEAREST),
                        ((index % columns) * 96, (index // columns) * 96))
