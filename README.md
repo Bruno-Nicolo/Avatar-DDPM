@@ -130,3 +130,5 @@ The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from
 The [multiscale conditioning pilot](docs/conditioning-intervention.md) compares a targeted U-Net text intervention against the attention-only conditional model before another full training run.
 
 The [saved conditioning pilot](checkpoints/conditioning-pilot-face-pair-step5500/README.md) records the selected 5,500-step checkpoint, comparison checkpoints, validation metrics, and the decision to delay another full run until face-shape control improves.
+
+The [two-shape overfit check](docs/shape-overfit.md) isolates face shape at a fixed face color before changing the full conditional model.

@@ -1,0 +1,20 @@
+{
+  "tokens": [
+    "<pad>",
+    "<unk>",
+    "<bos>",
+    "<eos>",
+    "a",
+    ",",
+    ".",
+    "avatar",
+    "cartoon",
+    "face",
+    "peach",
+    "skin",
+    "with",
+    "pointed",
+    "round"
+  ],
+  "max_length": 13
+}
