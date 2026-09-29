@@ -142,3 +142,5 @@ The [saved factorial checkpoint](checkpoints/shape-hair-factorial-step12000/READ
 The [balanced three-attribute pilot](docs/conditioning-three-attribute-pilot.md) tests color and shape edits on validation prompts with hair held fixed before another full-split run.
 
 The [saved three-attribute pilot](checkpoints/conditioning-pilot-face-pair-hair-step6000/README.md) preserves the 6,000-step model, validation-selected 5,500-step model, matched two-attribute reference, and paired validation results. The shape-control gate failed, so the full-split run remains on hold.
+
+The [hair-balanced pilot](docs/conditioning-hair-balanced-pilot.md) preserves the same color×shape quotas and validation prompts while improving shape×hair coverage in the training subset. Its [saved checkpoint](checkpoints/conditioning-pilot-hair-balanced-step6000/README.md) fails the shape-edit gate; the remaining project work focuses on required quality metrics, report, and demo.

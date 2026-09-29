@@ -12,6 +12,39 @@ from avatar_diffusion.prepare_conditioning_pilot import prepare
 
 
 class PilotSelectionTests(unittest.TestCase):
+    def test_hair_weighting_preserves_pair_quotas_and_validation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows = []
+            for color in (0, 1):
+                for index in range(23):
+                    name = f"train-{color}-{index}.png"
+                    attrs = {field: 0 for field in ATTRIBUTE_VARIANTS}
+                    attrs["face_color"] = color
+                    attrs["hair"] = 1 if index >= 20 else 0
+                    (root / name.replace(".png", ".csv")).write_text("\n".join(
+                        f"{field},{value},{ATTRIBUTE_VARIANTS[field]}" for field, value in attrs.items()))
+                    rows.append({"image": name, "split": "train"})
+            for index in range(3):
+                rows.append({"image": f"validation-{index}.png", "split": "validation"})
+            source = root / "source.json"
+            source.write_text(json.dumps({"preprocessing": {"image_size": 32}, "records": rows}))
+            baseline = root / "baseline.json"
+            weighted = root / "weighted.json"
+            prepare(source, root, baseline, train_count=10, validation_count=2, seed=42)
+            prepare(source, root, weighted, train_count=10, validation_count=2, seed=42,
+                    hair_balance=True, validation_manifest=baseline)
+            selected = json.loads(weighted.read_text())["records"]
+            reference = json.loads(baseline.read_text())["records"]
+            self.assertEqual({row["image"] for row in selected if row["split"] == "validation"},
+                             {row["image"] for row in reference if row["split"] == "validation"})
+            self.assertEqual([sum(row["image"].startswith(f"train-{color}-") for row in selected)
+                              for color in (0, 1)], [5, 5])
+            rare = lambda records: sum(row["split"] == "train" and
+                                       int(row["image"].removesuffix(".png").split("-")[-1]) >= 20
+                                       for row in records)
+            self.assertGreater(rare(selected), rare(reference))
+
     def test_balanced_train_subset_and_unchanged_heldout_records(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

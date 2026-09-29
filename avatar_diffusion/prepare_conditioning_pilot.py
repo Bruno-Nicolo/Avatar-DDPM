@@ -6,10 +6,12 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 import random
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
+from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
 from avatar_diffusion.data import read_attributes
 from avatar_diffusion.captions import CAPTION_STYLES, Vocabulary, caption_from_attributes
 
@@ -17,15 +19,22 @@ from avatar_diffusion.captions import CAPTION_STYLES, Vocabulary, caption_from_a
 def prepare(source_manifest: Path, data_root: Path, output: Path,
             train_count: int = 1024, validation_count: int = 128, seed: int = 42,
             face_pair_vocab: Path | None = None,
-            face_pair_hair_vocab: Path | None = None):
+            face_pair_hair_vocab: Path | None = None,
+            hair_balance: bool = False, validation_manifest: Path | None = None):
     manifest_bytes = source_manifest.read_bytes()
     source = json.loads(manifest_bytes)
     training = defaultdict(list)
     validation = []
+    hair_by_image = {}
+    hair_counts = Counter()
     for row in source["records"]:
         if row["split"] == "train":
             attrs = read_attributes((data_root / row["image"]).with_suffix(".csv"))
             training[attrs["face_color"], attrs["face_shape"]].append(row["image"])
+            if hair_balance:
+                hair = ATTRIBUTE_LABELS["hair"][attrs["hair"]]
+                hair_by_image[row["image"]] = hair
+                hair_counts[hair] += 1
         elif row["split"] == "validation":
             validation.append(row["image"])
     if train_count < len(training) or train_count > sum(map(len, training.values())):
@@ -41,8 +50,20 @@ def prepare(source_manifest: Path, data_root: Path, output: Path,
         count = quota + (index < remainder)
         if len(training[pair]) < count:
             raise ValueError(f"Insufficient examples for pair {pair}")
-        chosen_train.update(rng.sample(sorted(training[pair]), count))
-    chosen_validation = set(rng.sample(sorted(validation), validation_count))
+        if hair_balance:
+            ranked = sorted((-math.log(max(rng.random(), 1e-12)) * hair_counts[hair_by_image[name]], name)
+                            for name in sorted(training[pair]))
+            chosen_train.update(name for _, name in ranked[:count])
+        else:
+            chosen_train.update(rng.sample(sorted(training[pair]), count))
+    if validation_manifest is None:
+        chosen_validation = set(rng.sample(sorted(validation), validation_count))
+    else:
+        reference = json.loads(validation_manifest.read_text())
+        chosen_validation = {row["image"] for row in reference["records"]
+                             if row["split"] == "validation"}
+        if len(chosen_validation) != validation_count or not chosen_validation <= set(validation):
+            raise ValueError("Validation manifest must select the requested source validation images")
     pilot = copy.deepcopy(source)
     pilot["records"] = [row for row in source["records"]
                         if row["split"] not in ("train", "validation")
@@ -50,7 +71,8 @@ def prepare(source_manifest: Path, data_root: Path, output: Path,
     pilot["pilot_subset"] = {"source_manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
                              "seed": seed, "training_count": train_count,
                              "validation_count": validation_count,
-                             "selection": "equal_quota_per_seen_face_color_face_shape_pair"}
+                             "selection": ("equal_color_shape_quota_inverse_hair_frequency"
+                                           if hair_balance else "equal_quota_per_seen_face_color_face_shape_pair")}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(pilot, indent=2) + "\n")
     for path, style in ((face_pair_vocab, "face-pair"),
@@ -81,10 +103,15 @@ def main():
     parser.add_argument("--train-count", type=int, default=1024)
     parser.add_argument("--validation-count", type=int, default=128)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--hair-balance", action="store_true",
+                        help="Sample each color-shape quota with inverse-frequency hair-group weights")
+    parser.add_argument("--validation-manifest", type=Path,
+                        help="Reuse an existing validation subset for matched pilot comparisons")
     args = parser.parse_args()
     print(json.dumps(prepare(args.source_manifest, args.data_root, args.output,
                              args.train_count, args.validation_count, args.seed,
-                             args.face_pair_vocab, args.face_pair_hair_vocab), indent=2))
+                             args.face_pair_vocab, args.face_pair_hair_vocab,
+                             args.hair_balance, args.validation_manifest), indent=2))
 
 
 if __name__ == "__main__":
