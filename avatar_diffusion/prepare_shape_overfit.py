@@ -8,18 +8,58 @@ import hashlib
 import json
 from pathlib import Path
 
+from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS, HAIR_GROUPS
 from avatar_diffusion.captions import Vocabulary, caption_from_attributes
 from avatar_diffusion.data import read_attributes
 
 
+def matched_training_pairs(rows: list[tuple[str, dict]], shapes: tuple[int, int], count: int):
+    """Pair shapes with identical hair group/color and absent glasses/facial hair."""
+    hair_group = {variant: group for group, variants in HAIR_GROUPS.items() for variant in variants}
+    no_glasses = ATTRIBUTE_LABELS["glasses"].index("no glasses")
+    no_facial_hair = ATTRIBUTE_LABELS["facial_hair"].index("no facial hair")
+    grouped = {}
+    for name, attrs in rows:
+        if attrs["glasses"] != no_glasses or attrs["facial_hair"] != no_facial_hair:
+            continue
+        key = hair_group[attrs["hair"]], attrs["hair_color"], attrs["face_shape"]
+        grouped.setdefault(key, []).append((name, attrs))
+    excluded = {"face_color", "face_shape", "hair", "hair_color", "facial_hair", "glasses"}
+    candidates = []
+    for group, color, shape in sorted(grouped):
+        if shape != shapes[0]:
+            continue
+        for left_name, left_attrs in grouped[group, color, shapes[0]]:
+            for right_name, right_attrs in grouped.get((group, color, shapes[1]), []):
+                distance = sum(left_attrs[field] != right_attrs[field]
+                               for field in left_attrs if field not in excluded)
+                candidates.append((distance, group, color, left_name, right_name))
+    chosen = []
+    used_groups = set()
+    for distance, group, color, left, right in sorted(candidates):
+        if group in used_groups:
+            continue
+        chosen.append({"shape_0_image": left, "shape_1_image": right,
+                       "hair_group": group, "hair_color": color,
+                       "other_attribute_mismatches": distance})
+        used_groups.add(group)
+        if len(chosen) == count:
+            return chosen
+    raise ValueError("Insufficient distinct matched hair groups for both shapes")
+
+
 def prepare(source_manifest: Path, data_root: Path, output: Path, vocabulary_path: Path,
-            color: int = 6, shapes: tuple[int, int] = (0, 5), per_shape: int = 2):
-    """Keep the lexically first records in each source split and fit text on train only."""
+            color: int = 6, shapes: tuple[int, int] = (0, 5), per_shape: int = 2,
+            selection: str = "first"):
+    """Select fixed shape groups from train and validation, fitting text on train only."""
     if len(set(shapes)) != 2 or per_shape < 1:
         raise ValueError("Choose two distinct shapes and at least one image per shape")
+    if selection not in ("first", "matched-hair"):
+        raise ValueError("Unknown shape-overfit selection")
     source_bytes = source_manifest.read_bytes()
     source = json.loads(source_bytes)
     groups = {(split, shape): [] for split in ("train", "validation") for shape in shapes}
+    training_rows = []
     for row in source["records"]:
         if row["split"] not in ("train", "validation"):
             continue
@@ -27,16 +67,25 @@ def prepare(source_manifest: Path, data_root: Path, output: Path, vocabulary_pat
         key = row["split"], attrs["face_shape"]
         if attrs["face_color"] == color and key in groups:
             groups[key].append(row["image"])
+            if row["split"] == "train":
+                training_rows.append((row["image"], attrs))
     if any(len(names) < per_shape for names in groups.values()):
         raise ValueError("Insufficient examples for the requested color and shapes")
     chosen = {key: sorted(names)[:per_shape] for key, names in groups.items()}
+    matched_pairs = None
+    if selection == "matched-hair":
+        matched_pairs = matched_training_pairs(training_rows, shapes, per_shape)
+        chosen["train", shapes[0]] = [pair["shape_0_image"] for pair in matched_pairs]
+        chosen["train", shapes[1]] = [pair["shape_1_image"] for pair in matched_pairs]
     selected = {name for names in chosen.values() for name in names}
     tiny = copy.deepcopy(source)
     tiny["records"] = [row for row in source["records"]
                        if row["split"] not in ("train", "validation") or row["image"] in selected]
     tiny["shape_overfit"] = {"source_manifest_sha256": hashlib.sha256(source_bytes).hexdigest(),
                              "color": color, "shapes": list(shapes), "per_shape_per_split": per_shape,
-                             "selection": "lexically_first_source_ids"}
+                             "selection": selection}
+    if matched_pairs is not None:
+        tiny["shape_overfit"]["matched_training_pairs"] = matched_pairs
     train_names = sorted(name for (split, _), names in chosen.items() if split == "train" for name in names)
     vocabulary = Vocabulary.from_training_captions(
         caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")),
@@ -60,9 +109,10 @@ def main():
     parser.add_argument("--color", type=int, default=6)
     parser.add_argument("--shapes", type=int, nargs=2, default=(0, 5))
     parser.add_argument("--per-shape", type=int, default=2)
+    parser.add_argument("--selection", choices=("first", "matched-hair"), default="first")
     args = parser.parse_args()
     print(json.dumps(prepare(args.source_manifest, args.data_root, args.output, args.vocab,
-                             args.color, tuple(args.shapes), args.per_shape), indent=2))
+                             args.color, tuple(args.shapes), args.per_shape, args.selection), indent=2))
 
 
 if __name__ == "__main__":

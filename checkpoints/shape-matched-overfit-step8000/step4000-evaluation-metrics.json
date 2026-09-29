@@ -1,0 +1,155 @@
+{
+  "checkpoint_sha256": "c516d2a583581601eeb8917b1fbc092e7a672d458a8d2c8a51821fecc4cb911f",
+  "probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "step": 4000,
+  "training_images": [
+    "cs1019340011008472299.png",
+    "cs10396707770328890107.png",
+    "cs1063822308560376204.png",
+    "cs10991250941393044581.png"
+  ],
+  "validation_images": [
+    "cs10194678599660717788.png",
+    "cs10254372541648104105.png",
+    "cs10381713828751095034.png",
+    "cs10774839242107792618.png"
+  ],
+  "color": 6,
+  "shapes": [
+    0,
+    5
+  ],
+  "prompts": [
+    "a cartoon avatar with peach skin, a pointed face.",
+    "a cartoon avatar with peach skin, a round face."
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "real_color_predictions": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "real_shape_predictions": [
+    5,
+    5,
+    0,
+    0
+  ],
+  "validation_color_predictions": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "validation_shape_predictions": [
+    0,
+    0,
+    5,
+    5
+  ],
+  "validation_shape_accuracy": 1.0,
+  "generated_shape_predictions": [
+    [
+      4,
+      4,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      4,
+      0,
+      4,
+      0,
+      0,
+      6,
+      0,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "generated_color_predictions": [
+    [
+      5,
+      3,
+      5,
+      3,
+      5,
+      5,
+      2,
+      2,
+      3,
+      3,
+      5,
+      2,
+      5,
+      3,
+      1,
+      5
+    ],
+    [
+      5,
+      3,
+      5,
+      3,
+      5,
+      5,
+      6,
+      2,
+      3,
+      3,
+      5,
+      2,
+      5,
+      3,
+      1,
+      5
+    ]
+  ],
+  "shape_target_accuracy": 0.40625,
+  "paired_shape_prediction_change_rate": 0.125,
+  "original_color_retention": 0.03125,
+  "mean_shape_edit_rmse": 0.048594821244478226,
+  "mean_seed_change_rmse": 0.11018598079681396,
+  "correct_caption_noise_mse": 0.0070515450090169905,
+  "swapped_shape_caption_noise_mse": 0.010803916165605188,
+  "swapped_to_correct_mse_ratio": 1.5321346104704634,
+  "sampling_seconds": 11.798574624999674,
+  "parameters": 422531
+}

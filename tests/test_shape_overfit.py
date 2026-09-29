@@ -40,6 +40,34 @@ class ShapeOverfitSelectionTests(unittest.TestCase):
             self.assertIn("pointed", vocab.tokens)
             self.assertIn("round", vocab.tokens)
 
+    def test_matched_selection_balances_hair_groups(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows = []
+            hair = {(0, 0): 27, (5, 0): 35, (0, 1): 43, (5, 1): 45}
+            for split in ("train", "validation"):
+                for shape in (0, 5):
+                    for group in (0, 1):
+                        name = f"{split}-{shape}-{group}.png"
+                        attrs = {field: 0 for field in ATTRIBUTE_VARIANTS}
+                        attrs.update(face_color=6, face_shape=shape, hair=hair[shape, group],
+                                     hair_color=group, glasses=11, facial_hair=14)
+                        (root / name.replace(".png", ".csv")).write_text("\n".join(
+                            f"{field},{value},{ATTRIBUTE_VARIANTS[field]}" for field, value in attrs.items()))
+                        rows.append({"image": name, "split": split})
+            manifest = root / "source.json"
+            manifest.write_text(json.dumps({"preprocessing": {"image_size": 32}, "records": rows}))
+            output, vocab_path = root / "tiny.json", root / "tiny-vocab.json"
+            summary = prepare(manifest, root, output, vocab_path, selection="matched-hair")
+            chosen = json.loads(output.read_text())["shape_overfit"]["matched_training_pairs"]
+            self.assertEqual({pair["hair_group"] for pair in chosen},
+                             {"hair in a high bun", "short side swept hair"})
+            self.assertEqual({pair["hair_color"] for pair in chosen}, {0, 1})
+            self.assertEqual(set(summary["selected"]["train_shape_0"]),
+                             {pair["shape_0_image"] for pair in chosen})
+            self.assertEqual(set(summary["selected"]["train_shape_5"]),
+                             {pair["shape_1_image"] for pair in chosen})
+
 
 if __name__ == "__main__":
     unittest.main()
