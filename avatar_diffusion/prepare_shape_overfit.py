@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS, HAIR_GROUPS
-from avatar_diffusion.captions import Vocabulary, caption_from_attributes
+from avatar_diffusion.captions import CAPTION_STYLES, Vocabulary, caption_from_attributes
 from avatar_diffusion.data import read_attributes
 
 
@@ -50,12 +50,14 @@ def matched_training_pairs(rows: list[tuple[str, dict]], shapes: tuple[int, int]
 
 def prepare(source_manifest: Path, data_root: Path, output: Path, vocabulary_path: Path,
             color: int = 6, shapes: tuple[int, int] = (0, 5), per_shape: int = 2,
-            selection: str = "first"):
+            selection: str = "first", caption_style: str = "face-pair"):
     """Select fixed shape groups from train and validation, fitting text on train only."""
     if len(set(shapes)) != 2 or per_shape < 1:
         raise ValueError("Choose two distinct shapes and at least one image per shape")
     if selection not in ("first", "matched-hair"):
         raise ValueError("Unknown shape-overfit selection")
+    if caption_style not in ("face-pair", "face-pair-hair"):
+        raise ValueError("Tiny shape-overfit captions require face attributes")
     source_bytes = source_manifest.read_bytes()
     source = json.loads(source_bytes)
     groups = {(split, shape): [] for split in ("train", "validation") for shape in shapes}
@@ -89,7 +91,7 @@ def prepare(source_manifest: Path, data_root: Path, output: Path, vocabulary_pat
     train_names = sorted(name for (split, _), names in chosen.items() if split == "train" for name in names)
     vocabulary = Vocabulary.from_training_captions(
         caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")),
-                                ("face_color", "face_shape")) for name in train_names)
+                                CAPTION_STYLES[caption_style]) for name in train_names)
     output.parent.mkdir(parents=True, exist_ok=True)
     vocabulary_path.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(tiny, indent=2) + "\n")
@@ -110,9 +112,11 @@ def main():
     parser.add_argument("--shapes", type=int, nargs=2, default=(0, 5))
     parser.add_argument("--per-shape", type=int, default=2)
     parser.add_argument("--selection", choices=("first", "matched-hair"), default="first")
+    parser.add_argument("--caption-style", choices=("face-pair", "face-pair-hair"), default="face-pair")
     args = parser.parse_args()
     print(json.dumps(prepare(args.source_manifest, args.data_root, args.output, args.vocab,
-                             args.color, tuple(args.shapes), args.per_shape, args.selection), indent=2))
+                             args.color, tuple(args.shapes), args.per_shape, args.selection,
+                             args.caption_style), indent=2))
 
 
 if __name__ == "__main__":

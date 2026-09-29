@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 
 from avatar_diffusion.dataset import AvatarDataset, EpochBatchSampler
 from avatar_diffusion.ddpm import DDPM, UNet
-from avatar_diffusion.captions import Vocabulary
+from avatar_diffusion.captions import CAPTION_STYLES, Vocabulary
 from avatar_diffusion.text_encoder import ConditionalUNet, MultiScaleConditionalUNet
 from avatar_diffusion.reproducibility import configure, environment, capture_rng, restore_rng
 from avatar_diffusion.training_metrics import memory_usage, sample_grid, validation_loss, prepare_batch
@@ -37,7 +37,7 @@ def train(args: argparse.Namespace) -> dict:
     if not args.conditional and (args.conditioning != "attention" or args.caption_style != "full"):
         raise ValueError("Text-conditioning options require --conditional")
     vocabulary = Vocabulary.load(args.vocab) if args.conditional else None
-    caption_fields = ("face_color", "face_shape") if args.caption_style == "face-pair" else None
+    caption_fields = CAPTION_STYLES[args.caption_style]
     train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images, vocabulary, caption_fields)
     validation_data = AvatarDataset(args.manifest, args.data_root, "validation", args.validation_images, vocabulary, caption_fields)
     if set(train_data.names) & set(validation_data.names):
@@ -218,7 +218,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--conditional", action="store_true", help="Train text encoder and cross-attention from scratch")
     parser.add_argument("--conditioning", choices=("attention", "multiscale-film"), default="attention")
-    parser.add_argument("--caption-style", choices=("full", "face-pair"), default="full")
+    parser.add_argument("--caption-style", choices=tuple(CAPTION_STYLES), default="full")
     parser.add_argument("--vocab", type=Path, default=Path("data/prepared/vocab.json"))
     parser.add_argument("--manifest", type=Path, default=Path("data/prepared/manifest.json"))
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))

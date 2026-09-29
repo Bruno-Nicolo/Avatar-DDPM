@@ -67,6 +67,12 @@ class ShapeOverfitSelectionTests(unittest.TestCase):
                              {pair["shape_0_image"] for pair in chosen})
             self.assertEqual(set(summary["selected"]["train_shape_5"]),
                              {pair["shape_1_image"] for pair in chosen})
+            hair_vocab = root / "hair-vocab.json"
+            prepare(manifest, root, output, hair_vocab, selection="matched-hair",
+                    caption_style="face-pair-hair")
+            tokens = Vocabulary.load(hair_vocab).tokens
+            self.assertIn("bun", tokens)
+            self.assertIn("swept", tokens)
 
 
 if __name__ == "__main__":

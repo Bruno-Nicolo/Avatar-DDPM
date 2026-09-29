@@ -1,0 +1,245 @@
+{
+  "checkpoint_sha256": "976d8033613e3d6c22f4a3b51f7689400ac702740d8b01a844bcd36b8d6f00de",
+  "probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "step": 8000,
+  "training_images": [
+    "cs1063822308560376204.png",
+    "cs10396707770328890107.png",
+    "cs10991250941393044581.png",
+    "cs1019340011008472299.png"
+  ],
+  "validation_images": [
+    "cs10194678599660717788.png",
+    "cs10254372541648104105.png",
+    "cs10381713828751095034.png",
+    "cs10774839242107792618.png"
+  ],
+  "color": 6,
+  "shapes": [
+    0,
+    5
+  ],
+  "hair_phrases": [
+    "hair in a high bun",
+    "short side swept hair"
+  ],
+  "prompts": [
+    "a cartoon avatar with peach skin, a pointed face, hair in a high bun.",
+    "a cartoon avatar with peach skin, a round face, hair in a high bun.",
+    "a cartoon avatar with peach skin, a pointed face, short side swept hair.",
+    "a cartoon avatar with peach skin, a round face, short side swept hair."
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "real_target_color_predictions": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "real_target_shape_predictions": [
+    0,
+    5,
+    0,
+    5
+  ],
+  "real_validation_color_predictions": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "real_validation_shape_predictions": [
+    0,
+    0,
+    5,
+    5
+  ],
+  "generated_shape_predictions": [
+    [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        4,
+        0,
+        4,
+        0,
+        0,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        0,
+        0,
+        0,
+        4
+      ]
+    ],
+    [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4
+      ]
+    ]
+  ],
+  "generated_color_predictions": [
+    [
+      [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        4,
+        5,
+        3,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        5,
+        4,
+        5,
+        4,
+        5,
+        5,
+        6,
+        3,
+        5,
+        4,
+        5,
+        3,
+        5,
+        5,
+        2,
+        5
+      ]
+    ],
+    [
+      [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        5,
+        5,
+        3,
+        5,
+        5,
+        3,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        3,
+        5,
+        5,
+        5,
+        3,
+        5,
+        4,
+        3,
+        3
+      ]
+    ]
+  ],
+  "shape_target_accuracy": 0.484375,
+  "paired_shape_prediction_change_rate": 0.6875,
+  "color_retention": 0.0625,
+  "requested_nearest_target_accuracy": 0.734375,
+  "requested_accepted_target_accuracy": 0.140625,
+  "mean_shape_edit_rmse": 0.051843900233507156,
+  "mean_hair_edit_rmse": 0.09651477634906769,
+  "mean_seed_change_rmse": 0.0935235470533371,
+  "correct_caption_noise_mse": 0.0036332660121843217,
+  "wrong_shape_caption_noise_mse": 0.01806932152248919,
+  "wrong_hair_caption_noise_mse": 0.019213494448922574,
+  "wrong_shape_to_correct_mse_ratio": 4.973299907546792,
+  "wrong_hair_to_correct_mse_ratio": 5.288215722297584,
+  "sampling_seconds": 16.13865312500093,
+  "parameters": 423363
+}

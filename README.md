@@ -134,3 +134,7 @@ The [saved conditioning pilot](checkpoints/conditioning-pilot-face-pair-step5500
 The [two-shape overfit check](docs/shape-overfit.md) isolates face shape at a fixed face color before changing the full conditional model.
 
 The [matched two-shape diagnostic](docs/shape-matched-overfit.md) balances hair group and color across the two forms. The earlier apparent shape response did not persist under this control; another full training run remains on hold.
+
+The [factorial shape-and-hair test](docs/shape-hair-factorial.md) describes both visible attributes in the same four-image grid. Its exploratory 12,000-step continuation controls shape on the four seen training targets with hair and seed fixed; validation on a balanced subset is still needed.
+
+The [saved factorial checkpoint](checkpoints/shape-hair-factorial-step12000/README.md) preserves both step-8,000 and step-12,000 models, paired evaluation metrics, and sample grids.

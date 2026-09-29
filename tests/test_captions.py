@@ -3,7 +3,7 @@
 import unittest
 
 from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
-from avatar_diffusion.captions import Vocabulary, caption_from_attributes, tokenize
+from avatar_diffusion.captions import CAPTION_STYLES, Vocabulary, caption_from_attributes, tokenize
 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
 
 
@@ -30,6 +30,16 @@ class CaptionTests(unittest.TestCase):
         self.assertEqual(mask.sum(), 14)
         self.assertNotIn(vocabulary.token_to_id["<unk>"], ids[mask])
         self.assertNotIn("chin", heldout)
+
+    def test_face_pair_hair_captions_share_group_phrase(self) -> None:
+        attrs = {name: 0 for name in ATTRIBUTE_VARIANTS}
+        attrs.update(face_color=6, face_shape=0, hair=68)
+        first = caption_from_attributes(attrs, CAPTION_STYLES["face-pair-hair"])
+        attrs["hair"] = 102
+        self.assertEqual(first, caption_from_attributes(attrs, CAPTION_STYLES["face-pair-hair"]))
+        self.assertIn("hair in a high bun", first)
+        attrs["face_shape"] = 5
+        self.assertNotEqual(first, caption_from_attributes(attrs, CAPTION_STYLES["face-pair-hair"]))
 
     def test_labels_cover_every_variant_and_keep_ood_values_distinct(self) -> None:
         self.assertEqual(ATTRIBUTE_LABELS.keys(), ATTRIBUTE_VARIANTS.keys())

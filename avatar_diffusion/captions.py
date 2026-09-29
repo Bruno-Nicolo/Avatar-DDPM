@@ -17,6 +17,11 @@ from avatar_diffusion.data import ATTRIBUTE_VARIANTS
 
 SPECIAL_TOKENS = ("<pad>", "<unk>", "<bos>", "<eos>")
 TOKEN_PATTERN = re.compile(r"[a-z]+|[,.]")
+CAPTION_STYLES = {
+    "full": None,
+    "face-pair": ("face_color", "face_shape"),
+    "face-pair-hair": ("face_color", "face_shape", "hair"),
+}
 
 
 def caption_from_attributes(attributes: dict[str, int], fields: tuple[str, ...] | None = None) -> str:

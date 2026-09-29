@@ -14,7 +14,7 @@ import torch
 from PIL import Image, ImageDraw
 
 from avatar_diffusion.attribute_probe import AttributeProbe, accuracy, load_split, split_names
-from avatar_diffusion.captions import caption_from_attributes
+from avatar_diffusion.captions import CAPTION_STYLES, caption_from_attributes
 from avatar_diffusion.data import load_normalized_image, read_attributes
 from avatar_diffusion.dataset import AvatarDataset
 from avatar_diffusion.sample_conditional import load_model, sample_prompt
@@ -150,7 +150,7 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
     verify_probe_manifest(manifest, json.loads(probe_manifest_bytes), probe_hash)
     probe = AttributeProbe().eval()
     probe.load_state_dict(probe_snapshot["model"])
-    fields = ("face_color", "face_shape") if saved["config"]["text"].get("caption_style", "full") == "face-pair" else None
+    fields = CAPTION_STYLES[saved["config"]["text"].get("caption_style", "full")]
     validation = AvatarDataset(manifest_path, data_root, "validation", vocabulary=vocabulary, caption_fields=fields)
     caption_effect = validation_caption_effect(model, validation)
     real_accuracy = {}
