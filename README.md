@@ -138,3 +138,7 @@ The [matched two-shape diagnostic](docs/shape-matched-overfit.md) balances hair 
 The [factorial shape-and-hair test](docs/shape-hair-factorial.md) describes both visible attributes in the same four-image grid. Its exploratory 12,000-step continuation controls shape on the four seen training targets with hair and seed fixed; validation on a balanced subset is still needed.
 
 The [saved factorial checkpoint](checkpoints/shape-hair-factorial-step12000/README.md) preserves both step-8,000 and step-12,000 models, paired evaluation metrics, and sample grids.
+
+The [balanced three-attribute pilot](docs/conditioning-three-attribute-pilot.md) tests color and shape edits on validation prompts with hair held fixed before another full-split run.
+
+The [saved three-attribute pilot](checkpoints/conditioning-pilot-face-pair-hair-step6000/README.md) preserves the 6,000-step model, validation-selected 5,500-step model, matched two-attribute reference, and paired validation results. The shape-control gate failed, so the full-split run remains on hold.

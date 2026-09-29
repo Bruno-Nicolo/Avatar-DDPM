@@ -1,0 +1,1625 @@
+{
+  "checkpoint_sha256": "134cab7bce1f091d21e4746c3dd6a868c637822f063e10a5237b933b0d4fa6f8",
+  "attribute_probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "manifest_sha256": "b2b95a7fbea429f93362c248b3c7f6cb3ae298ee76b059b752ac6bd7bf9a955e",
+  "probe_manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "selection_seed": 42,
+  "excluded_source_ids": 0,
+  "color_edit": "distant",
+  "shape_edit": "distant",
+  "generation_seeds": [
+    0,
+    1
+  ],
+  "heldout_pairs": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "selection_split": "validation",
+  "attribute_probe_selected_epoch": 10,
+  "attribute_probe_validation": {
+    "count": 969,
+    "face_color_accuracy": 0.9865841073271414,
+    "face_shape_accuracy": 0.7265221878224974
+  },
+  "validation_caption_effect": {
+    "validation_images": 128,
+    "corruption_seed": 10042,
+    "correct_caption_noise_mse": 0.01857400919835066,
+    "shuffled_caption_noise_mse": 0.019923097982529354,
+    "shuffled_to_correct_mse_ratio": 1.0726331493525096
+  },
+  "real_accuracy": {
+    "validation": {
+      "count": 128,
+      "face_color_accuracy": 0.984375,
+      "face_shape_accuracy": 0.6953125
+    }
+  },
+  "generated": {
+    "validation": {
+      "prompts": 32,
+      "samples": 128,
+      "original_color_accuracy": 0.21875,
+      "original_shape_accuracy": 0.25,
+      "color_edit_target_accuracy": 0.53125,
+      "shape_edit_target_accuracy": 0.1875,
+      "color_edit_prediction_change_rate": 1.0,
+      "shape_edit_prediction_change_rate": 0.15625,
+      "mean_color_edit_rmse": 0.12956398027017713,
+      "mean_shape_edit_rmse": 0.015763634044560604,
+      "mean_seed_change_rmse": 0.14991347887553275,
+      "original_predicted_color_counts": {
+        "0": 7,
+        "1": 2,
+        "2": 2,
+        "3": 15,
+        "4": 0,
+        "5": 0,
+        "6": 6,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      },
+      "original_predicted_shape_counts": {
+        "0": 6,
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 12,
+        "5": 3,
+        "6": 10
+      }
+    }
+  },
+  "sampling_seconds": 32.483105208999405,
+  "seconds_per_sample": 0.25377425944530785,
+  "model_parameters": 425923,
+  "attribute_probe_parameters": 358290,
+  "process_peak_rss_mib": 333.828125,
+  "rows": [
+    {
+      "group": "validation",
+      "image": "cs10376510091212619375.png",
+      "requested": {
+        "face_color": 9,
+        "face_shape": 5
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with pale peach skin, a round face, a wavy bob.",
+        "a cartoon avatar with deep brown skin, a round face, a wavy bob.",
+        "a cartoon avatar with pale peach skin, a pointed face, a wavy bob."
+      ],
+      "predicted": [
+        {
+          "face_color": 6,
+          "face_shape": 5
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 5
+        }
+      ],
+      "color_edit_rmse": 0.15726889669895172,
+      "shape_edit_rmse": 0.01022278517484665,
+      "seed_change_rmse": 0.13711635768413544,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10053673188679852358.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 6
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with peach skin, a broad face, hair in a high bun.",
+        "a cartoon avatar with deep brown skin, a broad face, hair in a high bun.",
+        "a cartoon avatar with peach skin, a pointed face, hair in a high bun."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.1126190572977066,
+      "shape_edit_rmse": 0.007370193488895893,
+      "seed_change_rmse": 0.1448390930891037,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        true,
+        true
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": true
+    },
+    {
+      "group": "validation",
+      "image": "cs11012572235626889129.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 3
+      },
+      "edited_color": 10,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with deep brown skin, a rounded oval face, short curly hair.",
+        "a cartoon avatar with very pale skin, a rounded oval face, short curly hair.",
+        "a cartoon avatar with deep brown skin, a pointed face, short curly hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 1,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 0
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        }
+      ],
+      "color_edit_rmse": 0.15437452495098114,
+      "shape_edit_rmse": 0.01432977244257927,
+      "seed_change_rmse": 0.15091942250728607,
+      "original_color_correct": [
+        true,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs1044615665022593793.png",
+      "requested": {
+        "face_color": 10,
+        "face_shape": 6
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with very pale skin, a broad face, short curly hair.",
+        "a cartoon avatar with deep brown skin, a broad face, short curly hair.",
+        "a cartoon avatar with very pale skin, a pointed face, short curly hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 6,
+          "face_shape": 0
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 0
+        }
+      ],
+      "color_edit_rmse": 0.16415195167064667,
+      "shape_edit_rmse": 0.023935820907354355,
+      "seed_change_rmse": 0.15087920427322388,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        true
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs1041129064993214383.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 3
+      },
+      "edited_color": 10,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with deep brown skin, a rounded oval face, braided pigtails.",
+        "a cartoon avatar with very pale skin, a rounded oval face, braided pigtails.",
+        "a cartoon avatar with deep brown skin, a pointed face, braided pigtails."
+      ],
+      "predicted": [
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 1,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 0
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        }
+      ],
+      "color_edit_rmse": 0.16693823039531708,
+      "shape_edit_rmse": 0.04900748282670975,
+      "seed_change_rmse": 0.16910962760448456,
+      "original_color_correct": [
+        true,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs11476845939292936282.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 6
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with peach skin, a broad face, a wavy bob.",
+        "a cartoon avatar with deep brown skin, a broad face, a wavy bob.",
+        "a cartoon avatar with peach skin, a pointed face, a wavy bob."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 0
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 0
+        }
+      ],
+      "color_edit_rmse": 0.12353616952896118,
+      "shape_edit_rmse": 0.00793433841317892,
+      "seed_change_rmse": 0.15810248255729675,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10229859342684078069.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with peach skin, an angular face, curly pigtails.",
+        "a cartoon avatar with dark brown skin, an angular face, curly pigtails.",
+        "a cartoon avatar with peach skin, a pointed face, curly pigtails."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 1,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.09984050691127777,
+      "shape_edit_rmse": 0.022687893360853195,
+      "seed_change_rmse": 0.1899680346250534,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        true,
+        true
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs11440604352333403239.png",
+      "requested": {
+        "face_color": 1,
+        "face_shape": 6
+      },
+      "edited_color": 10,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with dark brown skin, a broad face, a wavy bob.",
+        "a cartoon avatar with very pale skin, a broad face, a wavy bob.",
+        "a cartoon avatar with dark brown skin, a pointed face, a wavy bob."
+      ],
+      "predicted": [
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 0
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        }
+      ],
+      "color_edit_rmse": 0.1431146115064621,
+      "shape_edit_rmse": 0.019718149676918983,
+      "seed_change_rmse": 0.15465186536312103,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10197669886458657416.png",
+      "requested": {
+        "face_color": 9,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with pale peach skin, an angular face, a close buzz cut.",
+        "a cartoon avatar with dark brown skin, an angular face, a close buzz cut.",
+        "a cartoon avatar with pale peach skin, a pointed face, a close buzz cut."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.10832451283931732,
+      "shape_edit_rmse": 0.011320086196064949,
+      "seed_change_rmse": 0.12179539352655411,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10918280244352940920.png",
+      "requested": {
+        "face_color": 9,
+        "face_shape": 0
+      },
+      "edited_color": 0,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with pale peach skin, a pointed face, a side ponytail.",
+        "a cartoon avatar with deep brown skin, a pointed face, a side ponytail.",
+        "a cartoon avatar with pale peach skin, a broad face, a side ponytail."
+      ],
+      "predicted": [
+        {
+          "face_color": 6,
+          "face_shape": 5
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 0
+        }
+      ],
+      "color_edit_rmse": 0.14663656055927277,
+      "shape_edit_rmse": 0.02365184761583805,
+      "seed_change_rmse": 0.13884849846363068,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": true
+    },
+    {
+      "group": "validation",
+      "image": "cs11370637790318651702.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 1
+      },
+      "edited_color": 10,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with golden tan skin, an oval face, long straight hair.",
+        "a cartoon avatar with very pale skin, an oval face, long straight hair.",
+        "a cartoon avatar with golden tan skin, a round face, long straight hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 5
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.07919227331876755,
+      "shape_edit_rmse": 0.01901472546160221,
+      "seed_change_rmse": 0.14910492300987244,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs1129497386757932406.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 5
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with peach skin, a round face, a wavy bob.",
+        "a cartoon avatar with deep brown skin, a round face, a wavy bob.",
+        "a cartoon avatar with peach skin, a pointed face, a wavy bob."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 0
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 0
+        }
+      ],
+      "color_edit_rmse": 0.1319686323404312,
+      "shape_edit_rmse": 0.00968407467007637,
+      "seed_change_rmse": 0.15744005143642426,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs1077255892193812129.png",
+      "requested": {
+        "face_color": 7,
+        "face_shape": 4
+      },
+      "edited_color": 1,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with fair beige skin, an angular face, short curly hair.",
+        "a cartoon avatar with dark brown skin, an angular face, short curly hair.",
+        "a cartoon avatar with fair beige skin, a pointed face, short curly hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.10903467983007431,
+      "shape_edit_rmse": 0.00697633670642972,
+      "seed_change_rmse": 0.15231601893901825,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        true
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10192037547949750416.png",
+      "requested": {
+        "face_color": 7,
+        "face_shape": 0
+      },
+      "edited_color": 0,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with fair beige skin, a pointed face, short side swept hair.",
+        "a cartoon avatar with deep brown skin, a pointed face, short side swept hair.",
+        "a cartoon avatar with fair beige skin, a broad face, short side swept hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 5
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.11898938566446304,
+      "shape_edit_rmse": 0.02131527289748192,
+      "seed_change_rmse": 0.1405811905860901,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10799512518879652661.png",
+      "requested": {
+        "face_color": 2,
+        "face_shape": 3
+      },
+      "edited_color": 10,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with medium brown skin, a rounded oval face, a close buzz cut.",
+        "a cartoon avatar with very pale skin, a rounded oval face, a close buzz cut.",
+        "a cartoon avatar with medium brown skin, a pointed face, a close buzz cut."
+      ],
+      "predicted": [
+        {
+          "face_color": 1,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 1,
+          "face_shape": 6
+        }
+      ],
+      "color_edit_rmse": 0.09911990910768509,
+      "shape_edit_rmse": 0.01546893734484911,
+      "seed_change_rmse": 0.12910734117031097,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10654910082745901532.png",
+      "requested": {
+        "face_color": 9,
+        "face_shape": 6
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with pale peach skin, a broad face, short curly hair.",
+        "a cartoon avatar with deep brown skin, a broad face, short curly hair.",
+        "a cartoon avatar with pale peach skin, a pointed face, short curly hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 6,
+          "face_shape": 0
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 0
+        }
+      ],
+      "color_edit_rmse": 0.152374267578125,
+      "shape_edit_rmse": 0.02419828251004219,
+      "seed_change_rmse": 0.151527538895607,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        true
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10064119489032575516.png",
+      "requested": {
+        "face_color": 7,
+        "face_shape": 3
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with fair beige skin, a rounded oval face, long straight hair.",
+        "a cartoon avatar with deep brown skin, a rounded oval face, long straight hair.",
+        "a cartoon avatar with fair beige skin, a pointed face, long straight hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 0
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.1390751749277115,
+      "shape_edit_rmse": 0.02194395288825035,
+      "seed_change_rmse": 0.15924930572509766,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": true
+    },
+    {
+      "group": "validation",
+      "image": "cs11464521413365432860.png",
+      "requested": {
+        "face_color": 2,
+        "face_shape": 4
+      },
+      "edited_color": 10,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with medium brown skin, an angular face, a wavy bob.",
+        "a cartoon avatar with very pale skin, an angular face, a wavy bob.",
+        "a cartoon avatar with medium brown skin, a pointed face, a wavy bob."
+      ],
+      "predicted": [
+        {
+          "face_color": 1,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 5
+        },
+        {
+          "face_color": 1,
+          "face_shape": 6
+        }
+      ],
+      "color_edit_rmse": 0.11591000854969025,
+      "shape_edit_rmse": 0.007290226873010397,
+      "seed_change_rmse": 0.142604798078537,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        true
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs11307568082960365106.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 6
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with peach skin, a broad face, short curly hair.",
+        "a cartoon avatar with deep brown skin, a broad face, short curly hair.",
+        "a cartoon avatar with peach skin, a pointed face, short curly hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.14143918454647064,
+      "shape_edit_rmse": 0.007688864599913359,
+      "seed_change_rmse": 0.16378533840179443,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10374891265220971042.png",
+      "requested": {
+        "face_color": 7,
+        "face_shape": 5
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with fair beige skin, a round face, a wavy bob.",
+        "a cartoon avatar with deep brown skin, a round face, a wavy bob.",
+        "a cartoon avatar with fair beige skin, a pointed face, a wavy bob."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 4,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.1419726014137268,
+      "shape_edit_rmse": 0.009425095282495022,
+      "seed_change_rmse": 0.15229247510433197,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10381713828751095034.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 5
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with peach skin, a round face, a side ponytail.",
+        "a cartoon avatar with deep brown skin, a round face, a side ponytail.",
+        "a cartoon avatar with peach skin, a pointed face, a side ponytail."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.12479808926582336,
+      "shape_edit_rmse": 0.007205579895526171,
+      "seed_change_rmse": 0.14235511422157288,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10727518161368850064.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 0
+      },
+      "edited_color": 10,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with deep brown skin, a pointed face, short curly hair.",
+        "a cartoon avatar with very pale skin, a pointed face, short curly hair.",
+        "a cartoon avatar with deep brown skin, a broad face, short curly hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 1,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 0
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        }
+      ],
+      "color_edit_rmse": 0.16141565144062042,
+      "shape_edit_rmse": 0.016580965369939804,
+      "seed_change_rmse": 0.1500319093465805,
+      "original_color_correct": [
+        true,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10831177340525252283.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 6
+      },
+      "edited_color": 10,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with deep brown skin, a broad face, short side swept hair.",
+        "a cartoon avatar with very pale skin, a broad face, short side swept hair.",
+        "a cartoon avatar with deep brown skin, a pointed face, short side swept hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 1,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        }
+      ],
+      "color_edit_rmse": 0.1521844118833542,
+      "shape_edit_rmse": 0.014694083482027054,
+      "seed_change_rmse": 0.14754419028759003,
+      "original_color_correct": [
+        true,
+        false
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs11228486157041986660.png",
+      "requested": {
+        "face_color": 1,
+        "face_shape": 5
+      },
+      "edited_color": 10,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with dark brown skin, a round face, a wavy bob.",
+        "a cartoon avatar with very pale skin, a round face, a wavy bob.",
+        "a cartoon avatar with dark brown skin, a pointed face, a wavy bob."
+      ],
+      "predicted": [
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 5
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        }
+      ],
+      "color_edit_rmse": 0.1396472454071045,
+      "shape_edit_rmse": 0.0046386802569031715,
+      "seed_change_rmse": 0.14827504754066467,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10784379612314191593.png",
+      "requested": {
+        "face_color": 1,
+        "face_shape": 4
+      },
+      "edited_color": 10,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with dark brown skin, an angular face, short curly hair.",
+        "a cartoon avatar with very pale skin, an angular face, short curly hair.",
+        "a cartoon avatar with dark brown skin, a pointed face, short curly hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 0
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        }
+      ],
+      "color_edit_rmse": 0.1288270801305771,
+      "shape_edit_rmse": 0.006724415346980095,
+      "seed_change_rmse": 0.14764933288097382,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        true
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10326768407246184623.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 0
+      },
+      "edited_color": 0,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with peach skin, a pointed face, a rounded afro.",
+        "a cartoon avatar with deep brown skin, a pointed face, a rounded afro.",
+        "a cartoon avatar with peach skin, a broad face, a rounded afro."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 0
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 0,
+          "face_shape": 5
+        },
+        {
+          "face_color": 3,
+          "face_shape": 0
+        }
+      ],
+      "color_edit_rmse": 0.13393226265907288,
+      "shape_edit_rmse": 0.008158066309988499,
+      "seed_change_rmse": 0.1994246393442154,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10991130450329876937.png",
+      "requested": {
+        "face_color": 9,
+        "face_shape": 3
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with pale peach skin, a rounded oval face, long straight hair.",
+        "a cartoon avatar with deep brown skin, a rounded oval face, long straight hair.",
+        "a cartoon avatar with pale peach skin, a pointed face, long straight hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 6,
+          "face_shape": 5
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 5
+        }
+      ],
+      "color_edit_rmse": 0.14935989677906036,
+      "shape_edit_rmse": 0.02759731002151966,
+      "seed_change_rmse": 0.14709049463272095,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10851599513318118717.png",
+      "requested": {
+        "face_color": 10,
+        "face_shape": 5
+      },
+      "edited_color": 0,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with very pale skin, a round face, hair in a high bun.",
+        "a cartoon avatar with deep brown skin, a round face, hair in a high bun.",
+        "a cartoon avatar with very pale skin, a pointed face, hair in a high bun."
+      ],
+      "predicted": [
+        {
+          "face_color": 6,
+          "face_shape": 1
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 0
+        }
+      ],
+      "color_edit_rmse": 0.15542520582675934,
+      "shape_edit_rmse": 0.007656046189367771,
+      "seed_change_rmse": 0.137252539396286,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": true,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": true
+    },
+    {
+      "group": "validation",
+      "image": "cs10951787678471056932.png",
+      "requested": {
+        "face_color": 3,
+        "face_shape": 0
+      },
+      "edited_color": 10,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with warm brown skin, a pointed face, loose wavy hair.",
+        "a cartoon avatar with very pale skin, a pointed face, loose wavy hair.",
+        "a cartoon avatar with warm brown skin, a broad face, loose wavy hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 5
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.09662874788045883,
+      "shape_edit_rmse": 0.023853082209825516,
+      "seed_change_rmse": 0.1484052985906601,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs11300008484041663236.png",
+      "requested": {
+        "face_color": 9,
+        "face_shape": 1
+      },
+      "edited_color": 0,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with pale peach skin, an oval face, short side swept hair.",
+        "a cartoon avatar with deep brown skin, an oval face, short side swept hair.",
+        "a cartoon avatar with pale peach skin, a broad face, short side swept hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 6
+        },
+        {
+          "face_color": 0,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.13453646004199982,
+      "shape_edit_rmse": 0.0379701666533947,
+      "seed_change_rmse": 0.12936098873615265,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": true,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10653539268929104711.png",
+      "requested": {
+        "face_color": 4,
+        "face_shape": 2
+      },
+      "edited_color": 10,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with golden tan skin, a narrow face, loose wavy hair.",
+        "a cartoon avatar with very pale skin, a narrow face, loose wavy hair.",
+        "a cartoon avatar with golden tan skin, a round face, loose wavy hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 3,
+          "face_shape": 4
+        },
+        {
+          "face_color": 4,
+          "face_shape": 4
+        },
+        {
+          "face_color": 6,
+          "face_shape": 5
+        },
+        {
+          "face_color": 3,
+          "face_shape": 0
+        }
+      ],
+      "color_edit_rmse": 0.08064382523298264,
+      "shape_edit_rmse": 0.009721891954541206,
+      "seed_change_rmse": 0.1507118195295334,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": true
+    },
+    {
+      "group": "validation",
+      "image": "cs11405619668235058172.png",
+      "requested": {
+        "face_color": 3,
+        "face_shape": 4
+      },
+      "edited_color": 10,
+      "edited_shape": 0,
+      "captions": [
+        "a cartoon avatar with warm brown skin, an angular face, short spiky hair.",
+        "a cartoon avatar with very pale skin, an angular face, short spiky hair.",
+        "a cartoon avatar with warm brown skin, a pointed face, short spiky hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 2,
+          "face_shape": 4
+        },
+        {
+          "face_color": 3,
+          "face_shape": 6
+        },
+        {
+          "face_color": 6,
+          "face_shape": 4
+        },
+        {
+          "face_color": 2,
+          "face_shape": 4
+        }
+      ],
+      "color_edit_rmse": 0.08276735246181488,
+      "shape_edit_rmse": 0.006451862398535013,
+      "seed_change_rmse": 0.13489098846912384,
+      "original_color_correct": [
+        false,
+        true
+      ],
+      "original_shape_correct": [
+        true,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": true,
+      "shape_edit_changes_prediction": false
+    }
+  ]
+}

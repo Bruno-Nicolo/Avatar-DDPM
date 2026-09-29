@@ -39,6 +39,7 @@ class ConditioningEvaluationTests(unittest.TestCase):
             self.assertEqual(alternate(0, 11, 0, seen, "face_color"), 1)
             self.assertEqual(alternate(0, 11, 0, seen, "face_color", "distant"), 1)
             self.assertEqual(alternate(0, 7, 0, seen, "face_shape"), 1)
+            self.assertEqual(alternate(0, 7, 0, seen | {(0, 5)}, "face_shape", "distant"), 5)
             self.assertEqual(alternate(1, 11, 0, seen, "face_color", "distant"), 0)
             with self.assertRaisesRegex(ValueError, "Unknown edit policy"):
                 alternate(0, 11, 0, seen, "face_color", "invalid")

@@ -11,12 +11,13 @@ from collections import defaultdict
 from pathlib import Path
 
 from avatar_diffusion.data import read_attributes
-from avatar_diffusion.captions import Vocabulary, caption_from_attributes
+from avatar_diffusion.captions import CAPTION_STYLES, Vocabulary, caption_from_attributes
 
 
 def prepare(source_manifest: Path, data_root: Path, output: Path,
             train_count: int = 1024, validation_count: int = 128, seed: int = 42,
-            face_pair_vocab: Path | None = None):
+            face_pair_vocab: Path | None = None,
+            face_pair_hair_vocab: Path | None = None):
     manifest_bytes = source_manifest.read_bytes()
     source = json.loads(manifest_bytes)
     training = defaultdict(list)
@@ -52,14 +53,17 @@ def prepare(source_manifest: Path, data_root: Path, output: Path,
                              "selection": "equal_quota_per_seen_face_color_face_shape_pair"}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(pilot, indent=2) + "\n")
-    if face_pair_vocab is not None:
+    for path, style in ((face_pair_vocab, "face-pair"),
+                        (face_pair_hair_vocab, "face-pair-hair")):
+        if path is None:
+            continue
         vocabulary = Vocabulary.from_training_captions(
             caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")),
-                                    ("face_color", "face_shape"))
+                                    CAPTION_STYLES[style])
             for name in sorted(chosen_train))
-        face_pair_vocab.parent.mkdir(parents=True, exist_ok=True)
-        face_pair_vocab.write_text(json.dumps({"tokens": vocabulary.tokens,
-                                               "max_length": vocabulary.max_length}, indent=2) + "\n")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"tokens": vocabulary.tokens,
+                                    "max_length": vocabulary.max_length}, indent=2) + "\n")
     return {"training_images": len(chosen_train), "validation_images": len(chosen_validation),
             "seen_training_pairs": len(pairs), "test_images": sum(row["split"] == "test" for row in pilot["records"]),
             "compositional_ood_images": sum(row["split"] == "compositional_ood" for row in pilot["records"]),
@@ -72,13 +76,15 @@ def main():
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, default=Path("data/prepared/conditioning-pilot-manifest.json"))
     parser.add_argument("--face-pair-vocab", type=Path, default=Path("data/prepared/conditioning-pilot-face-pair-vocab.json"))
+    parser.add_argument("--face-pair-hair-vocab", type=Path,
+                        default=Path("data/prepared/conditioning-pilot-face-pair-hair-vocab.json"))
     parser.add_argument("--train-count", type=int, default=1024)
     parser.add_argument("--validation-count", type=int, default=128)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     print(json.dumps(prepare(args.source_manifest, args.data_root, args.output,
                              args.train_count, args.validation_count, args.seed,
-                             args.face_pair_vocab), indent=2))
+                             args.face_pair_vocab, args.face_pair_hair_vocab), indent=2))
 
 
 if __name__ == "__main__":

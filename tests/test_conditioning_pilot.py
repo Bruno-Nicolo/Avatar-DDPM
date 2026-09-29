@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from avatar_diffusion.captions import Vocabulary
 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
 from avatar_diffusion.evaluate_conditioning import verify_probe_manifest
 from avatar_diffusion.prepare_conditioning_pilot import prepare
@@ -22,6 +23,7 @@ class PilotSelectionTests(unittest.TestCase):
                     name = f"{split}-{pair[0]}-{pair[1]}-{index}.png"
                     attrs = {field: 0 for field in ATTRIBUTE_VARIANTS}
                     attrs["face_color"], attrs["face_shape"] = pair
+                    attrs["hair"] = 68 if split == "validation" else 0
                     (root / name.replace(".png", ".csv")).write_text("\n".join(
                         f"{field},{value},{ATTRIBUTE_VARIANTS[field]}" for field, value in attrs.items()))
                     rows.append({"image": name, "split": split})
@@ -30,13 +32,17 @@ class PilotSelectionTests(unittest.TestCase):
             manifest = root / "manifest.json"
             manifest.write_text(json.dumps(original))
             output = root / "pilot.json"
-            summary = prepare(manifest, root, output, train_count=4, validation_count=1, seed=42)
+            hair_vocab = root / "hair-vocab.json"
+            summary = prepare(manifest, root, output, train_count=4, validation_count=1, seed=42,
+                              face_pair_hair_vocab=hair_vocab)
             self.assertEqual(summary["seen_training_pairs"], 2)
             self.assertEqual(summary["test_images"], 2)
             self.assertEqual(summary["compositional_ood_images"], 2)
             pilot = json.loads(output.read_text())
             self.assertEqual(sum(row["split"] == "train" for row in pilot["records"]), 4)
             self.assertEqual(sum(row["split"] == "validation" for row in pilot["records"]), 1)
+            self.assertIn("bald", Vocabulary.load(hair_vocab).tokens)
+            self.assertNotIn("bun", Vocabulary.load(hair_vocab).tokens)
             verify_probe_manifest(pilot, original, pilot["pilot_subset"]["source_manifest_sha256"])
             altered = json.loads(output.read_text())
             altered["records"] = [row for row in altered["records"] if row["split"] != "test"]

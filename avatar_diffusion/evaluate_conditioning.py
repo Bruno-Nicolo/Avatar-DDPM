@@ -132,7 +132,8 @@ def verify_probe_manifest(manifest: dict, probe_manifest: dict, probe_hash: str)
 def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root: Path,
              output: Path, ordinary: int = 32, per_ood_pair: int = 16, selection_seed: int = 42,
              probe_manifest_path: Path | None = None, validation_only: bool = False,
-             exclude_metrics: tuple[Path, ...] = (), color_edit: str = "adjacent"):
+             exclude_metrics: tuple[Path, ...] = (), color_edit: str = "adjacent",
+             shape_edit: str = "adjacent"):
     if ordinary < 1 or (not validation_only and per_ood_pair < 1):
         raise ValueError("Prompt counts must be positive")
     torch.set_num_threads(4)
@@ -178,7 +179,8 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
         attrs = read_attributes((data_root / name).with_suffix(".csv"))
         color = alternate(attrs["face_color"], 11, attrs["face_shape"], train_pairs,
                           "face_color", color_edit)
-        shape = alternate(attrs["face_shape"], 7, attrs["face_color"], train_pairs, "face_shape")
+        shape = alternate(attrs["face_shape"], 7, attrs["face_color"], train_pairs,
+                          "face_shape", shape_edit)
         color_attrs, shape_attrs = attrs.copy(), attrs.copy()
         color_attrs["face_color"], shape_attrs["face_shape"] = color, shape
         captions = [caption_from_attributes(item, fields) for item in (attrs, color_attrs, shape_attrs)]
@@ -243,7 +245,7 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
               "attribute_probe_sha256": hashlib.sha256(probe_path.read_bytes()).hexdigest(),
               "manifest_sha256": manifest_hash, "probe_manifest_sha256": probe_hash,
               "selection_seed": selection_seed, "excluded_source_ids": len(excluded),
-              "color_edit": color_edit,
+              "color_edit": color_edit, "shape_edit": shape_edit,
               "generation_seeds": [0, 1], "heldout_pairs": manifest["split"]["heldout_pairs"],
               "selection_split": "validation" if validation_only else "ordinary_test_and_compositional_ood",
               "attribute_probe_selected_epoch": probe_snapshot["selected_epoch"],
@@ -278,12 +280,15 @@ def main():
     parser.add_argument("--validation-only", action="store_true", help="Use held-out validation prompts for development checks")
     parser.add_argument("--color-edit", choices=("adjacent", "distant"), default="adjacent",
                         help="Choose the next or most distant seen face-color variant")
+    parser.add_argument("--shape-edit", choices=("adjacent", "distant"), default="adjacent",
+                        help="Choose the next or most distant seen face-shape variant")
     parser.add_argument("--exclude-metrics", type=Path, action="append", default=[],
                         help="Exclude source IDs already inspected in a previous evaluation JSON")
     args = parser.parse_args()
     evaluate(args.checkpoint, args.probe, args.manifest, args.data_root,
              args.output, args.ordinary, args.per_ood_pair, args.selection_seed,
-             args.probe_manifest, args.validation_only, tuple(args.exclude_metrics), args.color_edit)
+             args.probe_manifest, args.validation_only, tuple(args.exclude_metrics),
+             args.color_edit, args.shape_edit)
 
 
 if __name__ == "__main__":
