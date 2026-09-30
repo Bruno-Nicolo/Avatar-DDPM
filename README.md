@@ -146,3 +146,14 @@ The [saved three-attribute pilot](checkpoints/conditioning-pilot-face-pair-hair-
 The [hair-balanced pilot](docs/conditioning-hair-balanced-pilot.md) preserves the same color×shape quotas and validation prompts while improving shape×hair coverage in the training subset. Its [saved checkpoint](checkpoints/conditioning-pilot-hair-balanced-step6000/README.md) fails the shape-edit gate; the remaining project work focuses on required quality metrics, report, and demo.
 
 [Held-out quality and diversity evaluation](docs/quality-evaluation.md) reports KID for the full-split unconditional and conditional checkpoints on ordinary test images, conditional KID on compositional OOD images, and same-prompt variation across eight seeds. The [saved evaluation](checkpoints/conditional-quality-step5000/README.md) contains reproducible selections, metric JSON files, and visual grids.
+
+## Demo
+
+Pass the prompt first and the seed second. The command generates one 32×32 PNG and prints its absolute path after saving it. Each run creates a new file under `data/runs/demo/`.
+
+```sh
+.venv/bin/python -m avatar_diffusion.demo \
+  "a cartoon avatar with a round face, no facial hair, short curly hair." 42
+```
+
+The model was trained on structured English avatar descriptions. For prompts in the training format, see `checkpoints/conditional-full-32x32-step5000/sample-prompts.json`. Prompt control is limited; the evaluation is documented in [conditioning evaluation](docs/conditioning-evaluation.md).
