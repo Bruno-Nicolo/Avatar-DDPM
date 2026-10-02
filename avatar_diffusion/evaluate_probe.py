@@ -6,11 +6,64 @@ import json
 from pathlib import Path
 
 import torch
+from PIL import Image, ImageDraw
 
 from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
 from avatar_diffusion.attribute_probe import AttributeProbe, load_split
 from avatar_diffusion.dataset import AvatarDataset
+from avatar_diffusion.data import load_image
 from avatar_diffusion.reproducibility import configure
+
+
+def select_shape_examples(rows: list[dict]) -> list[dict]:
+    """Pick the five largest error cells and filename-ordered errors and controls."""
+    ordered = sorted(rows, key=lambda row: row["image"])
+    errors = {}
+    controls = {}
+    for row in ordered:
+        actual, predicted = row["actual"]["face_shape"], row["predicted"]["face_shape"]
+        if actual == predicted:
+            controls.setdefault(actual, row["image"])
+        else:
+            errors.setdefault((actual, predicted), []).append(row["image"])
+    pairs = sorted(errors, key=lambda pair: (-len(errors[pair]), pair))[:5]
+    return [{"actual_shape": actual, "predicted_shape": predicted,
+             "cell_count": len(errors[actual, predicted]),
+             "errors": errors[actual, predicted][:2],
+             "actual_control": controls.get(actual), "predicted_control": controls.get(predicted)}
+            for actual, predicted in pairs]
+
+
+def save_shape_examples(groups: list[dict], data_root: Path, output: Path) -> None:
+    """Compare source detail, the judge's 32×32 input, and correctly judged controls."""
+    width, height = 144, 160
+    sheet = Image.new("RGB", (6 * width, 40 + max(1, len(groups)) * height), "white")
+    draw = ImageDraw.Draw(sheet)
+    for column, heading in enumerate(("error 1: source", "error 1: input 32", "error 2: source",
+                                      "error 2: input 32", "true class control", "predicted control")):
+        draw.text((column * width + 4, 4), heading, fill="black")
+    for index, group in enumerate(groups):
+        top = 40 + index * height
+        draw.text((4, top), f"true {group['actual_shape']} -> predicted {group['predicted_shape']}"
+                  f" | {group['cell_count']} validation errors", fill="black")
+        names = group["errors"] + [None] * (2 - len(group["errors"]))
+        cells = [(names[0], 96), (names[0], 32), (names[1], 96), (names[1], 32),
+                 (group["actual_control"], 96), (group["predicted_control"], 96)]
+        for column, (name, size) in enumerate(cells):
+            left = column * width + 4
+            if name is None:
+                draw.text((left, top + 30), "no example", fill="black")
+                continue
+            image = load_image(data_root / name, size)
+            if size == 32:
+                image = image.resize((96, 96), Image.Resampling.NEAREST)
+            sheet.paste(image, (left, top + 20))
+            identifier = Path(name).stem
+            draw.text((left, top + 120), identifier[:16], fill="black")
+            draw.text((left, top + 134), identifier[16:], fill="black")
+    if not groups:
+        draw.text((4, 60), "No shape errors in this validation audit.", fill="black")
+    sheet.save(output)
 
 
 def classification_metrics(actual: torch.Tensor, predicted: torch.Tensor, classes: int) -> dict:
@@ -70,7 +123,9 @@ def evaluate(probe_path: Path, manifest_path: Path, data_root: Path, output: Pat
         digest.update(name.encode() + b"\0")
         digest.update((data_root / name).with_suffix(".csv").read_bytes())
     result["validation_metadata_sha256"] = digest.hexdigest()
+    result["shape_visual_examples"] = select_shape_examples(result["rows"])
     output.parent.mkdir(parents=True, exist_ok=True)
+    save_shape_examples(result["shape_visual_examples"], data_root, output.with_suffix(".png"))
     output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({"split": "validation", "output": str(output),
                       "attributes": {field: {key: values[key] for key in

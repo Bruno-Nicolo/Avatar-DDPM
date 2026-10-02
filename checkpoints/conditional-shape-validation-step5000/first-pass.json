@@ -1,0 +1,62 @@
+{
+  "reviewer": "Codex visual inspection (AI, single reviewer)",
+  "stage": "target-hidden pair inspection before reference/target review",
+  "rows": [
+    {
+      "pair": "p0-s0",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p1-s0",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p2-s0",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p3-s0",
+      "shape_change": "unjudgeable"
+    },
+    {
+      "pair": "p4-s0",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p5-s0",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p6-s0",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p0-s1",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p1-s1",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p2-s1",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p3-s1",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p4-s1",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p5-s1",
+      "shape_change": "unchanged"
+    },
+    {
+      "pair": "p6-s1",
+      "shape_change": "unjudgeable"
+    }
+  ]
+}

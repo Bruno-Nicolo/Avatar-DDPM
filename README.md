@@ -147,6 +147,8 @@ The [hair-balanced pilot](docs/conditioning-hair-balanced-pilot.md) preserves th
 
 [Held-out quality and diversity evaluation](docs/quality-evaluation.md) reports KID for the full-split unconditional and conditional checkpoints on ordinary test images, conditional KID on compositional OOD images, and same-prompt variation across eight seeds. The [saved evaluation](checkpoints/conditional-quality-step5000/README.md) contains reproducible selections, metric JSON files, and visual grids.
 
+[Validation shape evaluation](docs/shape-visual-validation.md) adds a fixed 14-pair visual baseline with training references and explicit ambiguous outcomes. A single AI review finds weak visible shape response; exact requested-shape judgments remain unresolved.
+
 ## Demo
 
 Pass the prompt first and the seed second. The command generates one 32×32 PNG and prints its absolute path after saving it. Each run creates a new file under `data/runs/demo/`.

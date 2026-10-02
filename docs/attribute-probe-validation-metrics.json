@@ -343,5 +343,62 @@
       ]
     }
   },
-  "validation_metadata_sha256": "38c4bcbd1306f3887ac28aa050178863a059bf36849c2d8f98233fb867153e69"
+  "validation_metadata_sha256": "38c4bcbd1306f3887ac28aa050178863a059bf36849c2d8f98233fb867153e69",
+  "shape_visual_examples": [
+    {
+      "actual_shape": 3,
+      "predicted_shape": 1,
+      "cell_count": 43,
+      "errors": [
+        "cs10054535827884133622.png",
+        "cs10060526093000925506.png"
+      ],
+      "actual_control": "cs10005648569080746300.png",
+      "predicted_control": "cs10034201503236727641.png"
+    },
+    {
+      "actual_shape": 6,
+      "predicted_shape": 5,
+      "cell_count": 31,
+      "errors": [
+        "cs10024455427319308190.png",
+        "cs10130140439284515812.png"
+      ],
+      "actual_control": "cs10047489809781346776.png",
+      "predicted_control": "cs10001377950269226539.png"
+    },
+    {
+      "actual_shape": 6,
+      "predicted_shape": 4,
+      "cell_count": 27,
+      "errors": [
+        "cs10048688729226492640.png",
+        "cs10053673188679852358.png"
+      ],
+      "actual_control": "cs10047489809781346776.png",
+      "predicted_control": "cs10013054645039415280.png"
+    },
+    {
+      "actual_shape": 5,
+      "predicted_shape": 4,
+      "cell_count": 17,
+      "errors": [
+        "cs10152462381959612704.png",
+        "cs10250685424768575294.png"
+      ],
+      "actual_control": "cs10001377950269226539.png",
+      "predicted_control": "cs10013054645039415280.png"
+    },
+    {
+      "actual_shape": 2,
+      "predicted_shape": 3,
+      "cell_count": 15,
+      "errors": [
+        "cs10052561228354853937.png",
+        "cs10069673568625732350.png"
+      ],
+      "actual_control": "cs10034604585514388555.png",
+      "predicted_control": "cs10005648569080746300.png"
+    }
+  ]
 }

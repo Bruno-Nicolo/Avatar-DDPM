@@ -1,0 +1,62 @@
+{
+  "pairs": 14,
+  "mean_shape_edit_pixel_rmse": 0.00929752951820514,
+  "rows": [
+    {
+      "pair": "p0-s0",
+      "shape_edit_pixel_rmse": 0.013029765337705612
+    },
+    {
+      "pair": "p1-s0",
+      "shape_edit_pixel_rmse": 0.0016010794788599014
+    },
+    {
+      "pair": "p2-s0",
+      "shape_edit_pixel_rmse": 0.0026710079982876778
+    },
+    {
+      "pair": "p3-s0",
+      "shape_edit_pixel_rmse": 0.03983859717845917
+    },
+    {
+      "pair": "p4-s0",
+      "shape_edit_pixel_rmse": 0.0053766267374157906
+    },
+    {
+      "pair": "p5-s0",
+      "shape_edit_pixel_rmse": 0.0023156872484833
+    },
+    {
+      "pair": "p6-s0",
+      "shape_edit_pixel_rmse": 0.0053717042319476604
+    },
+    {
+      "pair": "p0-s1",
+      "shape_edit_pixel_rmse": 0.011772203259170055
+    },
+    {
+      "pair": "p1-s1",
+      "shape_edit_pixel_rmse": 0.00122347311116755
+    },
+    {
+      "pair": "p2-s1",
+      "shape_edit_pixel_rmse": 0.002333631506189704
+    },
+    {
+      "pair": "p3-s1",
+      "shape_edit_pixel_rmse": 0.03328584507107735
+    },
+    {
+      "pair": "p4-s1",
+      "shape_edit_pixel_rmse": 0.005294515751302242
+    },
+    {
+      "pair": "p5-s1",
+      "shape_edit_pixel_rmse": 0.0023079633247107267
+    },
+    {
+      "pair": "p6-s1",
+      "shape_edit_pixel_rmse": 0.003743313020095229
+    }
+  ]
+}
