@@ -1,0 +1,347 @@
+{
+  "split": "validation",
+  "probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "validation_source_sha256": "fc89d96468a09780d619639fe7b27dce5665caa7c2d5b57302cc6fb47bc507fc",
+  "selected_epoch": 10,
+  "confusion_matrix_axes": "rows=true class, columns=predicted class",
+  "attributes": {
+    "face_color": {
+      "class_labels": [
+        "deep brown skin",
+        "dark brown skin",
+        "medium brown skin",
+        "warm brown skin",
+        "golden tan skin",
+        "light tan skin",
+        "peach skin",
+        "fair beige skin",
+        "light beige skin",
+        "pale peach skin",
+        "very pale skin"
+      ],
+      "count": 969,
+      "accuracy": 0.9865841073271414,
+      "macro_recall_observed_classes": 0.9870882659109331,
+      "confusion_matrix": [
+        [
+          73,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          82,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          88,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          89,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          74,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          83,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          87,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          105,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          88,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          70,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          117
+        ]
+      ],
+      "per_class": [
+        {
+          "class": 0,
+          "support": 73,
+          "recall": 1.0
+        },
+        {
+          "class": 1,
+          "support": 82,
+          "recall": 1.0
+        },
+        {
+          "class": 2,
+          "support": 89,
+          "recall": 0.9887640449438202
+        },
+        {
+          "class": 3,
+          "support": 89,
+          "recall": 1.0
+        },
+        {
+          "class": 4,
+          "support": 74,
+          "recall": 1.0
+        },
+        {
+          "class": 5,
+          "support": 92,
+          "recall": 0.9021739130434783
+        },
+        {
+          "class": 6,
+          "support": 87,
+          "recall": 1.0
+        },
+        {
+          "class": 7,
+          "support": 105,
+          "recall": 1.0
+        },
+        {
+          "class": 8,
+          "support": 91,
+          "recall": 0.967032967032967
+        },
+        {
+          "class": 9,
+          "support": 70,
+          "recall": 1.0
+        },
+        {
+          "class": 10,
+          "support": 117,
+          "recall": 1.0
+        }
+      ]
+    },
+    "face_shape": {
+      "class_labels": [
+        "a pointed face",
+        "an oval face",
+        "a narrow face",
+        "a rounded oval face",
+        "an angular face",
+        "a round face",
+        "a broad face"
+      ],
+      "count": 969,
+      "accuracy": 0.7265221878224974,
+      "macro_recall_observed_classes": 0.7320050700990441,
+      "confusion_matrix": [
+        [
+          118,
+          7,
+          1,
+          1,
+          6,
+          0,
+          1
+        ],
+        [
+          14,
+          101,
+          4,
+          7,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          12,
+          103,
+          15,
+          0,
+          1,
+          7
+        ],
+        [
+          3,
+          43,
+          2,
+          82,
+          8,
+          5,
+          8
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          121,
+          1,
+          4
+        ],
+        [
+          4,
+          5,
+          0,
+          1,
+          17,
+          105,
+          9
+        ],
+        [
+          2,
+          3,
+          1,
+          2,
+          27,
+          31,
+          74
+        ]
+      ],
+      "per_class": [
+        {
+          "class": 0,
+          "support": 134,
+          "recall": 0.8805970149253731
+        },
+        {
+          "class": 1,
+          "support": 135,
+          "recall": 0.7481481481481481
+        },
+        {
+          "class": 2,
+          "support": 139,
+          "recall": 0.7410071942446043
+        },
+        {
+          "class": 3,
+          "support": 151,
+          "recall": 0.543046357615894
+        },
+        {
+          "class": 4,
+          "support": 129,
+          "recall": 0.937984496124031
+        },
+        {
+          "class": 5,
+          "support": 141,
+          "recall": 0.7446808510638298
+        },
+        {
+          "class": 6,
+          "support": 140,
+          "recall": 0.5285714285714286
+        }
+      ]
+    }
+  },
+  "validation_metadata_sha256": "38c4bcbd1306f3887ac28aa050178863a059bf36849c2d8f98233fb867153e69"
+}

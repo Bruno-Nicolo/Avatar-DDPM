@@ -12,6 +12,8 @@ This evaluation follows the [conditional training run](conditional.md). It measu
 
 The selected epoch was 10. On the 969 real validation images, the judge correctly predicts face color for 98.66% and face shape for 72.65%. Face-shape judgments on generated samples must be interpreted in light of this weaker reference accuracy. The evaluator also reports accuracy on all real ordinary test and OOD images; those results reveal whether the judge transfers to the held-out combinations before its scores are used for model comparison.
 
+The [validation audit](attribute-probe-validation.md) records the fixed judge's confusion matrices and per-class recall. Shape recall ranges from 52.86% for class 6 to 93.80% for class 4; the overall accuracy conceals substantial differences between shapes.
+
 ## Paired prompt intervention
 
 ```sh
