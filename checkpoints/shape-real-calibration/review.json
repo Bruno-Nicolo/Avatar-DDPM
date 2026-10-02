@@ -1,0 +1,41 @@
+{
+  "reviewer": "Codex visual inspection (AI, single reviewer)",
+  "protocol": "Inspect only anonymous 32x32 validation images against the fixed labelled training references; record a class only when sufficiently distinguishable, otherwise null. Judgments saved before reading calibration labels.",
+  "limitations": "Not a blinded human study or an estimate of all reviewers. The reviewer knows the dataset and earlier model results.",
+  "blind_sheet_sha256": "1700a6649e0e3ba5d3d03007ca8f94a144a49c05f2768f0f46901ea71787d1bf",
+  "reference_sheet_sha256": "3852dadcec5adcf09b71193b532d0cbbec5c3dd49c3493c964edb52f892c043d",
+  "judgments": {
+    "r00": 4,
+    "r01": 6,
+    "r02": 0,
+    "r03": null,
+    "r04": 2,
+    "r05": null,
+    "r06": 6,
+    "r07": null,
+    "r08": null,
+    "r09": null,
+    "r10": null,
+    "r11": null,
+    "r12": null,
+    "r13": null,
+    "r14": null,
+    "r15": 6,
+    "r16": null,
+    "r17": 2,
+    "r18": null,
+    "r19": null,
+    "r20": null
+  },
+  "notes": {
+    "r00": "Angular cheek/jaw contour judged as class 4.",
+    "r01": "Wide rounded face judged as class 6.",
+    "r02": "Tapered lower face judged as class 0.",
+    "r04": "Elongated narrow face judged as class 2.",
+    "r06": "Broad cheek region judged as class 6.",
+    "r15": "Broad face outline judged as class 6.",
+    "r17": "Elongated narrow face judged as class 2.",
+    "abstentions": "Other outlines overlap several reference classes or are partly obscured; no class assigned."
+  },
+  "selection_sha256": "a1029e8f910f009d77c65ad3e27678ca1c3e4559efaef48dca8af09cdb93a5a6"
+}

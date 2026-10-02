@@ -149,6 +149,8 @@ The [hair-balanced pilot](docs/conditioning-hair-balanced-pilot.md) preserves th
 
 [Validation shape evaluation](docs/shape-visual-validation.md) adds a fixed 14-pair visual baseline with training references and explicit ambiguous outcomes. A single AI review finds weak visible shape response; exact requested-shape judgments remain unresolved.
 
+[Real-image scoring calibration](docs/shape-real-calibration.md) checks that reviewer on 21 label-hidden validation images. Its low coverage and accuracy do not support using the single-AI visual scores as a seven-class shape-correctness metric.
+
 ## Demo
 
 Pass the prompt first and the seed second. The command generates one 32×32 PNG and prints its absolute path after saving it. Each run creates a new file under `data/runs/demo/`.

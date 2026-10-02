@@ -1,0 +1,83 @@
+{
+  "count": 21,
+  "correct": 1,
+  "incorrect": 6,
+  "unjudgeable": 14,
+  "coverage": 0.3333333333333333,
+  "confirmed_correct_fraction_all": 0.047619047619047616,
+  "accuracy_judged": 0.14285714285714285,
+  "confusion_matrix_axes": "true rows 0\u20136; predicted columns 0\u20136, then unjudgeable",
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ]
+  ],
+  "review_sha256": "973f8fdea74f73d94ab99d293c75e13bbc025c54ee737c67610f911ba29b24a5"
+}
