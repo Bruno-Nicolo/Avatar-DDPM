@@ -9,7 +9,7 @@ The controlled comparison uses the same FiLM model, seed 42, batch size 16, Adam
 ```sh
 .venv/bin/python -m avatar_diffusion.prepare_conditioning_pilot
 
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --conditioning multiscale-film --caption-style face-pair-hair \
   --vocab data/prepared/conditioning-pilot-face-pair-hair-vocab.json \
   --manifest data/prepared/conditioning-pilot-manifest.json \

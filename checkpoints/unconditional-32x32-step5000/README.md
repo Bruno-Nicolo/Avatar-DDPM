@@ -33,7 +33,7 @@ samples = model.sample(4, torch.device("cpu"), generator=torch.Generator().manua
 Exact continuation requires the recorded environment and the same prepared dataset. The trainer verifies their configuration and hashes. Use a new output directory to preserve this snapshot:
 
 ```sh
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --device cpu --threads 4 --steps 6000 --batch-size 32 --samples 16 \
   --eval-every 500 --checkpoint-every 500 --log-every 25 \
   --output data/runs/unconditional-continuation \

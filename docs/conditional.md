@@ -6,7 +6,7 @@ The conditional model trains every weight from scratch: the existing 32×32 pixe
 
 The encoder uses learned word and positional embeddings, hidden size 64, four attention heads, a 256-wide feed-forward layer, GELU, and zero dropout. Padding is masked in self-attention and cross-attention. Two independently initialized Transformer layers preserve token-level representations. The U-Net's 8×8 features query these tokens through four-head cross-attention with a residual connection. Sampling encodes each prompt once and reuses it for all 100 reverse steps.
 
-The U-Net retains base width 32 for the initial CPU experiment. The assignment recommends 64–128; this smaller model is the incremental 32×32 smoke test, with capacity to reassess after full-split training. The noise schedule, objective, image preprocessing, and reverse process match the unconditional baseline.
+The U-Net uses base width 32 in both the four-image experiment and the completed full-split CPU baseline. The assignment recommends 64–128; the smaller width keeps the CPU training budget manageable. Its weak full-split prompt control and the subsequent conditioning pilots are documented separately. The noise schedule, objective, image preprocessing, and reverse process match the unconditional baseline.
 
 The experiment uses Cartoon Set 10k, which the assignment permits, and the saved compositional split holding out face-color/face-shape pairs (0, 4) and (4, 6). The saved training-only vocabulary supplies token IDs and maximum length. Captions are read from the selected train/validation CSVs. No test or OOD images or captions are loaded by the trainer. Checkpoints embed the vocabulary and hash selected source images and metadata; changes invalidate resume. The shared trainer preserves optimizer, RNG, and epoch cursor for exact CPU continuation in the same environment.
 
@@ -15,7 +15,7 @@ The experiment uses Cartoon Set 10k, which the assignment permits, and the saved
 Run from the repository root:
 
 ```sh
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --images 4 --validation-images 4 --batch-size 4 \
   --steps 8000 --device cpu --threads 4 \
   --eval-every 1000 --checkpoint-every 1000 --log-every 250 --samples 4 \
@@ -26,7 +26,7 @@ Run from the repository root:
   --output data/runs/conditional-coverage --count 16
 ```
 
-`train_unconditional` is the shared training entry point; `--conditional` enables the encoder and cross-attention. Omit the image limits for full-split training. Periodic grids use validation captions listed in `sample-prompts.json`; they are separate from the training-target reconstruction check.
+`train` is the shared training entry point; `--conditional` enables the encoder and cross-attention. Omit the image limits for full-split training. Periodic grids use validation captions listed in `sample-prompts.json`; they are separate from the training-target reconstruction check.
 
 The reconstruction check uses the four training captions and the same 16 seeds for each prompt, including identical reverse-process noise across prompts. It reports a requested-target confusion matrix, nearest-target accuracy, and acceptance within half the closest target-to-target foreground distance. The latter matches the unconditional tiny-set diagnostic. It also compares noise MSE with correct and cyclically shuffled captions on identical corruptions, and reports mean pairwise RGB RMSE across seeds for each prompt. Pixel distances are measured in [0,1]; they are not perceptual metrics.
 
@@ -71,7 +71,7 @@ Checkpoint SHA256: `c153804635b2e3d8b474a220468806381765b61a3d586731e797e12992ff
 
 The command saves a native 32×32 PNG. For this tiny experiment, use an exact training caption from the evaluation JSON to reproduce a learned target. Free-form or partial descriptions are outside the structured training distribution; unknown words map to `<unk>` and overlong prompts fail explicitly.
 
-## Alignment with the README
+## Current assignment status
 
 | Requirement | Current implementation |
 | --- | --- |
@@ -80,18 +80,18 @@ The command saves a native 32×32 PNG. For this tiny experiment, use an exact tr
 | Text encoder trained from scratch | Two Transformer layers, width 64, four heads |
 | U-Net and conditioning trained from scratch | Three spatial resolutions and token cross-attention at 8×8 |
 | Unconditional baseline | Versioned 5,000-step checkpoint, retained unchanged |
-| Prompt and seed demonstration | `sample_conditional` writes a 32×32 PNG |
-| Ordinary and compositional evaluation | Saved splits exist; final conditional evaluation remains pending |
-| Quality, conditioning, diversity, runtime metrics | Tiny-set diagnostics implemented; FID/KID and full-split measurements remain pending |
+| Prompt and seed demonstration | `demo` uses the saved full-split conditional checkpoint and writes a 32×32 PNG; prompt control remains weak |
+| Ordinary and compositional evaluation | Completed for the 5,000-step full-split baseline; weak text control and unreliable OOD shape judgments are documented in [conditioning evaluation](conditioning-evaluation.md) |
+| Quality, conditioning, diversity, runtime metrics | KID, eight-seed diversity, conditioning diagnostics, parameter counts, sampling time, and memory are reported in [quality evaluation](quality-evaluation.md) and [conditioning evaluation](conditioning-evaluation.md) |
 | Report and oral presentation | Implementation notes exist; final report and slides remain pending |
 
-## Remaining assignment work
+## Completed full-split evaluation and remaining deliverables
 
-- Train the conditional model on the full training split and compare it with the saved unconditional baseline under a documented compute budget.
-- Evaluate ordinary test and held-out color–shape combinations with conditioning accuracy and diversity across seeds.
-- Implement and report FID or KID with documented feature extraction and sample counts; no quality metric is claimed by this smoke test.
-- Report parameter counts, sampling time, and memory alongside quality and conditioning metrics.
-- Prepare the final report, demonstration, and slides.
+The [saved full-split conditional model](../checkpoints/conditional-full-32x32-step5000/README.md) trained on all 7,757 training images for 5,000 updates. Its ordinary/OOD conditioning evaluation finds weak text control. The [quality evaluation](quality-evaluation.md) compares it with the unconditional baseline using KID and measures same-prompt diversity across eight seeds. These results do not establish compositional generalization.
+
+The subsequent validation-only [hair-balanced pilot](conditioning-hair-balanced-pilot.md) also failed its shape-control gate. Another full-split run with the pilot architecture is on hold; the existing attention-only baseline remains the model used for evaluation and the [prompt-and-seed demo](../README.md#demo).
+
+The remaining deliverables are the consolidated final report and oral presentation, including the negative conditioning result, evaluation limitations, and recommendations for improvement.
 
 ## Verification
 

@@ -10,7 +10,7 @@ The first [two-shape overfit](shape-overfit.md) mapped each shape word to a visu
   --output data/prepared/shape-matched-manifest.json \
   --vocab data/prepared/shape-matched-vocab.json
 
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --conditioning multiscale-film --caption-style face-pair \
   --vocab data/prepared/shape-matched-vocab.json \
   --manifest data/prepared/shape-matched-manifest.json \

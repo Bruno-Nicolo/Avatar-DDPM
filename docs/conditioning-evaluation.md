@@ -31,7 +31,7 @@ The generated samples are saved under `data/runs/conditioning-evaluation/`, whic
 
 ## Scope relative to the assignment
 
-This step evaluates conditioning on both ordinary and held-out color–shape prompt subsets. It does not claim compositional success from noise MSE or from the four-image memorization test. FID/KID, broader diversity estimates, and report-ready quality comparisons remain separate required work.
+This step evaluates conditioning on both ordinary and held-out color–shape prompt subsets. It does not claim compositional success from noise MSE or from the four-image memorization test. KID comparisons and broader same-prompt diversity estimates are reported separately in [quality evaluation](quality-evaluation.md). The consolidated final report and oral presentation remain to be prepared.
 
 ## Measured result (2026-09-28)
 

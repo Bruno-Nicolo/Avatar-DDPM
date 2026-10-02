@@ -8,7 +8,7 @@ The [matched two-shape run](shape-matched-overfit.md) used a balanced 2×2 grid 
   --output data/prepared/shape-matched-hair-manifest.json \
   --vocab data/prepared/shape-matched-hair-vocab.json
 
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --conditioning multiscale-film --caption-style face-pair-hair \
   --vocab data/prepared/shape-matched-hair-vocab.json \
   --manifest data/prepared/shape-matched-hair-manifest.json \

@@ -23,7 +23,7 @@ Inference with one of the exact training captions listed in `overfit-metrics.jso
 Resume in a new ignored run directory, with the same device and environment, after confirming the original dataset and vocabulary are present:
 
 ```sh
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --images 4 --validation-images 4 --batch-size 4 --samples 4 \
   --steps 10000 --device cpu --threads 4 \
   --output data/runs/conditional-overfit-continuation \

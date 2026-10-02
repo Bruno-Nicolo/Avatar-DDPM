@@ -50,4 +50,4 @@ For diversity, the first 16 fresh ordinary-test prompts from the quality selecti
   --output data/runs/conditional-diversity
 ```
 
-The [saved quality-evaluation artifact](../checkpoints/conditional-quality-step5000/README.md) contains the selected IDs, scores, and diversity grid. The report and interactive prompt-and-seed demo remain to be prepared.
+The [saved quality-evaluation artifact](../checkpoints/conditional-quality-step5000/README.md) contains the selected IDs, scores, and diversity grid. The [command-line prompt-and-seed demo](../README.md#demo) uses the evaluated full-split conditional checkpoint. The consolidated final report and oral presentation remain to be prepared.

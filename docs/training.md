@@ -29,7 +29,7 @@ The best checkpoint is selected by validation MSE, not by visual selection of sa
 
 ```sh
 .venv/bin/python -m pip install -r requirements.lock.txt
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --device cpu --steps 250 --batch-size 32 \
   --eval-every 125 --checkpoint-every 125 --log-every 25 \
   --samples 16 --output data/runs/unconditional-pilot
@@ -40,7 +40,7 @@ This is the pilot command. The default command uses the whole training split, 1,
 To continue a format-3 run, keep the model, data, seed, optimizer, batch size, device, thread settings, and sample count unchanged and set the desired total number of updates:
 
 ```sh
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --device cpu --steps 6000 --batch-size 32 --samples 16 \
   --eval-every 250 --checkpoint-every 250 --log-every 25 \
   --output data/runs/unconditional-pilot \
@@ -100,7 +100,7 @@ At the end of the pilot, `data/runs/unconditional-pilot/` contained `run.log`, t
 The pilot led to a budget of **5,000 total updates**, about 20.6 epochs, with validation and 16 samples every 500 steps. The initial estimate for continuing from step 250 was **45–55 minutes on this CPU**; the measured continuation was faster, as reported below. This extrapolates the pilot throughput; decoding costs, host load, and thermal behavior can change the elapsed time. It does not extrapolate image quality or convergence. No accelerator speedup is assumed.
 
 ```sh
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --device cpu --steps 5000 --batch-size 32 --samples 16 \
   --eval-every 500 --checkpoint-every 500 --log-every 25 \
   --output data/runs/unconditional-pilot \

@@ -17,14 +17,14 @@ The pilot manifest selects 1,024 training images with equal quotas across all 75
 Use identical seeds, optimizer, batch size, schedule, train/validation subset, and 1,000 steps for both models:
 
 ```sh
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --conditioning attention \
   --manifest data/prepared/conditioning-pilot-manifest.json \
   --steps 1000 --batch-size 16 --samples 2 --device cpu --threads 4 \
   --eval-every 500 --checkpoint-every 500 --log-every 100 \
   --output data/runs/conditioning-pilot-attention
 
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --conditioning multiscale-film \
   --manifest data/prepared/conditioning-pilot-manifest.json \
   --steps 1000 --batch-size 16 --samples 2 --device cpu --threads 4 \
@@ -74,7 +74,7 @@ The first two pilots use descriptions of all 18 metadata fields, up to 79 tokens
 `prepare_conditioning_pilot` also writes `data/prepared/conditioning-pilot-face-pair-vocab.json`. The generated manifest is byte-identical to the one used above. The changed experiment uses the same FiLM architecture, data, seed, optimizer, and schedule. Only the caption representation and resulting text-encoder sequence length differ.
 
 ```sh
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --conditioning multiscale-film --caption-style face-pair \
   --vocab data/prepared/conditioning-pilot-face-pair-vocab.json \
   --manifest data/prepared/conditioning-pilot-manifest.json \

@@ -14,7 +14,7 @@ from PIL import Image
 
 from avatar_diffusion.evaluate_overfit import compare_targets
 from avatar_diffusion.reproducibility import capture_rng, restore_rng
-from avatar_diffusion.train_unconditional import build_parser, train
+from avatar_diffusion.train import build_parser, train
 
 
 def assert_state_equal(test: unittest.TestCase, left, right) -> None:

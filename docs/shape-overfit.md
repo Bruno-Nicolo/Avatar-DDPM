@@ -7,7 +7,7 @@ The [conditioning pilot](conditioning-intervention.md) learned some face-color r
 ```sh
 .venv/bin/python -m avatar_diffusion.prepare_shape_overfit
 
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --conditioning multiscale-film --caption-style face-pair \
   --vocab data/prepared/shape-overfit-vocab.json \
   --manifest data/prepared/shape-overfit-manifest.json \
