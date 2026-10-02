@@ -59,14 +59,25 @@ def alternate(value: int, count: int, other: int, pairs: set[tuple[int, int]], f
 
 @torch.no_grad()
 def validation_caption_effect(model, dataset: AvatarDataset, seed: int = 10_042):
-    """Compare fixed-corruption noise MSE under correct versus cycled captions."""
+    """Compare fixed-corruption noise MSE with captions cycled over the whole split.
+
+    Each image receives the previous image's caption, including across batch
+    boundaries. Distinct source images can still have identical caption text.
+    """
+    if len(dataset) < 2:
+        raise ValueError("Caption cycling requires at least two validation images")
     correct_error = shuffled_error = 0.0
     pixels = 0
     for start in range(0, len(dataset), 16):
         batch = [dataset[index] for index in range(start, min(start + 16, len(dataset)))]
         clean, ids, valid = (torch.stack([item[field] for item in batch]) for field in range(3))
         context = model.denoiser.encode_text(ids, valid)
-        shifted = (context[0].roll(1, 0), context[1].roll(1, 0))
+        shifted_ids, shifted_valid = (
+            torch.stack([dataset.encoded[(index - 1) % len(dataset)][field]
+                         for index in range(start, start + len(batch))])
+            for field in range(2)
+        )
+        shifted = model.denoiser.encode_text(shifted_ids, shifted_valid)
         steps, noises = [], []
         for index in range(start, start + len(batch)):
             generator = torch.Generator().manual_seed(seed + index)
@@ -78,6 +89,7 @@ def validation_caption_effect(model, dataset: AvatarDataset, seed: int = 10_042)
         shuffled_error += (model.predict(corrupted, timesteps, shifted) - noise).square().double().sum().item()
         pixels += noise.numel()
     return {"validation_images": len(dataset), "corruption_seed": seed,
+            "caption_permutation": "previous_image_in_sorted_validation_split",
             "correct_caption_noise_mse": correct_error / pixels,
             "shuffled_caption_noise_mse": shuffled_error / pixels,
             "shuffled_to_correct_mse_ratio": shuffled_error / correct_error}

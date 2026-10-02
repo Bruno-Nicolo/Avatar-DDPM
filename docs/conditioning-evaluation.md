@@ -31,6 +31,10 @@ The generated samples are saved under `data/runs/conditioning-evaluation/`, whic
 
 ## Scope relative to the assignment
 
+The current evaluator's validation noise-MSE diagnostic cycles captions over the entire sorted validation split: each image receives the previous image's caption, and the first receives the last. This assignment crosses batch boundaries and also changes the source caption for a final one-image batch. At least two validation images are required. Different source images can still share identical captions. The JSON records this rule as `caption_permutation` inside `validation_caption_effect`.
+
+Saved evaluations produced before this correction cycle captions within batches of 16. Their scores retain that historical protocol and have not been recalculated. The ordinary/OOD paired-prompt generation metrics are unaffected by this change.
+
 This step evaluates conditioning on both ordinary and held-out color–shape prompt subsets. It does not claim compositional success from noise MSE or from the four-image memorization test. KID comparisons and broader same-prompt diversity estimates are reported separately in [quality evaluation](quality-evaluation.md). The consolidated final report and oral presentation remain to be prepared.
 
 ## Measured result (2026-09-28)
