@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import Dataset, Sampler
 
-from avatar_diffusion.data import IMAGE_SIZE, load_normalized_image, read_attributes
+from avatar_diffusion.data import PREPROCESSING, load_normalized_image, read_attributes
 from avatar_diffusion.captions import caption_from_attributes
 
 
@@ -19,8 +19,11 @@ class AvatarDataset(Dataset):
         if split not in ("train", "validation"):
             raise ValueError("Training tools may only read train and validation splits")
         manifest = json.loads(manifest_path.read_text())
-        if manifest["preprocessing"]["image_size"] != IMAGE_SIZE:
-            raise ValueError("Expected a 32×32 manifest")
+        if manifest.get("preprocessing") != PREPROCESSING:
+            raise ValueError(
+                "Manifest preprocessing does not match the implemented image transform: "
+                f"expected {PREPROCESSING}, got {manifest.get('preprocessing')!r}"
+            )
         self.preprocessing = manifest["preprocessing"]
         self.names = sorted(row["image"] for row in manifest["records"] if row["split"] == split)
         if limit is not None:

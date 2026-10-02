@@ -13,7 +13,7 @@ from pathlib import Path
 from avatar_diffusion.captions import Vocabulary, caption_from_attributes
 from avatar_diffusion.data import (
     AvatarRecord,
-    IMAGE_SIZE,
+    PREPROCESSING,
     MIN_OOD_EXAMPLES,
     SPLIT_SEED,
     load_split,
@@ -27,13 +27,7 @@ def create_manifest(
 
     return {
         "version": 1,
-        "preprocessing": {
-            "image_size": IMAGE_SIZE,
-            "color_mode": "RGB",
-            "transparent_background": "white",
-            "resize": "Pillow LANCZOS",
-            "normalization": "float32 CHW; pixel / 127.5 - 1",
-        },
+        "preprocessing": PREPROCESSING.copy(),
         "split": {
             "seed": SPLIT_SEED,
             "minimum_ood_examples": MIN_OOD_EXAMPLES,

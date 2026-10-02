@@ -12,6 +12,7 @@ import numpy as np
 import torch
 from PIL import Image
 
+from avatar_diffusion.data import PREPROCESSING
 from avatar_diffusion.evaluate_overfit import compare_targets
 from avatar_diffusion.reproducibility import capture_rng, restore_rng
 from avatar_diffusion.train import build_parser, train
@@ -53,7 +54,7 @@ class ReproducibilityTests(unittest.TestCase):
             Image.fromarray(pixels).save(root / "a.png")
             Image.fromarray(np.flip(pixels, axis=0)).save(root / "b.png")
             Image.fromarray(pixels // 2).save(root / "v.png")
-            manifest = {"preprocessing": {"image_size": 32}, "records": [
+            manifest = {"preprocessing": PREPROCESSING.copy(), "records": [
                 {"image": "a.png", "split": "train"}, {"image": "b.png", "split": "train"},
                 {"image": "v.png", "split": "validation"}]}
             (root / "manifest.json").write_text(json.dumps(manifest))

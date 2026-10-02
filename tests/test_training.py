@@ -10,6 +10,7 @@ import torch
 from PIL import Image
 
 from avatar_diffusion.dataset import AvatarDataset, EpochBatchSampler
+from avatar_diffusion.data import PREPROCESSING
 from avatar_diffusion.ddpm import DDPM
 from avatar_diffusion.training_metrics import validation_loss
 
@@ -20,6 +21,34 @@ class ZeroDenoiser(torch.nn.Module):
 
 
 class TrainingTests(unittest.TestCase):
+    def test_dataset_rejects_incompatible_preprocessing_before_reading_images(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_path = root / "manifest.json"
+            cases = {
+                "image_size": 64,
+                "color_mode": "RGBA",
+                "transparent_background": "black",
+                "resize": "Pillow BILINEAR",
+                "normalization": "float32 CHW; pixel / 255",
+            }
+            invalid_configs = [dict(PREPROCESSING, **{key: value})
+                               for key, value in cases.items()]
+            invalid_configs.extend({key: value for key, value in PREPROCESSING.items()
+                                    if key != missing} for missing in PREPROCESSING)
+            invalid_configs.extend([None, dict(PREPROCESSING, unknown_option=True)])
+            for config in invalid_configs:
+                with self.subTest(preprocessing=config):
+                    manifest_path.write_text(json.dumps({
+                        "preprocessing": config,
+                        "records": [{"image": "unread.png", "split": "train"}],
+                    }))
+                    with self.assertRaisesRegex(ValueError, "Manifest preprocessing"):
+                        AvatarDataset(manifest_path, root, "train")
+            manifest_path.write_text(json.dumps({"records": []}))
+            with self.assertRaisesRegex(ValueError, "Manifest preprocessing"):
+                AvatarDataset(manifest_path, root, "train")
+
     def test_sampler_covers_epoch_and_resumes_without_skips(self):
         sampler = EpochBatchSampler(5, 2, 42)
         iterator = iter(sampler)
@@ -50,7 +79,7 @@ class TrainingTests(unittest.TestCase):
             records += [{"image": "unread-test.png", "split": "test"},
                         {"image": "unread-ood.png", "split": "compositional_ood"}]
             manifest = root / "manifest.json"
-            manifest.write_text(json.dumps({"preprocessing": {"image_size": 32}, "records": records}))
+            manifest.write_text(json.dumps({"preprocessing": PREPROCESSING.copy(), "records": records}))
             dataset = AvatarDataset(manifest, root, "validation")
             self.assertEqual(len(dataset), 3)
             self.assertEqual(len(dataset.fingerprint()), 64)

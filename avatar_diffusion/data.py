@@ -13,6 +13,13 @@ from PIL import Image, ImageOps
 
 
 IMAGE_SIZE = 32
+PREPROCESSING = {
+    "image_size": IMAGE_SIZE,
+    "color_mode": "RGB",
+    "transparent_background": "white",
+    "resize": "Pillow LANCZOS",
+    "normalization": "float32 CHW; pixel / 127.5 - 1",
+}
 SPLIT_SEED = 42
 MIN_OOD_EXAMPLES = 50
 

@@ -9,6 +9,7 @@ import numpy as np
 import torch
 from PIL import Image
 
+from avatar_diffusion.data import PREPROCESSING
 from avatar_diffusion.ddpm import DDPM, UNet
 from avatar_diffusion.dataset import AvatarDataset
 
@@ -40,7 +41,7 @@ class DDPMTests(unittest.TestCase):
             for name, value in (("train.png", 20), ("ood.png", 220)):
                 Image.fromarray(np.full((32, 32, 3), value, dtype=np.uint8)).save(root / name)
             manifest = {
-                "preprocessing": {"image_size": 32},
+                "preprocessing": PREPROCESSING.copy(),
                 "records": [
                     {"image": "ood.png", "split": "compositional_ood"},
                     {"image": "train.png", "split": "train"},
