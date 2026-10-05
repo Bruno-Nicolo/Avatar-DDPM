@@ -1,0 +1,8 @@
+{
+  "training_images": 128,
+  "validation_images": 32,
+  "seen_training_pairs": 75,
+  "test_images": 971,
+  "compositional_ood_images": 303,
+  "sha256": "5aa369e70e475f07884be8d47e9594088e280e171bec6716b9c492201782f734"
+}

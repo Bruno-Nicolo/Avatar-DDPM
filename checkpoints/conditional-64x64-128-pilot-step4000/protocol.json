@@ -1,0 +1,41 @@
+{
+  "purpose": "bounded continuation of the identical 128-image pilot",
+  "training_images": 128,
+  "validation_images": 32,
+  "updates": 4000,
+  "batch_size": 4,
+  "seed": 42,
+  "image_size": 64,
+  "base_channels": 64,
+  "timesteps": 100,
+  "learning_rate": 0.0002,
+  "caption_style": "full",
+  "resume": true,
+  "evaluate_final_only": true,
+  "evaluation_seeds": [
+    0,
+    1
+  ],
+  "evaluation_prompts_per_split": 8,
+  "test_ood_pixels_used": false,
+  "caption_effect_seed": 10042,
+  "teacher_forced_timesteps": [
+    0,
+    9,
+    29,
+    49,
+    69,
+    89,
+    99
+  ],
+  "teacher_forced_seed": 10042,
+  "control_checkpoints": {
+    "8000": "e0e20d846f6e778be3c99c54cfacb0e725c15fb8b690f1d804c457cc425dd7bf",
+    "12000": "276aad2b5b0c6460c33866fc90cebd91d21e69cb3c93b6685cf37dd7a4829a2b"
+  },
+  "manifest_sha256": "5aa369e70e475f07884be8d47e9594088e280e171bec6716b9c492201782f734",
+  "decision": "stop at 4,000 updates; compare every fixed sample and full train/validation caption effect, without a semantic quality pass claim",
+  "start_step": 2000,
+  "initial_checkpoint_sha256": "a9f6180aba2ab17ff81e21973e983a6536e4b15ebf8a2243c6df467bb7c51b61",
+  "initial_metrics_sha256": "8828dded037e008466364cc25d008cfc6b1f548f0eab4b9085cd0f3c22b997b9"
+}

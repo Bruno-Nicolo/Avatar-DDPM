@@ -1,0 +1,22 @@
+{
+  "checkpoint_sha256": "276aad2b5b0c6460c33866fc90cebd91d21e69cb3c93b6685cf37dd7a4829a2b",
+  "accepted_per_prompt": [
+    2,
+    2,
+    1,
+    11
+  ],
+  "accepted_total": 16,
+  "required_total": 48,
+  "required_per_prompt": 8,
+  "passed": false,
+  "initial_accepted_per_prompt": [
+    5,
+    10,
+    5,
+    5
+  ],
+  "configuration_unchanged": true,
+  "initial_history_preserved": true,
+  "training_noise_consumption_verified": true
+}

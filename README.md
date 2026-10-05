@@ -121,6 +121,8 @@ You are encouraged to utilize existing deep learning libraries such as TensorFlo
 
 The project is being built incrementally. One preparation command creates the reproducible split manifest and training-only vocabulary. [Data preparation](docs/data.md) documents the dataset and image transform; [captions and tokenizer](docs/text.md) documents the text representation. The [unconditional DDPM](docs/unconditional.md) implements noise prediction and reverse sampling and includes a four-image overfit check. [Full-split training](docs/training.md) adds lazy loading, fixed validation, periodic samples, and exact epoch continuation.
 
+The [64×64 pipeline check](docs/resolution-64x64.md) resizes source images directly and preserves the split and vocabulary. Training, checkpoint inference and evaluation support both resolutions. The [controlled width-64 experiment](docs/resolution-capacity-64x64.md) improves four-target reconstruction from 0/64 to 25/64 accepted matches at 8,000 updates. Continuing to 12,000 updates reduces this to 16/64; both final checkpoints fail the fixed overfit gate. A subsequent [128-image exploratory pilot](docs/resolution-128-pilot-64x64.md) lowers noise MSE on a shared 32-image validation subset. Continuing it to 4,000 updates reduces validation MSE by another 23% and produces a small caption-sensitivity signal, but images remain poor and semantic control is unverified. Full-split training remains on hold.
+
 The [saved unconditional baseline](checkpoints/unconditional-32x32-step5000/README.md) includes the trained 5,000-step checkpoint, metrics, samples, and instructions for inference or continuation.
 
 The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from scratch, cross-attention, prompt-and-seed inference, and a paired caption–image overfit check. The [saved conditional checkpoint](checkpoints/conditional-32x32-step8000/README.md) preserves the successful four-pair test.
@@ -150,6 +152,8 @@ The [hair-balanced pilot](docs/conditioning-hair-balanced-pilot.md) preserves th
 [Validation shape evaluation](docs/shape-visual-validation.md) adds a fixed 14-pair visual baseline with training references and explicit ambiguous outcomes. A single AI review finds weak visible shape response; exact requested-shape judgments remain unresolved.
 
 [Real-image scoring calibration](docs/shape-real-calibration.md) checks that reviewer on 21 label-hidden validation images. Its low coverage and accuracy do not support using the single-AI visual scores as a seven-class shape-correctness metric.
+
+[The dual-attention pilot](docs/conditioning-dual-attention-pilot.md) adds cross-attention at 16×16 to the 8×8 model under a matched 3,000-update budget. Pixel sensitivity increases, but the validation shape-control gate fails; both checkpoints and all paired results are saved.
 
 ## Demo
 

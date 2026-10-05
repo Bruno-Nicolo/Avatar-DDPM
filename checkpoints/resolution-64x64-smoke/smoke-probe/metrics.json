@@ -1,0 +1,14 @@
+{
+  "selected_epoch": 1,
+  "training": {
+    "count": 128,
+    "face_color_accuracy": 0.1328125,
+    "face_shape_accuracy": 0.1875
+  },
+  "validation": {
+    "count": 16,
+    "face_color_accuracy": 0.1875,
+    "face_shape_accuracy": 0.1875
+  },
+  "parameters": 1144722
+}

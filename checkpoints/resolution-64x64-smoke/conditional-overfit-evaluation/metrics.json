@@ -1,0 +1,310 @@
+{
+  "foreground_pixels": 1585,
+  "target_match_radii": [
+    0.14309269189834595,
+    0.14309269189834595,
+    0.21370358765125275,
+    0.2175602912902832
+  ],
+  "nearest_counts": [
+    3,
+    13,
+    0,
+    0
+  ],
+  "matched_counts": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "rejected_count": 16,
+  "samples": [
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3235388696193695,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.3672301769256592,
+        0.3235388696193695,
+        0.37982821464538574,
+        0.3585618734359741
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 0,
+      "seed": 0
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.31010717153549194,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.3342684507369995,
+        0.31010717153549194,
+        0.3832554817199707,
+        0.3995771110057831
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 0,
+      "seed": 1
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.2791399657726288,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.2791399657726288,
+        0.32370033860206604,
+        0.40137630701065063,
+        0.40465766191482544
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 2
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3395528793334961,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.3649733364582062,
+        0.3395528793334961,
+        0.3947466313838959,
+        0.3883824944496155
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 0,
+      "seed": 3
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3381184935569763,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.39868804812431335,
+        0.3381184935569763,
+        0.38646548986434937,
+        0.36379390954971313
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 0
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3244263529777527,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.3657831847667694,
+        0.3244263529777527,
+        0.38561949133872986,
+        0.40998223423957825
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 1
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.30574384331703186,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.30574384331703186,
+        0.3316608965396881,
+        0.4023594856262207,
+        0.40685468912124634
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 1,
+      "seed": 2
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3560687303543091,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.39378949999809265,
+        0.3560687303543091,
+        0.3949700891971588,
+        0.39503270387649536
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 3
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3606724143028259,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.4375891089439392,
+        0.3606724143028259,
+        0.40152424573898315,
+        0.3733929395675659
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 2,
+      "seed": 0
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3468666076660156,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.4066966474056244,
+        0.3468666076660156,
+        0.39713171124458313,
+        0.4302457869052887
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 2,
+      "seed": 1
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.34104302525520325,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.34104302525520325,
+        0.34617143869400024,
+        0.40989261865615845,
+        0.41095200181007385
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 2,
+      "seed": 2
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.37961989641189575,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.43033766746520996,
+        0.37961989641189575,
+        0.4031617045402527,
+        0.3997619152069092
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 2,
+      "seed": 3
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3686297535896301,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.4483658969402313,
+        0.3686297535896301,
+        0.4093453586101532,
+        0.3723483383655548
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 3,
+      "seed": 0
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3522133529186249,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.41716712713241577,
+        0.3522133529186249,
+        0.4029201865196228,
+        0.42886611819267273
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 3,
+      "seed": 1
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.3474440276622772,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.34919336438179016,
+        0.3474440276622772,
+        0.4121089279651642,
+        0.4030950367450714
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 3,
+      "seed": 2
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.384067177772522,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.43862536549568176,
+        0.384067177772522,
+        0.408897340297699,
+        0.3951604664325714
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 3,
+      "seed": 3
+    }
+  ],
+  "correct_caption_noise_mse": 0.0328520031645894,
+  "shuffled_caption_noise_mse": 0.03329682480543852,
+  "per_prompt_pairwise_pixel_rmse": [
+    0.17869113385677338,
+    0.19172291457653046,
+    0.21101748943328857,
+    0.21228061616420746
+  ],
+  "training_images": [
+    "cs10000053986926948907.png",
+    "cs10000354665834323549.png",
+    "cs10000417372154603123.png",
+    "cs10000524080030775394.png"
+  ],
+  "prompts": [
+    "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, subtle eyelids, angled eyebrows, bold eyebrow strokes, thin eyebrows, wide eyebrows, black eyes, medium eyebrow spacing, level eye slant, very pale skin, an angular face, a mustache and goatee, round tinted glasses, red glasses frames, hair in a high bun, silver white hair.",
+    "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, curved eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, black eyes, medium eyebrow spacing, upward slanting eyes, warm brown skin, a narrow face, a chin tuft, oval sunglasses, gray glasses frames, short spiky hair, copper hair.",
+    "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, short arched eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, wide eyebrow spacing, upward slanting eyes, light beige skin, a rounded oval face, no facial hair, heart shaped sunglasses, black glasses frames, long straight hair, dark brown hair.",
+    "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, thick rounded eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, wide eyebrow spacing, downward slanting eyes, warm brown skin, a broad face, no facial hair, square glasses, cream glasses frames, curly pigtails, black hair."
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "checkpoint_step": 1000,
+  "device": "cpu",
+  "torch_version": "2.14.0",
+  "nearest_prompt_accuracy": 0.25,
+  "accepted_prompt_accuracy": 0.0,
+  "confusion": [
+    [
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      0,
+      0
+    ]
+  ],
+  "checkpoint_sha256": "db3d63f06e41f496f6e13154c3dd0cca25707f5fa24f40d3a309b5d1d9aa2090",
+  "sampling_seconds": 20.704161916000885,
+  "seconds_per_sample": 1.2940101197500553,
+  "parameters": 413635,
+  "process_peak_rss_mib": 282.609375
+}

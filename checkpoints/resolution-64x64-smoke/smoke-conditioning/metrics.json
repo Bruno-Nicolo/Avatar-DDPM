@@ -1,0 +1,186 @@
+{
+  "checkpoint_sha256": "4d241c8a3a57589fbcd0da1a98cfd60a2f8e8399adf4bc64c1ef7685e935fc70",
+  "attribute_probe_sha256": "c803e3c7fd86ff5f79dc3ae29eecd1c9c78ba2be47fb33a7d8f483a0ee0853a2",
+  "manifest_sha256": "a85284e0de9189dc37538c8faa9d245f9c58d39b3a2d28275b0d6e72a6c27edf",
+  "probe_manifest_sha256": "a85284e0de9189dc37538c8faa9d245f9c58d39b3a2d28275b0d6e72a6c27edf",
+  "selection_seed": 42,
+  "excluded_source_ids": 0,
+  "color_edit": "adjacent",
+  "shape_edit": "adjacent",
+  "generation_seeds": [
+    0,
+    1
+  ],
+  "heldout_pairs": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "selection_split": "validation",
+  "attribute_probe_selected_epoch": 1,
+  "attribute_probe_validation": {
+    "count": 16,
+    "face_color_accuracy": 0.1875,
+    "face_shape_accuracy": 0.1875
+  },
+  "validation_caption_effect": {
+    "validation_images": 16,
+    "corruption_seed": 10042,
+    "caption_permutation": "previous_image_in_sorted_validation_split",
+    "correct_caption_noise_mse": 0.9715968967791507,
+    "shuffled_caption_noise_mse": 0.971429443477922,
+    "shuffled_to_correct_mse_ratio": 0.9998276514655576
+  },
+  "real_accuracy": {
+    "validation": {
+      "count": 16,
+      "face_color_accuracy": 0.1875,
+      "face_shape_accuracy": 0.1875
+    }
+  },
+  "generated": {
+    "validation": {
+      "prompts": 2,
+      "samples": 8,
+      "original_color_accuracy": 0.0,
+      "original_shape_accuracy": 0.0,
+      "color_edit_target_accuracy": 0.0,
+      "shape_edit_target_accuracy": 0.0,
+      "color_edit_prediction_change_rate": 0.0,
+      "shape_edit_prediction_change_rate": 0.0,
+      "mean_color_edit_rmse": 0.01020519103622064,
+      "mean_shape_edit_rmse": 0.004502121242694557,
+      "mean_seed_change_rmse": 0.5501718521118164,
+      "original_predicted_color_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      },
+      "original_predicted_shape_counts": {
+        "0": 0,
+        "1": 2,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      }
+    }
+  },
+  "sampling_seconds": 2.0744832920026965,
+  "seconds_per_sample": 0.25931041150033707,
+  "model_parameters": 134995,
+  "attribute_probe_parameters": 1144722,
+  "process_peak_rss_mib": 569.609375,
+  "rows": [
+    {
+      "group": "validation",
+      "image": "cs10015038417801870022.png",
+      "requested": {
+        "face_color": 6,
+        "face_shape": 4
+      },
+      "edited_color": 8,
+      "edited_shape": 5,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, subtle eyelids, sparse eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, wide eyebrow spacing, downward slanting eyes, peach skin, an angular face, no facial hair, thin framed glasses, navy blue glasses frames, short spiky hair, chestnut brown hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, subtle eyelids, sparse eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, wide eyebrow spacing, downward slanting eyes, light beige skin, an angular face, no facial hair, thin framed glasses, navy blue glasses frames, short spiky hair, chestnut brown hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, subtle eyelids, sparse eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, wide eyebrow spacing, downward slanting eyes, peach skin, a round face, no facial hair, thin framed glasses, navy blue glasses frames, short spiky hair, chestnut brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 5,
+          "face_shape": 1
+        },
+        {
+          "face_color": 5,
+          "face_shape": 1
+        },
+        {
+          "face_color": 5,
+          "face_shape": 1
+        },
+        {
+          "face_color": 5,
+          "face_shape": 1
+        }
+      ],
+      "color_edit_rmse": 0.01902608573436737,
+      "shape_edit_rmse": 0.005893750581890345,
+      "seed_change_rmse": 0.5500631928443909,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    },
+    {
+      "group": "validation",
+      "image": "cs10001377950269226539.png",
+      "requested": {
+        "face_color": 0,
+        "face_shape": 5
+      },
+      "edited_color": 2,
+      "edited_shape": 6,
+      "captions": [
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, medium eyebrow spacing, level eye slant, deep brown skin, a round face, a full beard, colored sunglasses, pink glasses frames, short curly hair, chestnut brown hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, medium eyebrow spacing, level eye slant, medium brown skin, a round face, a full beard, colored sunglasses, pink glasses frames, short curly hair, chestnut brown hair.",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, medium eyebrow spacing, level eye slant, deep brown skin, a broad face, a full beard, colored sunglasses, pink glasses frames, short curly hair, chestnut brown hair."
+      ],
+      "predicted": [
+        {
+          "face_color": 5,
+          "face_shape": 1
+        },
+        {
+          "face_color": 5,
+          "face_shape": 1
+        },
+        {
+          "face_color": 5,
+          "face_shape": 1
+        },
+        {
+          "face_color": 5,
+          "face_shape": 1
+        }
+      ],
+      "color_edit_rmse": 0.0013842963380739093,
+      "shape_edit_rmse": 0.003110491903498769,
+      "seed_change_rmse": 0.5502805113792419,
+      "original_color_correct": [
+        false,
+        false
+      ],
+      "original_shape_correct": [
+        false,
+        false
+      ],
+      "color_edit_correct": false,
+      "shape_edit_correct": false,
+      "color_edit_changes_prediction": false,
+      "shape_edit_changes_prediction": false
+    }
+  ]
+}

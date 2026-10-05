@@ -1,0 +1,994 @@
+{
+  "foreground_pixels": 1585,
+  "target_match_radii": [
+    0.14309269189834595,
+    0.14309269189834595,
+    0.21370358765125275,
+    0.2175602912902832
+  ],
+  "nearest_counts": [
+    14,
+    20,
+    16,
+    14
+  ],
+  "matched_counts": [
+    5,
+    10,
+    5,
+    5
+  ],
+  "rejected_count": 39,
+  "samples": [
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.2673632502555847,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.2953827977180481,
+        0.2673632502555847,
+        0.3671233355998993,
+        0.3474723994731903
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 0,
+      "seed": 0
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.21149571239948273,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.21149571239948273,
+        0.2870817482471466,
+        0.43688228726387024,
+        0.4189075827598572
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 1
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.14959974586963654,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.14959974586963654,
+        0.26057326793670654,
+        0.40212729573249817,
+        0.43548330664634705
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 2
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.20561735332012177,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.20561735332012177,
+        0.25943008065223694,
+        0.4042941927909851,
+        0.4146418869495392
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 3
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.14644701778888702,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.14644701778888702,
+        0.2272300124168396,
+        0.3709630072116852,
+        0.39924755692481995
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 4
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.25739434361457825,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.25739434361457825,
+        0.26446622610092163,
+        0.39466914534568787,
+        0.3860120475292206
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 5
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.18840137124061584,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.18840137124061584,
+        0.2932177186012268,
+        0.43194466829299927,
+        0.42991557717323303
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 6
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.055592358112335205,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.055592358112335205,
+        0.2644026577472687,
+        0.4132903218269348,
+        0.4488074779510498
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 7
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.12086097151041031,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.12086097151041031,
+        0.23647406697273254,
+        0.3721175193786621,
+        0.4126308262348175
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 8
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.18550126254558563,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.18550126254558563,
+        0.2727515399456024,
+        0.40401461720466614,
+        0.404729425907135
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 9
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.05968163162469864,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.05968163162469864,
+        0.25536778569221497,
+        0.40960928797721863,
+        0.44896358251571655
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 10
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.10649987310171127,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.10649987310171127,
+        0.24350763857364655,
+        0.38634559512138367,
+        0.42368003726005554
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 11
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.22219085693359375,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.22219085693359375,
+        0.2990300953388214,
+        0.4170320928096771,
+        0.4410613179206848
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 12
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.126176655292511,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.126176655292511,
+        0.23883932828903198,
+        0.3758091628551483,
+        0.4172305166721344
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 13
+    },
+    {
+      "nearest_target": 0,
+      "foreground_rmse": 0.1993325650691986,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.1993325650691986,
+        0.30323076248168945,
+        0.44114649295806885,
+        0.47526898980140686
+      ],
+      "full_image_nearest_target": 0,
+      "prompt_index": 0,
+      "seed": 14
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.27249059081077576,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.29954278469085693,
+        0.27249059081077576,
+        0.3726848065853119,
+        0.37571200728416443
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 0,
+      "seed": 15
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.24284309148788452,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.38833796977996826,
+        0.24284309148788452,
+        0.4192480742931366,
+        0.36671504378318787
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 0
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.17178568243980408,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.3069549798965454,
+        0.17178568243980408,
+        0.42584216594696045,
+        0.4094979166984558
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 1
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.05647953227162361,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.29448726773262024,
+        0.05647953227162361,
+        0.4085778295993805,
+        0.4149758219718933
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 2
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.10555864125490189,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.32047373056411743,
+        0.10555864125490189,
+        0.4093305170536041,
+        0.4037807285785675
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 3
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.1003848984837532,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.32073184847831726,
+        0.1003848984837532,
+        0.3981914520263672,
+        0.403314471244812
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 4
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.21481893956661224,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.3415426015853882,
+        0.21481893956661224,
+        0.41116267442703247,
+        0.3975690007209778
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 5
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.1361118108034134,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.2784092426300049,
+        0.1361118108034134,
+        0.4163585305213928,
+        0.4049607813358307
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 6
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.11330144852399826,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.26281994581222534,
+        0.11330144852399826,
+        0.4206678569316864,
+        0.42268720269203186
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 7
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.10719987004995346,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.30600085854530334,
+        0.10719987004995346,
+        0.3911234140396118,
+        0.40953803062438965
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 8
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.10828402638435364,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.29154103994369507,
+        0.10828402638435364,
+        0.4166797399520874,
+        0.40179139375686646
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 9
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.05598317086696625,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.28021153807640076,
+        0.05598317086696625,
+        0.41925176978111267,
+        0.4245165288448334
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 10
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.14297129213809967,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.30719348788261414,
+        0.14297129213809967,
+        0.4019015431404114,
+        0.4152827262878418
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 11
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.20059075951576233,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.2941417098045349,
+        0.20059075951576233,
+        0.4093087911605835,
+        0.4095987379550934
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 12
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.10345930606126785,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.3036155700683594,
+        0.10345930606126785,
+        0.4034268260002136,
+        0.40631821751594543
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 13
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.1916174441576004,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.30281680822372437,
+        0.1916174441576004,
+        0.43757572770118713,
+        0.4485078454017639
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 14
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.27290472388267517,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.41106176376342773,
+        0.27290472388267517,
+        0.4168466329574585,
+        0.4045678377151489
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 1,
+      "seed": 15
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.34654122591018677,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.5501841306686401,
+        0.49274492263793945,
+        0.34654122591018677,
+        0.4839867949485779
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 0
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.36674579977989197,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.46513861417770386,
+        0.41844403743743896,
+        0.36674579977989197,
+        0.49575892090797424
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 1
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.15114085376262665,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.4332835078239441,
+        0.40618035197257996,
+        0.15114085376262665,
+        0.5193023085594177
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 2
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.23794856667518616,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.47884994745254517,
+        0.4438689351081848,
+        0.23794856667518616,
+        0.510440468788147
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 3
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.2870805859565735,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.48169490694999695,
+        0.43040692806243896,
+        0.2870805859565735,
+        0.4945119619369507
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 4
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.3619111478328705,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.48410123586654663,
+        0.4175818860530853,
+        0.3619111478328705,
+        0.4548315405845642
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 5
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.1586969941854477,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.44849762320518494,
+        0.4209328591823578,
+        0.1586969941854477,
+        0.5047124624252319
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 6
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.17731931805610657,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.4176681935787201,
+        0.39031660556793213,
+        0.17731931805610657,
+        0.5027902722358704
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 7
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.29492512345314026,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.463972270488739,
+        0.4194885194301605,
+        0.29492512345314026,
+        0.4754904806613922
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 8
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.23637191951274872,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.46723833680152893,
+        0.4349166452884674,
+        0.23637191951274872,
+        0.5166432857513428
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 9
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.06265882402658463,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.44597750902175903,
+        0.4299483001232147,
+        0.06265882402658463,
+        0.5381894707679749
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 10
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.29540738463401794,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.45067155361175537,
+        0.41354453563690186,
+        0.29540738463401794,
+        0.4773867428302765
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 11
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.1567133665084839,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.45166826248168945,
+        0.4404136538505554,
+        0.1567133665084839,
+        0.5128157138824463
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 12
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.2543618679046631,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.459426611661911,
+        0.4374105632305145,
+        0.2543618679046631,
+        0.4990454912185669
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 13
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.3824754059314728,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.45214760303497314,
+        0.4416272044181824,
+        0.3824754059314728,
+        0.5476232171058655
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 14
+    },
+    {
+      "nearest_target": 2,
+      "foreground_rmse": 0.35084763169288635,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.498441606760025,
+        0.43398240208625793,
+        0.35084763169288635,
+        0.46198734641075134
+      ],
+      "full_image_nearest_target": 2,
+      "prompt_index": 2,
+      "seed": 15
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.3620797395706177,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.5243223905563354,
+        0.4405054748058319,
+        0.5221116542816162,
+        0.3620797395706177
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 0
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.30972278118133545,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.4076109230518341,
+        0.34125715494155884,
+        0.4203391969203949,
+        0.30972278118133545
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 1
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.1407162845134735,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.45685628056526184,
+        0.40878891944885254,
+        0.4809311330318451,
+        0.1407162845134735
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 2
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.1790086030960083,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.4955819249153137,
+        0.4273490309715271,
+        0.4999884366989136,
+        0.1790086030960083
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 3
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.19907595217227936,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.5035663843154907,
+        0.4381028711795807,
+        0.4965384006500244,
+        0.19907595217227936
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 4
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.2891271710395813,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.4759179651737213,
+        0.41156062483787537,
+        0.4441443979740143,
+        0.2891271710395813
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 5
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.2970775365829468,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.4633854627609253,
+        0.42297667264938354,
+        0.49396711587905884,
+        0.2970775365829468
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 6
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.40253016352653503,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.4137743413448334,
+        0.40253016352653503,
+        0.45789748430252075,
+        0.4186723828315735
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 3,
+      "seed": 7
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.08482656627893448,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.5047445893287659,
+        0.44347065687179565,
+        0.5260064005851746,
+        0.08482656627893448
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 8
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.28647753596305847,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.45673298835754395,
+        0.4075234532356262,
+        0.48988160490989685,
+        0.28647753596305847
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 9
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.2652832269668579,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.41035187244415283,
+        0.3603815734386444,
+        0.47133663296699524,
+        0.2652832269668579
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 10
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.12426313012838364,
+      "matched": true,
+      "all_target_foreground_rmse": [
+        0.4766179919242859,
+        0.426126629114151,
+        0.504550039768219,
+        0.12426313012838364
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 11
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.2638261914253235,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.4078059792518616,
+        0.35259491205215454,
+        0.4424481987953186,
+        0.2638261914253235
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 12
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.285652756690979,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.4713039994239807,
+        0.4215463399887085,
+        0.47357669472694397,
+        0.285652756690979
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 13
+    },
+    {
+      "nearest_target": 1,
+      "foreground_rmse": 0.34804263710975647,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.38076356053352356,
+        0.34804263710975647,
+        0.47035613656044006,
+        0.41025298833847046
+      ],
+      "full_image_nearest_target": 1,
+      "prompt_index": 3,
+      "seed": 14
+    },
+    {
+      "nearest_target": 3,
+      "foreground_rmse": 0.2198038548231125,
+      "matched": false,
+      "all_target_foreground_rmse": [
+        0.5426800847053528,
+        0.457790732383728,
+        0.5149697065353394,
+        0.2198038548231125
+      ],
+      "full_image_nearest_target": 3,
+      "prompt_index": 3,
+      "seed": 15
+    }
+  ],
+  "correct_caption_noise_mse": 0.003324171015992761,
+  "shuffled_caption_noise_mse": 0.023370579560287298,
+  "per_prompt_pairwise_pixel_rmse": [
+    0.11693038791418076,
+    0.11455785483121872,
+    0.20256634056568146,
+    0.1907874494791031
+  ],
+  "training_images": [
+    "cs10000053986926948907.png",
+    "cs10000354665834323549.png",
+    "cs10000417372154603123.png",
+    "cs10000524080030775394.png"
+  ],
+  "prompts": [
+    "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, subtle eyelids, angled eyebrows, bold eyebrow strokes, thin eyebrows, wide eyebrows, black eyes, medium eyebrow spacing, level eye slant, very pale skin, an angular face, a mustache and goatee, round tinted glasses, red glasses frames, hair in a high bun, silver white hair.",
+    "a cartoon avatar with a short chin, level eyes, no visible eyelashes, subtle eyelids, curved eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, black eyes, medium eyebrow spacing, upward slanting eyes, warm brown skin, a narrow face, a chin tuft, oval sunglasses, gray glasses frames, short spiky hair, copper hair.",
+    "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, short arched eyebrows, light eyebrow strokes, thin eyebrows, medium width eyebrows, brown eyes, wide eyebrow spacing, upward slanting eyes, light beige skin, a rounded oval face, no facial hair, heart shaped sunglasses, black glasses frames, long straight hair, dark brown hair.",
+    "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, thick rounded eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, black eyes, wide eyebrow spacing, downward slanting eyes, warm brown skin, a broad face, no facial hair, square glasses, cream glasses frames, curly pigtails, black hair."
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "checkpoint_step": 8000,
+  "device": "cpu",
+  "torch_version": "2.14.0",
+  "nearest_prompt_accuracy": 0.9375,
+  "accepted_prompt_accuracy": 0.390625,
+  "confusion": [
+    [
+      14,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      16,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      16,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      14
+    ]
+  ],
+  "checkpoint_sha256": "e0e20d846f6e778be3c99c54cfacb0e725c15fb8b690f1d804c457cc425dd7bf",
+  "sampling_seconds": 98.84949658299593,
+  "seconds_per_sample": 1.5445233841093113,
+  "parameters": 1286915,
+  "process_peak_rss_mib": 328.234375
+}

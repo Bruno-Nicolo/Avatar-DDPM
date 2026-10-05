@@ -1,0 +1,19 @@
+{
+  "checkpoint_sha256": "6a94d538511c24cf9651bc3e003e79e2ebd480f740a9b5bd54bdd29fba30adf4",
+  "accepted_per_prompt": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "accepted_total": 0,
+  "required_total": 48,
+  "required_per_prompt": 8,
+  "passed": false,
+  "reference_32x32_accepted_per_prompt": [
+    15,
+    16,
+    16,
+    16
+  ]
+}

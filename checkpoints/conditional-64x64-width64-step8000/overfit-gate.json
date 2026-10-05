@@ -1,0 +1,23 @@
+{
+  "checkpoint_sha256": "e0e20d846f6e778be3c99c54cfacb0e725c15fb8b690f1d804c457cc425dd7bf",
+  "accepted_per_prompt": [
+    5,
+    10,
+    5,
+    5
+  ],
+  "accepted_total": 25,
+  "required_total": 48,
+  "required_per_prompt": 8,
+  "passed": false,
+  "control_accepted_per_prompt": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "training_noise_rng_matches_control": true,
+  "configuration_differences": [
+    "base_channels"
+  ]
+}

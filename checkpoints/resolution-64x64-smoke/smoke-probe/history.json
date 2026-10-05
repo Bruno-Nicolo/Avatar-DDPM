@@ -1,0 +1,11 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 4.337892055511475,
+    "validation": {
+      "count": 16,
+      "face_color_accuracy": 0.1875,
+      "face_shape_accuracy": 0.1875
+    }
+  }
+]

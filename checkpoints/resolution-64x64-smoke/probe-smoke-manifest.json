@@ -1,0 +1,611 @@
+{
+  "version": 1,
+  "preprocessing": {
+    "image_size": 64,
+    "color_mode": "RGB",
+    "transparent_background": "white",
+    "resize": "Pillow LANCZOS",
+    "normalization": "float32 CHW; pixel / 127.5 - 1"
+  },
+  "split": {
+    "seed": 42,
+    "minimum_ood_examples": 50,
+    "heldout_attributes": [
+      "face_color",
+      "face_shape"
+    ],
+    "heldout_pairs": [
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "in_distribution_fractions": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    }
+  },
+  "records": [
+    {
+      "image": "cs10000053986926948907.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10000354665834323549.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10000417372154603123.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10000524080030775394.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10000592242416795426.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10000811708184140319.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10000898984263089511.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10000972928333981659.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10001052814735369802.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10001090780438292563.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10001479193453098026.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1000153765975572825.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10001691874423045519.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10001780933605954465.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1000182539842583649.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10002060197048039955.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10002074130831966240.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10002223281283887553.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10002254186435419367.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10002280131574610864.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10002397183263905210.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10002580278779611648.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10002666825577271487.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10003124970277287666.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10003571127927331234.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10003853515944172307.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10003933009404298309.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10004373889137252845.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10004505777887826464.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1000460930586783436.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10004916913223214694.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10004957746599495783.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10004964341334397178.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10005048055020896604.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10005067115145416813.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10005095270727741472.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10005584227532028304.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10005617178179455458.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10005725292345246680.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10006429676694065727.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10006498490911586888.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10006539359894737993.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10006738088178033432.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10006840527407604160.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10006980852852544756.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10007165302718499699.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10007374651284011276.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1000741397756832804.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10007996430328874996.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10008031397311223485.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10008272921083050394.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1000841881589738540.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10008647059128949673.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10008779423114310112.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10008922450463729427.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10009352872467270837.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10009425835903086631.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10009487547179336670.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10009611866157218967.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10009673650581084591.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10009824204083994855.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10010106573502626307.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10010111071064484973.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10010969365713813822.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10011422052417083765.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10011433697268532975.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10011435487372103557.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10011744359495728066.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10011811371292014735.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10012529846450328984.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10012541838490551681.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10012571774755397887.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10012832321095278697.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1001284411639126213.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10012972889335780045.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10013122981449569681.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10013129892725972897.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10013476607216000954.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10013737332978541113.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10013761848423993647.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10013871335048794934.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10013980174569570280.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10014297648199737483.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10014622987619560404.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10014823546903596325.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1001489300911647233.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1001518991733380912.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10015347669269020684.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10015619914598192239.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10015744595751185021.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10015751974903951454.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1001619102541827673.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10016294050420800434.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10016447215310302288.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10016566295505081678.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10016625027848658603.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10016674572352311225.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10016687633452839413.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10016794081263919125.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10016991474244105179.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10017148974274434209.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10017545481460461377.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10017571654009858817.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10017767946906290339.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10017812222848557823.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10017928954453473821.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10017932622078948795.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10017938359443250253.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10018350750468011483.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10018691127690577262.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10018723227853014312.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10019649792940869752.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10020277980971160063.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10021204810807135522.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10021252433720088499.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10021353860308526358.png",
+      "split": "train"
+    },
+    {
+      "image": "cs100214067654451312.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10021673244959065775.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1002188099677231796.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10021906307304221493.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10022086692749527475.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10022100404872892404.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10022268844843795294.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10022290186565315458.png",
+      "split": "train"
+    },
+    {
+      "image": "cs1002243958055190550.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10022639719914885413.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10022650575298807964.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10022754460909200326.png",
+      "split": "train"
+    },
+    {
+      "image": "cs10001377950269226539.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10005648569080746300.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10013054645039415280.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10015038417801870022.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10018103744830468522.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10018160101776432791.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10019710581442113471.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10019801304976825800.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10020000718369053111.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10024455427319308190.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10034201503236727641.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10034604585514388555.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10036358399340743924.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs100367196602765414.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10037851024635680470.png",
+      "split": "validation"
+    },
+    {
+      "image": "cs10039316412144501511.png",
+      "split": "validation"
+    }
+  ]
+}

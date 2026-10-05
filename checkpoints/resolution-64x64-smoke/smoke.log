@@ -1,0 +1,145 @@
+validation step=0 mse=1.111512 seconds=0.25
+{"step": 20, "train_mse": 1.029854017496109, "examples_seen": 80, "epochs_seen": 0.625, "data_seconds": 0.5741681689978577, "update_seconds": 1.2950510009977734, "images_per_second": 42.798619489969695, "max_gradient_norm": 1.0341119766235352, "process_peak_rss_mib": 244.859375}
+validation step=20 mse=0.972354 seconds=0.19
+{
+  "device": "cpu",
+  "steps": 20,
+  "parameters": 18547,
+  "train_images": 128,
+  "validation_images": 16,
+  "examples_seen": 80,
+  "epochs_seen": 0.625,
+  "initial_validation_mse": 1.1115119656581183,
+  "final_validation_mse": 0.9723538841836182,
+  "best_validation_mse": 0.9723538841836182,
+  "training_seconds": 1.869219169995631,
+  "training_images_per_second": 42.798619489969695,
+  "validation_seconds": 0.44851804099744186,
+  "sampling_seconds": 0.7008531669926015,
+  "process_peak_rss_mib": 244.859375
+}
+validation step=0 mse=1.113969 seconds=0.21
+{"step": 20, "train_mse": 1.0299688160419465, "examples_seen": 80, "epochs_seen": 0.625, "data_seconds": 0.6418866649837582, "update_seconds": 1.8104736670138664, "images_per_second": 32.62163351616205, "max_gradient_norm": 1.0336647033691406, "process_peak_rss_mib": 244.859375}
+validation step=20 mse=0.971597 seconds=0.39
+{
+  "device": "cpu",
+  "steps": 20,
+  "parameters": 134995,
+  "train_images": 128,
+  "validation_images": 16,
+  "examples_seen": 80,
+  "epochs_seen": 0.625,
+  "initial_validation_mse": 1.1139690780522904,
+  "final_validation_mse": 0.9715968990191235,
+  "best_validation_mse": 0.9715968990191235,
+  "training_seconds": 2.4523603319976246,
+  "training_images_per_second": 32.62163351616205,
+  "validation_seconds": 0.6011694999979227,
+  "sampling_seconds": 0.7478954170001089,
+  "process_peak_rss_mib": 244.859375
+}
+{"epoch": 1, "train_loss": 4.337892055511475, "validation": {"count": 16, "face_color_accuracy": 0.1875, "face_shape_accuracy": 0.1875}}
+{
+  "split": "validation",
+  "output": "data/runs/64x64/smoke-probe/audit.json",
+  "attributes": {
+    "face_color": {
+      "count": 16,
+      "accuracy": 0.1875,
+      "macro_recall_observed_classes": 0.1111111111111111
+    },
+    "face_shape": {
+      "count": 16,
+      "accuracy": 0.1875,
+      "macro_recall_observed_classes": 0.16666666666666666
+    }
+  }
+}
+{
+  "checkpoint_sha256": "4d241c8a3a57589fbcd0da1a98cfd60a2f8e8399adf4bc64c1ef7685e935fc70",
+  "attribute_probe_sha256": "c803e3c7fd86ff5f79dc3ae29eecd1c9c78ba2be47fb33a7d8f483a0ee0853a2",
+  "manifest_sha256": "a85284e0de9189dc37538c8faa9d245f9c58d39b3a2d28275b0d6e72a6c27edf",
+  "probe_manifest_sha256": "a85284e0de9189dc37538c8faa9d245f9c58d39b3a2d28275b0d6e72a6c27edf",
+  "selection_seed": 42,
+  "excluded_source_ids": 0,
+  "color_edit": "adjacent",
+  "shape_edit": "adjacent",
+  "generation_seeds": [
+    0,
+    1
+  ],
+  "heldout_pairs": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "selection_split": "validation",
+  "attribute_probe_selected_epoch": 1,
+  "attribute_probe_validation": {
+    "count": 16,
+    "face_color_accuracy": 0.1875,
+    "face_shape_accuracy": 0.1875
+  },
+  "validation_caption_effect": {
+    "validation_images": 16,
+    "corruption_seed": 10042,
+    "caption_permutation": "previous_image_in_sorted_validation_split",
+    "correct_caption_noise_mse": 0.9715968967791507,
+    "shuffled_caption_noise_mse": 0.971429443477922,
+    "shuffled_to_correct_mse_ratio": 0.9998276514655576
+  },
+  "real_accuracy": {
+    "validation": {
+      "count": 16,
+      "face_color_accuracy": 0.1875,
+      "face_shape_accuracy": 0.1875
+    }
+  },
+  "generated": {
+    "validation": {
+      "prompts": 2,
+      "samples": 8,
+      "original_color_accuracy": 0.0,
+      "original_shape_accuracy": 0.0,
+      "color_edit_target_accuracy": 0.0,
+      "shape_edit_target_accuracy": 0.0,
+      "color_edit_prediction_change_rate": 0.0,
+      "shape_edit_prediction_change_rate": 0.0,
+      "mean_color_edit_rmse": 0.01020519103622064,
+      "mean_shape_edit_rmse": 0.004502121242694557,
+      "mean_seed_change_rmse": 0.5501718521118164,
+      "original_predicted_color_counts": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 2,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      },
+      "original_predicted_shape_counts": {
+        "0": 0,
+        "1": 2,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      }
+    }
+  },
+  "sampling_seconds": 2.0744832920026965,
+  "seconds_per_sample": 0.25931041150033707,
+  "model_parameters": 134995,
+  "attribute_probe_parameters": 1144722,
+  "process_peak_rss_mib": 569.609375
+}

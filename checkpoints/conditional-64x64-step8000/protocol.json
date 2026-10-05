@@ -1,0 +1,30 @@
+{
+  "resolution": 64,
+  "final_step": 8000,
+  "start_step": 1000,
+  "training_targets": 4,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "required_accepted_total": 48,
+  "required_accepted_per_prompt": 8,
+  "acceptance": "nearest_target equals requested prompt AND inside half nearest-other-target foreground RMSE radius",
+  "evaluate_final_checkpoint_only": true,
+  "initial_checkpoint_sha256": "db3d63f06e41f496f6e13154c3dd0cca25707f5fa24f40d3a309b5d1d9aa2090",
+  "reference_metrics_sha256": "a9dd91109807c02f4e087b8abb26082bfc0e95db6d73200e2aba184be01a6ee4"
+}

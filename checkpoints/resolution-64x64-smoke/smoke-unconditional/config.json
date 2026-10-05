@@ -1,0 +1,79 @@
+{
+  "config": {
+    "base_channels": 8,
+    "timesteps": 25,
+    "schedule": "linear_1000_scaled",
+    "image_size": 64,
+    "coordinate_channels": true,
+    "batch_size": 4,
+    "seed": 42,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0002,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01
+    },
+    "device": "cpu",
+    "environment": {
+      "python": "3.13.5",
+      "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+      "torch": "2.14.0",
+      "numpy": "2.5.3",
+      "pillow": "12.3.0",
+      "threads": 4,
+      "interop_threads": 8,
+      "deterministic_algorithms": true,
+      "cublas_workspace_config": ":4096:8"
+    },
+    "manifest_sha256": "a85284e0de9189dc37538c8faa9d245f9c58d39b3a2d28275b0d6e72a6c27edf",
+    "train_source_sha256": "73c85e6f46b9560b9ba05066a2d22d2e49f6e2c66399ecd84d67d3e783dfe9c0",
+    "validation_source_sha256": "36c7ed20dc1a7d76e4b22b6b9d9556c5ac00c746b3e99e3ce84e2d372479efb2",
+    "preprocessing": {
+      "image_size": 64,
+      "color_mode": "RGB",
+      "transparent_background": "white",
+      "resize": "Pillow LANCZOS",
+      "normalization": "float32 CHW; pixel / 127.5 - 1"
+    },
+    "train_count": 128,
+    "validation_count": 16,
+    "validation_seed": 10042,
+    "sample_seeds": [
+      20042,
+      20043
+    ],
+    "loader": {
+      "workers": 0,
+      "shuffle": "seed_plus_epoch",
+      "drop_last": false
+    }
+  },
+  "arguments": {
+    "conditional": false,
+    "conditioning": "attention",
+    "caption_style": "full",
+    "vocab": "data/prepared/64x64/vocab.json",
+    "manifest": "data/prepared/64x64/probe-smoke-manifest.json",
+    "data_root": "data/raw/cartoonset10k",
+    "output": "data/runs/64x64/smoke-unconditional",
+    "images": null,
+    "validation_images": null,
+    "steps": 20,
+    "batch_size": 4,
+    "timesteps": 25,
+    "base_channels": 8,
+    "learning_rate": 0.0002,
+    "seed": 42,
+    "device": "cpu",
+    "log_every": 20,
+    "resume": null,
+    "threads": 4,
+    "checkpoint_every": 20,
+    "eval_every": 20,
+    "samples": 2
+  }
+}

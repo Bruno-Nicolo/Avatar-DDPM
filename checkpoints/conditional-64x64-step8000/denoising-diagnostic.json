@@ -1,0 +1,126 @@
+{
+  "32": {
+    "training_images": [
+      "cs10000053986926948907.png",
+      "cs10000354665834323549.png",
+      "cs10000417372154603123.png",
+      "cs10000524080030775394.png"
+    ],
+    "noise_seed": 10042,
+    "noise_protocol": "one CPU tensor at each resolution, reused across timesteps",
+    "foreground": "union of four targets, any channel below normalized 0.96 (RGB below 0.98)",
+    "rows": [
+      {
+        "timestep": 0,
+        "signal_to_noise_ratio": 999.0128784179688,
+        "noise_mse": 0.21704454720020294,
+        "clipped_x0_full_image_rmse": 0.006664567161351442,
+        "clipped_x0_foreground_rmse": 0.008673506788909435
+      },
+      {
+        "timestep": 9,
+        "signal_to_noise_ratio": 9.396441459655762,
+        "noise_mse": 0.015260908752679825,
+        "clipped_x0_full_image_rmse": 0.01914372853934765,
+        "clipped_x0_foreground_rmse": 0.024741796776652336
+      },
+      {
+        "timestep": 29,
+        "signal_to_noise_ratio": 0.6591222286224365,
+        "noise_mse": 0.003827552078291774,
+        "clipped_x0_full_image_rmse": 0.035629693418741226,
+        "clipped_x0_foreground_rmse": 0.04370211437344551
+      },
+      {
+        "timestep": 49,
+        "signal_to_noise_ratio": 0.08014339953660965,
+        "noise_mse": 0.002532829064875841,
+        "clipped_x0_full_image_rmse": 0.0721106305718422,
+        "clipped_x0_foreground_rmse": 0.08894582837820053
+      },
+      {
+        "timestep": 69,
+        "signal_to_noise_ratio": 0.0056992690078914165,
+        "noise_mse": 0.0018643829971551895,
+        "clipped_x0_full_image_rmse": 0.21470925211906433,
+        "clipped_x0_foreground_rmse": 0.23031339049339294
+      },
+      {
+        "timestep": 89,
+        "signal_to_noise_ratio": 0.00016977517225313932,
+        "noise_mse": 0.0016315462999045849,
+        "clipped_x0_full_image_rmse": 0.5867276787757874,
+        "clipped_x0_foreground_rmse": 0.5277650356292725
+      },
+      {
+        "timestep": 99,
+        "signal_to_noise_ratio": 2.0390503777889535e-05,
+        "noise_mse": 0.0016824178164824843,
+        "clipped_x0_full_image_rmse": 0.6238002777099609,
+        "clipped_x0_foreground_rmse": 0.5597744584083557
+      }
+    ]
+  },
+  "64": {
+    "training_images": [
+      "cs10000053986926948907.png",
+      "cs10000354665834323549.png",
+      "cs10000417372154603123.png",
+      "cs10000524080030775394.png"
+    ],
+    "noise_seed": 10042,
+    "noise_protocol": "one CPU tensor at each resolution, reused across timesteps",
+    "foreground": "union of four targets, any channel below normalized 0.96 (RGB below 0.98)",
+    "rows": [
+      {
+        "timestep": 0,
+        "signal_to_noise_ratio": 999.0128784179688,
+        "noise_mse": 0.16633276641368866,
+        "clipped_x0_full_image_rmse": 0.0060323369689285755,
+        "clipped_x0_foreground_rmse": 0.00907545443624258
+      },
+      {
+        "timestep": 9,
+        "signal_to_noise_ratio": 9.396441459655762,
+        "noise_mse": 0.018692879006266594,
+        "clipped_x0_full_image_rmse": 0.020924614742398262,
+        "clipped_x0_foreground_rmse": 0.03097546473145485
+      },
+      {
+        "timestep": 29,
+        "signal_to_noise_ratio": 0.6591222286224365,
+        "noise_mse": 0.00665491446852684,
+        "clipped_x0_full_image_rmse": 0.04733643680810928,
+        "clipped_x0_foreground_rmse": 0.06734263896942139
+      },
+      {
+        "timestep": 49,
+        "signal_to_noise_ratio": 0.08014339953660965,
+        "noise_mse": 0.004793856758624315,
+        "clipped_x0_full_image_rmse": 0.11544601619243622,
+        "clipped_x0_foreground_rmse": 0.16315825283527374
+      },
+      {
+        "timestep": 69,
+        "signal_to_noise_ratio": 0.0056992690078914165,
+        "noise_mse": 0.0022717854008078575,
+        "clipped_x0_full_image_rmse": 0.28268328309059143,
+        "clipped_x0_foreground_rmse": 0.3382069766521454
+      },
+      {
+        "timestep": 89,
+        "signal_to_noise_ratio": 0.00016977517225313932,
+        "noise_mse": 0.0016474166186526418,
+        "clipped_x0_full_image_rmse": 0.6236311197280884,
+        "clipped_x0_foreground_rmse": 0.5972245335578918
+      },
+      {
+        "timestep": 99,
+        "signal_to_noise_ratio": 2.0390503777889535e-05,
+        "noise_mse": 0.0015577333979308605,
+        "clipped_x0_full_image_rmse": 0.6721480488777161,
+        "clipped_x0_foreground_rmse": 0.6369879841804504
+      }
+    ]
+  }
+}

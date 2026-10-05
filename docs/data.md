@@ -20,7 +20,15 @@ Compare the `shasum` result with the checksum above before extracting. The archi
 
 ## What preparation does
 
-Each original image is a 500×500 RGBA PNG paired with a CSV containing 18 integer attributes. The module checks every CSV against the published attribute names and variant counts and checks that every PNG has one CSV. It keeps the source images intact. At load time it composites transparency onto white, converts to RGB, and resizes to 32×32 with Lanczos filtering. `load_normalized_image` returns a `float32` array with shape `(3, 32, 32)` and values `pixel / 127.5 - 1`, in `[-1, 1]`. This fixed formula fits no statistics from validation or test data. Manifest preparation and the training dataset share the preprocessing contract defined in `avatar_diffusion/data.py`. The dataset rejects missing, additional, or different preprocessing settings before reading images; it does not silently accept a manifest describing another transform.
+Each original image is a 500×500 RGBA PNG paired with a CSV containing 18 integer attributes. The module checks every CSV against the published attribute names and variant counts and checks that every PNG has one CSV. It keeps the source images intact. At load time it composites transparency onto white, converts to RGB, and resizes to the manifest resolution (32×32 by default, or 64×64) with Lanczos filtering. `load_normalized_image` returns a `float32` array with shape `(3, image_size, image_size)` and values `pixel / 127.5 - 1`, in `[-1, 1]`. This fixed formula fits no statistics from validation or test data. Manifest preparation and the training dataset share the preprocessing contract produced by `preprocessing_for(image_size)` in `avatar_diffusion/data.py`. The dataset rejects missing, additional, or different preprocessing settings before reading images; it does not silently accept a manifest describing another transform.
+
+For the 64×64 configuration, use a separate output directory so existing experiment manifests retain their hashes:
+
+```sh
+.venv/bin/python -m avatar_diffusion.prepare_data --image-size 64 --output data/prepared/64x64
+```
+
+The dataset decodes the original source PNG at the selected resolution. This preserves the same split assignments and training-only vocabulary. See [64×64 experiment notes](resolution-64x64.md) for pipeline verification and the recorded overfit results.
 
 The split uses seed 42. The two most populated eligible `face_color × face_shape` combinations with distinct colors and shapes are reserved for compositional OOD testing. Eligibility requires at least 50 examples in each combination and retention of every observed individual attribute value outside those combinations. The remaining IDs are shuffled deterministically into 80% training, 10% validation, and 10% ordinary test. The module checks that every observed value of all 18 attributes appears in training. It uses metadata to define the split and builds the vocabulary from training records only.
 

@@ -1,0 +1,211 @@
+{
+  "8000": {
+    "training_images": [
+      "cs10000053986926948907.png",
+      "cs10000354665834323549.png",
+      "cs10000417372154603123.png",
+      "cs10000524080030775394.png"
+    ],
+    "foreground_pixels": 1585,
+    "rows": [
+      {
+        "timestep": 0,
+        "noise_mse": 0.09212616086006165,
+        "foreground_noise_mse": 0.1958206295967102,
+        "background_noise_mse": 0.0266718752682209,
+        "clipped_x0_foreground_rmse": 0.006788412109017372,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.005473114084452391,
+          0.006297010462731123,
+          0.0071537066251039505,
+          0.007971655577421188
+        ]
+      },
+      {
+        "timestep": 9,
+        "noise_mse": 0.009859578683972359,
+        "foreground_noise_mse": 0.01937095820903778,
+        "background_noise_mse": 0.0038557820953428745,
+        "clipped_x0_foreground_rmse": 0.021474141627550125,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.019411325454711914,
+          0.018059922382235527,
+          0.024362880736589432,
+          0.02341035008430481
+        ]
+      },
+      {
+        "timestep": 29,
+        "noise_mse": 0.0027007136959582567,
+        "foreground_noise_mse": 0.0047658937983214855,
+        "background_noise_mse": 0.001397125655785203,
+        "clipped_x0_foreground_rmse": 0.040737397968769073,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.03795180469751358,
+          0.04005688428878784,
+          0.041006334125995636,
+          0.04372332617640495
+        ]
+      },
+      {
+        "timestep": 49,
+        "noise_mse": 0.00256194151006639,
+        "foreground_noise_mse": 0.004688979126513004,
+        "background_noise_mse": 0.001219306723214686,
+        "clipped_x0_foreground_rmse": 0.11803396046161652,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.11169867217540741,
+          0.1289212703704834,
+          0.1046069860458374,
+          0.12525233626365662
+        ]
+      },
+      {
+        "timestep": 69,
+        "noise_mse": 0.001361620263196528,
+        "foreground_noise_mse": 0.0019085218664258718,
+        "background_noise_mse": 0.0010164037812501192,
+        "clipped_x0_foreground_rmse": 0.2826332747936249,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.22862964868545532,
+          0.2420314997434616,
+          0.31166574358940125,
+          0.33397597074508667
+        ]
+      },
+      {
+        "timestep": 89,
+        "noise_mse": 0.0009864472085610032,
+        "foreground_noise_mse": 0.0008303512586280704,
+        "background_noise_mse": 0.0010849785758182406,
+        "clipped_x0_foreground_rmse": 0.5430558323860168,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.5824370980262756,
+          0.5253693461418152,
+          0.5431275367736816,
+          0.5190426707267761
+        ]
+      },
+      {
+        "timestep": 99,
+        "noise_mse": 0.0014273924753069878,
+        "foreground_noise_mse": 0.0012387909227982163,
+        "background_noise_mse": 0.0015464421594515443,
+        "clipped_x0_foreground_rmse": 0.6016298532485962,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.6514053344726562,
+          0.5957352519035339,
+          0.5928268432617188,
+          0.5631702542304993
+        ]
+      }
+    ]
+  },
+  "12000": {
+    "training_images": [
+      "cs10000053986926948907.png",
+      "cs10000354665834323549.png",
+      "cs10000417372154603123.png",
+      "cs10000524080030775394.png"
+    ],
+    "foreground_pixels": 1585,
+    "rows": [
+      {
+        "timestep": 0,
+        "noise_mse": 0.15701287984848022,
+        "foreground_noise_mse": 0.2527685761451721,
+        "background_noise_mse": 0.0965697392821312,
+        "clipped_x0_foreground_rmse": 0.007731762249022722,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.0073373038321733475,
+          0.0066771297715604305,
+          0.008657660335302353,
+          0.008108356967568398
+        ]
+      },
+      {
+        "timestep": 9,
+        "noise_mse": 0.005506571847945452,
+        "foreground_noise_mse": 0.011633489280939102,
+        "background_noise_mse": 0.0016391229582950473,
+        "clipped_x0_foreground_rmse": 0.01716654933989048,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.014555742964148521,
+          0.014996093697845936,
+          0.020838670432567596,
+          0.01754305511713028
+        ]
+      },
+      {
+        "timestep": 29,
+        "noise_mse": 0.0016792187234386802,
+        "foreground_noise_mse": 0.002930564573034644,
+        "background_noise_mse": 0.0008893409394659102,
+        "clipped_x0_foreground_rmse": 0.032339684665203094,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.029429296031594276,
+          0.031047116965055466,
+          0.03215279430150986,
+          0.03632645681500435
+        ]
+      },
+      {
+        "timestep": 49,
+        "noise_mse": 0.0020886287093162537,
+        "foreground_noise_mse": 0.0037963746581226587,
+        "background_noise_mse": 0.001010660664178431,
+        "clipped_x0_foreground_rmse": 0.10746113210916519,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.10932805389165878,
+          0.12092480063438416,
+          0.09086378663778305,
+          0.10658290982246399
+        ]
+      },
+      {
+        "timestep": 69,
+        "noise_mse": 0.0012167744571343064,
+        "foreground_noise_mse": 0.0016168580623343587,
+        "background_noise_mse": 0.0009642328368499875,
+        "clipped_x0_foreground_rmse": 0.263262540102005,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.2249138504266739,
+          0.2357138842344284,
+          0.29585883021354675,
+          0.28904837369918823
+        ]
+      },
+      {
+        "timestep": 89,
+        "noise_mse": 0.0007778342696838081,
+        "foreground_noise_mse": 0.0005738310283049941,
+        "background_noise_mse": 0.000906605739146471,
+        "clipped_x0_foreground_rmse": 0.5595206618309021,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.62372225522995,
+          0.563856303691864,
+          0.5450714826583862,
+          0.4981839060783386
+        ]
+      },
+      {
+        "timestep": 99,
+        "noise_mse": 0.000923757441341877,
+        "foreground_noise_mse": 0.000731946958694607,
+        "background_noise_mse": 0.0010448326356709003,
+        "clipped_x0_foreground_rmse": 0.639957845211029,
+        "per_target_clipped_x0_foreground_rmse": [
+          0.7193235754966736,
+          0.6562176942825317,
+          0.6116265058517456,
+          0.5621825456619263
+        ]
+      }
+    ]
+  },
+  "protocol": {
+    "noise_seed": 10042,
+    "noise": "same tensor across both models and timesteps",
+    "foreground": "union of four target masks; any RGB channel below 0.98"
+  }
+}
