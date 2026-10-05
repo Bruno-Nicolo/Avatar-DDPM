@@ -1,0 +1,32 @@
+{
+  "checkpoint": "checkpoints/conditional-64x64-128-pilot-step4000/checkpoint.pt",
+  "checkpoint_sha256": "29b725f97a4f3da24840e1c92fe6d77f4fb4da3ea51c2c210573684291645394",
+  "manifest_sha256": "5aa369e70e475f07884be8d47e9594088e280e171bec6716b9c492201782f734",
+  "step": 4000,
+  "image_size": 64,
+  "training_updates_added": 0,
+  "validation_prompts": "first eight sorted IDs, identical to pilot evaluation",
+  "seeds": [
+    0,
+    1
+  ],
+  "variants": [
+    "original",
+    "color",
+    "shape"
+  ],
+  "generated_images": 48,
+  "color_policy": "largest absolute metadata-index difference among training-seen pairs",
+  "shape_policy": "first training-seen cyclic offset in 3,4,5,6,1,2; not a perceptual ordering",
+  "fixed_noise_seed": 10042,
+  "noise_timesteps": [
+    10,
+    30,
+    50,
+    70,
+    90
+  ],
+  "semantic_accuracy_measured": false,
+  "test_ood_pixels_used": false,
+  "sample_selection_after_generation": false
+}

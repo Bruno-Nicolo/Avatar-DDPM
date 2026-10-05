@@ -82,9 +82,9 @@ Continuation verification: initial configuration, source IDs and the first 2,000
 
 ![All validation prompts 0–3, 2k and 4k](../checkpoints/conditional-64x64-128-pilot-step4000/comparison-validation-00-03.png)
 
-## Next bounded step
+## Single-attribute follow-up
 
-Inspect same-seed, single-attribute prompt edits on fixed validation IDs, keeping the 4,000-update checkpoint unchanged. Change only face color or only face shape in otherwise identical captions, and preserve every generated pair. This isolates responsiveness to a requested attribute more directly than cycling whole descriptions. Pixel differences alone cannot establish that the requested semantic edit occurred; quantitative attribute accuracy requires a separately calibrated 64×64 judge. The current 64×64 smoke probe is not suitable for that purpose. Do this diagnostic before choosing more training or a conditioning intervention. It has not been run.
+The [fixed prompt-edit diagnostic](prompt-edits-64x64.md) is complete, with no model changes or further training. Isolated color/shape edits cause much smaller pixel differences than changing seed, and fixed-corruption noise MSE changes by only about 0.27%/0.067%. The complete pairs do not demonstrate useful semantic control. The next proposed step is to inspect the learned text-conditioning path before choosing another training or architecture intervention.
 
 Original 2,000-update verification:  all 75 pairs have quotas one or two, train/validation IDs remain in their source splits, and held-out records remain unchanged. Two subset-selector tests pass. The selection, diagnostic JSON and diagnostic grids reproduce exactly; checkpoint/manifest/vocabulary, sampler cursor, example counts and fixed sampled tensors are checked. Final evaluation is reproduced and artifact checksums verified.
 
