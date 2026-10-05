@@ -1,0 +1,9 @@
+{
+  "tests_passed": 49,
+  "all_reconstruction_distances_and_gate_decisions_recomputed_exactly": true,
+  "all_direct_predictions_and_noise_errors_repeat_exactly": true,
+  "native_seed_zero_trace_and_uninstrumented_sample_tensor_exact": true,
+  "hook_cleanup_on_success_and_exception": true,
+  "all_five_grids_regenerate_byte_exactly": true,
+  "training_noise_state_replayed_exactly": true
+}

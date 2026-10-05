@@ -1,0 +1,26 @@
+{
+  "checkpoint_sha256": "b301d12d11dce4c588f0999a55859efcdc17353473985168c3860f18b43f6fec",
+  "model_order": [
+    "unconditional",
+    "attention",
+    "film"
+  ],
+  "samples_per_model": 16,
+  "fixed_corruption_noise_mse": {
+    "unconditional": {
+      "train": 0.016362869107286734,
+      "validation": 0.02105469110317018
+    },
+    "attention": {
+      "train": 0.016086003763790588,
+      "validation": 0.02063680796549156
+    },
+    "film": {
+      "train": 0.016278497231881007,
+      "validation": 0.02033277529724466
+    }
+  },
+  "training_settings_and_noise_consumption_match": true,
+  "semantic_accuracy_measured": false,
+  "quality_gate_applied": false
+}

@@ -1,0 +1,27 @@
+{
+  "source_diagnostic_sha256": "d43f980f820b657a749789bf13bc44e1eb401d76a8111f896baa6b2eec238cbb",
+  "source_checkpoint_sha256": "547c9ebbb54363af090f038ac5004a0eb6ba045d41dbb34d5c21b0314df49d8d",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "timesteps": 100,
+  "updates_added": 0,
+  "reference": "Gaussian precision addition in float64; replay the same float32 Gaussian draws",
+  "coefficient_tolerance": 2e-05,
+  "trajectory_tolerance": 5e-05
+}

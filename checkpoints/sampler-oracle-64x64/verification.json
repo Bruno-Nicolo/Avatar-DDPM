@@ -1,0 +1,7 @@
+{
+  "tests_passed": 51,
+  "repeat_metrics_exact": true,
+  "repeat_samples_tensor_exact": true,
+  "all_source_artifact_checksums_match": true,
+  "variance_fault_detected_despite_correct_oracle_endpoint": true
+}

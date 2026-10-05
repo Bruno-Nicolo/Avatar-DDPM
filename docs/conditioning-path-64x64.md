@@ -39,9 +39,9 @@ At the actual seed-zero sampler start, color/shape edits change predicted epsilo
 
 The supported conclusion is that the text path is connected and reacts to the prompts, while useful semantic control is unproven. The current evidence cannot uniquely assign failure to encoder semantics, decoder reliance on image skips, training exposure, clipping or reverse-chain dynamics. No architecture or loss change is justified as a proven fix from these measurements alone.
 
-## Next bounded step
+## Reverse-chain follow-up
 
-Trace the original and edited reverse chains with identical seed noise, using the already frozen cases. Record image, epsilon and clipped x0 differences at fixed intermediate timesteps. This will show whether the initial numeric response persists, accumulates or converges during generation, before selecting a conditioning intervention. Keep weights and sampler unchanged; do not infer semantic correctness from distance alone. This trace has not been run.
+The [complete fixed reverse-chain trace](reverse-chain-64x64.md) is now recorded. All final samples match the previous evaluation exactly. Shape-related numeric reconstruction differences decrease early and remain small; color-related differences partly recover. The initially noisy x0 estimates do not establish a semantic signal being lost at a unique stage. The next proposed controlled intervention uses the existing multiscale FiLM conditioning under the same 64×64 pilot protocol.
 
 ## Reproduce
 

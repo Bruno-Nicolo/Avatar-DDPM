@@ -1,0 +1,42 @@
+validation step=0 mse=1.038294 seconds=0.60
+{"step": 100, "train_mse": 0.24669212605804205, "examples_seen": 100, "epochs_seen": 100.0, "data_seconds": 0.3905457919681794, "update_seconds": 4.133947918962804, "images_per_second": 22.101920433308212, "max_gradient_norm": 7.536043167114258, "process_peak_rss_mib": 340.484375}
+{"step": 200, "train_mse": 0.08703392904251814, "examples_seen": 200, "epochs_seen": 200.0, "data_seconds": 0.39217395702871727, "update_seconds": 4.01381708100962, "images_per_second": 22.696369360869745, "max_gradient_norm": 7.370267391204834, "process_peak_rss_mib": 340.484375}
+{"step": 300, "train_mse": 0.08385151926428079, "examples_seen": 300, "epochs_seen": 300.0, "data_seconds": 0.38555153697234346, "update_seconds": 4.05872937796812, "images_per_second": 22.500827898575718, "max_gradient_norm": 6.40467643737793, "process_peak_rss_mib": 340.484375}
+{"step": 400, "train_mse": 0.06186187343671918, "examples_seen": 400, "epochs_seen": 400.0, "data_seconds": 0.38907870896946406, "update_seconds": 4.154449377019773, "images_per_second": 22.009328017222447, "max_gradient_norm": 3.7027292251586914, "process_peak_rss_mib": 340.484375}
+{"step": 500, "train_mse": 0.04554006753489375, "examples_seen": 500, "epochs_seen": 500.0, "data_seconds": 0.38663941601407714, "update_seconds": 4.114814752960228, "images_per_second": 22.21504346067481, "max_gradient_norm": 3.260547161102295, "process_peak_rss_mib": 340.484375}
+validation step=500 mse=0.067097 seconds=0.55
+{"step": 600, "train_mse": 0.04057298207655549, "examples_seen": 600, "epochs_seen": 600.0, "data_seconds": 0.3887035809966619, "update_seconds": 4.105307874990103, "images_per_second": 22.251834686977375, "max_gradient_norm": 5.298476219177246, "process_peak_rss_mib": 340.484375}
+{"step": 700, "train_mse": 0.043060838626697656, "examples_seen": 700, "epochs_seen": 700.0, "data_seconds": 0.39012266399367945, "update_seconds": 4.007864882973081, "images_per_second": 22.737672385854935, "max_gradient_norm": 3.8335719108581543, "process_peak_rss_mib": 340.484375}
+{"step": 800, "train_mse": 0.060461810249835254, "examples_seen": 800, "epochs_seen": 800.0, "data_seconds": 0.3907695840462111, "update_seconds": 4.078598716987472, "images_per_second": 22.374526614168683, "max_gradient_norm": 5.832275390625, "process_peak_rss_mib": 340.484375}
+{"step": 900, "train_mse": 0.03582089439034462, "examples_seen": 900, "epochs_seen": 900.0, "data_seconds": 0.39479158897302113, "update_seconds": 4.158011869054462, "images_per_second": 21.964488676461627, "max_gradient_norm": 3.6242411136627197, "process_peak_rss_mib": 340.484375}
+{"step": 1000, "train_mse": 0.03635919361375272, "examples_seen": 1000, "epochs_seen": 1000.0, "data_seconds": 0.39293454506696435, "update_seconds": 4.11083062904072, "images_per_second": 22.20364431407387, "max_gradient_norm": 7.317794322967529, "process_peak_rss_mib": 340.484375}
+validation step=1000 mse=0.059176 seconds=0.55
+{"step": 1100, "train_mse": 0.03455989195033908, "examples_seen": 1100, "epochs_seen": 1100.0, "data_seconds": 0.4069152120355284, "update_seconds": 4.558335955000075, "images_per_second": 20.139968077325452, "max_gradient_norm": 5.255307197570801, "process_peak_rss_mib": 340.484375}
+{"step": 1200, "train_mse": 0.03906494866125285, "examples_seen": 1200, "epochs_seen": 1200.0, "data_seconds": 0.3964717510098126, "update_seconds": 4.190509376967384, "images_per_second": 21.800830919070904, "max_gradient_norm": 6.349233627319336, "process_peak_rss_mib": 340.484375}
+{"step": 1300, "train_mse": 0.022768291514366865, "examples_seen": 1300, "epochs_seen": 1300.0, "data_seconds": 0.39417287796823075, "update_seconds": 4.189545415036264, "images_per_second": 21.816349436791608, "max_gradient_norm": 1.1841377019882202, "process_peak_rss_mib": 340.484375}
+{"step": 1400, "train_mse": 0.02310889311134815, "examples_seen": 1400, "epochs_seen": 1400.0, "data_seconds": 0.39170295499206986, "update_seconds": 4.001124956979766, "images_per_second": 22.76437912067272, "max_gradient_norm": 3.4668028354644775, "process_peak_rss_mib": 340.484375}
+{"step": 1500, "train_mse": 0.036735395858995615, "examples_seen": 1500, "epochs_seen": 1500.0, "data_seconds": 0.3945544999660342, "update_seconds": 4.022963164024986, "images_per_second": 22.637147739134264, "max_gradient_norm": 8.004173278808594, "process_peak_rss_mib": 340.484375}
+validation step=1500 mse=0.052291 seconds=0.54
+{"step": 1600, "train_mse": 0.021088248388841747, "examples_seen": 1600, "epochs_seen": 1600.0, "data_seconds": 0.3943547879898688, "update_seconds": 4.227071375018568, "images_per_second": 21.63834203398858, "max_gradient_norm": 2.1035616397857666, "process_peak_rss_mib": 340.484375}
+{"step": 1700, "train_mse": 0.029399177255108953, "examples_seen": 1700, "epochs_seen": 1700.0, "data_seconds": 0.39223062303790357, "update_seconds": 4.103269079059828, "images_per_second": 22.24446816298021, "max_gradient_norm": 4.115097522735596, "process_peak_rss_mib": 340.484375}
+{"step": 1800, "train_mse": 0.04075357392430305, "examples_seen": 1800, "epochs_seen": 1800.0, "data_seconds": 0.39213538496551337, "update_seconds": 4.151311540983443, "images_per_second": 22.009721172018256, "max_gradient_norm": 5.9275431632995605, "process_peak_rss_mib": 340.484375}
+{"step": 1900, "train_mse": 0.02377823713235557, "examples_seen": 1900, "epochs_seen": 1900.0, "data_seconds": 0.3957831240259111, "update_seconds": 4.198491755996656, "images_per_second": 21.766220483418007, "max_gradient_norm": 3.4508965015411377, "process_peak_rss_mib": 340.484375}
+{"step": 2000, "train_mse": 0.024787936047650873, "examples_seen": 2000, "epochs_seen": 2000.0, "data_seconds": 0.39249433499207953, "update_seconds": 4.099590538004122, "images_per_second": 22.261378141170432, "max_gradient_norm": 3.3847477436065674, "process_peak_rss_mib": 340.484375}
+validation step=2000 mse=0.053326 seconds=0.60
+{
+  "device": "cpu",
+  "steps": 2000,
+  "parameters": 1123203,
+  "train_images": 1,
+  "validation_images": 32,
+  "examples_seen": 2000,
+  "epochs_seen": 2000.0,
+  "initial_validation_mse": 1.0382943852712094,
+  "final_validation_mse": 0.05332551646429703,
+  "best_validation_mse": 0.05229068132424464,
+  "training_seconds": 90.53071256304975,
+  "training_images_per_second": 22.09195027165072,
+  "validation_seconds": 2.828998707998835,
+  "sampling_seconds": 13.45456220900087,
+  "process_peak_rss_mib": 340.484375
+}

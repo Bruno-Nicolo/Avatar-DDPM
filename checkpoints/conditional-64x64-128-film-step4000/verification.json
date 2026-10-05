@@ -1,0 +1,11 @@
+{
+  "tests_passed": 49,
+  "matched_configuration_data_batches_sampler_and_noise_state": true,
+  "source_fingerprints_match": true,
+  "all_sample_shapes_and_finiteness_pass": true,
+  "validation_originals_shared_exactly": true,
+  "all_edit_pixel_metrics_recomputed_exactly": true,
+  "repeated_train_original_and_shape_edit_tensor_exact": true,
+  "all_eight_comparison_grids_regenerated_byte_exact": true,
+  "guard_rejects_eight_changed_protocol_fields": true
+}

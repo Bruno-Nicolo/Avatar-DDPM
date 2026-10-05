@@ -1,0 +1,23 @@
+{
+  "purpose": "matched conditioning intervention: add existing multiscale FiLM to quarter-resolution attention",
+  "training_from_scratch": true,
+  "updates": 4000,
+  "training_images": 128,
+  "validation_images": 32,
+  "seed": 42,
+  "batch_size": 4,
+  "image_size": 64,
+  "base_channels": 64,
+  "timesteps": 100,
+  "caption_style": "full",
+  "control_checkpoint_sha256": "29b725f97a4f3da24840e1c92fe6d77f4fb4da3ea51c2c210573684291645394",
+  "control_pilot_metrics_sha256": "053946d69a4ccd4c0c3ea6e32be1a44193e52f7aaa72e6ff2981539fea4b535f",
+  "control_edit_selection_sha256": "423dd06f6c49c618720ecd955eed1d0da7f62aec1b59260437bd7df96b06a180",
+  "control_edit_metrics_sha256": "757c163d6de63fede1b6e6de6013afdb657e94d12041b8b266b4aecf80ea761b",
+  "shared_initial_weights_exact": true,
+  "film_projections_initially_zero": true,
+  "parameters_control": 1286915,
+  "parameters_variant": 1328515,
+  "evaluation": "final only; identical eight train/eight validation prompts, seeds 0,1; single-attribute validation edits",
+  "decision": "stop at 4,000; report all fixed samples and losses; pixel response is not semantic accuracy; no automatic promotion or extension"
+}

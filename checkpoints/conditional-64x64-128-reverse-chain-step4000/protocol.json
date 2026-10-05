@@ -1,0 +1,36 @@
+{
+  "checkpoint_sha256": "29b725f97a4f3da24840e1c92fe6d77f4fb4da3ea51c2c210573684291645394",
+  "selection_sha256": "423dd06f6c49c618720ecd955eed1d0da7f62aec1b59260437bd7df96b06a180",
+  "reference_samples_sha256": "d1b4e897d162a42642c1ede0958583b06c07fc9839cd0af03fd990aff2bdf616",
+  "timesteps": [
+    99,
+    90,
+    70,
+    50,
+    30,
+    10,
+    0
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "variants": [
+    "original",
+    "color",
+    "shape"
+  ],
+  "cases": [
+    "cs10096707607282474120.png",
+    "cs10108010132771925137.png",
+    "cs10131818040220742543.png",
+    "cs10140315087899267316.png",
+    "cs10204106408377649619.png",
+    "cs10207658100329316619.png",
+    "cs10258850649517397722.png",
+    "cs10319994704173205358.png"
+  ],
+  "sampler": "unchanged DDPM.sample observed by a forward hook",
+  "updates_added": 0,
+  "semantic_accuracy_measured": false
+}

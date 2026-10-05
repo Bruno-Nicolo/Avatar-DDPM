@@ -1,0 +1,11 @@
+{
+  "tests_passed": 49,
+  "shared_settings_ids_batches_sampler_and_training_noise_match_both_controls": true,
+  "unconditional_source_fingerprints_match": true,
+  "all_48_samples_finite_bounded_and_correct_shape": true,
+  "all_16_predeclared_seeds_distinct": true,
+  "unconditional_train_and_validation_noise_metrics_repeat_exactly": true,
+  "two_unconditional_and_two_conditional_samples_repeat_tensor_exactly": true,
+  "all_four_comparison_grids_regenerate_byte_exactly": true,
+  "guard_rejects_eight_altered_protocol_fields": true
+}
