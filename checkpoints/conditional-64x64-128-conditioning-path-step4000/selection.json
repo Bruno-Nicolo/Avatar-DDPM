@@ -1,0 +1,760 @@
+{
+  "checkpoint_sha256": "29b725f97a4f3da24840e1c92fe6d77f4fb4da3ea51c2c210573684291645394",
+  "manifest_sha256": "5aa369e70e475f07884be8d47e9594088e280e171bec6716b9c492201782f734",
+  "checkpoint_step": 4000,
+  "image_size": 64,
+  "split": "validation",
+  "generation_seeds": [
+    0,
+    1
+  ],
+  "sample_order": [
+    "original",
+    "color",
+    "shape"
+  ],
+  "color_edit": "largest absolute metadata-index difference among training-seen pairs",
+  "shape_edit": "first training-seen cyclic offset in 3,4,5,6,1,2; not perceptual distance",
+  "cases": [
+    {
+      "id": "p0",
+      "image": "cs10096707607282474120.png",
+      "attributes": {
+        "original": {
+          "eye_angle": 0,
+          "eye_lashes": 1,
+          "eye_lid": 1,
+          "chin_length": 1,
+          "eyebrow_weight": 0,
+          "eyebrow_shape": 8,
+          "eyebrow_thickness": 0,
+          "face_shape": 5,
+          "facial_hair": 14,
+          "hair": 109,
+          "eye_color": 3,
+          "face_color": 1,
+          "hair_color": 9,
+          "glasses": 11,
+          "glasses_color": 0,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 2
+        },
+        "color": {
+          "eye_angle": 0,
+          "eye_lashes": 1,
+          "eye_lid": 1,
+          "chin_length": 1,
+          "eyebrow_weight": 0,
+          "eyebrow_shape": 8,
+          "eyebrow_thickness": 0,
+          "face_shape": 5,
+          "facial_hair": 14,
+          "hair": 109,
+          "eye_color": 3,
+          "face_color": 10,
+          "hair_color": 9,
+          "glasses": 11,
+          "glasses_color": 0,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 2
+        },
+        "shape": {
+          "eye_angle": 0,
+          "eye_lashes": 1,
+          "eye_lid": 1,
+          "chin_length": 1,
+          "eyebrow_weight": 0,
+          "eyebrow_shape": 8,
+          "eyebrow_thickness": 0,
+          "face_shape": 1,
+          "facial_hair": 14,
+          "hair": 109,
+          "eye_color": 3,
+          "face_color": 1,
+          "hair_color": 9,
+          "glasses": 11,
+          "glasses_color": 0,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 2
+        }
+      },
+      "prompts": {
+        "original": "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, defined eyelids, angled eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, downward slanting eyes, dark brown skin, a round face, no facial hair, no glasses, black glasses frames, short spiky hair, silver white hair.",
+        "color": "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, defined eyelids, angled eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, downward slanting eyes, very pale skin, a round face, no facial hair, no glasses, black glasses frames, short spiky hair, silver white hair.",
+        "shape": "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, defined eyelids, angled eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, downward slanting eyes, dark brown skin, an oval face, no facial hair, no glasses, black glasses frames, short spiky hair, silver white hair."
+      }
+    },
+    {
+      "id": "p1",
+      "image": "cs10108010132771925137.png",
+      "attributes": {
+        "original": {
+          "eye_angle": 0,
+          "eye_lashes": 1,
+          "eye_lid": 0,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 3,
+          "eyebrow_thickness": 3,
+          "face_shape": 3,
+          "facial_hair": 14,
+          "hair": 11,
+          "eye_color": 2,
+          "face_color": 1,
+          "hair_color": 7,
+          "glasses": 11,
+          "glasses_color": 2,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 1
+        },
+        "color": {
+          "eye_angle": 0,
+          "eye_lashes": 1,
+          "eye_lid": 0,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 3,
+          "eyebrow_thickness": 3,
+          "face_shape": 3,
+          "facial_hair": 14,
+          "hair": 11,
+          "eye_color": 2,
+          "face_color": 10,
+          "hair_color": 7,
+          "glasses": 11,
+          "glasses_color": 2,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 1
+        },
+        "shape": {
+          "eye_angle": 0,
+          "eye_lashes": 1,
+          "eye_lid": 0,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 3,
+          "eyebrow_thickness": 3,
+          "face_shape": 6,
+          "facial_hair": 14,
+          "hair": 11,
+          "eye_color": 2,
+          "face_color": 1,
+          "hair_color": 7,
+          "glasses": 11,
+          "glasses_color": 2,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 1
+        }
+      },
+      "prompts": {
+        "original": "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, bold eyebrow strokes, very thick eyebrows, medium width eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, dark brown skin, a rounded oval face, no facial hair, no glasses, navy blue glasses frames, short curly hair, black hair.",
+        "color": "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, bold eyebrow strokes, very thick eyebrows, medium width eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, very pale skin, a rounded oval face, no facial hair, no glasses, navy blue glasses frames, short curly hair, black hair.",
+        "shape": "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, bold eyebrow strokes, very thick eyebrows, medium width eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, dark brown skin, a broad face, no facial hair, no glasses, navy blue glasses frames, short curly hair, black hair."
+      }
+    },
+    {
+      "id": "p2",
+      "image": "cs10131818040220742543.png",
+      "attributes": {
+        "original": {
+          "eye_angle": 0,
+          "eye_lashes": 0,
+          "eye_lid": 1,
+          "chin_length": 2,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 0,
+          "eyebrow_thickness": 0,
+          "face_shape": 1,
+          "facial_hair": 14,
+          "hair": 53,
+          "eye_color": 1,
+          "face_color": 3,
+          "hair_color": 4,
+          "glasses": 11,
+          "glasses_color": 0,
+          "eye_slant": 1,
+          "eyebrow_width": 0,
+          "eye_eyebrow_distance": 1
+        },
+        "color": {
+          "eye_angle": 0,
+          "eye_lashes": 0,
+          "eye_lid": 1,
+          "chin_length": 2,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 0,
+          "eyebrow_thickness": 0,
+          "face_shape": 1,
+          "facial_hair": 14,
+          "hair": 53,
+          "eye_color": 1,
+          "face_color": 10,
+          "hair_color": 4,
+          "glasses": 11,
+          "glasses_color": 0,
+          "eye_slant": 1,
+          "eyebrow_width": 0,
+          "eye_eyebrow_distance": 1
+        },
+        "shape": {
+          "eye_angle": 0,
+          "eye_lashes": 0,
+          "eye_lid": 1,
+          "chin_length": 2,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 0,
+          "eyebrow_thickness": 0,
+          "face_shape": 4,
+          "facial_hair": 14,
+          "hair": 53,
+          "eye_color": 1,
+          "face_color": 3,
+          "hair_color": 4,
+          "glasses": 11,
+          "glasses_color": 0,
+          "eye_slant": 1,
+          "eyebrow_width": 0,
+          "eye_eyebrow_distance": 1
+        }
+      },
+      "prompts": {
+        "original": "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, softly arched eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, level eye slant, warm brown skin, an oval face, no facial hair, no glasses, black glasses frames, short side swept hair, honey blond hair.",
+        "color": "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, softly arched eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, level eye slant, very pale skin, an oval face, no facial hair, no glasses, black glasses frames, short side swept hair, honey blond hair.",
+        "shape": "a cartoon avatar with a long chin, inward angled eyes, no visible eyelashes, defined eyelids, softly arched eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, medium eyebrow spacing, level eye slant, warm brown skin, an angular face, no facial hair, no glasses, black glasses frames, short side swept hair, honey blond hair."
+      }
+    },
+    {
+      "id": "p3",
+      "image": "cs10140315087899267316.png",
+      "attributes": {
+        "original": {
+          "eye_angle": 1,
+          "eye_lashes": 1,
+          "eye_lid": 1,
+          "chin_length": 0,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 10,
+          "eyebrow_thickness": 2,
+          "face_shape": 6,
+          "facial_hair": 14,
+          "hair": 69,
+          "eye_color": 3,
+          "face_color": 8,
+          "hair_color": 5,
+          "glasses": 11,
+          "glasses_color": 2,
+          "eye_slant": 1,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 1
+        },
+        "color": {
+          "eye_angle": 1,
+          "eye_lashes": 1,
+          "eye_lid": 1,
+          "chin_length": 0,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 10,
+          "eyebrow_thickness": 2,
+          "face_shape": 6,
+          "facial_hair": 14,
+          "hair": 69,
+          "eye_color": 3,
+          "face_color": 0,
+          "hair_color": 5,
+          "glasses": 11,
+          "glasses_color": 2,
+          "eye_slant": 1,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 1
+        },
+        "shape": {
+          "eye_angle": 1,
+          "eye_lashes": 1,
+          "eye_lid": 1,
+          "chin_length": 0,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 10,
+          "eyebrow_thickness": 2,
+          "face_shape": 2,
+          "facial_hair": 14,
+          "hair": 69,
+          "eye_color": 3,
+          "face_color": 8,
+          "hair_color": 5,
+          "glasses": 11,
+          "glasses_color": 2,
+          "eye_slant": 1,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 1
+        }
+      },
+      "prompts": {
+        "original": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, low curved eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, level eye slant, light beige skin, a broad face, no facial hair, no glasses, navy blue glasses frames, a wavy bob, chestnut brown hair.",
+        "color": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, low curved eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, level eye slant, deep brown skin, a broad face, no facial hair, no glasses, navy blue glasses frames, a wavy bob, chestnut brown hair.",
+        "shape": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, low curved eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, gray eyes, medium eyebrow spacing, level eye slant, light beige skin, a narrow face, no facial hair, no glasses, navy blue glasses frames, a wavy bob, chestnut brown hair."
+      }
+    },
+    {
+      "id": "p4",
+      "image": "cs10204106408377649619.png",
+      "attributes": {
+        "original": {
+          "eye_angle": 1,
+          "eye_lashes": 1,
+          "eye_lid": 0,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 8,
+          "eyebrow_thickness": 2,
+          "face_shape": 1,
+          "facial_hair": 6,
+          "hair": 7,
+          "eye_color": 1,
+          "face_color": 9,
+          "hair_color": 2,
+          "glasses": 11,
+          "glasses_color": 0,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 2
+        },
+        "color": {
+          "eye_angle": 1,
+          "eye_lashes": 1,
+          "eye_lid": 0,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 8,
+          "eyebrow_thickness": 2,
+          "face_shape": 1,
+          "facial_hair": 6,
+          "hair": 7,
+          "eye_color": 1,
+          "face_color": 0,
+          "hair_color": 2,
+          "glasses": 11,
+          "glasses_color": 0,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 2
+        },
+        "shape": {
+          "eye_angle": 1,
+          "eye_lashes": 1,
+          "eye_lid": 0,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 8,
+          "eyebrow_thickness": 2,
+          "face_shape": 4,
+          "facial_hair": 6,
+          "hair": 7,
+          "eye_color": 1,
+          "face_color": 9,
+          "hair_color": 2,
+          "glasses": 11,
+          "glasses_color": 0,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 2
+        }
+      },
+      "prompts": {
+        "original": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, subtle eyelids, angled eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, wide eyebrow spacing, downward slanting eyes, pale peach skin, an oval face, a short mustache, no glasses, black glasses frames, long tight curls, copper hair.",
+        "color": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, subtle eyelids, angled eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, wide eyebrow spacing, downward slanting eyes, deep brown skin, an oval face, a short mustache, no glasses, black glasses frames, long tight curls, copper hair.",
+        "shape": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, subtle eyelids, angled eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, wide eyebrow spacing, downward slanting eyes, pale peach skin, an angular face, a short mustache, no glasses, black glasses frames, long tight curls, copper hair."
+      }
+    },
+    {
+      "id": "p5",
+      "image": "cs10207658100329316619.png",
+      "attributes": {
+        "original": {
+          "eye_angle": 2,
+          "eye_lashes": 1,
+          "eye_lid": 1,
+          "chin_length": 0,
+          "eyebrow_weight": 0,
+          "eyebrow_shape": 4,
+          "eyebrow_thickness": 2,
+          "face_shape": 3,
+          "facial_hair": 14,
+          "hair": 58,
+          "eye_color": 2,
+          "face_color": 7,
+          "hair_color": 1,
+          "glasses": 3,
+          "glasses_color": 4,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 1
+        },
+        "color": {
+          "eye_angle": 2,
+          "eye_lashes": 1,
+          "eye_lid": 1,
+          "chin_length": 0,
+          "eyebrow_weight": 0,
+          "eyebrow_shape": 4,
+          "eyebrow_thickness": 2,
+          "face_shape": 3,
+          "facial_hair": 14,
+          "hair": 58,
+          "eye_color": 2,
+          "face_color": 0,
+          "hair_color": 1,
+          "glasses": 3,
+          "glasses_color": 4,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 1
+        },
+        "shape": {
+          "eye_angle": 2,
+          "eye_lashes": 1,
+          "eye_lid": 1,
+          "chin_length": 0,
+          "eyebrow_weight": 0,
+          "eyebrow_shape": 4,
+          "eyebrow_thickness": 2,
+          "face_shape": 6,
+          "facial_hair": 14,
+          "hair": 58,
+          "eye_color": 2,
+          "face_color": 7,
+          "hair_color": 1,
+          "glasses": 3,
+          "glasses_color": 4,
+          "eye_slant": 2,
+          "eyebrow_width": 1,
+          "eye_eyebrow_distance": 1
+        }
+      },
+      "prompts": {
+        "original": "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, defined eyelids, curved eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, fair beige skin, a rounded oval face, no facial hair, square glasses, gray glasses frames, long straight hair, golden blond hair.",
+        "color": "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, defined eyelids, curved eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, deep brown skin, a rounded oval face, no facial hair, square glasses, gray glasses frames, long straight hair, golden blond hair.",
+        "shape": "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, defined eyelids, curved eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, fair beige skin, a broad face, no facial hair, square glasses, gray glasses frames, long straight hair, golden blond hair."
+      }
+    },
+    {
+      "id": "p6",
+      "image": "cs10258850649517397722.png",
+      "attributes": {
+        "original": {
+          "eye_angle": 1,
+          "eye_lashes": 0,
+          "eye_lid": 1,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 7,
+          "eyebrow_thickness": 2,
+          "face_shape": 0,
+          "facial_hair": 14,
+          "hair": 12,
+          "eye_color": 1,
+          "face_color": 3,
+          "hair_color": 0,
+          "glasses": 11,
+          "glasses_color": 5,
+          "eye_slant": 1,
+          "eyebrow_width": 2,
+          "eye_eyebrow_distance": 2
+        },
+        "color": {
+          "eye_angle": 1,
+          "eye_lashes": 0,
+          "eye_lid": 1,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 7,
+          "eyebrow_thickness": 2,
+          "face_shape": 0,
+          "facial_hair": 14,
+          "hair": 12,
+          "eye_color": 1,
+          "face_color": 10,
+          "hair_color": 0,
+          "glasses": 11,
+          "glasses_color": 5,
+          "eye_slant": 1,
+          "eyebrow_width": 2,
+          "eye_eyebrow_distance": 2
+        },
+        "shape": {
+          "eye_angle": 1,
+          "eye_lashes": 0,
+          "eye_lid": 1,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 7,
+          "eyebrow_thickness": 2,
+          "face_shape": 3,
+          "facial_hair": 14,
+          "hair": 12,
+          "eye_color": 1,
+          "face_color": 3,
+          "hair_color": 0,
+          "glasses": 11,
+          "glasses_color": 5,
+          "eye_slant": 1,
+          "eyebrow_width": 2,
+          "eye_eyebrow_distance": 2
+        }
+      },
+      "prompts": {
+        "original": "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, broad arched eyebrows, bold eyebrow strokes, thick eyebrows, wide eyebrows, blue eyes, wide eyebrow spacing, level eye slant, warm brown skin, a pointed face, no facial hair, no glasses, yellow glasses frames, short curly hair, pale blond hair.",
+        "color": "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, broad arched eyebrows, bold eyebrow strokes, thick eyebrows, wide eyebrows, blue eyes, wide eyebrow spacing, level eye slant, very pale skin, a pointed face, no facial hair, no glasses, yellow glasses frames, short curly hair, pale blond hair.",
+        "shape": "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, broad arched eyebrows, bold eyebrow strokes, thick eyebrows, wide eyebrows, blue eyes, wide eyebrow spacing, level eye slant, warm brown skin, a rounded oval face, no facial hair, no glasses, yellow glasses frames, short curly hair, pale blond hair."
+      }
+    },
+    {
+      "id": "p7",
+      "image": "cs10319994704173205358.png",
+      "attributes": {
+        "original": {
+          "eye_angle": 2,
+          "eye_lashes": 1,
+          "eye_lid": 0,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 13,
+          "eyebrow_thickness": 0,
+          "face_shape": 5,
+          "facial_hair": 14,
+          "hair": 15,
+          "eye_color": 3,
+          "face_color": 8,
+          "hair_color": 7,
+          "glasses": 11,
+          "glasses_color": 2,
+          "eye_slant": 1,
+          "eyebrow_width": 2,
+          "eye_eyebrow_distance": 0
+        },
+        "color": {
+          "eye_angle": 2,
+          "eye_lashes": 1,
+          "eye_lid": 0,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 13,
+          "eyebrow_thickness": 0,
+          "face_shape": 5,
+          "facial_hair": 14,
+          "hair": 15,
+          "eye_color": 3,
+          "face_color": 0,
+          "hair_color": 7,
+          "glasses": 11,
+          "glasses_color": 2,
+          "eye_slant": 1,
+          "eyebrow_width": 2,
+          "eye_eyebrow_distance": 0
+        },
+        "shape": {
+          "eye_angle": 2,
+          "eye_lashes": 1,
+          "eye_lid": 0,
+          "chin_length": 1,
+          "eyebrow_weight": 1,
+          "eyebrow_shape": 13,
+          "eyebrow_thickness": 0,
+          "face_shape": 1,
+          "facial_hair": 14,
+          "hair": 15,
+          "eye_color": 3,
+          "face_color": 8,
+          "hair_color": 7,
+          "glasses": 11,
+          "glasses_color": 2,
+          "eye_slant": 1,
+          "eyebrow_width": 2,
+          "eye_eyebrow_distance": 0
+        }
+      },
+      "prompts": {
+        "original": "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, feathered eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, close eyebrow spacing, level eye slant, light beige skin, a round face, no facial hair, no glasses, navy blue glasses frames, a rounded afro, black hair.",
+        "color": "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, feathered eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, close eyebrow spacing, level eye slant, deep brown skin, a round face, no facial hair, no glasses, navy blue glasses frames, a rounded afro, black hair.",
+        "shape": "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, subtle eyelids, feathered eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, close eyebrow spacing, level eye slant, light beige skin, an oval face, no facial hair, no glasses, navy blue glasses frames, a rounded afro, black hair."
+      }
+    }
+  ],
+  "shape_training_references": {
+    "0": [
+      "cs10002280131574610864.png",
+      "cs10022086692749527475.png",
+      "cs10161908504735757329.png"
+    ],
+    "1": [
+      "cs10026039551665920162.png",
+      "cs10047004624848543793.png",
+      "cs10235367840187202061.png"
+    ],
+    "2": [
+      "cs10105293779799325632.png",
+      "cs10136829462040281396.png",
+      "cs10258887934064332544.png"
+    ],
+    "3": [
+      "cs10131630302773482018.png",
+      "cs10186704721602009921.png",
+      "cs10401939663364344122.png"
+    ],
+    "4": [
+      "cs10004916913223214694.png",
+      "cs10174296297930725687.png",
+      "cs10208416885682100522.png"
+    ],
+    "5": [
+      "cs1027986126743726838.png",
+      "cs10408841366876225671.png",
+      "cs1052036417014463522.png"
+    ],
+    "6": [
+      "cs10090998284374831921.png",
+      "cs10234716469780823523.png",
+      "cs10347519755488733766.png"
+    ]
+  },
+  "color_training_references": {
+    "0": "cs10090998284374831921.png",
+    "1": "cs10136829462040281396.png",
+    "2": "cs10186704721602009921.png",
+    "3": "cs10279126480676755020.png",
+    "4": "cs10047004624848543793.png",
+    "5": "cs10004916913223214694.png",
+    "6": "cs10208416885682100522.png",
+    "7": "cs10022086692749527475.png",
+    "8": "cs10002280131574610864.png",
+    "9": "cs10347519755488733766.png",
+    "10": "cs10234716469780823523.png"
+  },
+  "sources": {
+    "cs10002280131574610864.png": {
+      "image_sha256": "e50cfdc091a6eae8a055e7c5b09f88816ae70426061fc71edf8bf4c9739f6e5e",
+      "metadata_sha256": "6ca99790f9eb8a27429d6ae13c45618b5a17b351d1365205d6c5671482fb248d"
+    },
+    "cs10004916913223214694.png": {
+      "image_sha256": "a6dc71af8c557e44812b5dc241ab235e43f801ae9551fa754acd3f2f37de2cd0",
+      "metadata_sha256": "a7d9147a8bd7d041b4a4bd38fc36c499e8455af4e975991d6dbcdd9df0b3dae7"
+    },
+    "cs10022086692749527475.png": {
+      "image_sha256": "7c5a293cfb06d026e954f809cabc946b658ea1aaafa71207e010dedeb5e8343f",
+      "metadata_sha256": "5f402ac9c1c0e532f5278d7e381a9322e08a9913a49c966d1e60940b3bdf26e6"
+    },
+    "cs10026039551665920162.png": {
+      "image_sha256": "213f9b0b749be4f0b2b51c71954e001b89fd8ef6bde96844dc90c2bab8766359",
+      "metadata_sha256": "4eea3f9e4dd4983b5f7b3362c00d291baf0a9724434c817b00e649b7057b43e3"
+    },
+    "cs10047004624848543793.png": {
+      "image_sha256": "c2a448bc42c4aa612d1b89fe138163c25f0ee876c1090ee61d7a00fff31a310d",
+      "metadata_sha256": "9c7537a364909112faaa55a9734c65f72d10aaa10a9acdb349ee01a2c509cfff"
+    },
+    "cs10090998284374831921.png": {
+      "image_sha256": "531d40b88212cf1358df7ebdae737818fe06fbe1a83f20fc99fbe38cca331666",
+      "metadata_sha256": "7528214278ff49b1603a2c4f6ae63ce9d0fc6fa36f1917a905445fbf4c28f4d3"
+    },
+    "cs10096707607282474120.png": {
+      "image_sha256": "1aaae4b4caeb8ce27828fae83490f20db995cb2e3949dba15c20d77c8b7c9854",
+      "metadata_sha256": "c1eb1f05a195a5d8049dd655e8e30bb61445e48f780bdcf291d85eab128455d6"
+    },
+    "cs10105293779799325632.png": {
+      "image_sha256": "a650967b3c1be255239258127d9bdfcae0b1cc2760d46e8c91ebcaf4883f8968",
+      "metadata_sha256": "05dee0f682ae4b6ae0dbba48f92eee8b3d2f6ba3d9f135595abae40f1c9a8126"
+    },
+    "cs10108010132771925137.png": {
+      "image_sha256": "9c080e3a14b71a6b2e50b7ec421787e27427baca3d248299228678846370906d",
+      "metadata_sha256": "0fb62b31628d324ba3d9b48aba405546df3abb3b6798ddeca98ca2b0ef9ab83b"
+    },
+    "cs10131630302773482018.png": {
+      "image_sha256": "70d4b3b9a08b78472453bf777d18cc7d127da0cc68a7114857fa28844c8ae8ad",
+      "metadata_sha256": "ec9990055c545accba4b59f094d279ae9a0d76653cd43c451d1bd38e2bb3a372"
+    },
+    "cs10131818040220742543.png": {
+      "image_sha256": "3e991891342a86b9de8a0961931aac81606d399faa616baa3cf272963bb5891b",
+      "metadata_sha256": "9916358f17ad9528e20810c4133b42d0875e703339075f2a113b423dcfeae20d"
+    },
+    "cs10136829462040281396.png": {
+      "image_sha256": "8650df84a56fb9c78157ff3f17d03621049a5c3551320f3b3ace8541af82a275",
+      "metadata_sha256": "a2dd9b7f37e2f822292172b248abe2ae230c5e5a5ec08f854f627ab08283fc2a"
+    },
+    "cs10140315087899267316.png": {
+      "image_sha256": "1f42608edec2ea13841679354dc6d108436b736a91757e718ff3614101eb0366",
+      "metadata_sha256": "aa168902263b62b2c26acd98188bb98d910ab16f3f7d1dda87ff692fd396c00d"
+    },
+    "cs10161908504735757329.png": {
+      "image_sha256": "4d8f948a49cd6c2747dac6ed638f30644c85da2bf31fc58e029eda3d129c27c3",
+      "metadata_sha256": "0929f0c9f5106cb742530f0f6bc3203d1816f4fc579a7f85791cc66f4f6b7331"
+    },
+    "cs10174296297930725687.png": {
+      "image_sha256": "7bf01ec4e2cf48a12b29b8e4de7d37aed75ea67e76d52e13ac3209e4000fb5b5",
+      "metadata_sha256": "0623474c8ec1096d878f2599f20211370c3c0ee622c7b5b6f5e31415902614a3"
+    },
+    "cs10186704721602009921.png": {
+      "image_sha256": "8f2377c42f9067fda36c2bbb37bdd4cd1b2209eb6dec570658ab87beaf9d8cce",
+      "metadata_sha256": "579d23b23cd114aee9c3ffd36c5d3e62e6abeeebc6a66db7ce181f0f9fa77132"
+    },
+    "cs10204106408377649619.png": {
+      "image_sha256": "7681b5d9c4302b0a403fde74ccb8d4b77b839f59c802f11ae28278ab0963b32c",
+      "metadata_sha256": "abf0ca2d0ba076366940dc276651ce5d194efc41622796daacd5cd0216069bfa"
+    },
+    "cs10207658100329316619.png": {
+      "image_sha256": "d6e2a8b965199079621b1a401dcab41f4d38728d702b6b1adacaa7a9b841c8d0",
+      "metadata_sha256": "bbc75fdfcd9d60c371e068ded91a7c144252cf57c3bb7f9cb6063ecb047521ba"
+    },
+    "cs10208416885682100522.png": {
+      "image_sha256": "f9f1f36ad01eb1e3283db981baff465c76d8851b994b75da12f717d3704ae00d",
+      "metadata_sha256": "c344c817df1ffa7140f2de6fab379dd1226334dff5616e945641d0bab0e42294"
+    },
+    "cs10234716469780823523.png": {
+      "image_sha256": "f9b4c3c6ed02be7be8899028f0165f485d0a104cf5a5b4680fc04faced81aac8",
+      "metadata_sha256": "956fe46a58d6561ff1aa38096313431e6f9f293bb4dec0b31578267181deede0"
+    },
+    "cs10235367840187202061.png": {
+      "image_sha256": "866c83cb967640aeeb10fa8038bf6580086a296942a265f6090746c8e27b2bd2",
+      "metadata_sha256": "5284d23750c7e86ae0ce3722672b303a541c51b25b34e71b08f39a73e7f3efc6"
+    },
+    "cs10258850649517397722.png": {
+      "image_sha256": "61b39b7f0bb6712b2bfe6c21cd7b27d6acfcd9bb2b445d3c1e472f3fe71200e8",
+      "metadata_sha256": "526adf9c2af14519b58648bc5c66930cb310ceec23dfd09be17f00a10530389f"
+    },
+    "cs10258887934064332544.png": {
+      "image_sha256": "4077ee38463865295e87f3b969da0e73572f6f55b4da55fec6684273ada3c292",
+      "metadata_sha256": "bfe13a55496def452bef80c362289cca2232474b71197d406118b44f6e7397e4"
+    },
+    "cs10279126480676755020.png": {
+      "image_sha256": "87804f5fccbdeef4a4f63ad40847794d222032b6acf839741b81c21659029293",
+      "metadata_sha256": "05d0115fb9a3ed4f3d8babfb2f007b8fdc4b0036bc958ee6ccade27b5aa39cb1"
+    },
+    "cs1027986126743726838.png": {
+      "image_sha256": "a4567ee3f7ec06feaff569a2baeda4b7e55a8f65c8aabccd8fae41052b965dff",
+      "metadata_sha256": "4a56ea3280737eddd447bd688d4717ef873865cd44f51185b2cd6b363b2f48f3"
+    },
+    "cs10319994704173205358.png": {
+      "image_sha256": "1b5bc4bb3c6ef2dfb6198d6d85b3f5f210bc5414833174e9d776e971f4e03159",
+      "metadata_sha256": "25b4079c56725bdda6def60364d1335c2b836d02372a3c8cef95c89aa8aab115"
+    },
+    "cs10347519755488733766.png": {
+      "image_sha256": "343c6e293fb52533f6ff5034c7efb518600d068893351dd1f2049bdef7f9726d",
+      "metadata_sha256": "a6580d65634acdeff0ca844cd4734f067ac947366e5816bb41dd5af1aa276b85"
+    },
+    "cs10401939663364344122.png": {
+      "image_sha256": "2e21e5429db1218e6e3f69fd185912770d0a224d14a65e76df4e5931f3c707e4",
+      "metadata_sha256": "f1f70d75c9a397f46639e375487e527616eefe84304dd40cd676545c3a2c35e9"
+    },
+    "cs10408841366876225671.png": {
+      "image_sha256": "e55fe318f5eeda24c13364e24bcadf0683628ee9ed77c75b62bf88188b4c61f9",
+      "metadata_sha256": "86aa53c0ecf335952bdd477ec51d3b290885e59af62223185b3d0e952d613886"
+    },
+    "cs1052036417014463522.png": {
+      "image_sha256": "b442bab7fd9e270dcd2d8da5fc5335b06f77ef24ff692dd15c94e8ce8cc2f14c",
+      "metadata_sha256": "149f0a6e7a4a12c35dac90a1ae6e381b0e66bcd35438e1ed4946f4e4cb606a5c"
+    }
+  }
+}

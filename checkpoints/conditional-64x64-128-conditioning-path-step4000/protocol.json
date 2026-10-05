@@ -1,0 +1,28 @@
+{
+  "recorded_after_initial_measurement": true,
+  "purpose": "observational diagnosis and temporary attention ablation; not a training intervention",
+  "checkpoint": "checkpoints/conditional-64x64-128-pilot-step4000/checkpoint.pt",
+  "checkpoint_sha256": "29b725f97a4f3da24840e1c92fe6d77f4fb4da3ea51c2c210573684291645394",
+  "selection_sha256": "423dd06f6c49c618720ecd955eed1d0da7f62aec1b59260437bd7df96b06a180",
+  "inspection_module_sha256": "5c0c3c769298bba5a3eaaf6da1eb6318422cce538305b1e5ceea5642351fbfac",
+  "teacher_forced_noise_seed": 10042,
+  "teacher_forced_timesteps": [
+    10,
+    30,
+    50,
+    70,
+    90,
+    99
+  ],
+  "gradient_timesteps": [
+    10,
+    50,
+    90,
+    99
+  ],
+  "sampler_start_seed": 0,
+  "training_updates_added": 0,
+  "semantic_accuracy_measured": false,
+  "attention_ablation": "replace attention output tensor by zeros for a single call; remove hooks in finally",
+  "x0_difference_units": "normalized [-1,1]; raw and clipped estimates both retained"
+}

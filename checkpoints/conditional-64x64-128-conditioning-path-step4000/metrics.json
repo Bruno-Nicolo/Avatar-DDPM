@@ -1,0 +1,486 @@
+{
+  "checkpoint_sha256": "29b725f97a4f3da24840e1c92fe6d77f4fb4da3ea51c2c210573684291645394",
+  "selection_sha256": "423dd06f6c49c618720ecd955eed1d0da7f62aec1b59260437bd7df96b06a180",
+  "checkpoint_step": 4000,
+  "images": [
+    "cs10096707607282474120.png",
+    "cs10108010132771925137.png",
+    "cs10131818040220742543.png",
+    "cs10140315087899267316.png",
+    "cs10204106408377649619.png",
+    "cs10207658100329316619.png",
+    "cs10258850649517397722.png",
+    "cs10319994704173205358.png"
+  ],
+  "embedding_summary": {
+    "color": {
+      "pooled_embedding_delta_rms": 0.02200329303741455,
+      "pooled_embedding_original_rms": 0.15424545109272003,
+      "pooled_embedding_delta_relative_rms": 0.14265116333439182,
+      "per_prompt_cosine_similarity": [
+        0.9896445274353027,
+        0.9892522692680359,
+        0.9903126955032349,
+        0.9922111630439758,
+        0.9907088279724121,
+        0.9882556796073914,
+        0.9872572422027588,
+        0.9922667741775513
+      ]
+    },
+    "shape": {
+      "pooled_embedding_delta_rms": 0.019803304225206375,
+      "pooled_embedding_original_rms": 0.15424545109272003,
+      "pooled_embedding_delta_relative_rms": 0.12838825446659177,
+      "per_prompt_cosine_similarity": [
+        0.9929808378219604,
+        0.9849196076393127,
+        0.9970027208328247,
+        0.9961927533149719,
+        0.9960327744483948,
+        0.9857193827629089,
+        0.9883338212966919,
+        0.9931845664978027
+      ]
+    }
+  },
+  "teacher_forced": [
+    {
+      "input": "teacher_forced",
+      "timestep": 10,
+      "cumulative_alpha": 0.8847418427467346,
+      "feature_rms": 0.5058887600898743,
+      "attention_residual_rms": 0.10988958179950714,
+      "attention_to_feature_rms_ratio": 0.21722084076346068,
+      "original_prediction_rms": 0.9837941527366638,
+      "original_noise_mse": 0.03834441304206848,
+      "edits": {
+        "color": {
+          "unclipped_x0_delta_rms": 0.0020814049057662487,
+          "clipped_x0_delta_rms": 0.0019909224938601255,
+          "attention_delta_rms": 0.030276866629719734,
+          "attention_delta_relative_rms": 0.2755208103800021,
+          "prediction_delta_rms": 0.005766722373664379,
+          "prediction_delta_relative_rms": 0.005861716455238966,
+          "edited_noise_mse": 0.038404762744903564,
+          "per_prompt_prediction_delta_rms": [
+            0.007460741326212883,
+            0.006868960335850716,
+            0.005181894171983004,
+            0.0024353032931685448,
+            0.002407199703156948,
+            0.0024453080259263515,
+            0.005749694537371397,
+            0.009250921197235584
+          ]
+        },
+        "shape": {
+          "unclipped_x0_delta_rms": 0.0020928389858454466,
+          "clipped_x0_delta_rms": 0.0019734008237719536,
+          "attention_delta_rms": 0.033042289316654205,
+          "attention_delta_relative_rms": 0.300686277766892,
+          "prediction_delta_rms": 0.005798401311039925,
+          "prediction_delta_relative_rms": 0.005893917233508915,
+          "edited_noise_mse": 0.03836149349808693,
+          "per_prompt_prediction_delta_rms": [
+            0.0013229751493781805,
+            0.007446742616593838,
+            0.0009523618500679731,
+            0.004573714453727007,
+            0.0017863389803096652,
+            0.008376119658350945,
+            0.010657086968421936,
+            0.0017371501307934523
+          ]
+        }
+      },
+      "attention_ablation": {
+        "prediction_delta_rms": 0.026121998205780983,
+        "noise_mse": 0.038738545030355453,
+        "noise_mse_ratio": 1.010278733119596
+      }
+    },
+    {
+      "input": "teacher_forced",
+      "timestep": 30,
+      "cumulative_alpha": 0.37291771173477173,
+      "feature_rms": 0.4816003143787384,
+      "attention_residual_rms": 0.11241720616817474,
+      "attention_to_feature_rms_ratio": 0.2334242790376752,
+      "original_prediction_rms": 0.9922161102294922,
+      "original_noise_mse": 0.013170694001019001,
+      "edits": {
+        "color": {
+          "unclipped_x0_delta_rms": 0.008267395198345184,
+          "clipped_x0_delta_rms": 0.008049226365983486,
+          "attention_delta_rms": 0.04278383031487465,
+          "attention_delta_relative_rms": 0.38058080051260634,
+          "prediction_delta_rms": 0.006375480908900499,
+          "prediction_delta_relative_rms": 0.006425496263536679,
+          "edited_noise_mse": 0.013242329470813274,
+          "per_prompt_prediction_delta_rms": [
+            0.008067253045737743,
+            0.0068949200212955475,
+            0.0067490143701434135,
+            0.0019290167838335037,
+            0.0021343023981899023,
+            0.002098850207403302,
+            0.008259179070591927,
+            0.009279482997953892
+          ]
+        },
+        "shape": {
+          "unclipped_x0_delta_rms": 0.00534635316580534,
+          "clipped_x0_delta_rms": 0.0051097446121275425,
+          "attention_delta_rms": 0.031562432646751404,
+          "attention_delta_relative_rms": 0.28076158199069984,
+          "prediction_delta_rms": 0.004122891463339329,
+          "prediction_delta_relative_rms": 0.004155235357331312,
+          "edited_noise_mse": 0.013194515369832516,
+          "per_prompt_prediction_delta_rms": [
+            0.0008444185950793326,
+            0.0050798505544662476,
+            0.000736065034288913,
+            0.0036744095850735903,
+            0.0011873124167323112,
+            0.006003146059811115,
+            0.0075281416065990925,
+            0.0011421460658311844
+          ]
+        }
+      },
+      "attention_ablation": {
+        "prediction_delta_rms": 0.018173683434724808,
+        "noise_mse": 0.013568461872637272,
+        "noise_mse_ratio": 1.0302009804181538
+      }
+    },
+    {
+      "input": "teacher_forced",
+      "timestep": 50,
+      "cumulative_alpha": 0.0666656345129013,
+      "feature_rms": 0.42921164631843567,
+      "attention_residual_rms": 0.09631616622209549,
+      "attention_to_feature_rms_ratio": 0.2244024994387914,
+      "original_prediction_rms": 0.9915074706077576,
+      "original_noise_mse": 0.005013186018913984,
+      "edits": {
+        "color": {
+          "unclipped_x0_delta_rms": 0.020836303010582924,
+          "clipped_x0_delta_rms": 0.019862186163663864,
+          "attention_delta_rms": 0.04439550265669823,
+          "attention_delta_relative_rms": 0.46093510983739344,
+          "prediction_delta_rms": 0.0055686901323497295,
+          "prediction_delta_relative_rms": 0.005616387467999941,
+          "edited_noise_mse": 0.00503477593883872,
+          "per_prompt_prediction_delta_rms": [
+            0.00731904711574316,
+            0.006411051377654076,
+            0.004628662019968033,
+            0.0012368288589641452,
+            0.001825169543735683,
+            0.0016606426797807217,
+            0.007099431473761797,
+            0.00860042404383421
+          ]
+        },
+        "shape": {
+          "unclipped_x0_delta_rms": 0.010155955329537392,
+          "clipped_x0_delta_rms": 0.00946991890668869,
+          "attention_delta_rms": 0.024595992639660835,
+          "attention_delta_relative_rms": 0.2553672306987897,
+          "prediction_delta_rms": 0.0027142707258462906,
+          "prediction_delta_relative_rms": 0.0027375191880123126,
+          "edited_noise_mse": 0.005013890098780394,
+          "per_prompt_prediction_delta_rms": [
+            0.0005916900699958205,
+            0.0029368798714131117,
+            0.0006297416985034943,
+            0.0021447748877108097,
+            0.0007272661896422505,
+            0.0055376505479216576,
+            0.0035983927082270384,
+            0.0009073129622265697
+          ]
+        }
+      },
+      "attention_ablation": {
+        "prediction_delta_rms": 0.012134100310504436,
+        "noise_mse": 0.00517750158905983,
+        "noise_mse_ratio": 1.0327766752571934
+      }
+    },
+    {
+      "input": "teacher_forced",
+      "timestep": 70,
+      "cumulative_alpha": 0.0048639215528965,
+      "feature_rms": 0.42377397418022156,
+      "attention_residual_rms": 0.07896528393030167,
+      "attention_to_feature_rms_ratio": 0.18633821032322176,
+      "original_prediction_rms": 0.9982413053512573,
+      "original_noise_mse": 0.0019044146174564958,
+      "edits": {
+        "color": {
+          "unclipped_x0_delta_rms": 0.020145131275057793,
+          "clipped_x0_delta_rms": 0.01589263789355755,
+          "attention_delta_rms": 0.01593136601150036,
+          "attention_delta_relative_rms": 0.20175151938365857,
+          "prediction_delta_rms": 0.001408387441188097,
+          "prediction_delta_relative_rms": 0.0014108687284709372,
+          "edited_noise_mse": 0.0019102618098258972,
+          "per_prompt_prediction_delta_rms": [
+            0.0010488752741366625,
+            0.0011890565510839224,
+            0.000937782519031316,
+            0.0006760407122783363,
+            0.0010364617919549346,
+            0.0009388012695126235,
+            0.0012328126467764378,
+            0.002922764513641596
+          ]
+        },
+        "shape": {
+          "unclipped_x0_delta_rms": 0.015774806961417198,
+          "clipped_x0_delta_rms": 0.012994733639061451,
+          "attention_delta_rms": 0.01659317873418331,
+          "attention_delta_relative_rms": 0.21013257862568066,
+          "prediction_delta_rms": 0.0011028493754565716,
+          "prediction_delta_relative_rms": 0.0011047923678819372,
+          "edited_noise_mse": 0.0019029633840546012,
+          "per_prompt_prediction_delta_rms": [
+            0.0004614907957147807,
+            0.0014359093038365245,
+            0.0005801120423711836,
+            0.0010273624211549759,
+            0.0004963602987118065,
+            0.0018085436895489693,
+            0.0014643005561083555,
+            0.0006340514519251883
+          ]
+        }
+      },
+      "attention_ablation": {
+        "prediction_delta_rms": 0.0059635997749865055,
+        "noise_mse": 0.0019604058470577,
+        "noise_mse_ratio": 1.0294007560580403
+      }
+    },
+    {
+      "input": "teacher_forced",
+      "timestep": 90,
+      "cumulative_alpha": 0.00013886795204598457,
+      "feature_rms": 0.4510457515716553,
+      "attention_residual_rms": 0.08194733411073685,
+      "attention_to_feature_rms_ratio": 0.18168297523076948,
+      "original_prediction_rms": 0.9994143843650818,
+      "original_noise_mse": 0.001317656715400517,
+      "edits": {
+        "color": {
+          "unclipped_x0_delta_rms": 0.058630432933568954,
+          "clipped_x0_delta_rms": 0.02896241657435894,
+          "attention_delta_rms": 0.013482103124260902,
+          "attention_delta_relative_rms": 0.1645215585175999,
+          "prediction_delta_rms": 0.0006909618969075382,
+          "prediction_delta_relative_rms": 0.0006913667720987422,
+          "edited_noise_mse": 0.0013185745337978005,
+          "per_prompt_prediction_delta_rms": [
+            0.0005735191516578197,
+            0.0005785198300145566,
+            0.0006289931479841471,
+            0.0006361728301271796,
+            0.0008383742533624172,
+            0.0007252145442180336,
+            0.0007470164564438164,
+            0.0007540741353295743
+          ]
+        },
+        "shape": {
+          "unclipped_x0_delta_rms": 0.07248570770025253,
+          "clipped_x0_delta_rms": 0.03680854290723801,
+          "attention_delta_rms": 0.01558559387922287,
+          "attention_delta_relative_rms": 0.1901903710273453,
+          "prediction_delta_rms": 0.0008542471914552152,
+          "prediction_delta_relative_rms": 0.000854747745098656,
+          "edited_noise_mse": 0.0013173409970477223,
+          "per_prompt_prediction_delta_rms": [
+            0.0004371216055005789,
+            0.0012251159641891718,
+            0.00046432396629825234,
+            0.0006446035113185644,
+            0.0004022598441224545,
+            0.0013045346131548285,
+            0.0012064633192494512,
+            0.0004423051723279059
+          ]
+        }
+      },
+      "attention_ablation": {
+        "prediction_delta_rms": 0.005463667679578066,
+        "noise_mse": 0.0013377225259318948,
+        "noise_mse_ratio": 1.0152284053174492
+      }
+    },
+    {
+      "input": "teacher_forced",
+      "timestep": 99,
+      "cumulative_alpha": 2.0390087229316123e-05,
+      "feature_rms": 0.44849759340286255,
+      "attention_residual_rms": 0.08200212568044662,
+      "attention_to_feature_rms_ratio": 0.18283738170873146,
+      "original_prediction_rms": 1.0140016078948975,
+      "original_noise_mse": 0.001589429215528071,
+      "edits": {
+        "color": {
+          "unclipped_x0_delta_rms": 0.15726739168167114,
+          "clipped_x0_delta_rms": 0.04465484246611595,
+          "attention_delta_rms": 0.013458828441798687,
+          "attention_delta_relative_rms": 0.16412779949444578,
+          "prediction_delta_rms": 0.0007101543596945703,
+          "prediction_delta_relative_rms": 0.0007003483566154056,
+          "edited_noise_mse": 0.0015905346954241395,
+          "per_prompt_prediction_delta_rms": [
+            0.0006041157757863402,
+            0.0006087979418225586,
+            0.0006298660882748663,
+            0.0006471267552115023,
+            0.0008447358850389719,
+            0.0007344231125898659,
+            0.0007818356971256435,
+            0.0007869151886552572
+          ]
+        },
+        "shape": {
+          "unclipped_x0_delta_rms": 0.19487430155277252,
+          "clipped_x0_delta_rms": 0.058041658252477646,
+          "attention_delta_rms": 0.015497532673180103,
+          "attention_delta_relative_rms": 0.1889894017329783,
+          "prediction_delta_rms": 0.0008799713104963303,
+          "prediction_delta_relative_rms": 0.0008678204291245467,
+          "edited_noise_mse": 0.0015900075668469071,
+          "per_prompt_prediction_delta_rms": [
+            0.00044800902833230793,
+            0.0012769998284056783,
+            0.000465010671177879,
+            0.0006755744689144194,
+            0.0004223223077133298,
+            0.0013147053541615605,
+            0.0012530433014035225,
+            0.00046238061622716486
+          ]
+        }
+      },
+      "attention_ablation": {
+        "prediction_delta_rms": 0.005561875179409981,
+        "noise_mse": 0.0016448093811050057,
+        "noise_mse_ratio": 1.0348428008217625
+      }
+    }
+  ],
+  "sampler_start_seed0": {
+    "feature_rms": 0.4484114348888397,
+    "attention_residual_rms": 0.08214986324310303,
+    "attention_to_feature_rms_ratio": 0.1832019811525721,
+    "original_prediction_rms": 1.013525366783142,
+    "edits": {
+      "color": {
+        "unclipped_x0_delta_rms": 0.1584443747997284,
+        "clipped_x0_delta_rms": 0.04700969159603119,
+        "attention_delta_rms": 0.013407329097390175,
+        "attention_delta_relative_rms": 0.16320573848935532,
+        "prediction_delta_rms": 0.0007154690683819354,
+        "prediction_delta_relative_rms": 0.0007059212248952225,
+        "per_prompt_prediction_delta_rms": [
+          0.0006325002177618444,
+          0.0006137807504273951,
+          0.0006353419739753008,
+          0.0006463020690716803,
+          0.0008128978661261499,
+          0.0007599093369208276,
+          0.0007869322434999049,
+          0.0007996817003004253
+        ]
+      },
+      "shape": {
+        "unclipped_x0_delta_rms": 0.1998576819896698,
+        "clipped_x0_delta_rms": 0.05863300710916519,
+        "attention_delta_rms": 0.015518619678914547,
+        "attention_delta_relative_rms": 0.18890621440221847,
+        "prediction_delta_rms": 0.0009024743339978158,
+        "prediction_delta_relative_rms": 0.000890430929086862,
+        "per_prompt_prediction_delta_rms": [
+          0.00043951027328148484,
+          0.0012960938038304448,
+          0.00048772231093607843,
+          0.0006628246628679335,
+          0.0004254081577528268,
+          0.0013911831192672253,
+          0.0012821517884731293,
+          0.0004529518773779273
+        ]
+      }
+    },
+    "attention_ablation": {
+      "prediction_delta_rms": 0.005778308492153883
+    }
+  },
+  "local_gradients": [
+    {
+      "timestep": 10,
+      "loss": 0.03834441304206848,
+      "encoded_context_gradient_rms": 6.908566092533874e-07,
+      "parameter_gradient_rms": {
+        "token_embeddings": 1.4943416317692026e-06,
+        "text_first_layer": 2.6400932711112546e-06,
+        "attention_key_projection": 9.936460628523491e-06,
+        "attention_value_projection": 1.0833537999133114e-05,
+        "attention_output_projection": 1.2795810107490979e-05,
+        "image_input_convolution": 0.0007103491807356477
+      },
+      "parameter_grad_buffers_empty": true
+    },
+    {
+      "timestep": 50,
+      "loss": 0.005013186484575272,
+      "encoded_context_gradient_rms": 2.593126282590674e-07,
+      "parameter_gradient_rms": {
+        "token_embeddings": 5.318013904798136e-07,
+        "text_first_layer": 1.0450212357682176e-06,
+        "attention_key_projection": 4.666371751227416e-06,
+        "attention_value_projection": 4.14170790463686e-06,
+        "attention_output_projection": 5.240895916358568e-06,
+        "image_input_convolution": 0.00017080163524951786
+      },
+      "parameter_grad_buffers_empty": true
+    },
+    {
+      "timestep": 90,
+      "loss": 0.0013176565989851952,
+      "encoded_context_gradient_rms": 3.480648658182872e-08,
+      "parameter_gradient_rms": {
+        "token_embeddings": 1.9526454764218215e-07,
+        "text_first_layer": 3.2231332625087816e-07,
+        "attention_key_projection": 1.1042478718081838e-06,
+        "attention_value_projection": 1.483755454501079e-06,
+        "attention_output_projection": 2.0031097847095225e-06,
+        "image_input_convolution": 0.00014399955398403108
+      },
+      "parameter_grad_buffers_empty": true
+    },
+    {
+      "timestep": 99,
+      "loss": 0.001589429215528071,
+      "encoded_context_gradient_rms": 4.389407948224289e-08,
+      "parameter_gradient_rms": {
+        "token_embeddings": 2.5862138386401057e-07,
+        "text_first_layer": 3.7897217453064513e-07,
+        "attention_key_projection": 1.7523786937090335e-06,
+        "attention_value_projection": 2.149183046640246e-06,
+        "attention_output_projection": 2.902060032283771e-06,
+        "image_input_convolution": 0.0001979940861929208
+      },
+      "parameter_grad_buffers_empty": true
+    }
+  ],
+  "training_updates_added": 0,
+  "semantic_accuracy_measured": false
+}

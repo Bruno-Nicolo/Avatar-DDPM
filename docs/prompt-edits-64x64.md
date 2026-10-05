@@ -26,7 +26,7 @@ The same-seed color and shape edit distances are about 5.3% and 2.4% of the seed
 
 All four grids show the same blurred, poorly localized structures across the original and edited captions. Color variants produce slight changes in pixels, but there is no clear, consistent requested skin-color change across the fixed cases. Shape variants leave very similar, poorly readable outlines. Exact seven-class face-shape assignments are not reliable on these samples; no visual correctness percentage is reported. The result does not establish usable semantic control.
 
-The diagnostic narrows the next issue: continued denoising improvements and sensitivity to whole captions have not yielded clear control of the two required attributes. Before another training extension or architecture change, inspect the learned text-conditioning path with fixed images/noise: text-encoder gradients and the contribution of cross-attention under single-attribute edits. That would distinguish an almost-unused conditioning signal from a signal reaching the denoiser but failing to produce the requested samples. This inspection has not been performed and the root cause remains unresolved.
+The diagnostic narrows the next issue: continued denoising improvements and sensitivity to whole captions have not yielded clear control of the two required attributes. Before another training extension or architecture change, inspect the learned text-conditioning path with fixed images/noise: text-encoder gradients and the contribution of cross-attention under single-attribute edits. That would distinguish an almost-unused conditioning signal from a signal reaching the denoiser but failing to produce the requested samples. The subsequent inspection is linked below; the root cause remains unresolved.
 
 ## Reproduce and inspect
 
@@ -41,3 +41,6 @@ The [artifact](../checkpoints/conditional-64x64-128-prompt-edits-step4000/README
 
 ![All original/color/shape pairs, seed 0, cases 0–3](../checkpoints/conditional-64x64-128-prompt-edits-step4000/pairs-seed0-00-03.png)
 ![All original/color/shape pairs, seed 1, cases 0–3](../checkpoints/conditional-64x64-128-prompt-edits-step4000/pairs-seed1-00-03.png)
+
+
+The subsequent [text-path inspection](conditioning-path-64x64.md) confirms non-identical text/attention features and nonzero local gradients. It does not support a disconnected branch or establish a unique root cause. The high-noise x0 transformation amplifies small epsilon changes, so a complete reverse-chain trace is proposed before selecting an intervention.
