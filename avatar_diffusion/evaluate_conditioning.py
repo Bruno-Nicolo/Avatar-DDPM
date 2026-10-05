@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 
 from avatar_diffusion.attribute_probe import AttributeProbe, accuracy, load_split, split_names
 from avatar_diffusion.captions import CAPTION_STYLES, caption_from_attributes
-from avatar_diffusion.data import load_normalized_image, read_attributes
+from avatar_diffusion.data import load_normalized_image, read_attributes, validate_preprocessing
 from avatar_diffusion.dataset import AvatarDataset
 from avatar_diffusion.sample_conditional import load_model, sample_prompt
 from avatar_diffusion.training_metrics import memory_usage
@@ -82,7 +82,7 @@ def validation_caption_effect(model, dataset: AvatarDataset, seed: int = 10_042)
         for index in range(start, start + len(batch)):
             generator = torch.Generator().manual_seed(seed + index)
             steps.append(torch.randint(len(model.betas), (1,), generator=generator))
-            noises.append(torch.randn((3, 32, 32), generator=generator))
+            noises.append(torch.randn(clean.shape[1:], generator=generator))
         timesteps, noise = torch.cat(steps), torch.stack(noises)
         corrupted = model.noisy_image(clean, timesteps, noise)
         correct_error += (model.predict(corrupted, timesteps, context) - noise).square().double().sum().item()
@@ -125,6 +125,8 @@ def save_examples(rows: list[dict], images: torch.Tensor, targets: list[torch.Te
 
 def verify_probe_manifest(manifest: dict, probe_manifest: dict, probe_hash: str):
     """Allow a training-only pilot subset with the same untouched test/OOD records."""
+    if validate_preprocessing(manifest.get("preprocessing")) != validate_preprocessing(probe_manifest.get("preprocessing")):
+        raise ValueError("Model and attribute probe resolutions differ")
     if manifest == probe_manifest:
         return
     pilot = manifest.get("pilot_subset")
@@ -161,7 +163,10 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
     if saved["config"]["manifest_sha256"] != manifest_hash or probe_snapshot["manifest_sha256"] != probe_hash:
         raise ValueError("Model or attribute probe manifest differs from its saved configuration")
     verify_probe_manifest(manifest, json.loads(probe_manifest_bytes), probe_hash)
-    probe = AttributeProbe().eval()
+    size = validate_preprocessing(manifest.get("preprocessing"))
+    if size != model.denoiser.image_size:
+        raise ValueError("Model and manifest resolutions differ")
+    probe = AttributeProbe(size).eval()
     probe.load_state_dict(probe_snapshot["model"])
     fields = CAPTION_STYLES[saved["config"]["text"].get("caption_style", "full")]
     validation = AvatarDataset(manifest_path, data_root, "validation", vocabulary=vocabulary, caption_fields=fields)
@@ -199,7 +204,7 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
         # Four images per ID: two seeds for the original; same first seed for each edit.
         for prompt, seed in ((captions[0], 0), (captions[0], 1), (captions[1], 0), (captions[2], 0)):
             generations.append(sample_prompt(model, vocabulary, prompt, seed))
-        targets.append(torch.from_numpy(load_normalized_image(data_root / name)))
+        targets.append(torch.from_numpy(load_normalized_image(data_root / name, size)))
         rows.append({"group": group, "image": name,
                      "requested": {"face_color": attrs["face_color"], "face_shape": attrs["face_shape"]},
                      "edited_color": color, "edited_shape": shape, "captions": captions})

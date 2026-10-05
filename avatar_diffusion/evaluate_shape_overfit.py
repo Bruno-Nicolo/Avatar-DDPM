@@ -39,14 +39,14 @@ def evaluate(checkpoint: Path, probe_path: Path, data_root: Path, output: Path, 
         raise ValueError("Checkpoint must contain one color and exactly two face shapes")
     prompts = [caption_from_attributes(next(row for row in attrs if row["face_shape"] == shape),
                                        ("face_color", "face_shape")) for shape in shapes]
-    real = torch.stack([torch.from_numpy(load_normalized_image(data_root / name)) for name in names])
+    real = torch.stack([torch.from_numpy(load_normalized_image(data_root / name, saved["config"]["image_size"])) for name in names])
     validation_names = saved["validation_images"]
     validation_attrs = [read_attributes((data_root / name).with_suffix(".csv"))
                         for name in validation_names]
-    validation = torch.stack([torch.from_numpy(load_normalized_image(data_root / name))
+    validation = torch.stack([torch.from_numpy(load_normalized_image(data_root / name, saved["config"]["image_size"]))
                               for name in validation_names])
     probe_saved = torch.load(probe_path, map_location="cpu", weights_only=True)
-    probe = AttributeProbe().eval()
+    probe = AttributeProbe(saved["config"]["image_size"]).eval()
     probe.load_state_dict(probe_saved["model"])
     started = time.perf_counter()
     samples = torch.stack([sample_prompt(model, vocabulary, prompt, seed)
@@ -60,7 +60,7 @@ def evaluate(checkpoint: Path, probe_path: Path, data_root: Path, output: Path, 
     shape_change = predictions[0] != predictions[1]
     target_matches = torch.stack((predictions[0] == shapes[0], predictions[1] == shapes[1]))
     paired_rmse = ((samples[:count] - samples[count:]).square().mean((1, 2, 3)) / 4).sqrt()
-    by_shape = samples.reshape(2, count, 3, 32, 32)
+    by_shape = samples.reshape(2, count, *samples.shape[1:])
     seed_rmse = ((by_shape[:, 0] - by_shape[:, 1]).square().mean((1, 2, 3)) / 4).sqrt()
     encoded = [vocabulary.encode(prompt) for prompt in prompts]
     ids = torch.stack([torch.from_numpy(encoded[shapes.index(row["face_shape"])][0]) for row in attrs])

@@ -38,7 +38,7 @@ def validation_loss(model, dataset: AvatarDataset, batch_size: int, seed: int, d
             for index in range(offset, offset + len(clean)):
                 generator = torch.Generator().manual_seed(seed + index)
                 steps.append(torch.randint(len(model.betas), (1,), generator=generator))
-                noises.append(torch.randn((3, 32, 32), generator=generator))
+                noises.append(torch.randn(clean.shape[1:], generator=generator))
             timesteps = torch.cat(steps).to(device)
             noise = torch.stack(noises).to(device)
             prediction = model.predict(model.noisy_image(clean, timesteps, noise), timesteps, context)

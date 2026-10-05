@@ -1,4 +1,4 @@
-"""Generate a 32×32 avatar from a prompt and seed using a trained checkpoint."""
+"""Generate an avatar at the checkpoint resolution from a prompt and seed using a trained checkpoint."""
 
 import argparse
 from pathlib import Path
@@ -8,7 +8,7 @@ from PIL import Image
 
 from avatar_diffusion.captions import Vocabulary
 from avatar_diffusion.ddpm import DDPM
-from avatar_diffusion.text_encoder import ConditionalUNet, MultiScaleConditionalUNet
+from avatar_diffusion.text_encoder import ConditionalUNet, DualResolutionConditionalUNet, MultiScaleConditionalUNet, conditioning_name
 
 
 def load_model(path: Path):
@@ -17,12 +17,13 @@ def load_model(path: Path):
     config = saved["config"]
     text = config["text"]
     vocabulary = Vocabulary(tuple(text["tokens"]), text["max_length"])
-    architecture = {
-        "cross_attention_8x8": ConditionalUNet,
-        "cross_attention_8x8_film_16x32": MultiScaleConditionalUNet,
-    }[text["conditioning"]]
+    size = config["image_size"]
+    architecture = {conditioning_name(kind, size): model_type
+                    for kind, model_type in (("attention", ConditionalUNet),
+                                             ("attention-dual", DualResolutionConditionalUNet),
+                                             ("multiscale-film", MultiScaleConditionalUNet))}[text["conditioning"]]
     model = DDPM(architecture(len(vocabulary.tokens), vocabulary.max_length,
-                              config["base_channels"]), config["timesteps"])
+                              config["base_channels"], size), config["timesteps"])
     model.load_state_dict(saved["model"])
     return model.eval(), vocabulary, saved
 

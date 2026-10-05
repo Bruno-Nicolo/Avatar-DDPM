@@ -24,7 +24,7 @@ def evaluate(checkpoint: Path, data_root: Path, output: Path, count: int = 16):
     names = saved["training_images"]
     if not 2 <= len(names) <= 8 or count < 1:
         raise ValueError("Use 2–8 training targets and at least one seed")
-    targets = torch.stack([torch.from_numpy(load_normalized_image(data_root / name)) for name in names])
+    targets = torch.stack([torch.from_numpy(load_normalized_image(data_root / name, saved["config"]["image_size"])) for name in names])
     prompts = [caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv"))) for name in names]
     started = time.perf_counter()
     samples = torch.stack([sample_prompt(model, vocabulary, prompt, seed)

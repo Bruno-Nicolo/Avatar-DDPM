@@ -54,9 +54,9 @@ def evaluate(checkpoint: Path, probe_path: Path, data_root: Path, output: Path, 
     names = [records[key][0] for key in keys]
     prompts = [caption_from_attributes(records[key][1], CAPTION_STYLES["face-pair-hair"])
                for key in keys]
-    targets = torch.stack([torch.from_numpy(load_normalized_image(data_root / name)) for name in names])
+    targets = torch.stack([torch.from_numpy(load_normalized_image(data_root / name, saved["config"]["image_size"])) for name in names])
     probe_saved = torch.load(probe_path, map_location="cpu", weights_only=True)
-    probe = AttributeProbe().eval()
+    probe = AttributeProbe(saved["config"]["image_size"]).eval()
     probe.load_state_dict(probe_saved["model"])
     started = time.perf_counter()
     samples = torch.stack([sample_prompt(model, vocabulary, prompt, seed)
@@ -68,7 +68,7 @@ def evaluate(checkpoint: Path, probe_path: Path, data_root: Path, output: Path, 
     color_predictions = color_logits.argmax(1).reshape(2, 2, count)
     target_shape = torch.tensor(shapes)[None, :, None]
     paired_shape_change = shape_predictions[:, 0] != shape_predictions[:, 1]
-    images = samples.reshape(2, 2, count, 3, 32, 32)
+    images = samples.reshape(2, 2, count, *samples.shape[1:])
     shape_rmse = ((images[:, 0] - images[:, 1]).square().mean((2, 3, 4)) / 4).sqrt()
     hair_rmse = ((images[0] - images[1]).square().mean((2, 3, 4)) / 4).sqrt()
     seed_rmse = ((images[:, :, 0] - images[:, :, 1]).square().mean((2, 3, 4)) / 4).sqrt()
@@ -90,7 +90,7 @@ def evaluate(checkpoint: Path, probe_path: Path, data_root: Path, output: Path, 
                               ("wrong_shape", wrong_shape_context),
                               ("wrong_hair", wrong_hair_context)):
             losses[name].append(model.loss(targets, times, noise, context).item())
-    real_validation = torch.stack([torch.from_numpy(load_normalized_image(data_root / name))
+    real_validation = torch.stack([torch.from_numpy(load_normalized_image(data_root / name, saved["config"]["image_size"]))
                                    for name in saved["validation_images"]])
     validation_color, validation_shape = probe(real_validation)
     result = {

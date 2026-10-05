@@ -78,18 +78,18 @@ def save_pairs(rows: list[dict], samples: list[tuple], seed: int, path: Path, re
     sheet.save(path)
 
 
-def save_references(references: dict, data_root: Path, path: Path) -> None:
-    """Show three training examples per class, with source detail and 32×32 pixels."""
+def save_references(references: dict, data_root: Path, path: Path, image_size: int = 32) -> None:
+    """Show three training examples per class, with source detail and model-input pixels."""
     sheet = Image.new("RGB", (672, 40 + 140 * 7), "white")
     draw = ImageDraw.Draw(sheet)
-    draw.text((8, 8), "Training references: source 96 | model input 32 enlarged", fill="black")
+    draw.text((8, 8), f"Training references: source 96 | model input {image_size} enlarged", fill="black")
     for shape in range(7):
         top = 40 + shape * 140
         draw.text((8, top), f"shape {shape}: {ATTRIBUTE_LABELS['face_shape'][shape]}", fill="black")
         for index, name in enumerate(references[str(shape)]):
-            for column, size in enumerate((96, 32)):
+            for column, size in enumerate((96, image_size)):
                 image = load_image(data_root / name, size)
-                if size == 32:
+                if size == image_size:
                     image = image.resize((96, 96), Image.Resampling.NEAREST)
                 sheet.paste(image, (8 + index * 224 + column * 108, top + 20))
     sheet.save(path)
@@ -123,7 +123,7 @@ def evaluate(checkpoint: Path, manifest_path: Path, data_root: Path, output: Pat
     if selection_path.exists() and json.loads(selection_path.read_text()) != selection:
         raise ValueError("Output already contains a different visual evaluation selection")
     selection_path.write_text(json.dumps(selection, indent=2) + "\n")
-    save_references(references, data_root, output / "references.png")
+    save_references(references, data_root, output / "references.png", model.denoiser.image_size)
     distances = []
     for seed in selection["generation_seeds"]:
         samples = []

@@ -11,15 +11,17 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from avatar_diffusion.data import load_normalized_image, read_attributes
+from avatar_diffusion.data import load_normalized_image, read_attributes, preprocessing_for, validate_preprocessing
 from avatar_diffusion.reproducibility import configure, environment
 
 
 class AttributeProbe(nn.Module):
-    """Predict the two held-out attributes from 32×32 pixels, without pretrained weights."""
+    """Predict the two held-out attributes at the configured image resolution."""
 
-    def __init__(self):
+    def __init__(self, image_size: int = 32):
         super().__init__()
+        preprocessing_for(image_size)
+        self.image_size = image_size
         layers = []
         channels = 3
         for width in (32, 64, 128):
@@ -27,11 +29,13 @@ class AttributeProbe(nn.Module):
                            nn.SiLU(), nn.AvgPool2d(2)))
             channels = width
         self.features = nn.Sequential(*layers)
-        self.hidden = nn.Sequential(nn.Flatten(), nn.Linear(128 * 4 * 4, 128), nn.SiLU())
+        self.hidden = nn.Sequential(nn.Flatten(), nn.Linear(128 * (image_size // 8) ** 2, 128), nn.SiLU())
         self.color = nn.Linear(128, 11)
         self.shape = nn.Linear(128, 7)
 
     def forward(self, images):
+        if images.ndim != 4 or images.shape[1:] != (3, self.image_size, self.image_size):
+            raise ValueError(f"Attribute probe requires {self.image_size}×{self.image_size} RGB images")
         hidden = self.hidden(self.features(images))
         return self.color(hidden), self.shape(hidden)
 
@@ -45,7 +49,8 @@ def split_names(manifest: dict, split: str) -> list[str]:
 def load_split(manifest: dict, data_root: Path, split: str):
     """Load a named split and its source metadata without fitting any representation."""
     names = split_names(manifest, split)
-    images = torch.stack([torch.from_numpy(load_normalized_image(data_root / name)) for name in names])
+    size = validate_preprocessing(manifest.get("preprocessing"))
+    images = torch.stack([torch.from_numpy(load_normalized_image(data_root / name, size)) for name in names])
     labels = []
     for name in names:
         attributes = read_attributes((data_root / name).with_suffix(".csv"))
@@ -74,7 +79,7 @@ def train_probe(manifest_path: Path, data_root: Path, output: Path, epochs: int 
     manifest = json.loads(manifest_path.read_text())
     train_images, train_labels = load_split(manifest, data_root, "train")
     val_images, val_labels = load_split(manifest, data_root, "validation")
-    model = AttributeProbe()
+    model = AttributeProbe(validate_preprocessing(manifest.get("preprocessing")))
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
     history = []
     best_score = -1.0
@@ -101,6 +106,7 @@ def train_probe(manifest_path: Path, data_root: Path, output: Path, epochs: int 
             best_score = score
             torch.save({"model": model.state_dict(), "selected_epoch": epoch + 1,
                         "validation": row["validation"], "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+                        "preprocessing": manifest["preprocessing"],
                         "train_count": len(train_images), "environment": environment()}, output / "probe.pt")
     (output / "history.json").write_text(json.dumps(history, indent=2) + "\n")
     selected = torch.load(output / "probe.pt", map_location="cpu", weights_only=True)

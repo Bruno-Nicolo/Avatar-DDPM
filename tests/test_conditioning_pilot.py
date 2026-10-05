@@ -3,6 +3,8 @@
 import json
 import tempfile
 import unittest
+
+from avatar_diffusion.data import PREPROCESSING
 from pathlib import Path
 
 from avatar_diffusion.captions import Vocabulary
@@ -28,7 +30,7 @@ class PilotSelectionTests(unittest.TestCase):
             for index in range(3):
                 rows.append({"image": f"validation-{index}.png", "split": "validation"})
             source = root / "source.json"
-            source.write_text(json.dumps({"preprocessing": {"image_size": 32}, "records": rows}))
+            source.write_text(json.dumps({"preprocessing": PREPROCESSING.copy(), "records": rows}))
             baseline = root / "baseline.json"
             weighted = root / "weighted.json"
             prepare(source, root, baseline, train_count=10, validation_count=2, seed=42)
@@ -60,7 +62,7 @@ class PilotSelectionTests(unittest.TestCase):
                     (root / name.replace(".png", ".csv")).write_text("\n".join(
                         f"{field},{value},{ATTRIBUTE_VARIANTS[field]}" for field, value in attrs.items()))
                     rows.append({"image": name, "split": split})
-            original = {"preprocessing": {"image_size": 32},
+            original = {"preprocessing": PREPROCESSING.copy(),
                         "split": {"heldout_pairs": [[0, 4]]}, "records": rows}
             manifest = root / "manifest.json"
             manifest.write_text(json.dumps(original))

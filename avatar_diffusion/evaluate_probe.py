@@ -34,20 +34,20 @@ def select_shape_examples(rows: list[dict]) -> list[dict]:
             for actual, predicted in pairs]
 
 
-def save_shape_examples(groups: list[dict], data_root: Path, output: Path) -> None:
-    """Compare source detail, the judge's 32×32 input, and correctly judged controls."""
+def save_shape_examples(groups: list[dict], data_root: Path, output: Path, image_size: int = 32) -> None:
+    """Compare source detail, the judge's configured input, and correctly judged controls."""
     width, height = 144, 160
     sheet = Image.new("RGB", (6 * width, 40 + max(1, len(groups)) * height), "white")
     draw = ImageDraw.Draw(sheet)
-    for column, heading in enumerate(("error 1: source", "error 1: input 32", "error 2: source",
-                                      "error 2: input 32", "true class control", "predicted control")):
+    for column, heading in enumerate(("error 1: source", f"error 1: input {image_size}", "error 2: source",
+                                      f"error 2: input {image_size}", "true class control", "predicted control")):
         draw.text((column * width + 4, 4), heading, fill="black")
     for index, group in enumerate(groups):
         top = 40 + index * height
         draw.text((4, top), f"true {group['actual_shape']} -> predicted {group['predicted_shape']}"
                   f" | {group['cell_count']} validation errors", fill="black")
         names = group["errors"] + [None] * (2 - len(group["errors"]))
-        cells = [(names[0], 96), (names[0], 32), (names[1], 96), (names[1], 32),
+        cells = [(names[0], 96), (names[0], image_size), (names[1], 96), (names[1], image_size),
                  (group["actual_control"], 96), (group["predicted_control"], 96)]
         for column, (name, size) in enumerate(cells):
             left = column * width + 4
@@ -55,7 +55,7 @@ def save_shape_examples(groups: list[dict], data_root: Path, output: Path) -> No
                 draw.text((left, top + 30), "no example", fill="black")
                 continue
             image = load_image(data_root / name, size)
-            if size == 32:
+            if size == image_size:
                 image = image.resize((96, 96), Image.Resampling.NEAREST)
             sheet.paste(image, (left, top + 20))
             identifier = Path(name).stem
@@ -97,7 +97,7 @@ def evaluate(probe_path: Path, manifest_path: Path, data_root: Path, output: Pat
         raise ValueError("Attribute probe and validation manifest differ")
     dataset = AvatarDataset(manifest_path, data_root, "validation")
     images, labels = load_split(json.loads(manifest_bytes), data_root, "validation")
-    model = AttributeProbe().eval()
+    model = AttributeProbe(dataset.image_size).eval()
     model.load_state_dict(snapshot["model"])
     predictions = torch.cat([torch.stack([logits.argmax(1) for logits in model(batch)], dim=1)
                              for batch in images.split(256)])
@@ -125,7 +125,7 @@ def evaluate(probe_path: Path, manifest_path: Path, data_root: Path, output: Pat
     result["validation_metadata_sha256"] = digest.hexdigest()
     result["shape_visual_examples"] = select_shape_examples(result["rows"])
     output.parent.mkdir(parents=True, exist_ok=True)
-    save_shape_examples(result["shape_visual_examples"], data_root, output.with_suffix(".png"))
+    save_shape_examples(result["shape_visual_examples"], data_root, output.with_suffix(".png"), dataset.image_size)
     output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({"split": "validation", "output": str(output),
                       "attributes": {field: {key: values[key] for key in

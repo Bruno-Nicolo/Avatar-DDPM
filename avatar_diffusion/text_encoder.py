@@ -32,10 +32,10 @@ class TextEncoder(nn.Module):
 
 
 class ConditionalUNet(UNet):
-    """Attend from the 8×8 image features to text tokens encoded from scratch."""
+    """Attend from quarter-resolution image features to text tokens encoded from scratch."""
 
-    def __init__(self, vocabulary_size: int, max_length: int, base_channels: int = 32):
-        super().__init__(base_channels)
+    def __init__(self, vocabulary_size: int, max_length: int, base_channels: int = 32, image_size: int = 32):
+        super().__init__(base_channels, image_size)
         self.text_encoder = TextEncoder(vocabulary_size, max_length)
         width = base_channels * 2
         self.query_norm = nn.LayerNorm(width)
@@ -46,26 +46,48 @@ class ConditionalUNet(UNet):
         return self.text_encoder(ids, valid), valid
 
     def condition(self, features, context):
+        return self.attend(features, context, self.query_norm, self.cross_attention)
+
+    @staticmethod
+    def attend(features, context, query_norm, attention):
+        """Add masked token cross-attention to spatial features at their current scale."""
         if context is None:
             raise ValueError("ConditionalUNet requires encoded text")
         tokens, valid = context
         queries = features.flatten(2).transpose(1, 2)
-        attended, _ = self.cross_attention(self.query_norm(queries), tokens, tokens,
-                                           key_padding_mask=~valid, need_weights=False)
+        attended, _ = attention(query_norm(queries), tokens, tokens,
+                               key_padding_mask=~valid, need_weights=False)
         return (queries + attended).transpose(1, 2).reshape_as(features)
 
 
-class MultiScaleConditionalUNet(ConditionalUNet):
-    """Modulate high-resolution residual features with pooled text and retain 8×8 attention."""
+class DualResolutionConditionalUNet(ConditionalUNet):
+    """Attend to text at half and quarter resolution."""
 
-    def __init__(self, vocabulary_size: int, max_length: int, base_channels: int = 32):
-        super().__init__(vocabulary_size, max_length, base_channels)
+    def __init__(self, vocabulary_size: int, max_length: int, base_channels: int = 32, image_size: int = 32):
+        super().__init__(vocabulary_size, max_length, base_channels, image_size)
+        width = base_channels * 2
+        self.add_module(f"query_norm{self.low_size}", nn.LayerNorm(width))
+        self.add_module(f"cross_attention{self.low_size}", nn.MultiheadAttention(width, 4, kdim=64, vdim=64, batch_first=True))
+
+    def apply_block(self, name, features, time, context):
+        hidden = super().apply_block(name, features, time, context)
+        if name == f"down{self.low_size}":
+            return self.attend(hidden, context, getattr(self, f"query_norm{self.low_size}"),
+                               getattr(self, f"cross_attention{self.low_size}"))
+        return hidden
+
+
+class MultiScaleConditionalUNet(ConditionalUNet):
+    """Modulate high-resolution residual features with pooled text and retain quarter-resolution attention."""
+
+    def __init__(self, vocabulary_size: int, max_length: int, base_channels: int = 32, image_size: int = 32):
+        super().__init__(vocabulary_size, max_length, base_channels, image_size)
         c = base_channels
         self.films = nn.ModuleDict({
-            "down32": nn.Linear(64, 2 * c),
-            "down16": nn.Linear(64, 4 * c),
-            "up16": nn.Linear(64, 2 * c),
-            "up32": nn.Linear(64, 2 * c),
+            f"down{self.high_size}": nn.Linear(64, 2 * c),
+            f"down{self.low_size}": nn.Linear(64, 4 * c),
+            f"up{self.low_size}": nn.Linear(64, 2 * c),
+            f"up{self.high_size}": nn.Linear(64, 2 * c),
         })
         for projection in self.films.values():
             nn.init.zeros_(projection.weight)
@@ -79,3 +101,11 @@ class MultiScaleConditionalUNet(ConditionalUNet):
         pooled = (tokens * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
         scale, shift = self.films[name](pooled).chunk(2, dim=1)
         return hidden * (1 + scale[:, :, None, None]) + shift[:, :, None, None]
+
+
+def conditioning_name(kind: str, image_size: int) -> str:
+    """Record the actual cross-attention and FiLM feature resolutions."""
+    high, low, middle = image_size, image_size // 2, image_size // 4
+    return {"attention": f"cross_attention_{middle}x{middle}",
+            "attention-dual": f"cross_attention_{low}x{low}_{middle}x{middle}",
+            "multiscale-film": f"cross_attention_{middle}x{middle}_film_{low}x{high}"}[kind]

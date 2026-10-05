@@ -12,7 +12,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from avatar_diffusion.data import PREPROCESSING
+from avatar_diffusion.data import preprocessing_for
 from avatar_diffusion.evaluate_overfit import compare_targets
 from avatar_diffusion.reproducibility import capture_rng, restore_rng
 from avatar_diffusion.train import build_parser, train
@@ -43,10 +43,16 @@ class ReproducibilityTests(unittest.TestCase):
     def test_multiscale_resume_matches_uninterrupted_training_exactly(self) -> None:
         self.check_resume(True, "multiscale-film")
 
+    def test_dual_attention_resume_matches_uninterrupted_training_exactly(self) -> None:
+        self.check_resume(True, "attention-dual")
+
     def test_face_pair_resume_matches_uninterrupted_training_exactly(self) -> None:
         self.check_resume(True, "multiscale-film", "face-pair")
 
-    def check_resume(self, conditional, conditioning="attention", caption_style="full") -> None:
+    def test_64_conditional_resume_matches_uninterrupted_training_exactly(self) -> None:
+        self.check_resume(True, image_size=64)
+
+    def check_resume(self, conditional, conditioning="attention", caption_style="full", image_size=32) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             pixels = np.full((32, 32, 3), 255, dtype=np.uint8)
@@ -54,7 +60,7 @@ class ReproducibilityTests(unittest.TestCase):
             Image.fromarray(pixels).save(root / "a.png")
             Image.fromarray(np.flip(pixels, axis=0)).save(root / "b.png")
             Image.fromarray(pixels // 2).save(root / "v.png")
-            manifest = {"preprocessing": PREPROCESSING.copy(), "records": [
+            manifest = {"preprocessing": preprocessing_for(image_size), "records": [
                 {"image": "a.png", "split": "train"}, {"image": "b.png", "split": "train"},
                 {"image": "v.png", "split": "validation"}]}
             (root / "manifest.json").write_text(json.dumps(manifest))

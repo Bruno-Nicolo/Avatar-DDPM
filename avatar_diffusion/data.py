@@ -24,6 +24,26 @@ SPLIT_SEED = 42
 MIN_OOD_EXAMPLES = 50
 
 
+def preprocessing_for(image_size: int) -> dict:
+    """Describe the supported source-image transform at the chosen resolution."""
+    if type(image_size) is not int or image_size not in (32, 64):
+        raise ValueError("image_size must be 32 or 64")
+    return dict(PREPROCESSING, image_size=image_size)
+
+
+def validate_preprocessing(config: dict) -> int:
+    """Validate every transform field before decoding images; return the resolution."""
+    if not isinstance(config, dict):
+        raise ValueError("Manifest preprocessing must be a complete transform description")
+    try:
+        expected = preprocessing_for(config.get("image_size"))
+    except ValueError as error:
+        raise ValueError("Manifest preprocessing image_size must be 32 or 64") from error
+    if config != expected:
+        raise ValueError(f"Manifest preprocessing differs from implemented transform: expected {expected}, got {config}")
+    return config["image_size"]
+
+
 # Variant counts are part of the published Cartoon Set 1.0 metadata schema.
 ATTRIBUTE_VARIANTS = {
     "chin_length": 3,

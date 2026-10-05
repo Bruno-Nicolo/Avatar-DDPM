@@ -60,7 +60,7 @@ def prepare(manifest_path: Path, data_root: Path, baseline_path: Path, audit_pat
     manifest_hash = hashlib.sha256(manifest_bytes).hexdigest()
     if baseline["manifest_sha256"] != manifest_hash or audit["manifest_sha256"] != manifest_hash:
         raise ValueError("Calibration and existing reference manifests differ")
-    AvatarDataset(manifest_path, data_root, "validation")
+    dataset = AvatarDataset(manifest_path, data_root, "validation")
     excluded = {row["image"] for row in baseline["cases"]}
     for group in audit["shape_visual_examples"]:
         excluded.update(group["errors"])
@@ -88,10 +88,10 @@ def prepare(manifest_path: Path, data_root: Path, baseline_path: Path, audit_pat
     for index, row in enumerate(rows):
         x, y = (index % 3) * 120, (index // 3) * 128
         draw.text((x + 8, y + 4), row["id"], fill="black")
-        image = load_image(data_root / row["image"], 32).resize((96, 96), Image.Resampling.NEAREST)
+        image = load_image(data_root / row["image"], dataset.image_size).resize((96, 96), Image.Resampling.NEAREST)
         sheet.paste(image, (x + 8, y + 20))
     sheet.save(output / "blind.png")
-    save_references(references, data_root, output / "references.png")
+    save_references(references, data_root, output / "references.png", dataset.image_size)
     print(f"Prepared {len(rows)} label-hidden validation images in {output}")
     return selection
 

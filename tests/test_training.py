@@ -26,7 +26,7 @@ class TrainingTests(unittest.TestCase):
             root = Path(directory)
             manifest_path = root / "manifest.json"
             cases = {
-                "image_size": 64,
+                "image_size": 48,
                 "color_mode": "RGBA",
                 "transparent_background": "black",
                 "resize": "Pillow BILINEAR",

@@ -5,7 +5,7 @@ import unittest
 import torch
 
 from avatar_diffusion.ddpm import DDPM
-from avatar_diffusion.text_encoder import ConditionalUNet, MultiScaleConditionalUNet, TextEncoder
+from avatar_diffusion.text_encoder import ConditionalUNet, DualResolutionConditionalUNet, MultiScaleConditionalUNet, TextEncoder
 
 
 class ConditioningTests(unittest.TestCase):
@@ -51,6 +51,34 @@ class ConditioningTests(unittest.TestCase):
             model.films["down32"].bias[0] = 0.5
             changed = model(image, torch.tensor([10]), model.encode_text(ids, ids != 0))
         self.assertFalse(torch.equal(output, changed))
+
+    def test_dual_attention_preserves_shared_initialization_and_receives_gradients(self):
+        torch.manual_seed(42)
+        baseline = ConditionalUNet(20, 6, 8)
+        torch.manual_seed(42)
+        changed = DualResolutionConditionalUNet(20, 6, 8)
+        for name, value in baseline.state_dict().items():
+            torch.testing.assert_close(value, changed.state_dict()[name], rtol=0, atol=0)
+        lengths = []
+        handles = [module.register_forward_pre_hook(lambda module, inputs: lengths.append(inputs[0].shape[1]))
+                   for module in (changed.cross_attention16, changed.cross_attention)]
+        ids = torch.tensor([[2, 5, 3, 0, 0, 0]])
+        context = changed.encode_text(ids, ids != 0)
+        output = changed(torch.randn(1, 3, 32, 32), torch.tensor([10]), context)
+        for handle in handles:
+            handle.remove()
+        self.assertEqual(lengths, [256, 64])
+        output.square().mean().backward()
+        for attention in (changed.cross_attention16, changed.cross_attention):
+            self.assertGreater(attention.out_proj.weight.grad.abs().sum().item(), 0)
+        self.assertGreater(changed.text_encoder.tokens.weight.grad.abs().sum().item(), 0)
+        changed.eval()
+        image, times = torch.randn(1, 3, 32, 32), torch.tensor([10])
+        with torch.no_grad():
+            padded = changed(image, times, changed.encode_text(ids, ids != 0))
+            short = ids[:, :3]
+            unpadded = changed(image, times, changed.encode_text(short, short != 0))
+        torch.testing.assert_close(padded, unpadded, atol=1e-6, rtol=1e-5)
 
     def test_text_receives_gradients_and_controls_seeded_samples(self):
         model = DDPM(ConditionalUNet(20, 6, 8), 25)

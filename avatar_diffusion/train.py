@@ -1,4 +1,4 @@
-"""Train the unconditional or text-conditioned 32×32 DDPM on the saved train/validation splits."""
+"""Train the unconditional or text-conditioned DDPM on the saved train/validation splits."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from torch.utils.data import DataLoader
 from avatar_diffusion.dataset import AvatarDataset, EpochBatchSampler
 from avatar_diffusion.ddpm import DDPM, UNet
 from avatar_diffusion.captions import CAPTION_STYLES, Vocabulary
-from avatar_diffusion.text_encoder import ConditionalUNet, MultiScaleConditionalUNet
+from avatar_diffusion.text_encoder import ConditionalUNet, DualResolutionConditionalUNet, MultiScaleConditionalUNet, conditioning_name
 from avatar_diffusion.reproducibility import configure, environment, capture_rng, restore_rng
 from avatar_diffusion.training_metrics import memory_usage, sample_grid, validation_loss, prepare_batch
 
@@ -40,12 +40,14 @@ def train(args: argparse.Namespace) -> dict:
     caption_fields = CAPTION_STYLES[args.caption_style]
     train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images, vocabulary, caption_fields)
     validation_data = AvatarDataset(args.manifest, args.data_root, "validation", args.validation_images, vocabulary, caption_fields)
+    if train_data.image_size != validation_data.image_size:
+        raise ValueError("Train and validation resolutions differ")
     if set(train_data.names) & set(validation_data.names):
         raise ValueError("Train and validation splits overlap")
     arguments = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
     config = {
         "base_channels": args.base_channels, "timesteps": args.timesteps,
-        "schedule": "linear_1000_scaled", "image_size": 32, "coordinate_channels": True,
+        "schedule": "linear_1000_scaled", "image_size": train_data.image_size, "coordinate_channels": True,
         "batch_size": args.batch_size, "seed": args.seed,
         "optimizer": {"name": "AdamW", "lr": args.learning_rate, "betas": [0.9, 0.999],
                       "eps": 1e-8, "weight_decay": 0.01},
@@ -60,16 +62,16 @@ def train(args: argparse.Namespace) -> dict:
         "loader": {"workers": 0, "shuffle": "seed_plus_epoch", "drop_last": False},
     }
     if vocabulary is not None:
-        conditioning = {"attention": "cross_attention_8x8",
-                        "multiscale-film": "cross_attention_8x8_film_16x32"}[args.conditioning]
+        conditioning = conditioning_name(args.conditioning, train_data.image_size)
         config["text"] = {"tokens": list(vocabulary.tokens), "max_length": vocabulary.max_length,
                           "width": 64, "layers": 2, "heads": 4, "conditioning": conditioning}
-        architecture = ConditionalUNet if args.conditioning == "attention" else MultiScaleConditionalUNet
+        architecture = {"attention": ConditionalUNet, "attention-dual": DualResolutionConditionalUNet,
+                        "multiscale-film": MultiScaleConditionalUNet}[args.conditioning]
         if args.caption_style != "full":
             config["text"]["caption_style"] = args.caption_style
-        denoiser = architecture(len(vocabulary.tokens), vocabulary.max_length, args.base_channels)
+        denoiser = architecture(len(vocabulary.tokens), vocabulary.max_length, args.base_channels, train_data.image_size)
     else:
-        denoiser = UNet(args.base_channels)
+        denoiser = UNet(args.base_channels, train_data.image_size)
     model = DDPM(denoiser, args.timesteps).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate,
                                   betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01)
@@ -217,7 +219,7 @@ def train(args: argparse.Namespace) -> dict:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--conditional", action="store_true", help="Train text encoder and cross-attention from scratch")
-    parser.add_argument("--conditioning", choices=("attention", "multiscale-film"), default="attention")
+    parser.add_argument("--conditioning", choices=("attention", "attention-dual", "multiscale-film"), default="attention")
     parser.add_argument("--caption-style", choices=tuple(CAPTION_STYLES), default="full")
     parser.add_argument("--vocab", type=Path, default=Path("data/prepared/vocab.json"))
     parser.add_argument("--manifest", type=Path, default=Path("data/prepared/manifest.json"))

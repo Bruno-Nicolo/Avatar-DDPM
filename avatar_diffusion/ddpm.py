@@ -1,4 +1,4 @@
-"""Pixel-space DDPM for 32×32 RGB images."""
+"""Pixel-space DDPM for RGB images at the configured resolution."""
 
 from __future__ import annotations
 
@@ -7,6 +7,8 @@ import math
 import torch
 from torch import nn
 from torch.nn import functional as F
+
+from avatar_diffusion.data import preprocessing_for
 
 
 def timestep_embedding(timesteps: torch.Tensor, width: int) -> torch.Tensor:
@@ -37,36 +39,39 @@ class ResidualBlock(nn.Module):
 
 
 class UNet(nn.Module):
-    """Predict noise at 32×32 using 32×32, 16×16, and 8×8 features."""
+    """Predict noise with full, half, and quarter-resolution residual features."""
 
-    def __init__(self, base_channels: int = 32):
+    def __init__(self, base_channels: int = 32, image_size: int = 32):
         super().__init__()
         if base_channels < 8 or base_channels % 8:
             raise ValueError("base_channels must be a multiple of 8 and at least 8")
         c = base_channels
+        preprocessing_for(image_size)
+        self.image_size = image_size
+        self.high_size, self.low_size = image_size, image_size // 2
         self.time = nn.Sequential(nn.Linear(c, c * 4), nn.SiLU(), nn.Linear(c * 4, c * 4))
         self.input = nn.Conv2d(5, c, 3, padding=1)
-        coordinates = torch.linspace(-1, 1, 32)
+        coordinates = torch.linspace(-1, 1, image_size)
         y, x = torch.meshgrid(coordinates, coordinates, indexing="ij")
         self.register_buffer("coordinates", torch.stack((x, y))[None], persistent=False)
-        self.down32 = ResidualBlock(c, c, c * 4)
-        self.down16 = ResidualBlock(c, c * 2, c * 4)
+        self.add_module(f"down{self.high_size}", ResidualBlock(c, c, c * 4))
+        self.add_module(f"down{self.low_size}", ResidualBlock(c, c * 2, c * 4))
         self.middle = ResidualBlock(c * 2, c * 2, c * 4)
-        self.up16 = ResidualBlock(c * 4, c, c * 4)
-        self.up32 = ResidualBlock(c * 2, c, c * 4)
+        self.add_module(f"up{self.low_size}", ResidualBlock(c * 4, c, c * 4))
+        self.add_module(f"up{self.high_size}", ResidualBlock(c * 2, c, c * 4))
         self.output = nn.Sequential(nn.GroupNorm(8, c), nn.SiLU(), nn.Conv2d(c, 3, 3, padding=1))
         self.downsample = nn.AvgPool2d(2)
 
     def forward(self, image: torch.Tensor, timesteps: torch.Tensor, context=None) -> torch.Tensor:
-        if image.ndim != 4 or image.shape[1:] != (3, 32, 32):
-            raise ValueError("Expected images with shape (batch, 3, 32, 32)")
+        if image.ndim != 4 or image.shape[1:] != (3, self.image_size, self.image_size):
+            raise ValueError(f"Expected images with shape (batch, 3, {self.image_size}, {self.image_size})")
         time = self.time(timestep_embedding(timesteps, self.input.out_channels))
         positioned = torch.cat((image, self.coordinates.expand(image.shape[0], -1, -1, -1)), dim=1)
-        high = self.apply_block("down32", self.input(positioned), time, context)
-        low = self.apply_block("down16", self.downsample(high), time, context)
+        high = self.apply_block(f"down{self.high_size}", self.input(positioned), time, context)
+        low = self.apply_block(f"down{self.low_size}", self.downsample(high), time, context)
         middle = self.condition(self.apply_block("middle", self.downsample(low), time, context), context)
-        low = self.apply_block("up16", torch.cat((F.interpolate(middle, scale_factor=2, mode="nearest"), low), dim=1), time, context)
-        high = self.apply_block("up32", torch.cat((F.interpolate(low, scale_factor=2, mode="nearest"), high), dim=1), time, context)
+        low = self.apply_block(f"up{self.low_size}", torch.cat((F.interpolate(middle, scale_factor=2, mode="nearest"), low), dim=1), time, context)
+        high = self.apply_block(f"up{self.high_size}", torch.cat((F.interpolate(low, scale_factor=2, mode="nearest"), high), dim=1), time, context)
         return self.output(high)
 
     def apply_block(self, name, features, time, context):
@@ -127,7 +132,8 @@ class DDPM(nn.Module):
         """Run the learned reverse chain from Gaussian noise to clipped RGB pixels."""
 
         noise_device = generator.device if generator is not None else device
-        image = torch.randn((count, 3, 32, 32), device=noise_device, generator=generator).to(device)
+        size = self.denoiser.image_size
+        image = torch.randn((count, 3, size, size), device=noise_device, generator=generator).to(device)
         for step in reversed(range(len(self.betas))):
             timesteps = torch.full((count,), step, device=device, dtype=torch.long)
             cumulative = self.cumulative_alphas[step]

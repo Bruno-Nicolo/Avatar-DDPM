@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import Dataset, Sampler
 
-from avatar_diffusion.data import PREPROCESSING, load_normalized_image, read_attributes
+from avatar_diffusion.data import validate_preprocessing, load_normalized_image, read_attributes
 from avatar_diffusion.captions import caption_from_attributes
 
 
@@ -19,11 +19,7 @@ class AvatarDataset(Dataset):
         if split not in ("train", "validation"):
             raise ValueError("Training tools may only read train and validation splits")
         manifest = json.loads(manifest_path.read_text())
-        if manifest.get("preprocessing") != PREPROCESSING:
-            raise ValueError(
-                "Manifest preprocessing does not match the implemented image transform: "
-                f"expected {PREPROCESSING}, got {manifest.get('preprocessing')!r}"
-            )
+        self.image_size = validate_preprocessing(manifest.get("preprocessing"))
         self.preprocessing = manifest["preprocessing"]
         self.names = sorted(row["image"] for row in manifest["records"] if row["split"] == split)
         if limit is not None:
@@ -45,7 +41,7 @@ class AvatarDataset(Dataset):
         return len(self.names)
 
     def __getitem__(self, index: int) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        image = torch.from_numpy(load_normalized_image(self.data_root / self.names[index]))
+        image = torch.from_numpy(load_normalized_image(self.data_root / self.names[index], self.image_size))
         return image if self.encoded is None else (image, *self.encoded[index])
 
     def fingerprint(self) -> str:

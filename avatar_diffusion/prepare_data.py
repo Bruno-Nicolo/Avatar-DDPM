@@ -13,7 +13,7 @@ from pathlib import Path
 from avatar_diffusion.captions import Vocabulary, caption_from_attributes
 from avatar_diffusion.data import (
     AvatarRecord,
-    PREPROCESSING,
+    preprocessing_for,
     MIN_OOD_EXAMPLES,
     SPLIT_SEED,
     load_split,
@@ -21,13 +21,13 @@ from avatar_diffusion.data import (
 
 
 def create_manifest(
-    records: list[AvatarRecord], heldout: list[tuple[int, int]], assignments: dict[str, str]
+    records: list[AvatarRecord], heldout: list[tuple[int, int]], assignments: dict[str, str], image_size: int = 32
 ) -> dict:
     """Build the saved split and preprocessing description."""
 
     return {
         "version": 1,
-        "preprocessing": PREPROCESSING.copy(),
+        "preprocessing": preprocessing_for(image_size),
         "split": {
             "seed": SPLIT_SEED,
             "minimum_ood_examples": MIN_OOD_EXAMPLES,
@@ -45,7 +45,7 @@ def create_manifest(
     }
 
 
-def prepare(data_root: Path, output: Path) -> dict:
+def prepare(data_root: Path, output: Path, image_size: int = 32) -> dict:
     """Validate metadata and save the split and training-only vocabulary."""
 
     records, heldout, assignments = load_split(data_root)
@@ -54,7 +54,7 @@ def prepare(data_root: Path, output: Path) -> dict:
         for record in records if assignments[record.id] == "train"
     )
 
-    manifest = create_manifest(records, heldout, assignments)
+    manifest = create_manifest(records, heldout, assignments, image_size)
     output.mkdir(parents=True, exist_ok=True)
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
@@ -82,8 +82,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, default=Path("data/prepared"))
+    parser.add_argument("--image-size", type=int, choices=(32, 64), default=32)
     args = parser.parse_args()
-    summary = prepare(args.data_root, args.output)
+    summary = prepare(args.data_root, args.output, args.image_size)
     print(json.dumps(summary, indent=2))
 
 

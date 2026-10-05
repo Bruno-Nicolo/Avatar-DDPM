@@ -86,11 +86,11 @@ def evaluate(args: argparse.Namespace) -> dict:
     torch.use_deterministic_algorithms(True)
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     config = checkpoint["config"]
-    model = DDPM(UNet(config["base_channels"]), config["timesteps"])
+    model = DDPM(UNet(config["base_channels"], config["image_size"]), config["timesteps"])
     model.load_state_dict(checkpoint["model"])
     model.eval()
     names = checkpoint["training_images"]
-    targets = torch.from_numpy(np.stack([load_normalized_image(args.data_root / name) for name in names]))
+    targets = torch.from_numpy(np.stack([load_normalized_image(args.data_root / name, config["image_size"]) for name in names]))
     started = time.monotonic()
     samples = []
     for seed in range(args.seed, args.seed + args.count):

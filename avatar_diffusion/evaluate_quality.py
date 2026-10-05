@@ -65,7 +65,7 @@ def evaluate(checkpoint: Path, manifest_path: Path, data_root: Path, output: Pat
         fields = CAPTION_STYLES[saved["config"]["text"].get("caption_style", "full")]
     else:
         config = saved["config"]
-        model = DDPM(UNet(config["base_channels"]), config["timesteps"])
+        model = DDPM(UNet(config["base_channels"], config["image_size"]), config["timesteps"])
         model.load_state_dict(saved["model"])
         model.eval()
     if saved["config"]["manifest_sha256"] != manifest_hash:
@@ -92,7 +92,7 @@ def evaluate(checkpoint: Path, manifest_path: Path, data_root: Path, output: Pat
     for index, name in enumerate(names):
         generated_path, real_path = generated_dir / f"{index:04d}.png", real_dir / f"{index:04d}.png"
         if not real_path.exists():
-            _png(torch.from_numpy(load_normalized_image(data_root / name)), real_path)
+            _png(torch.from_numpy(load_normalized_image(data_root / name, saved["config"]["image_size"])), real_path)
         if not generated_path.exists():
             generated_this_run += 1
             if conditional:
@@ -117,7 +117,7 @@ def evaluate(checkpoint: Path, manifest_path: Path, data_root: Path, output: Pat
     feature_seconds = time.perf_counter() - started
     weights = Path(torch.hub.get_dir()) / "checkpoints" / "weights-inception-2015-12-05-6726825d.pth"
     result = {**selection, "model_type": "conditional" if conditional else "unconditional",
-              "image_size": 32, "pixel_range": "RGB uint8 [0,255]",
+              "image_size": saved["config"]["image_size"], "pixel_range": "RGB uint8 [0,255]",
               "feature_extractor": "torch-fidelity inception-v3-compat",
               "feature_extractor_weights_sha256": hashlib.sha256(weights.read_bytes()).hexdigest(),
               "torch_fidelity_version": torch_fidelity.__version__,
