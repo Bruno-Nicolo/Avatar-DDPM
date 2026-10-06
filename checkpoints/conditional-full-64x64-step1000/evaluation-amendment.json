@@ -1,0 +1,23 @@
+{
+  "reason": "Original ordinary-test generation failed at a full caption of 80 tokens; saved tokenizer supports 79. Do not truncate, extend checkpoint, or silently count failure as success.",
+  "training_changed": false,
+  "original_evaluation_script": "evaluate-initial.py",
+  "original_failure_log": "evaluation-initial-failed.log",
+  "coverage": {
+    "max_length": 79,
+    "split_counts": {
+      "test": 971,
+      "compositional_ood": 303
+    },
+    "unsupported_counts": {
+      "test": 1
+    },
+    "max_tokens_by_split": {
+      "test": 80,
+      "compositional_ood": 78
+    }
+  },
+  "evaluation_scope": "KID is conditional on supported full captions, excluding the listed IDs from both real and generated selections. It does not measure all-prompt system performance. Keep 256 ordinary and 256 balanced OOD samples. Fresh output directory; no reuse of incomplete original PNGs.",
+  "evaluation_script_sha256": "42b5a32d4bf5fede379d5980bb197ca47bf3e13f67e7952aa843d89df65d99d6",
+  "unsupported_prompts_sha256": "78928275b15e3719ce87b82507a373065ba480c364b62e4ed006898a17b49cc6"
+}

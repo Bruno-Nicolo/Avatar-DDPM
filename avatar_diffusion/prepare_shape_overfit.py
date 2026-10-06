@@ -90,8 +90,9 @@ def prepare(source_manifest: Path, data_root: Path, output: Path, vocabulary_pat
         tiny["shape_overfit"]["matched_training_pairs"] = matched_pairs
     train_names = sorted(name for (split, _), names in chosen.items() if split == "train" for name in names)
     vocabulary = Vocabulary.from_training_captions(
-        caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")),
-                                CAPTION_STYLES[caption_style]) for name in train_names)
+        (caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")),
+                                CAPTION_STYLES[caption_style]) for name in train_names),
+        fields=CAPTION_STYLES[caption_style])
     output.parent.mkdir(parents=True, exist_ok=True)
     vocabulary_path.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(tiny, indent=2) + "\n")

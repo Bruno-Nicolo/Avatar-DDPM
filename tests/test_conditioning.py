@@ -4,6 +4,8 @@ import unittest
 
 import torch
 
+from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
+from avatar_diffusion.captions import Vocabulary, caption_from_attributes, tokenize
 from avatar_diffusion.ddpm import DDPM
 from avatar_diffusion.text_encoder import ConditionalUNet, DualResolutionConditionalUNet, MultiScaleConditionalUNet, TextEncoder
 
@@ -12,6 +14,24 @@ class ConditioningTests(unittest.TestCase):
     def setUp(self):
         torch.set_num_threads(1)
         torch.manual_seed(17)
+
+    def test_longest_full_caption_reaches_last_position_in_64x64_training(self):
+        attributes = {name: max(range(len(labels)), key=lambda i: len(tokenize(labels[i])))
+                      for name, labels in ATTRIBUTE_LABELS.items()}
+        vocabulary = Vocabulary.from_training_captions(["a cartoon avatar."])
+        ids, valid = vocabulary.encode(caption_from_attributes(attributes))
+        ids, valid = torch.from_numpy(ids)[None], torch.from_numpy(valid)[None]
+        self.assertEqual(int(valid.sum()), 82)
+        model = DDPM(ConditionalUNet(len(vocabulary.tokens), vocabulary.max_length, 8, 64), 25)
+        context = model.denoiser.encode_text(ids, valid)
+        self.assertEqual(context[0].shape, (1, 82, 64))
+        loss = model.loss(torch.randn(1, 3, 64, 64), torch.tensor([10]),
+                          torch.randn(1, 3, 64, 64), context)
+        loss.backward()
+        gradient = model.denoiser.text_encoder.positions.weight.grad[81]
+        self.assertTrue(torch.isfinite(loss))
+        self.assertTrue(torch.isfinite(gradient).all())
+        self.assertGreater(gradient.abs().sum().item(), 0)
 
     def test_masked_tokens_cannot_change_valid_representations(self):
         encoder = TextEncoder(20, 6).eval()

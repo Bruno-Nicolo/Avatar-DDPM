@@ -59,21 +59,32 @@ def tokenize(text: str) -> list[str]:
     return tokens
 
 
+def caption_max_length(fields: tuple[str, ...] | None = None) -> int:
+    """Bound structured captions, including BOS/EOS, using the longest label per field."""
+    attributes = {
+        name: max(range(len(labels)), key=lambda index: len(tokenize(labels[index])))
+        for name, labels in ATTRIBUTE_LABELS.items()
+    }
+    return len(tokenize(caption_from_attributes(attributes, fields))) + 2
+
+
 @dataclass(frozen=True)
 class Vocabulary:
-    """A fixed mapping and sequence length learned from training captions."""
+    """Training-only token mapping with capacity determined by the caption schema."""
 
     tokens: tuple[str, ...]
     max_length: int
 
     @classmethod
-    def from_training_captions(cls, captions: Iterable[str]) -> "Vocabulary":
+    def from_training_captions(cls, captions: Iterable[str], fields: tuple[str, ...] | None = None) -> "Vocabulary":
         tokenized = [tokenize(caption) for caption in captions]
         if not tokenized:
             raise ValueError("Cannot build a vocabulary without training captions")
         counts = Counter(token for sequence in tokenized for token in sequence)
         learned = tuple(sorted(counts, key=lambda token: (-counts[token], token)))
-        max_length = max(len(sequence) for sequence in tokenized) + 2
+        max_length = caption_max_length(fields)
+        if any(len(sequence) + 2 > max_length for sequence in tokenized):
+            raise ValueError("Training caption exceeds the caption schema capacity")
         return cls(SPECIAL_TOKENS + learned, max_length)
 
     @classmethod

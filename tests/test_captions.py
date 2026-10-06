@@ -3,7 +3,7 @@
 import unittest
 
 from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
-from avatar_diffusion.captions import CAPTION_STYLES, Vocabulary, caption_from_attributes, tokenize
+from avatar_diffusion.captions import CAPTION_STYLES, Vocabulary, caption_from_attributes, caption_max_length, tokenize
 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
 
 
@@ -23,7 +23,7 @@ class CaptionTests(unittest.TestCase):
             return caption_from_attributes(attributes, ("face_color", "face_shape"))
 
         training = [caption(0, 0), caption(4, 0), caption(4, 4), caption(0, 6)]
-        vocabulary = Vocabulary.from_training_captions(training)
+        vocabulary = Vocabulary.from_training_captions(training, fields=CAPTION_STYLES["face-pair"])
         heldout = caption(0, 4)
         self.assertEqual(heldout, "a cartoon avatar with deep brown skin, an angular face.")
         ids, mask = vocabulary.encode(heldout)
@@ -60,8 +60,29 @@ class CaptionTests(unittest.TestCase):
 
     def test_vocabulary_rejects_overlong_prompt(self) -> None:
         vocabulary = Vocabulary.from_training_captions(["a cartoon avatar."])
-        with self.assertRaisesRegex(ValueError, "Prompt needs 9 tokens; limit is 6"):
-            vocabulary.encode("one two three four five six.")
+        with self.assertRaisesRegex(ValueError, "Prompt needs 83 tokens; limit is 82"):
+            vocabulary.encode(" ".join(["avatar"] * 80) + ".")
+
+    def test_unseen_longest_caption_fits_each_schema_without_learning_its_words(self) -> None:
+        shortest = {name: min(range(len(labels)), key=lambda i: len(tokenize(labels[i])))
+                    for name, labels in ATTRIBUTE_LABELS.items()}
+        longest = {name: max(range(len(labels)), key=lambda i: len(tokenize(labels[i])))
+                   for name, labels in ATTRIBUTE_LABELS.items()}
+        for style, capacity in (("full", 82), ("face-pair", 15), ("face-pair-hair", 21)):
+            with self.subTest(style=style):
+                fields = CAPTION_STYLES[style]
+                training = caption_from_attributes(shortest, fields)
+                vocabulary = Vocabulary.from_training_captions([training], fields)
+                self.assertEqual(vocabulary.max_length, capacity)
+                self.assertEqual(caption_max_length(fields), capacity)
+                self.assertEqual(set(vocabulary.tokens[4:]), set(tokenize(training)))
+                ids, valid = vocabulary.encode(caption_from_attributes(longest, fields))
+                self.assertEqual(int(valid.sum()), capacity)
+                self.assertEqual(ids[-1], vocabulary.token_to_id["<eos>"])
+
+    def test_training_caption_over_schema_capacity_is_rejected(self) -> None:
+        with self.assertRaisesRegex(ValueError, "exceeds the caption schema capacity"):
+            Vocabulary.from_training_captions([" ".join(["avatar"] * 81)])
 
 if __name__ == "__main__":
     unittest.main()

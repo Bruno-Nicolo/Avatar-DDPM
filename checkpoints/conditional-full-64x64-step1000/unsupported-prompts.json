@@ -1,0 +1,24 @@
+{
+  "max_length": 79,
+  "split_counts": {
+    "test": 971,
+    "compositional_ood": 303
+  },
+  "unsupported_counts": {
+    "test": 1
+  },
+  "max_tokens_by_split": {
+    "test": 80,
+    "compositional_ood": 78
+  },
+  "rows": [
+    {
+      "image": "cs10429940877187898435.png",
+      "split": "test",
+      "tokens_required": 80,
+      "caption": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, very pale skin, a rounded oval face, a small chin patch, heart shaped sunglasses, navy blue glasses frames, hair in a high bun, silver white hair.",
+      "face_color": 10,
+      "face_shape": 3
+    }
+  ]
+}

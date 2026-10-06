@@ -1,0 +1,14 @@
+{
+  "configuration_and_history_prefixes_match_resumed_checkpoint": true,
+  "independent_first_resumed_loss_exact": true,
+  "actual_optimizer_learning_rates_verified": true,
+  "direct_target_and_noise_exactly_shared": true,
+  "guard_rejects_eight_altered_fields": true,
+  "tests_passed": 51,
+  "all_reconstruction_distances_and_gate_decisions_recomputed_exactly": true,
+  "all_direct_predictions_and_noise_errors_repeat_exactly": true,
+  "native_seed_zero_trace_and_uninstrumented_sample_tensor_exact": true,
+  "hook_cleanup_on_success_and_exception": true,
+  "all_six_grids_regenerate_byte_exactly": true,
+  "training_noise_state_replayed_exactly": true
+}

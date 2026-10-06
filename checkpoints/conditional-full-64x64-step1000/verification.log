@@ -1,0 +1,16 @@
+{
+  "source_code_unchanged": true,
+  "all_training_validation_ids_verified": true,
+  "epoch_batch_sizes_and_cursor_verified": true,
+  "training_noise_rng_replay_exact": true,
+  "caption_effect_reproduced_exactly": true,
+  "two_prompt_samples_reproduced_exactly": true,
+  "edit_noise_metrics_reproduced_exactly": true,
+  "test_ood_selections_verified": true,
+  "reused_kid_png_integrity_checked": false,
+  "examples_seen": 15994,
+  "sampler": {
+    "epoch": 2,
+    "next_batch": 30
+  }
+}

@@ -1,0 +1,58 @@
+prepared 32/256 matched images
+prepared 64/256 matched images
+prepared 96/256 matched images
+prepared 128/256 matched images
+prepared 160/256 matched images
+prepared 192/256 matched images
+prepared 224/256 matched images
+prepared 256/256 matched images
+{
+  "checkpoint_sha256": "f7bbdaae0b11dab2d25bd310197225aab73a71a299f4c43d503c4a94621b9b8b",
+  "manifest_sha256": "5c8f5453d6f8e779216b87ea8bfb7a77d88e867a0c1894bffa1838c15e8793ad",
+  "split": "test",
+  "selection_seed": 42,
+  "generation_seed_start": 100000,
+  "excluded_source_ids": 1,
+  "model_type": "conditional",
+  "image_size": 64,
+  "pixel_range": "RGB uint8 [0,255]",
+  "feature_extractor": "torch-fidelity inception-v3-compat",
+  "feature_extractor_weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "torch_fidelity_version": "0.4.0",
+  "kid_subset_size": 100,
+  "kid_subsets": 50,
+  "kid_mean": 0.4709347772598267,
+  "kid_std": 0.0073739418381591456,
+  "generated_images_this_run": 0,
+  "preparation_seconds": 0.005017375005991198,
+  "feature_seconds": 81.11582800000906
+}
+prepared 32/256 matched images
+prepared 64/256 matched images
+prepared 96/256 matched images
+prepared 128/256 matched images
+prepared 160/256 matched images
+prepared 192/256 matched images
+prepared 224/256 matched images
+prepared 256/256 matched images
+{
+  "checkpoint_sha256": "f7bbdaae0b11dab2d25bd310197225aab73a71a299f4c43d503c4a94621b9b8b",
+  "manifest_sha256": "5c8f5453d6f8e779216b87ea8bfb7a77d88e867a0c1894bffa1838c15e8793ad",
+  "split": "compositional_ood",
+  "selection_seed": 42,
+  "generation_seed_start": 100000,
+  "excluded_source_ids": 1,
+  "model_type": "conditional",
+  "image_size": 64,
+  "pixel_range": "RGB uint8 [0,255]",
+  "feature_extractor": "torch-fidelity inception-v3-compat",
+  "feature_extractor_weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "torch_fidelity_version": "0.4.0",
+  "kid_subset_size": 100,
+  "kid_subsets": 50,
+  "kid_mean": 0.4743513679504395,
+  "kid_std": 0.006560993718111867,
+  "generated_images_this_run": 256,
+  "preparation_seconds": 377.24583741700917,
+  "feature_seconds": 93.83389024999633
+}

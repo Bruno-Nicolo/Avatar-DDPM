@@ -76,7 +76,7 @@ class ReproducibilityTests(unittest.TestCase):
                     (root / f"{name}.csv").write_text("\n".join(
                         f"{key},{attributes[key]},{count}" for key, count in ATTRIBUTE_VARIANTS.items()))
                 fields = ("face_color", "face_shape") if caption_style == "face-pair" else None
-                vocab = Vocabulary.from_training_captions([caption_from_attributes(attributes, fields)])
+                vocab = Vocabulary.from_training_captions([caption_from_attributes(attributes, fields)], fields)
                 (root / "vocab.json").write_text(json.dumps({"tokens": vocab.tokens, "max_length": vocab.max_length}))
                 common += ["--conditional", "--conditioning", conditioning,
                            "--caption-style", caption_style, "--vocab", str(root / "vocab.json")]

@@ -1,0 +1,63 @@
+{
+  "purpose": "Initial full-split 64x64 conditional checkpoint; single-image diagnostics do not gate it.",
+  "training": {
+    "from_scratch": true,
+    "steps": 1000,
+    "batch_size": 16,
+    "base_channels": 64,
+    "timesteps": 100,
+    "learning_rate": 0.0002,
+    "conditioning": "attention",
+    "caption_style": "full",
+    "seed": 42,
+    "device": "cpu",
+    "threads": 4,
+    "samples": 16,
+    "eval_every": 500,
+    "checkpoint_every": 500,
+    "log_every": 100
+  },
+  "splits": {
+    "train": 7757,
+    "test": 971,
+    "compositional_ood": 303,
+    "validation": 969
+  },
+  "selection": "Evaluate final step 1000 only; no checkpoint selected by test or visual results.",
+  "evaluation": {
+    "caption_effect": "All 969 validation images; fixed per-ID corruptions, whole-split previous-caption cycling. Noise MSE is not semantic accuracy.",
+    "prompt_edits": "Existing evaluator: first eight sorted validation IDs; seeds 0,1; original/color/shape; all 48 samples retained.",
+    "quality": {
+      "splits": [
+        "test",
+        "compositional_ood"
+      ],
+      "count_each": 256,
+      "selection_seed": 42,
+      "generation_seed_start": 100000,
+      "kid_subsets": 50,
+      "kid_subset_size": 100,
+      "feature_extractor": "torch-fidelity inception-v3-compat",
+      "interpretation": "Initial endpoint only. Subset standard deviation is not a confidence interval; KID on different real distributions is not compositional accuracy."
+    },
+    "attribute_judge": "Do not use uncalibrated 64x64 probe or report semantic accuracy.",
+    "comparisons": "32x32 and 128-image checkpoints have different architecture/exposure: descriptive context only, no isolated resolution/dataset-size causal claim."
+  },
+  "source_sha256": {
+    "avatar_diffusion/train.py": "0f423a180eaebc59a796478220e0a4c426660f3d99ea4cc71e11efbabef5f8f9",
+    "avatar_diffusion/ddpm.py": "d6f8d4390c9f8360534c689fc27172f049792e2b6b64fbde97fc8f8cd2d76a8f",
+    "avatar_diffusion/text_encoder.py": "4d1b63cecf02b5d9117b0ee111e88e84e5edc3f31c1b8f731602ebcd434e16af",
+    "avatar_diffusion/dataset.py": "f7247d13b982934bc8200c1c86818837e2a6282e94e13ff0b0746fb3668b82be",
+    "avatar_diffusion/training_metrics.py": "3d3d7a537111b8ef9e7eca6abf5102536091b0b8620d271372d34c126c35f485",
+    "avatar_diffusion/evaluate_quality.py": "528509225304399bbf22698d329ac398fca837e98b85699d6c956dc8a807a1e3",
+    "avatar_diffusion/evaluate_prompt_edits.py": "cdcfac65a2d5b1aeb48f5bd86f604ea9a2f00e21fdbb6fbb0f3f5ad3c2c42008",
+    "avatar_diffusion/evaluate_conditioning.py": "05600a59e481ecad02540b578b46a113717b1f9d6619bb84e98088367c041803",
+    "avatar_diffusion/sample_conditional.py": "85a57fb1f7ea1b3f504dd6e7971f76451af07ef124e2d9c66e00737ec1fcff13",
+    "avatar_diffusion/captions.py": "f6dd2bdf5576c578348781c707aeb7f9023d5a7f164dbd6404e3f38f7a3db8d2",
+    "avatar_diffusion/data.py": "fa69336580e7751d51a13189e251226e75554a13b643ad210640a4f0157f232d",
+    "avatar_diffusion/reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5"
+  },
+  "manifest_sha256": "5c8f5453d6f8e779216b87ea8bfb7a77d88e867a0c1894bffa1838c15e8793ad",
+  "vocab_sha256": "a9326bb377cbb6a26923c189a64c3c684004a302dfda429f284d7723eabe9afd",
+  "evaluation_script_sha256": "5c24d5bd20b9bca1ba47a63bedce225115cb14083a0f6982bdd6423a75623e19"
+}

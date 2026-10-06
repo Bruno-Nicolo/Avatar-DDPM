@@ -32,7 +32,7 @@ The suite now passes 51 tests, including nonconstant synthetic targets at both 3
 
 Under this schedule, resolution, CPU execution and seed set, the arithmetic and stochastic trajectory agree with the independent reference within float32 precision. Learned high-noise prediction errors remain a viable explanation for the failure; the optimizer, gradient variability, training budget and representation remain unresolved. The single-image reconstruction gate still fails for the learned checkpoint.
 
-The next controlled training experiment should retain the same single target, seed, batch size, 2,000-update budget and reconstruction evaluation, and change only the learning rate (for example 2e-4 to 5e-5). This would test whether smaller optimizer updates improve reconstruction at this endpoint. It has not been run, and a negative result would not establish a unique architectural cause. Full-split training remains on hold.
+The next controlled training experiment should retain the same single target, seed, batch size, 2,000-update budget and reconstruction evaluation, and change only the learning rate (for example 2e-4 to 5e-5). This would test whether smaller optimizer updates improve reconstruction at this endpoint. The [matched learning-rate experiment](single-image-learning-rate-64x64.md) has now completed: LR 5e-5 lowers final full/foreground pixel error but still accepts 0/16 reconstructions. This partial result does not establish a unique architectural cause. Full-split training remains on hold.
 
 ## Reproduce
 

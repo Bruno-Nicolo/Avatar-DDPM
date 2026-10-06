@@ -1,0 +1,8 @@
+{
+  "validation_images": 969,
+  "corruption_seed": 10042,
+  "caption_permutation": "previous_image_in_sorted_validation_split",
+  "correct_caption_noise_mse": 0.02202635244854074,
+  "shuffled_caption_noise_mse": 0.02204015665291333,
+  "shuffled_to_correct_mse_ratio": 1.0006267131339537
+}

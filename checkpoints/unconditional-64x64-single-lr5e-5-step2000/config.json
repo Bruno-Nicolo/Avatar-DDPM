@@ -1,0 +1,79 @@
+{
+  "config": {
+    "base_channels": 64,
+    "timesteps": 100,
+    "schedule": "linear_1000_scaled",
+    "image_size": 64,
+    "coordinate_channels": true,
+    "batch_size": 1,
+    "seed": 42,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 5e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01
+    },
+    "device": "cpu",
+    "environment": {
+      "python": "3.13.5",
+      "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+      "torch": "2.14.0",
+      "numpy": "2.5.3",
+      "pillow": "12.3.0",
+      "threads": 4,
+      "interop_threads": 8,
+      "deterministic_algorithms": true,
+      "cublas_workspace_config": ":4096:8"
+    },
+    "manifest_sha256": "5aa369e70e475f07884be8d47e9594088e280e171bec6716b9c492201782f734",
+    "train_source_sha256": "aadc7a690f792e516cb7fcba2edc756aa323239a6cb7c5fd515cdcb7114fdfc5",
+    "validation_source_sha256": "93f1e0a7a4617a1f34a30062d044ef2378ce7eed06f7fab7c279ec362ff17f3b",
+    "preprocessing": {
+      "image_size": 64,
+      "color_mode": "RGB",
+      "transparent_background": "white",
+      "resize": "Pillow LANCZOS",
+      "normalization": "float32 CHW; pixel / 127.5 - 1"
+    },
+    "train_count": 1,
+    "validation_count": 32,
+    "validation_seed": 10042,
+    "sample_seeds": [
+      20042,
+      20043
+    ],
+    "loader": {
+      "workers": 0,
+      "shuffle": "seed_plus_epoch",
+      "drop_last": false
+    }
+  },
+  "arguments": {
+    "conditional": false,
+    "conditioning": "attention",
+    "caption_style": "full",
+    "vocab": "data/prepared/vocab.json",
+    "manifest": "checkpoints/unconditional-64x64-single-lr5e-5-step2000/manifest.json",
+    "data_root": "data/raw/cartoonset10k",
+    "output": "data/runs/64x64/unconditional-single-lr5e-5-step2000",
+    "images": 1,
+    "validation_images": null,
+    "steps": 2000,
+    "batch_size": 1,
+    "timesteps": 100,
+    "base_channels": 64,
+    "learning_rate": 5e-05,
+    "seed": 42,
+    "device": "cpu",
+    "log_every": 100,
+    "resume": null,
+    "threads": 4,
+    "checkpoint_every": 500,
+    "eval_every": 500,
+    "samples": 2
+  }
+}

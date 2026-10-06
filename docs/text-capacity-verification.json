@@ -1,0 +1,36 @@
+{
+  "schema_capacity": 82,
+  "prepared_outputs": {
+    "data/prepared": {
+      "old_capacity": 79,
+      "new_capacity": 82,
+      "token_mapping_unchanged": true,
+      "manifest_unchanged": true,
+      "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+      "vocab_sha256": "67e1fba15c85254910cacfb05412ea6f107260420db626e6a4881df00e5a9036"
+    },
+    "data/prepared/64x64": {
+      "old_capacity": 79,
+      "new_capacity": 82,
+      "token_mapping_unchanged": true,
+      "manifest_unchanged": true,
+      "manifest_sha256": "5c8f5453d6f8e779216b87ea8bfb7a77d88e867a0c1894bffa1838c15e8793ad",
+      "vocab_sha256": "67e1fba15c85254910cacfb05412ea6f107260420db626e6a4881df00e5a9036"
+    }
+  },
+  "encodable_captions_by_split": {
+    "train": 7757,
+    "test": 971,
+    "compositional_ood": 303,
+    "validation": 969
+  },
+  "observed_max_tokens_by_split": {
+    "train": 79,
+    "test": 80,
+    "compositional_ood": 78,
+    "validation": 78
+  },
+  "unknown_tokens_across_all_captions": 0,
+  "test_metadata_used_to_fit_vocabulary": false,
+  "archived_vocabularies_and_checkpoints_modified": false
+}

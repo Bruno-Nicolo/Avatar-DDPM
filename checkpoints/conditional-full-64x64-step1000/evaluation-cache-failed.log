@@ -1,0 +1,99 @@
+{
+  "validation_images": 969,
+  "corruption_seed": 10042,
+  "caption_permutation": "previous_image_in_sorted_validation_split",
+  "correct_caption_noise_mse": 0.02202635244854074,
+  "shuffled_caption_noise_mse": 0.02204015665291333,
+  "shuffled_to_correct_mse_ratio": 1.0006267131339537
+}
+{
+  "selection_sha256": "d60128fc4587ab5d349e9e9db77b7217ce9ae2eabcc9a1954ea23123c7638ba8",
+  "pairs_per_attribute": 16,
+  "generated_images": 48,
+  "mean_pixel_rmse": {
+    "color_edit": 0.005462083718157373,
+    "shape_edit": 0.004916659963782877,
+    "seed_change": 0.26866070181131363
+  },
+  "noise_effect_on_eight_validation_targets": {
+    "noise_seed": 10042,
+    "noise_protocol": "one tensor reused across timesteps and caption variants",
+    "rows": [
+      {
+        "timestep": 10,
+        "original": 0.06288167089223862,
+        "color": 0.06286870688199997,
+        "shape": 0.06286129355430603
+      },
+      {
+        "timestep": 30,
+        "original": 0.019814176484942436,
+        "color": 0.01980758272111416,
+        "shape": 0.01982361078262329
+      },
+      {
+        "timestep": 50,
+        "original": 0.008029486052691936,
+        "color": 0.00802594143897295,
+        "shape": 0.00803412962704897
+      },
+      {
+        "timestep": 70,
+        "original": 0.004270356614142656,
+        "color": 0.004269369412213564,
+        "shape": 0.004269320052117109
+      },
+      {
+        "timestep": 90,
+        "original": 0.0037879233714193106,
+        "color": 0.003786268411204219,
+        "shape": 0.0037858381401747465
+      }
+    ],
+    "mean_noise_mse": {
+      "original": 0.01975672268308699,
+      "color": 0.019751573773100974,
+      "shape": 0.01975483843125403
+    },
+    "color_to_original_mse_ratio": 0.9997393844075959,
+    "shape_to_original_mse_ratio": 0.9999046273077177
+  },
+  "semantic_accuracy_measured": false,
+  "quality_gate_applied": false
+}
+prepared 32/256 matched images
+prepared 64/256 matched images
+prepared 96/256 matched images
+prepared 128/256 matched images
+prepared 160/256 matched images
+prepared 192/256 matched images
+prepared 224/256 matched images
+prepared 256/256 matched images
+Traceback (most recent call last):
+  File "/Users/nicolobruno/Coding-Projects/DL_project/checkpoints/conditional-full-64x64-step1000/evaluate.py", line 61, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nicolobruno/Coding-Projects/DL_project/checkpoints/conditional-full-64x64-step1000/evaluate.py", line 52, in main
+    metrics = evaluate_quality(ARTIFACT / 'checkpoint.pt', ARTIFACT / 'manifest.json', RAW,
+                               directory, split, 256, (ARTIFACT / 'unsupported-prompts.json',))
+  File "/Users/nicolobruno/Coding-Projects/DL_project/avatar_diffusion/evaluate_quality.py", line 112, in evaluate
+    score = torch_fidelity.calculate_metrics(input1=str(generated_dir), input2=str(real_dir),
+                                             cuda=False, kid=True, kid_subset_size=100,
+                                             kid_subsets=50, rng_seed=42, batch_size=32,
+                                             samples_shuffle=False, cache=False,
+                                             save_cpu_ram=True, verbose=False)
+  File "/Users/nicolobruno/Coding-Projects/DL_project/.venv/lib/python3.13/site-packages/torch_fidelity/metrics.py", line 338, in calculate_metrics
+    return calculate_metrics_one_feature_extractor(**kwargs)
+  File "/Users/nicolobruno/Coding-Projects/DL_project/.venv/lib/python3.13/site-packages/torch_fidelity/metrics.py", line 62, in calculate_metrics_one_feature_extractor
+    feat_extractor = create_feature_extractor(feature_extractor, list(feature_layers), **kwargs)
+  File "/Users/nicolobruno/Coding-Projects/DL_project/.venv/lib/python3.13/site-packages/torch_fidelity/utils.py", line 84, in create_feature_extractor
+    feat_extractor = cls(name, list_features, **kwargs)
+  File "/Users/nicolobruno/Coding-Projects/DL_project/.venv/lib/python3.13/site-packages/torch_fidelity/feature_extractor_inceptionv3.py", line 93, in __init__
+    state_dict = load_state_dict_from_url(URL_INCEPTION_V3, progress=get_kwarg("verbose", kwargs))
+  File "/Users/nicolobruno/Coding-Projects/DL_project/.venv/lib/python3.13/site-packages/torch/hub.py", line 881, in load_state_dict_from_url
+    os.makedirs(model_dir, exist_ok=True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 218, in makedirs
+  File "<frozen os>", line 218, in makedirs
+  File "<frozen os>", line 228, in makedirs
+PermissionError: [Errno 1] Operation not permitted: '/Users/nicolobruno/.cache/torch'

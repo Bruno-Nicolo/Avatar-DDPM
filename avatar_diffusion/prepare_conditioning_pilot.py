@@ -80,9 +80,9 @@ def prepare(source_manifest: Path, data_root: Path, output: Path,
         if path is None:
             continue
         vocabulary = Vocabulary.from_training_captions(
-            caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")),
+            (caption_from_attributes(read_attributes((data_root / name).with_suffix(".csv")),
                                     CAPTION_STYLES[style])
-            for name in sorted(chosen_train))
+             for name in sorted(chosen_train)), fields=CAPTION_STYLES[style])
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"tokens": vocabulary.tokens,
                                     "max_length": vocabulary.max_length}, indent=2) + "\n")
