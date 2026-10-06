@@ -1,0 +1,63 @@
+{
+  "validation_images": 969,
+  "corruption_seed": 10042,
+  "caption_permutation": "previous_image_in_sorted_validation_split",
+  "correct_caption_noise_mse": 0.011979354285767753,
+  "shuffled_caption_noise_mse": 0.014175327378863742,
+  "shuffled_to_correct_mse_ratio": 1.1833131436562443
+}
+{
+  "selection_sha256": "ad812712d84044ca7d98d750108b64802682a699c5ea85b65a8090e2c82c6747",
+  "pairs_per_attribute": 16,
+  "generated_images": 48,
+  "mean_pixel_rmse": {
+    "color_edit": 0.024466936039971188,
+    "shape_edit": 0.006971188209718093,
+    "seed_change": 0.2057600785046816
+  },
+  "noise_effect_on_eight_validation_targets": {
+    "noise_seed": 10042,
+    "noise_protocol": "one tensor reused across timesteps and caption variants",
+    "rows": [
+      {
+        "timestep": 10,
+        "original": 0.034499119967222214,
+        "color": 0.03453825041651726,
+        "shape": 0.03455614671111107
+      },
+      {
+        "timestep": 30,
+        "original": 0.011267940513789654,
+        "color": 0.011274277232587337,
+        "shape": 0.011250454001128674
+      },
+      {
+        "timestep": 50,
+        "original": 0.003893902525305748,
+        "color": 0.003941228613257408,
+        "shape": 0.003892960026860237
+      },
+      {
+        "timestep": 70,
+        "original": 0.0012227491242811084,
+        "color": 0.0012507871724665165,
+        "shape": 0.0012248153798282146
+      },
+      {
+        "timestep": 90,
+        "original": 0.0008243785705417395,
+        "color": 0.0008263704949058592,
+        "shape": 0.0008262557093985379
+      }
+    ],
+    "mean_noise_mse": {
+      "original": 0.010341618140228093,
+      "color": 0.010366182785946875,
+      "shape": 0.010350126365665346
+    },
+    "color_to_original_mse_ratio": 1.0023753193538667,
+    "shape_to_original_mse_ratio": 1.0008227170373036
+  },
+  "semantic_accuracy_measured": false,
+  "quality_gate_applied": false
+}

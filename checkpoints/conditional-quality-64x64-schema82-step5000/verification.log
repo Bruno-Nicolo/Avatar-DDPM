@@ -1,0 +1,16 @@
+{
+  "checkpoint_and_model_archive_unchanged": true,
+  "source_hashes_verified": true,
+  "all_test_ood_captions_encode_without_unknown_tokens": true,
+  "caption_counts": {
+    "test": 971,
+    "compositional_ood": 303
+  },
+  "both_kid_selections_match_historical32_exactly": true,
+  "ood_pairs_balanced_128_each": true,
+  "feature_weights_and_kid_configuration_match_historical32": true,
+  "diversity_prompt_order_and_seeds_verified": true,
+  "first_diversity_prompt_metrics_reproduced_exactly": true,
+  "semantic_accuracy_measured": false,
+  "reused_kid_png_integrity_checked": false
+}

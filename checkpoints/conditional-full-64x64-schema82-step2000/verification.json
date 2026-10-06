@@ -1,0 +1,16 @@
+{
+  "source_and_config_verified": true,
+  "full_data_ids_and_fingerprints_verified": true,
+  "epoch_batch_sizes_and_cursor_verified": true,
+  "training_rng_replay_exact": true,
+  "caption_effect_reproduced_exactly": true,
+  "two_prompt_samples_reproduced_exactly": true,
+  "edit_noise_metrics_reproduced_exactly": true,
+  "all_scheduled_validation_steps_verified": true,
+  "test_ood_generation_performed": false,
+  "examples_seen": 31988,
+  "sampler": {
+    "epoch": 4,
+    "next_batch": 60
+  }
+}

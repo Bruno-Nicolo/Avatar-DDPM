@@ -51,3 +51,5 @@ For diversity, the first 16 fresh ordinary-test prompts from the quality selecti
 ```
 
 The [saved quality-evaluation artifact](../checkpoints/conditional-quality-step5000/README.md) contains the selected IDs, scores, and diversity grid. The [command-line prompt-and-seed demo](../README.md#demo) uses the evaluated full-split conditional checkpoint. The consolidated final report and oral presentation remain to be prepared.
+
+The subsequent [64×64 schema82 evaluation](quality-schema82-64x64.md) uses the exact conditional source IDs and seeds from this historical benchmark. It documents new results and the differences in model size, training exposure and reference resolution.

@@ -1,0 +1,23 @@
+{
+  "reason": "The declared OOD ordering groups 128 sources per withheld pair, so the original first-sixteen grid shows only the first pair. Add a fixed second-pair grid; no output-based selection.",
+  "added_example_indices": [
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+  ],
+  "metric_selection_or_checkpoint_changed": false,
+  "script_sha256": "c40ccdc029cc340d6beccc5b97f6a47f577cd466c04f97065ea6f0cffec9b327"
+}

@@ -1,0 +1,77 @@
+prepared 32/256 matched images
+prepared 64/256 matched images
+prepared 96/256 matched images
+prepared 128/256 matched images
+prepared 160/256 matched images
+prepared 192/256 matched images
+prepared 224/256 matched images
+prepared 256/256 matched images
+{
+  "checkpoint_sha256": "49ba979a63d61837c0e8d9c7a096565460b39a55d8885711a5f087cc8dc7938e",
+  "manifest_sha256": "5c8f5453d6f8e779216b87ea8bfb7a77d88e867a0c1894bffa1838c15e8793ad",
+  "split": "test",
+  "selection_seed": 42,
+  "generation_seed_start": 100000,
+  "excluded_source_ids": 64,
+  "model_type": "conditional",
+  "image_size": 64,
+  "pixel_range": "RGB uint8 [0,255]",
+  "feature_extractor": "torch-fidelity inception-v3-compat",
+  "feature_extractor_weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "torch_fidelity_version": "0.4.0",
+  "kid_subset_size": 100,
+  "kid_subsets": 50,
+  "kid_mean": 0.21381412029266358,
+  "kid_std": 0.010716270705982264,
+  "generated_images_this_run": 256,
+  "preparation_seconds": 417.9474759579989,
+  "feature_seconds": 106.98341887499919
+}
+prepared 32/256 matched images
+prepared 64/256 matched images
+prepared 96/256 matched images
+prepared 128/256 matched images
+prepared 160/256 matched images
+prepared 192/256 matched images
+prepared 224/256 matched images
+prepared 256/256 matched images
+{
+  "checkpoint_sha256": "49ba979a63d61837c0e8d9c7a096565460b39a55d8885711a5f087cc8dc7938e",
+  "manifest_sha256": "5c8f5453d6f8e779216b87ea8bfb7a77d88e867a0c1894bffa1838c15e8793ad",
+  "split": "compositional_ood",
+  "selection_seed": 42,
+  "generation_seed_start": 100000,
+  "excluded_source_ids": 64,
+  "model_type": "conditional",
+  "image_size": 64,
+  "pixel_range": "RGB uint8 [0,255]",
+  "feature_extractor": "torch-fidelity inception-v3-compat",
+  "feature_extractor_weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "torch_fidelity_version": "0.4.0",
+  "kid_subset_size": 100,
+  "kid_subsets": 50,
+  "kid_mean": 0.21982617378234864,
+  "kid_std": 0.01097171073155848,
+  "generated_images_this_run": 256,
+  "preparation_seconds": 422.25425429200004,
+  "feature_seconds": 121.10795891699854
+}
+{
+  "checkpoint_sha256": "49ba979a63d61837c0e8d9c7a096565460b39a55d8885711a5f087cc8dc7938e",
+  "quality_selection_sha256": "c697d39354e03cf04e5f3e3b9acb3272173d2356188ed49d52a20b91c82faaa1",
+  "split": "test",
+  "prompts": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "mean_pairwise_pixel_rmse": 0.18835470639169216,
+  "min_pairwise_pixel_rmse": 0.10510720312595367,
+  "sampling_seconds": 238.57368329199926
+}
