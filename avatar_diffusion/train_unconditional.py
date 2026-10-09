@@ -35,7 +35,8 @@ def train(args: argparse.Namespace) -> dict:
     else:
         device = torch.device(args.device)
     vocabulary = Vocabulary.load(args.vocab) if args.conditional else None
-    train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images, vocabulary)
+    selection = json.loads(args.training_selection.read_text())["images"] if args.training_selection else None
+    train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images, vocabulary, selection)
     validation_data = AvatarDataset(args.manifest, args.data_root, "validation", args.validation_images, vocabulary)
     if set(train_data.names) & set(validation_data.names):
         raise ValueError("Train and validation splits overlap")
@@ -214,6 +215,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, default=Path("data/runs/unconditional-baseline"))
     parser.add_argument("--images", type=int, help="Optional training subset size; default: all training images")
+    parser.add_argument("--training-selection", type=Path, help="JSON with explicit distinct train image IDs")
     parser.add_argument("--validation-images", type=int, help="Optional validation subset size; default: all validation images")
     parser.add_argument("--steps", type=int, default=1000)
     parser.add_argument("--batch-size", type=int, default=32)

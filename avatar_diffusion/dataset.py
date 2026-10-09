@@ -15,7 +15,8 @@ from avatar_diffusion.captions import caption_from_attributes
 class AvatarDataset(Dataset):
     """Decode one train/validation image at a time using the existing pixel transform."""
 
-    def __init__(self, manifest_path: Path, data_root: Path, split: str, limit: int | None = None, vocabulary=None):
+    def __init__(self, manifest_path: Path, data_root: Path, split: str, limit: int | None = None, vocabulary=None,
+                 selection: list[str] | None = None):
         if split not in ("train", "validation"):
             raise ValueError("Training tools may only read train and validation splits")
         manifest = json.loads(manifest_path.read_text())
@@ -23,6 +24,12 @@ class AvatarDataset(Dataset):
             raise ValueError("Expected a 32×32 manifest")
         self.preprocessing = manifest["preprocessing"]
         self.names = sorted(row["image"] for row in manifest["records"] if row["split"] == split)
+        if selection is not None:
+            if split != "train" or limit is not None:
+                raise ValueError("An explicit selection requires train split and no image limit")
+            if not selection or len(selection) != len(set(selection)) or not set(selection) <= set(self.names):
+                raise ValueError("Selection must contain distinct train images only")
+            self.names = sorted(selection)
         if limit is not None:
             if limit < 1 or limit > len(self.names):
                 raise ValueError(f"Invalid image limit for {split}: {limit}")

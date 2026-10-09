@@ -1,0 +1,19 @@
+{
+  "intervention": "128 sorted train images -> 512 train-only stratified images; joint size and selection change",
+  "control_checkpoint": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
+  "control_checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+  "selection": "experiments/results/stratified-512-selection.json",
+  "selection_sha256": "8274055b9891e20a7b086be745ae26ad745d412f42c0bbf5aeda3c569312fb87",
+  "training_steps": 8000,
+  "batch_size": 16,
+  "examples_seen": 128000,
+  "training_seed": 42,
+  "full_captions": true,
+  "null_text": false,
+  "architecture_changes": false,
+  "semantic_gate": "Existing compare_ablation gates with identical prompts, targets and seeds; only train_count and train_source_sha256 may differ in training config",
+  "quality_gate": "512 fixed validation prompts, paired upper 95% KID delta <= 0.01",
+  "evaluation": "16 validation prompts, selection seed 42, generation seeds 0..7; edits use control train pairs, all also covered by candidate",
+  "promotion": "Require semantic and quality gates; keep current demo otherwise",
+  "limitation": "Cannot separate increased sample count from stratification; single training seed"
+}
