@@ -1,0 +1,109 @@
+{
+  "parameter_ratio": 1.0,
+  "parameter_budget": 1.0,
+  "prompts": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "bootstrap_unit": "prompt with all seeds; 2000 paired draws, seed 42",
+  "metrics": {
+    "color_edit_success": {
+      "control": 0.0078125,
+      "candidate": 0.1328125,
+      "difference": 0.125,
+      "paired_95_interval": [
+        0.0,
+        0.28125
+      ]
+    },
+    "shape_edit_success": {
+      "control": 0.0,
+      "candidate": 0.0546875,
+      "difference": 0.0546875,
+      "paired_95_interval": [
+        0.015625,
+        0.109375
+      ]
+    },
+    "color_edit_preserves_shape": {
+      "control": 0.953125,
+      "candidate": 0.59375,
+      "difference": -0.359375,
+      "paired_95_interval": [
+        -0.4921875,
+        -0.234375
+      ]
+    },
+    "shape_edit_preserves_color": {
+      "control": 0.921875,
+      "candidate": 0.8359375,
+      "difference": -0.0859375,
+      "paired_95_interval": [
+        -0.171875,
+        -0.0078125
+      ]
+    },
+    "color_edit_rmse": {
+      "control": 0.004302210185414879,
+      "candidate": 0.07232587174075888,
+      "difference": 0.068023661555344,
+      "paired_95_interval": [
+        0.040754174986204816,
+        0.09618102796389394
+      ]
+    },
+    "shape_edit_rmse": {
+      "control": 0.004615168919826829,
+      "candidate": 0.03274076870002318,
+      "difference": 0.028125599780196353,
+      "paired_95_interval": [
+        0.015218364412839946,
+        0.044152124395066036
+      ]
+    },
+    "seed_change_rmse": {
+      "control": 0.1970173540757969,
+      "candidate": 0.06963284499943256,
+      "difference": -0.12738450907636434,
+      "paired_95_interval": [
+        -0.1311744098573399,
+        -0.12337851695701829
+      ]
+    },
+    "original_color_correct": {
+      "control": 0.046875,
+      "candidate": 0.1875,
+      "difference": 0.140625,
+      "paired_95_interval": [
+        0.0390625,
+        0.28125
+      ]
+    },
+    "original_shape_correct": {
+      "control": 0.1640625,
+      "candidate": 0.1484375,
+      "difference": -0.015625,
+      "paired_95_interval": [
+        -0.07050781249999999,
+        0.0390625
+      ]
+    }
+  },
+  "checks": {
+    "color_semantic_improvement": false,
+    "other_semantic_metric_preserved": true,
+    "unedited_attributes_preserved": false,
+    "original_prompt_accuracy_preserved": false,
+    "seed_diversity_retained": false,
+    "parameter_budget_respected": true
+  },
+  "pilot_passed": false,
+  "promotion": "A passing pilot still requires full-split training and image-quality evaluation."
+}

@@ -65,7 +65,8 @@ def save_examples(rows: list[dict], images: torch.Tensor, targets: list[torch.Te
     columns, cell_width, cell_height = 5, 104, 120
     sheet = Image.new("RGB", (columns * cell_width, (len(picked) + 1) * cell_height), "white")
     draw = ImageDraw.Draw(sheet)
-    for col, heading in enumerate(("real", "prompt s0", "color edit", "shape edit", "prompt s1")):
+    seed, next_seed = rows[0]["seed"], rows[0]["next_seed"]
+    for col, heading in enumerate(("real", f"prompt s{seed}", "color edit", "shape edit", f"prompt s{next_seed}")):
         draw.text((col * cell_width, 4), heading, fill="black")
     for row_number, index in enumerate(picked, 1):
         row = rows[index]

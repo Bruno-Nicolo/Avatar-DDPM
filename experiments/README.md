@@ -215,3 +215,54 @@ non-regression criteria remain unchanged.
   data/runs/velocity-ablation-evaluation/metrics.json \
   --output data/runs/velocity-comparison.json
 ```
+
+## Velocity result and decision
+
+The [velocity comparison](results/velocity-comparison.json) and
+[run summary](results/velocity.json) preserve the third negative promotion result.
+All four training arms used 3,000 updates; each evaluated 16 validation prompts
+and eight fixed seeds (384 unique generations). Test and OOD remain unused for
+model selection.
+
+| Validation measure | Noise control | Velocity |
+| --- | ---: | ---: |
+| Successful color edits | 0.78% | 13.28% |
+| Successful shape edits | 0% | 5.47% |
+| Original color accuracy | 4.69% | 18.75% |
+| Original shape accuracy | 16.41% | 14.84% |
+| Color edit preserves judged shape | 95.31% | 59.38% |
+| Shape edit preserves judged color | 92.19% | 83.59% |
+| Seed-change pixel RMSE | 0.1970 | 0.0696 |
+| Parameters | 413,827 | 413,827 |
+
+The original-color accuracy gain is +14.06 points, paired interval
+[+3.91, +28.13]. Successful color edits improve by +12.5 points, but their
+prompt-level interval [0, +28.13] includes zero: pooling seeds as independent
+observations would overstate the evidence. Preservation of judged shape drops
+35.94 points, interval [−49.22, −23.44]. The candidate fails the frozen
+non-regression and diversity criteria. The difference in original shape
+accuracy also does not establish the required non-regression margin.
+
+Reduced within-prompt pixel variation does not by itself prove collapse:
+conditioning can legitimately reduce unconstrained variation, especially with
+complete captions. The 80% diversity threshold is a conservative pilot rule,
+not a calibrated perceptual measure. Even if that threshold were reconsidered
+in a future protocol, the present candidate still fails the semantic confidence
+and preservation checks. The judge's domain shift on generated images remains
+a limitation; these numbers are not a substitute for a human shape review.
+
+Decision: retain the existing demo and production architecture. Caption
+simplification, the extra projection and the velocity objective are not
+promoted, and the planned full-split/64×64 scaling is stopped at the pilot gate.
+The velocity objective is the most promising follow-up because it increased
+color accuracy with no model-size increase, but the conditioning problem is
+not solved. A future run should first distinguish true attribute entanglement
+from judge errors and confirm the color effect across more prompts/training
+seeds; image-quality/KID and final test/OOD evaluation remain pending.
+No claim of improved image quality or reliable prompt control is made for
+any of these pilots.
+
+The evaluator hash in these results identifies the code used for measurement.
+A later presentation-only fix labels contact-sheet headers with the actual
+requested seeds rather than hardcoded 0/1; all measured runs used seeds 0–7,
+so their displayed headers were already correct and metrics are unaffected.

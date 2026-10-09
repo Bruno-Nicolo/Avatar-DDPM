@@ -3,12 +3,25 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import torch
 
 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
-from avatar_diffusion.evaluate_conditioning import alternate, choose_prompts, summarize
+from avatar_diffusion.evaluate_conditioning import alternate, choose_prompts, save_examples, summarize
 
 
 class ConditioningEvaluationTests(unittest.TestCase):
+    def test_contact_sheet_labels_the_actual_requested_seeds(self):
+        rows = [{"group": "validation", "seed": 5, "next_seed": 17,
+                 "requested": {"face_color": 0, "face_shape": 0}}]
+        with tempfile.TemporaryDirectory() as directory, patch(
+                "avatar_diffusion.evaluate_conditioning.ImageDraw.Draw") as drawing:
+            save_examples(rows, torch.zeros(4, 3, 32, 32), [torch.zeros(3, 32, 32)],
+                          Path(directory) / "examples.png")
+            headings = [call.args[1] for call in drawing.return_value.text.call_args_list[:5]]
+            self.assertEqual(headings, ["real", "prompt s5", "color edit", "shape edit", "prompt s17"])
+
     def test_balanced_holdout_selection_and_train_seen_edits(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

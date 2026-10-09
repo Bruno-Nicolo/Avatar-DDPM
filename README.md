@@ -129,6 +129,8 @@ The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from
 
 The [model improvement plan](docs/model-improvement-plan.md) defines staged experiments for image quality and prompt fidelity, with evaluation gates before scaling training.
 
+[Focused improvement experiments](experiments/README.md) record controlled caption, conditioning-path and velocity-objective pilots. None passed the promotion criteria; the demo checkpoint remains the saved baseline.
+
 ## Demo
 
 The demo uses the full-split conditional 32×32 checkpoint at 5,000 training steps. Pass the prompt first and the seed second:
