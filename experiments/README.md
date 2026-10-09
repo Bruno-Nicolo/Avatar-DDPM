@@ -266,3 +266,56 @@ The evaluator hash in these results identifies the code used for measurement.
 A later presentation-only fix labels contact-sheet headers with the actual
 requested seeds rather than hardcoded 0/1; all measured runs used seeds 0–7,
 so their displayed headers were already correct and metrics are unaffected.
+
+## Shared attention at two resolutions
+
+`shared_attention_ablation.py` adds one application of the existing attention
+to the 16×16 encoder features and their decoder skip connection, retaining its
+8×8 application. Both feature maps have the same channel width, so the query
+normalization and all attention weights are shared. There are no extra weights
+or configuration options: 413,827 parameters, identical initial state to the
+noise control. This isolates spatial access to text without widening the model
+or combining the rejected velocity/projection/caption interventions.
+
+The fixed protocol and all original acceptance criteria above apply unchanged:
+128 train images, 128 validation images for noise MSE, 3,000 updates, batch 16,
+seed 42, full captions, noise objective, linear schedule, 16 validation prompts
+and generation seeds 0–7. A second application costs compute despite adding no
+parameters. Record sampling time and training time; do not infer a speed ratio
+from runs overlapping on CPU. Tests check identical initialization, gradients
+through both resolutions and padding isolation.
+
+The control checkpoint is reused and re-evaluated with the current evaluator
+hash after the contact-sheet header fix. The regenerated vocabulary still has
+the same 135 tokens in the same order and a maximum of 82. The worst supported
+combination is now computed from all 18 longest labels, rather than the longest
+observed training record. No training run or test/OOD selection is changed.
+
+```sh
+.venv/bin/python -m experiments.shared_attention_ablation train \
+  --conditional --images 128 --validation-images 128 --batch-size 16 \
+  --steps 3000 --device cpu --threads 4 --eval-every 1000 \
+  --checkpoint-every 1000 --log-every 250 --samples 4 \
+  --output data/runs/shared-attention-ablation
+
+.venv/bin/python -m avatar_diffusion.evaluate_conditioning \
+  --checkpoint data/runs/caption-ablation-full/checkpoint.pt \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --split validation --ordinary 16 --seeds 0 1 2 3 4 5 6 7 \
+  --output data/runs/shared-attention-control-evaluation
+
+.venv/bin/python -m experiments.shared_attention_ablation evaluate \
+  --checkpoint data/runs/shared-attention-ablation/checkpoint.pt \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --split validation --ordinary 16 --seeds 0 1 2 3 4 5 6 7 \
+  --output data/runs/shared-attention-ablation-evaluation
+
+.venv/bin/python -m experiments.compare_ablation \
+  data/runs/shared-attention-control-evaluation/metrics.json \
+  data/runs/shared-attention-ablation-evaluation/metrics.json \
+  --output data/runs/shared-attention-comparison.json
+```
+
+These checkpoints require the experiment loader: baseline state-dict shapes
+alone cannot identify whether attention was applied once or twice. No change
+to the demo is authorized by the experiment merely running successfully.

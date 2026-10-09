@@ -67,7 +67,10 @@ sono osservabili e non devono diventare obiettivi di fedeltà visiva.
 
 Primo esperimento sui dati: descrivere solo gli attributi visibili e ridurre le
 clausole relative a dettagli non distinguibili a 32×32. Derivare nuovamente
-vocabolario e lunghezza massima esclusivamente dal train. Conservare gli stessi
+vocabolario esclusivamente dal train; calcolare la capacità combinando i valori
+più lunghi di tutti i 18 attributi, con separatori e BOS/EOS (82 token nel formato
+completo attuale). Il massimo osservato nel train, 79, non copre tutte le
+combinazioni supportate. Conservare gli stessi
 ID dei quattro split. Qualunque modifica delle caption richiede un nuovo run e
 una rappresentazione salvata coerente; non adattare silenziosamente vecchi pesi.
 
@@ -180,3 +183,22 @@ stato eseguito un nuovo training.
 
 La successiva implementazione del pannello di validation e i suoi risultati
 sono descritti in [conditioning evaluation](conditioning-evaluation.md#validation-protocol-for-improvement-experiments-2026-10-09).
+
+## Stato dopo i pilot
+
+I [confronti controllati](../experiments/README.md) su caption visibili,
+proiezione del testo nei blocchi residui e obiettivo velocity non hanno superato
+i criteri di promozione. Nessuno modifica la demo. Il controllo e tutti i pilot
+usavano già 82 posizioni; la correzione del calcolo del limite rende coerenti i
+nuovi run senza invalidare quei confronti. Il checkpoint storico della demo
+resta a 79 posizioni e richiede nuovo training per coprire ogni combinazione.
+
+Il prossimo confronto isola l'accesso spaziale al testo: applica la stessa
+cross-attention a 16×16 nelle feature dell'encoder e nel relativo skip verso il
+decoder, oltre al bottleneck a 8×8. La larghezza coincide, quindi non occorre
+aggiungere pesi. Questa scelta precede un'eventuale nuova attention nel decoder
+proposta nella fase C e ne verifica il beneficio con un costo di implementazione
+minore. Budget, caption, obiettivo noise e soglie restano quelli congelati.
+Il completamento del training non costituisce una promozione: occorrono il
+confronto semantico e la verifica visiva. Scaling e valutazione finale restano
+subordinati a un risultato positivo.
