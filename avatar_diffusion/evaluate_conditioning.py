@@ -20,10 +20,14 @@ from avatar_diffusion.sample_conditional import load_model, sample_prompt
 from avatar_diffusion.training_metrics import memory_usage
 
 
-def choose_prompts(manifest: dict, data_root: Path, seed: int, ordinary: int, per_ood_pair: int):
+def choose_prompts(manifest: dict, data_root: Path, seed: int, ordinary: int, per_ood_pair: int, split: str = "test"):
     """Select reproducible random IDs, balanced across the two held-out pairs."""
+    if split not in ("validation", "test"):
+        raise ValueError("Prompt split must be validation or test")
     rng = random.Random(seed)
-    selected = [("ordinary_test", name) for name in rng.sample(split_names(manifest, "test"), ordinary)]
+    selected = [(split, name) for name in rng.sample(split_names(manifest, split), ordinary)]
+    if split == "validation":
+        return selected
     heldout = [tuple(pair) for pair in manifest["split"]["heldout_pairs"]]
     ood_by_pair = defaultdict(list)
     for name in split_names(manifest, "compositional_ood"):
@@ -56,7 +60,8 @@ def save_examples(rows: list[dict], images: torch.Tensor, targets: list[torch.Te
     """Show source avatars and paired generations for the first four prompts per group."""
     picked = []
     for group in dict.fromkeys(row["group"] for row in rows):
-        picked.extend([index for index, row in enumerate(rows) if row["group"] == group][:4])
+        picked.extend([index for index, row in enumerate(rows)
+                       if row["group"] == group and row["seed"] == rows[0]["seed"]][:4])
     columns, cell_width, cell_height = 5, 104, 120
     sheet = Image.new("RGB", (columns * cell_width, (len(picked) + 1) * cell_height), "white")
     draw = ImageDraw.Draw(sheet)
@@ -75,10 +80,39 @@ def save_examples(rows: list[dict], images: torch.Tensor, targets: list[torch.Te
     sheet.save(path)
 
 
+def summarize(group_rows):
+    """Aggregate paired interventions without counting seeds as distinct prompts."""
+    n = len(group_rows)
+    return {"prompts": len({r["image"] for r in group_rows}), "seed_pairs": n,
+            "unique_samples": 3 * n,
+            "color_edit_success_rate": sum(r["color_edit_success"] for r in group_rows) / n,
+            "shape_edit_success_rate": sum(r["shape_edit_success"] for r in group_rows) / n,
+            "color_edit_preserves_shape": sum(r["color_edit_preserves_shape"] for r in group_rows) / n,
+            "shape_edit_preserves_color": sum(r["shape_edit_preserves_color"] for r in group_rows) / n,
+            "original_color_accuracy": sum(sum(r["original_color_correct"]) for r in group_rows) / (2 * n),
+            "original_shape_accuracy": sum(sum(r["original_shape_correct"]) for r in group_rows) / (2 * n),
+            "color_edit_target_accuracy": sum(r["color_edit_correct"] for r in group_rows) / n,
+            "shape_edit_target_accuracy": sum(r["shape_edit_correct"] for r in group_rows) / n,
+            "color_edit_prediction_change_rate": sum(r["color_edit_changes_prediction"] for r in group_rows) / n,
+            "shape_edit_prediction_change_rate": sum(r["shape_edit_changes_prediction"] for r in group_rows) / n,
+            "mean_color_edit_rmse": sum(r["color_edit_rmse"] for r in group_rows) / n,
+            "mean_shape_edit_rmse": sum(r["shape_edit_rmse"] for r in group_rows) / n,
+            "mean_seed_change_rmse": sum(r["seed_change_rmse"] for r in group_rows) / n,
+            "original_predicted_color_counts": {
+                str(value): sum(r["predicted"][0]["face_color"] == value for r in group_rows)
+                for value in range(11)},
+            "original_predicted_shape_counts": {
+                str(value): sum(r["predicted"][0]["face_shape"] == value for r in group_rows)
+                for value in range(7)}}
+
+
 def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root: Path,
-             output: Path, ordinary: int = 32, per_ood_pair: int = 16, selection_seed: int = 42):
+             output: Path, ordinary: int = 32, per_ood_pair: int = 16, selection_seed: int = 42,
+             split: str = "validation", seeds: tuple[int, ...] = tuple(range(8))):
     if ordinary < 1 or per_ood_pair < 1:
         raise ValueError("Prompt counts must be positive")
+    if len(seeds) < 2 or len(set(seeds)) != len(seeds):
+        raise ValueError("Supply at least two distinct generation seeds")
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     manifest_bytes = manifest_path.read_bytes()
@@ -91,31 +125,40 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
     probe = AttributeProbe().eval()
     probe.load_state_dict(probe_snapshot["model"])
     real_accuracy = {}
-    for split in ("test", "compositional_ood"):
-        images, labels = load_split(manifest, data_root, split)
-        real_accuracy[split] = accuracy(probe, images, labels)
-        if split == "compositional_ood":
+    for real_split in (("validation",) if split == "validation" else ("test", "compositional_ood")):
+        images, labels = load_split(manifest, data_root, real_split)
+        real_accuracy[real_split] = accuracy(probe, images, labels)
+        if real_split == "compositional_ood":
             for color, shape in manifest["split"]["heldout_pairs"]:
                 matches = (labels[:, 0] == color) & (labels[:, 1] == shape)
                 real_accuracy[f"ood_{color}_{shape}"] = accuracy(probe, images[matches], labels[matches])
-    train_pairs = {(attrs["face_color"], attrs["face_shape"])
-                   for name in split_names(manifest, "train")
-                   for attrs in (read_attributes((data_root / name).with_suffix(".csv")),)}
-    selected = choose_prompts(manifest, data_root, selection_seed, ordinary, per_ood_pair)
+    train_attributes = [read_attributes((data_root / name).with_suffix(".csv"))
+                        for name in saved["training_images"]]
+    train_pairs = {(attrs["face_color"], attrs["face_shape"]) for attrs in train_attributes}
+    selected = choose_prompts(manifest, data_root, selection_seed, ordinary, per_ood_pair, split)
+    selected = [(group, name, seed, seeds[(i + 1) % len(seeds)])
+                for group, name in selected for i, seed in enumerate(seeds)]
     rows, generations, targets = [], [], []
     started = time.perf_counter()
-    for index, (group, name) in enumerate(selected):
+    cache = {}
+    for index, (group, name, seed, next_seed) in enumerate(selected):
         attrs = read_attributes((data_root / name).with_suffix(".csv"))
         color = alternate(attrs["face_color"], 11, attrs["face_shape"], train_pairs, "face_color")
         shape = alternate(attrs["face_shape"], 7, attrs["face_color"], train_pairs, "face_shape")
         color_attrs, shape_attrs = attrs.copy(), attrs.copy()
         color_attrs["face_color"], shape_attrs["face_shape"] = color, shape
         captions = [caption_from_attributes(item) for item in (attrs, color_attrs, shape_attrs)]
-        # Four images per ID: two seeds for the original; same first seed for each edit.
-        for prompt, seed in ((captions[0], 0), (captions[0], 1), (captions[1], 0), (captions[2], 0)):
-            generations.append(sample_prompt(model, vocabulary, prompt, seed))
+        # Pair each attribute edit with the complete noise stream of its original.
+        if index % len(seeds) == 0:
+            cache.clear()
+        for prompt, sample_seed in ((captions[0], seed), (captions[0], next_seed),
+                                    (captions[1], seed), (captions[2], seed)):
+            key = (prompt, sample_seed)
+            if key not in cache:
+                cache[key] = sample_prompt(model, vocabulary, prompt, sample_seed)
+            generations.append(cache[key])
         targets.append(torch.from_numpy(load_normalized_image(data_root / name)))
-        rows.append({"group": group, "image": name,
+        rows.append({"group": group, "image": name, "seed": seed, "next_seed": next_seed,
                      "requested": {"face_color": attrs["face_color"], "face_shape": attrs["face_shape"]},
                      "edited_color": color, "edited_shape": shape, "captions": captions})
         if (index + 1) % 8 == 0:
@@ -146,38 +189,28 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
         row["original_shape_correct"] = [prediction["face_shape"] == shape_target for prediction in row["predicted"][:2]]
         row["color_edit_correct"] = row["predicted"][2]["face_color"] == row["edited_color"]
         row["shape_edit_correct"] = row["predicted"][3]["face_shape"] == row["edited_shape"]
+        row["color_edit_preserves_shape"] = row["predicted"][2]["face_shape"] == row["predicted"][0]["face_shape"]
+        row["shape_edit_preserves_color"] = row["predicted"][3]["face_color"] == row["predicted"][0]["face_color"]
+        row["color_edit_success"] = row["color_edit_correct"] and row["predicted"][0]["face_color"] != row["edited_color"]
+        row["shape_edit_success"] = row["shape_edit_correct"] and row["predicted"][0]["face_shape"] != row["edited_shape"]
         row["color_edit_changes_prediction"] = row["predicted"][2]["face_color"] != row["predicted"][0]["face_color"]
         row["shape_edit_changes_prediction"] = row["predicted"][3]["face_shape"] != row["predicted"][0]["face_shape"]
 
-    def summarize(group_rows):
-        n = len(group_rows)
-        return {"prompts": n, "samples": 4 * n,
-                "original_color_accuracy": sum(sum(r["original_color_correct"]) for r in group_rows) / (2 * n),
-                "original_shape_accuracy": sum(sum(r["original_shape_correct"]) for r in group_rows) / (2 * n),
-                "color_edit_target_accuracy": sum(r["color_edit_correct"] for r in group_rows) / n,
-                "shape_edit_target_accuracy": sum(r["shape_edit_correct"] for r in group_rows) / n,
-                "color_edit_prediction_change_rate": sum(r["color_edit_changes_prediction"] for r in group_rows) / n,
-                "shape_edit_prediction_change_rate": sum(r["shape_edit_changes_prediction"] for r in group_rows) / n,
-                "mean_color_edit_rmse": sum(r["color_edit_rmse"] for r in group_rows) / n,
-                "mean_shape_edit_rmse": sum(r["shape_edit_rmse"] for r in group_rows) / n,
-                "mean_seed_change_rmse": sum(r["seed_change_rmse"] for r in group_rows) / n,
-                "original_predicted_color_counts": {
-                    str(value): sum(r["predicted"][0]["face_color"] == value for r in group_rows)
-                    for value in range(11)},
-                "original_predicted_shape_counts": {
-                    str(value): sum(r["predicted"][0]["face_shape"] == value for r in group_rows)
-                    for value in range(7)}}
     groups = list(dict.fromkeys(row["group"] for row in rows))
     result = {"checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+              "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "attribute_probe_sha256": hashlib.sha256(probe_path.read_bytes()).hexdigest(),
               "manifest_sha256": manifest_hash, "selection_seed": selection_seed,
-              "generation_seeds": [0, 1], "heldout_pairs": manifest["split"]["heldout_pairs"],
+              "generation_seeds": list(seeds), "split": split, "heldout_pairs": manifest["split"]["heldout_pairs"],
               "attribute_probe_selected_epoch": probe_snapshot["selected_epoch"],
               "attribute_probe_validation": probe_snapshot["validation"],
               "real_accuracy": real_accuracy,
               "generated": {group: summarize([row for row in rows if row["group"] == group]) for group in groups},
+              "train_majority_reference": {
+                  field: max(range(count), key=lambda value: sum(a[field] == value for a in train_attributes))
+                  for field, count in (("face_color", 11), ("face_shape", 7))},
               "sampling_seconds": sampling_seconds,
-              "seconds_per_sample": sampling_seconds / len(images),
+              "seconds_per_sample": sampling_seconds / (len(rows) * 3),
               "model_parameters": sum(p.numel() for p in model.parameters()),
               "attribute_probe_parameters": sum(p.numel() for p in probe.parameters()),
               **memory_usage(torch.device("cpu")), "rows": rows}
@@ -199,9 +232,11 @@ def main():
     parser.add_argument("--ordinary", type=int, default=32)
     parser.add_argument("--per-ood-pair", type=int, default=16)
     parser.add_argument("--selection-seed", type=int, default=42)
+    parser.add_argument("--split", choices=("validation", "test"), default="validation")
+    parser.add_argument("--seeds", type=int, nargs="+", default=list(range(8)))
     args = parser.parse_args()
     evaluate(args.checkpoint, args.probe, args.manifest, args.data_root,
-             args.output, args.ordinary, args.per_ood_pair, args.selection_seed)
+             args.output, args.ordinary, args.per_ood_pair, args.selection_seed, args.split, tuple(args.seeds))
 
 
 if __name__ == "__main__":

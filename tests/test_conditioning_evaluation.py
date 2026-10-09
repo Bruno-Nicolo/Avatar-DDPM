@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
-from avatar_diffusion.evaluate_conditioning import alternate, choose_prompts
+from avatar_diffusion.evaluate_conditioning import alternate, choose_prompts, summarize
 
 
 class ConditioningEvaluationTests(unittest.TestCase):
@@ -29,13 +29,47 @@ class ConditioningEvaluationTests(unittest.TestCase):
             first = choose_prompts(manifest, root, 42, ordinary=2, per_ood_pair=2)
             self.assertEqual(first, choose_prompts(manifest, root, 42, ordinary=2, per_ood_pair=2))
             self.assertEqual([group for group, _ in first],
-                             ["ordinary_test"] * 2 + ["ood_0_4"] * 2 + ["ood_4_6"] * 2)
+                             ["test"] * 2 + ["ood_0_4"] * 2 + ["ood_4_6"] * 2)
             self.assertEqual(len({name for _, name in first}), 6)
             seen = {(0, 0), (1, 0), (0, 1)}
             self.assertEqual(alternate(0, 11, 0, seen, "face_color"), 1)
             self.assertEqual(alternate(0, 7, 0, seen, "face_shape"), 1)
             with self.assertRaises(ValueError):
                 alternate(0, 11, 6, seen, "face_color")
+
+    def test_validation_selection_never_reads_test_or_ood_metadata(self):
+        manifest = {"records": [
+            {"image": f"{split}-{i}.png", "split": split}
+            for split in ("validation", "test", "compositional_ood") for i in range(4)
+        ]}
+        # No CSVs or held-out definition exist: validation must not access them.
+        with tempfile.TemporaryDirectory() as directory:
+            selected = choose_prompts(manifest, Path(directory), 42, 3, 16, "validation")
+            self.assertEqual(len(selected), 3)
+            self.assertTrue(all(group == "validation" and name.startswith("validation-")
+                                for group, name in selected))
+            self.assertEqual(selected, choose_prompts(manifest, Path(directory), 42, 3, 16, "validation"))
+
+    def test_semantic_success_is_separate_from_any_prediction_change(self):
+        rows = []
+        for seed in range(8):
+            rows.append({
+                "image": "same-prompt.png", "color_edit_success": False,
+                "shape_edit_success": True, "color_edit_preserves_shape": True,
+                "shape_edit_preserves_color": False,
+                "original_color_correct": [False, False], "original_shape_correct": [True, True],
+                "color_edit_correct": False, "shape_edit_correct": True,
+                "color_edit_changes_prediction": True, "shape_edit_changes_prediction": True,
+                "color_edit_rmse": .01, "shape_edit_rmse": .02, "seed_change_rmse": .1,
+                "predicted": [{"face_color": 2, "face_shape": 4}],
+            })
+        result = summarize(rows)
+        self.assertEqual(result["prompts"], 1)
+        self.assertEqual(result["unique_samples"], 24)
+        self.assertEqual(result["color_edit_prediction_change_rate"], 1)
+        self.assertEqual(result["color_edit_success_rate"], 0)
+        self.assertEqual(result["shape_edit_success_rate"], 1)
+        self.assertEqual(result["shape_edit_preserves_color"], 0)
 
 
 if __name__ == "__main__":

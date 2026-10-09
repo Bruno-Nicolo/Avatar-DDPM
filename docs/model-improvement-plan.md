@@ -155,18 +155,18 @@ preaddestrati nel percorso di generazione.
 ## Verifica del checkout
 
 Il 9 ottobre 2026: `.venv/bin/python -m unittest discover -s tests -v`:
-20 test superati. Per ripetere l'audit ridotto del checkpoint della demo:
+20 test superati. Il successivo pannello di validation si esegue con:
 
 ```sh
 .venv/bin/python -m avatar_diffusion.evaluate_conditioning \
   --checkpoint checkpoints/conditional-full-32x32-step5000/checkpoint.pt \
   --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
-  --ordinary 8 --per-ood-pair 4 \
-  --output data/runs/conditioning-audit-20261009
+  --split validation --seeds 0 1 2 3 4 5 6 7 --ordinary 16 \
+  --output data/runs/improvement-validation-baseline
 ```
 
-Questo audit usa 16 prompt e 64 generazioni; è una verifica del comportamento
-attuale, non il pannello su cui ottimizzare i prossimi esperimenti.
+L'audit iniziale usava 16 prompt e 64 generazioni, con un protocollo precedente
+al pannello di validation; non è il pannello su cui ottimizzare gli esperimenti.
 
 L'esecuzione è terminata in 21,30 secondi di sampling. Sugli otto prompt
 ordinari, il colore richiesto è riconosciuto nel 6,25% delle 16 generazioni
@@ -175,4 +175,8 @@ Il RMSE medio delle modifiche di colore è 0,01065, quello del cambio di seed
 0,13125. Il campione ridotto conferma il debole controllo osservato nella
 valutazione precedente; non sostituisce la sua stima su più prompt.
 Risultati completi, tensori e griglia sono salvati nella directory dell'audit
-indicata sopra, ignorata da Git. Nessun nuovo training è stato eseguito.
+`data/runs/conditioning-audit-20261009`, ignorata da Git. In quell'audit non è
+stato eseguito un nuovo training.
+
+La successiva implementazione del pannello di validation e i suoi risultati
+sono descritti in [conditioning evaluation](conditioning-evaluation.md#validation-protocol-for-improvement-experiments-2026-10-09).

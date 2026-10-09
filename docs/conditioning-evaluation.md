@@ -18,6 +18,7 @@ The selected epoch was 10. On the 969 real validation images, the judge correctl
 .venv/bin/python -m avatar_diffusion.evaluate_conditioning \
   --checkpoint data/runs/conditional-full/checkpoint.pt \
   --probe data/runs/attribute-probe/probe.pt \
+  --split test --seeds 0 1 \
   --ordinary 32 --per-ood-pair 16
 ```
 
@@ -61,3 +62,44 @@ The result is a negative answer for this checkpoint and sampling protocol, not p
 Files: `data/runs/conditioning-evaluation/metrics.json` contains all selected IDs, captions, predictions, and measured distances; `examples.png` shows paired outputs; `samples.pt` preserves the 256 generated tensors. The judge checkpoint and validation history are under `data/runs/attribute-probe/`.
 
 The [versioned full-split checkpoint and evaluation](../checkpoints/conditional-full-32x32-step5000/README.md) preserve this negative result for comparisons with later conditioning mechanisms.
+
+## Validation protocol for improvement experiments (2026-10-09)
+
+The evaluator now defaults to validation and eight generation seeds. It reads
+only training metadata and validation records in this mode. Test and OOD
+evaluation requires `--split test`; it must follow model selection.
+
+```sh
+.venv/bin/python -m avatar_diffusion.evaluate_conditioning \
+  --checkpoint checkpoints/conditional-full-32x32-step5000/checkpoint.pt \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --split validation --ordinary 16 --seeds 0 1 2 3 4 5 6 7 \
+  --output data/runs/improvement-validation-baseline
+```
+
+For each prompt and seed, the evaluator generates the original, a color edit,
+and a shape edit. The original at the next seed supplies the diversity comparison;
+cached original samples prevent duplicate sampling. `samples.pt` retains four
+entries per row for the contact-sheet layout, including this reused original;
+`unique_samples` counts the three distinct generations per prompt and seed.
+Rows record both seeds, captions, labels and predictions. Interventions choose
+alternate combinations present in the actual checkpoint's training subset.
+
+An edit succeeds only when the prediction moves to the edited target. An
+original that already predicts that target does not count as a successful edit.
+Preservation scores compare the unedited attribute before and after the edit;
+they do not establish that the preserved value is correct. They are restricted
+to color and shape because these are the attributes supported by the current
+independent judge. Seeds of one prompt are correlated, not independent prompts.
+
+The [frozen baseline summary](../experiments/results/validation-baseline.json)
+contains selected validation IDs, seeds, checkpoint hashes and metrics:
+16 prompts, 384 unique generations; original color accuracy 5.47%, original
+shape accuracy 12.50%, successful color edits 0%, successful shape edits 0%.
+Color edits preserve the predicted shape in 94.53% of cases; shape edits
+preserve the predicted color in 98.44%. These high preservation scores occur
+alongside failed edits and therefore do not demonstrate good conditioning.
+
+This validation panel is for development. Its scores must not be reported as
+final test performance. The original historical tables above retain their
+earlier two-seed protocol.
