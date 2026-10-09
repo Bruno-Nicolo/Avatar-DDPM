@@ -3,7 +3,7 @@
 from copy import deepcopy
 import unittest
 
-from experiments.compare_caption_ablation import compare
+from experiments.compare_ablation import compare
 
 
 def metrics():
@@ -48,6 +48,36 @@ class AblationComparisonTests(unittest.TestCase):
         candidate["rows"][0]["edited_color"] = 2
         with self.assertRaisesRegex(ValueError, "targets differ"):
             compare(control, candidate)
+
+    def test_better_edits_do_not_excuse_worse_original_prompt_accuracy(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        for row in candidate["rows"]:
+            row["color_edit_success"] = True
+            row["original_color_correct"] = [False, False]
+        result = compare(control, candidate)
+        self.assertTrue(result["checks"]["color_semantic_improvement"])
+        self.assertFalse(result["checks"]["original_prompt_accuracy_preserved"])
+        self.assertFalse(result["pilot_passed"])
+
+    def test_different_training_budgets_are_rejected(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        candidate["training_examples_seen"] += 16
+        with self.assertRaisesRegex(ValueError, "training_examples_seen"):
+            compare(control, candidate)
+
+    def test_parameter_allowance_still_requires_semantic_improvement(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        candidate["model_parameters"] = 102
+        self.assertFalse(compare(control, candidate, 1.02)["pilot_passed"])
+        for row in candidate["rows"]:
+            row["color_edit_success"] = True
+        self.assertFalse(compare(control, candidate)["pilot_passed"])
+        self.assertTrue(compare(control, candidate, 1.02)["pilot_passed"])
+        candidate["model_parameters"] = 103
+        self.assertFalse(compare(control, candidate, 1.02)["pilot_passed"])
 
     def test_seeds_remain_inside_their_prompt_during_bootstrap(self):
         control = metrics()

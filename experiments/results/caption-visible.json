@@ -1,0 +1,160 @@
+{
+  "checkpoint_sha256": "bb889b44e1b8d7c1082a128968cf5d38e72d8eb7f0097b3a5a09761e7fab4094",
+  "evaluator_sha256": "12b6e45221bb6133bab8e16cfe7076d2059dac07f37e6ad408a0eacbb4182296",
+  "training_config_sha256": "ee270d33f85d2d99394cb6e00a91e80746ea242a6a94e842a7fa676b1d7b7b7f",
+  "training_steps": 3000,
+  "training_examples_seen": 48000,
+  "attribute_probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "selection_seed": 42,
+  "generation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "split": "validation",
+  "heldout_pairs": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "attribute_probe_selected_epoch": 10,
+  "attribute_probe_validation": {
+    "count": 969,
+    "face_color_accuracy": 0.9865841073271414,
+    "face_shape_accuracy": 0.7265221878224974
+  },
+  "real_accuracy": {
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9865841073271414,
+      "face_shape_accuracy": 0.7265221878224974
+    }
+  },
+  "generated": {
+    "validation": {
+      "prompts": 16,
+      "seed_pairs": 128,
+      "unique_samples": 384,
+      "color_edit_success_rate": 0.0390625,
+      "shape_edit_success_rate": 0.0,
+      "color_edit_preserves_shape": 0.890625,
+      "shape_edit_preserves_color": 0.953125,
+      "original_color_accuracy": 0.0625,
+      "original_shape_accuracy": 0.1640625,
+      "color_edit_target_accuracy": 0.1171875,
+      "shape_edit_target_accuracy": 0.1171875,
+      "color_edit_prediction_change_rate": 0.1875,
+      "shape_edit_prediction_change_rate": 0.0390625,
+      "mean_color_edit_rmse": 0.019210186017517117,
+      "mean_shape_edit_rmse": 0.009031063650581928,
+      "mean_seed_change_rmse": 0.16221533785574138,
+      "original_predicted_color_counts": {
+        "0": 6,
+        "1": 72,
+        "2": 32,
+        "3": 12,
+        "4": 0,
+        "5": 0,
+        "6": 6,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      },
+      "original_predicted_shape_counts": {
+        "0": 5,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 69,
+        "5": 14,
+        "6": 40
+      }
+    }
+  },
+  "train_majority_reference": {
+    "face_color": 8,
+    "face_shape": 3
+  },
+  "sampling_seconds": 105.83139170800041,
+  "seconds_per_sample": 0.27560258257291775,
+  "model_parameters": 413827,
+  "attribute_probe_parameters": 358290,
+  "process_peak_rss_mib": 277.0,
+  "selected_prompt_ids": [
+    "cs10979839559850487386.png",
+    "cs1018743418801732067.png",
+    "cs10052010257399412429.png",
+    "cs11133867663687743440.png",
+    "cs10423041159249762729.png",
+    "cs10382433908790588783.png",
+    "cs10358050775372481772.png",
+    "cs10220833306005706599.png",
+    "cs11127973229079800388.png",
+    "cs10163051294131459764.png",
+    "cs11027727704758822538.png",
+    "cs1113266829786440678.png",
+    "cs11416201510034044037.png",
+    "cs10840545567931680527.png",
+    "cs10143732136427378123.png",
+    "cs109057168874288515.png"
+  ],
+  "training_metrics": {
+    "device": "cpu",
+    "steps": 3000,
+    "parameters": 413827,
+    "train_images": 128,
+    "validation_images": 128,
+    "examples_seen": 48000,
+    "epochs_seen": 375.0,
+    "initial_validation_mse": 1.1869386185737085,
+    "final_validation_mse": 0.02360018848362591,
+    "best_validation_mse": 0.02360018848362591,
+    "training_seconds": 998.9047983179662,
+    "training_images_per_second": 48.05262731826511,
+    "validation_seconds": 5.545754375001707,
+    "sampling_seconds": 6.407091375000164,
+    "process_peak_rss_mib": 313.640625
+  },
+  "training_protocol": {
+    "caption_style": "visible",
+    "action": "train",
+    "arguments": [
+      "--conditional",
+      "--images",
+      "128",
+      "--validation-images",
+      "128",
+      "--batch-size",
+      "16",
+      "--steps",
+      "3000",
+      "--device",
+      "cpu",
+      "--threads",
+      "4",
+      "--eval-every",
+      "1000",
+      "--checkpoint-every",
+      "1000",
+      "--log-every",
+      "250",
+      "--samples",
+      "4",
+      "--output",
+      "data/runs/caption-ablation-visible"
+    ],
+    "source_sha256": "38ad342ee82f67feb1c1d119e3059e8963f1a65768052153fd80fd212e198261"
+  }
+}

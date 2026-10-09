@@ -60,7 +60,7 @@ output directory for the second arm:
   --split validation --ordinary 16 --seeds 0 1 2 3 4 5 6 7 \
   --output data/runs/caption-ablation-full-evaluation
 
-.venv/bin/python -m experiments.compare_caption_ablation \
+.venv/bin/python -m experiments.compare_ablation \
   data/runs/caption-ablation-full-evaluation/metrics.json \
   data/runs/caption-ablation-visible-evaluation/metrics.json \
   --output data/runs/caption-ablation-comparison.json
@@ -74,3 +74,80 @@ training arms that overlap on the same CPU cannot establish a speed improvement.
 The comparison also requires matching training-configuration hashes, update
 counts and examples seen; original-prompt accuracy must meet its non-regression
 margin as well as the edit metrics.
+
+## Caption result
+
+The 3,000-update pilot did not pass the acceptance gate. The complete
+[paired comparison](results/caption-comparison.json) and summaries for
+[full](results/caption-full.json) and [visible](results/caption-visible.json)
+captions are versioned; complete rows and generated tensors remain in
+`data/runs/caption-ablation-*-evaluation/`.
+
+| Validation measure | Full captions | Visible captions |
+| --- | ---: | ---: |
+| Successful color edits | 0.78% | 3.91% |
+| Successful shape edits | 0% | 0% |
+| Color edit preserves judged shape | 95.31% | 89.06% |
+| Shape edit preserves judged color | 92.19% | 95.31% |
+| Original color accuracy | 4.69% | 6.25% |
+| Original shape accuracy | 16.41% | 16.41% |
+| Seed-change pixel RMSE | 0.1970 | 0.1622 |
+| Parameters | 413,827 | 413,827 |
+
+The color-success gain is +3.125 percentage points, with paired interval
+[+0.781, +6.250]; it is below the fixed five-point requirement. Preservation
+of judged shape drops by 6.25 points, interval [−10.938, −1.563]. Original
+shape accuracy is unchanged, but its difference interval is too wide to
+establish the required non-regression margin. Pixel sensitivity improves
+without sufficient semantic control. Therefore the default captions and demo
+checkpoint are unchanged; this candidate is not scaled to a full training run.
+
+The local vocabulary used in both arms has exactly the same 135 tokens and
+ordering as a refit on all current train captions. Its stored maximum length is
+82, versus 79 required by those captions; three extra positional embeddings
+account for the 192-parameter difference from the older demo checkpoint.
+Both experiment arms use exactly the same 82-position representation.
+An inspection of 13 real training examples covered all 11 skin colors and
+cases without glasses or hair; the contact sheet and selected metadata are
+under `data/runs/caption-label-audit/`. This inspection does not validate every
+approximate English label in the dataset.
+
+## Next isolated intervention: pooled text in residual blocks
+
+`time_conditioning_ablation.py` keeps full captions and the same 3,000-update
+protocol. It pools the already-computed valid text features and adds a single
+64-to-128 linear projection to the existing residual time vector. Cross-attention
+at 8×8 remains. The extension has 8,192 weights, an increase below 2%, and no
+extra Transformer or attention layer. The projection starts at zero: control
+and candidate initially make exactly identical predictions. Tests verify this,
+nonzero gradients for the projection, and padding invariance after learning.
+
+This tests a cheaper route to multiple residual blocks before adding a second
+spatial cross-attention. It is isolated in the experiment module; the production
+U-Net is unchanged. The shared checkpoint config records the baseline components;
+`experiment.json` records the additional route and its source hash. These
+experimental weights must be loaded through the matching experiment module.
+
+Use the same semantic and non-regression criteria as the caption experiment,
+with a predeclared parameter ceiling of 1.02 times control. Parameter increases
+inside the ceiling still require a semantic gain; the ceiling is not evidence
+of improvement. No speed improvement is claimed from overlapping CPU runs.
+
+```sh
+.venv/bin/python -m experiments.time_conditioning_ablation train \
+  --conditional --images 128 --validation-images 128 --batch-size 16 \
+  --steps 3000 --device cpu --threads 4 --eval-every 1000 \
+  --checkpoint-every 1000 --log-every 250 --samples 4 \
+  --output data/runs/time-conditioning-ablation
+
+.venv/bin/python -m experiments.time_conditioning_ablation evaluate \
+  --checkpoint data/runs/time-conditioning-ablation/checkpoint.pt \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --split validation --ordinary 16 --seeds 0 1 2 3 4 5 6 7 \
+  --output data/runs/time-conditioning-ablation-evaluation
+
+.venv/bin/python -m experiments.compare_ablation \
+  data/runs/caption-ablation-full-evaluation/metrics.json \
+  data/runs/time-conditioning-ablation-evaluation/metrics.json \
+  --parameter-budget 1.02 --output data/runs/time-conditioning-comparison.json
+```
