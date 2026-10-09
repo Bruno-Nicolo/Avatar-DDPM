@@ -1,0 +1,58 @@
+"""Reject numerical changes and mismatched protocols as evidence of improvement."""
+
+from copy import deepcopy
+import unittest
+
+from experiments.compare_caption_ablation import compare
+
+
+def metrics():
+    rows = []
+    for prompt in range(4):
+        for seed in range(2):
+            rows.append({"image": f"{prompt}.png", "seed": seed, "next_seed": 1 - seed,
+                         "requested": {"face_color": 0, "face_shape": 0},
+                         "edited_color": 1, "edited_shape": 1,
+                         "color_edit_success": False, "shape_edit_success": False,
+                         "color_edit_preserves_shape": True, "shape_edit_preserves_color": True,
+                         "color_edit_rmse": .01, "shape_edit_rmse": .01, "seed_change_rmse": .1})
+    return {"manifest_sha256": "manifest", "attribute_probe_sha256": "probe",
+            "generation_seeds": [0, 1], "split": "validation", "rows": rows,
+            "model_parameters": 100}
+
+
+class AblationComparisonTests(unittest.TestCase):
+    def test_changed_pixels_without_correct_edits_cannot_pass(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        for row in candidate["rows"]:
+            row["color_edit_rmse"] = .2
+        self.assertFalse(compare(control, candidate)["pilot_passed"])
+
+    def test_semantic_gain_passes_only_with_preservation_and_diversity(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        for row in candidate["rows"]:
+            row["color_edit_success"] = True
+        self.assertTrue(compare(control, candidate)["pilot_passed"])
+        for row in candidate["rows"]:
+            row["seed_change_rmse"] = .01
+        self.assertFalse(compare(control, candidate)["pilot_passed"])
+
+    def test_different_edit_targets_cannot_be_compared(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        candidate["rows"][0]["edited_color"] = 2
+        with self.assertRaisesRegex(ValueError, "targets differ"):
+            compare(control, candidate)
+
+    def test_seeds_remain_inside_their_prompt_during_bootstrap(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        # Half of the prompts improve on every seed; the others never improve.
+        for row in candidate["rows"]:
+            row["color_edit_success"] = int(row["image"][0]) < 2
+        result = compare(control, candidate)
+        self.assertEqual(result["prompts"], 4)
+        self.assertEqual(result["metrics"]["color_edit_success"]["paired_95_interval"], [0., 1.])
+        self.assertFalse(result["pilot_passed"])
