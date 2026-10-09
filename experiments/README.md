@@ -700,3 +700,14 @@ and source fingerprint to change, checks identical actual captions, then applies
 the existing semantic, preservation and diversity gates. Quality uses the same
 512-prompt panel and paired KID comparison as previous pilots. The current demo
 stays selected unless the combined semantic and quality gates pass.
+
+The completed [512-image candidate](../checkpoints/conditional-stratified-512-32x32-step8000/README.md)
+passes the primary color-edit gate: 12.50% → 29.69%, paired gain +17.19 points,
+95% interval [+3.11, +32.05]. Seed diversity increases without new parameters.
+The complete semantic gate fails its non-inferiority checks, and validation KID
+worsens from 0.06922 to 0.10465 (full-panel delta +0.03610, paired 95% interval
+[+0.02957, +0.04350]). The lower noise MSE, 0.01769 versus 0.01887, does not
+establish improved image quality. The demo retains the 128-image checkpoint.
+All metrics, paired comparisons and the decision are saved under
+`experiments/results/stratified-512-*`; the model bundle preserves weights,
+training state, selection, source audit, prompts and examples.

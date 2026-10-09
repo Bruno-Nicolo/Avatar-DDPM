@@ -143,3 +143,8 @@ The demo uses the conditional 32×32 checkpoint trained on 128 images for 8,000 
 Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-pilot-128-32x32-step8000/sample-prompts.json` for saved examples. Independent attribute control remains unreliable; see the [checkpoint evaluation](checkpoints/conditional-pilot-128-32x32-step8000/README.md). Keep the demo on the best evaluated checkpoint as new experiments are completed; an experiment's recency alone does not establish improvement.
 
 The [CFG pilot](checkpoints/conditional-cfg-pilot-128-32x32-step8000/README.md) achieves lower validation KID (0.0628), but worsens independent edits and unedited color preservation. The demo retains the full-caption checkpoint for the better verified quality/control tradeoff under the agreed acceptance criteria.
+
+The [512-image stratified candidate](checkpoints/conditional-stratified-512-32x32-step8000/README.md)
+covers all 75 observed training color/shape pairs and improves correct color edits
+from 12.5% to 29.7% at the same update budget. Its validation KID worsens to 0.1047
+and the full conditioning gate fails, so it does not replace the demo checkpoint.

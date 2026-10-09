@@ -10,6 +10,26 @@ from experiments.stratified_selection import select
 
 
 class SelectionTests(unittest.TestCase):
+    def test_builder_never_opens_heldout_metadata(self):
+        from avatar_diffusion.data import ATTRIBUTE_VARIANTS
+        from experiments.stratified_selection import build
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            records = []
+            for index in range(2):
+                name = f'train-{index}.png'
+                records.append({'image': name, 'split': 'train'})
+                (root / name).with_suffix('.csv').write_text('\n'.join(
+                    f'{field},{index if field == "face_color" else 0},{count}'
+                    for field, count in ATTRIBUTE_VARIANTS.items()))
+            for split in ('validation', 'test', 'compositional_ood'):
+                records.append({'image': f'unread-{split}.png', 'split': split})
+            manifest = root / 'manifest.json'
+            manifest.write_text(json.dumps({'records': records}))
+            result = build(manifest, root, 2, 42)
+            self.assertEqual(result['images'], ['train-0.png', 'train-1.png'])
+            self.assertEqual(result['selected_pairs'], 2)
+
     def test_pair_coverage_balance_and_determinism(self):
         groups = {(color, shape): [f'{color}-{shape}-{i}.png' for i in range(20)]
                   for color in range(11) for shape in range(7) if (color, shape) not in ((0, 4), (4, 6))}

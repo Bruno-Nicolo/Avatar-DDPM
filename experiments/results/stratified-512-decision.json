@@ -1,0 +1,42 @@
+{
+  "accepted": false,
+  "semantic_gate_passed": false,
+  "quality_gate_passed": false,
+  "semantic_checks": {
+    "color_semantic_improvement": true,
+    "other_semantic_metric_preserved": false,
+    "unedited_attributes_preserved": false,
+    "original_prompt_accuracy_preserved": false,
+    "seed_diversity_retained": true,
+    "parameter_budget_respected": true
+  },
+  "quality_difference": {
+    "full_panel_kid_control": 0.0685885186756825,
+    "full_panel_kid_candidate": 0.10468431414679324,
+    "difference": 0.03609579547111075,
+    "paired_95_interval": [
+      0.029574348752186497,
+      0.043500936273425016
+    ],
+    "bootstrap_unit": "validation prompt with real/control/candidate triple; 1000 draws, seed 42",
+    "prompts": 512,
+    "kernel_precision": "float64",
+    "limitation": "Empirical prompt-panel uncertainty, not uncertainty across independent training runs",
+    "control_checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+    "candidate_checkpoint_sha256": "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+    "comparator_sha256": "d8f3bf12817ff5154caa338bd7c66aeadc07521bd7e320e9621092a88c230433"
+  },
+  "checkpoint_sha256": "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+  "demo_action": "retain existing 128-image checkpoint",
+  "limitations": [
+    "One training seed; bootstrap intervals describe validation-prompt variability.",
+    "Training count and stratification change together; their individual effects are not separated.",
+    "The independent shape judge has documented photometric sensitivity."
+  ],
+  "runtime_checks": {
+    "loaded_step": 8000,
+    "prompt_capacity": 82,
+    "longest_prompt_tokens": 82,
+    "finite_sample": true
+  }
+}
