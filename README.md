@@ -129,15 +129,15 @@ The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from
 
 The [model improvement plan](docs/model-improvement-plan.md) defines staged experiments for image quality and prompt fidelity, with evaluation gates before scaling training.
 
-[Focused improvement experiments](experiments/README.md) record controlled pilots. [Longer training](checkpoints/conditional-pilot-128-32x32-step8000/README.md) improves validation KID and color control without new layers, but still fails the complete conditioning gate. The candidate is saved separately; the demo remains the baseline. [Quality evaluation](docs/quality-evaluation.md) documents the metric and its uncertainty.
+[Focused improvement experiments](experiments/README.md) record controlled pilots. [Longer training](checkpoints/conditional-pilot-128-32x32-step8000/README.md) improves validation KID and color control without new layers, but still fails the complete conditioning gate. The demo uses this checkpoint for its better measured image quality. [Quality evaluation](docs/quality-evaluation.md) documents the metric and its uncertainty.
 
 ## Demo
 
-The demo uses the full-split conditional 32×32 checkpoint at 5,000 training steps. Pass the prompt first and the seed second:
+The demo uses the conditional 32×32 checkpoint trained on 128 images for 8,000 updates, with an 82-token prompt capacity. Its validation KID is 0.0692 versus 0.1678 for the historical full-split checkpoint. Pass the prompt first and the seed second:
 
 ```sh
 .venv/bin/python -m avatar_diffusion.demo \
   "a cartoon avatar with a round face, no facial hair, short curly hair." 42
 ```
 
-Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-full-32x32-step5000/sample-prompts.json` for saved examples. Prompt control is limited, as documented in [conditioning evaluation](docs/conditioning-evaluation.md).
+Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-pilot-128-32x32-step8000/sample-prompts.json` for saved examples. Independent attribute control remains unreliable; see the [checkpoint evaluation](checkpoints/conditional-pilot-128-32x32-step8000/README.md). Keep the demo on the best evaluated checkpoint as new experiments are completed; an experiment's recency alone does not establish improvement.

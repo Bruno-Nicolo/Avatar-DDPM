@@ -558,3 +558,12 @@ Metric summaries include hashes and paths of complete per-prompt JSONs in
 checkpoint and resumable history remain in `data/runs/partial-caption-8000`.
 The [fixed four-prompt sample comparison](results/partial-caption-samples.png)
 uses identical full captions and seeds, selected before comparing results.
+
+### Current demo selection
+
+After these experiments, the user requested that the demo always use the best
+evaluated model available. It now uses the saved full-caption 8,000-update
+checkpoint for its better measured image quality (KID 0.0692 versus 0.1678 for
+the historical demo). The failed semantic gates and rejected pilots above remain
+unchanged; this demo choice does not establish reliable independent attribute
+control. Future verified improvements must update the explicit demo checkpoint.

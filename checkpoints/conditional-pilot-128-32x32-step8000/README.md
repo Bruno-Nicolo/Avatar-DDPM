@@ -1,6 +1,7 @@
 # Quality candidate: original architecture, longer pilot training
 
-This is a **128-image pilot**, not the full-split demo replacement. Every model
+This is a **128-image pilot**, selected for the demo's better measured image
+quality at the user's request. Every model
 weight was initialized from scratch; training continued from the 3,000-step
 noise control to 8,000 total updates with its optimizer, RNG and sampler restored.
 It uses the original U-Net, complete captions, noise objective and 100-step linear
@@ -26,8 +27,9 @@ shape accuracy fell from 16.41% to 11.72%, judged shape preservation after color
 edits fell from 95.31% to 60.16%, and seed-change pixel RMSE fell from 0.1970 to
 0.0773. The frozen promotion gate failed. The judge also shows photometric
 sensitivity on real validation images; this does not establish that generated
-shape regressions are harmless. **The demo remains unchanged and full prompt
-conditioning is not solved.** Test/OOD were not used for selecting this candidate.
+shape regressions are harmless. **The demo uses this checkpoint for image quality;
+full prompt conditioning is not solved and the semantic gate remains failed.**
+Test/OOD were not used for selecting this candidate.
 
 ## Files and inference
 

@@ -245,3 +245,12 @@ distinguono il miglioramento della loss dal peggioramento del controllo testuale
 La valutazione KID non è stata eseguita dopo questo fallimento e non si
 attribuisce al candidato una migliore qualità visiva. Il prossimo intervento
 deve ancora dimostrare un vantaggio semantico prima di essere promosso.
+
+## Modello usato dalla demo
+
+Su richiesta dell'utente, la demo usa ora il checkpoint con la migliore qualità
+misurata disponibile: `conditional-pilot-128-32x32-step8000`, con caption complete
+e capacità di 82 token. La scelta per la demo non modifica gli esiti dei gate:
+il controllo indipendente degli attributi rimane inaffidabile. I futuri confronti
+devono aggiornare la demo quando identificano un modello migliore, mantenendo
+espliciti i risultati di qualità e condizionamento.
