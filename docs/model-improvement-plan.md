@@ -202,3 +202,21 @@ minore. Budget, caption, obiettivo noise e soglie restano quelli congelati.
 Il completamento del training non costituisce una promozione: occorrono il
 confronto semantico e la verifica visiva. Scaling e valutazione finale restano
 subordinati a un risultato positivo.
+
+Il confronto con attention condivisa è terminato senza superare il gate.
+Successivamente il solo controllo originale è stato proseguito da 3.000 a
+8.000 aggiornamenti sugli stessi 128 esempi. KID su 512 prompt di validation
+scende da 0,4534 a 0,0692; la demo storica ottiene 0,1678 sullo stesso pannello.
+L'accuratezza del colore sale dal 4,69% al 22,66% e le modifiche corrette dallo
+0,78% al 12,50%. Conservazione, accuratezza della forma e diversità non superano
+il gate: il [checkpoint candidato](../checkpoints/conditional-pilot-128-32x32-step8000/README.md)
+è salvato separatamente e la demo non viene sostituita.
+
+L'audit fotometrico del giudice trova il 19–24% di predizioni della forma
+modificate da variazioni gamma su immagini reali con geometria invariata.
+La priorità successiva è validare un giudice della forma più robusto e una
+revisione cieca della geometria prima di ulteriori aggiunte al generatore.
+Questo limite non trasforma retroattivamente un pilot fallito in uno riuscito.
+I [risultati completi](../experiments/README.md#duration-result-and-saved-candidate)
+separano il miglioramento misurato della qualità dai problemi ancora aperti del
+condizionamento. Nessun nuovo layer è stato aggiunto al candidato salvato.

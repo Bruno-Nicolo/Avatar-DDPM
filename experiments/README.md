@@ -391,3 +391,68 @@ prompt. Inception-2048, RGB conversion, weight hash, 100 subsets of 128 and seed
 deviation is not a confidence interval. KID and the contact sheets complement
 the semantic gates; a small KID difference cannot rescue a failed conditioning
 comparison. No claim of image-quality improvement is made from noise MSE alone.
+
+### Duration result and saved candidate
+
+The [8,000-step candidate](../checkpoints/conditional-pilot-128-32x32-step8000/README.md)
+improves measured image quality and color conditioning without new layers or
+weights relative to the matched 82-position control. It is saved separately;
+it does not replace the demo or pass the complete promotion gate.
+
+| Validation measure | 3,000 updates | 8,000 updates |
+| --- | ---: | ---: |
+| KID, 512 distinct prompts | 0.4534 | 0.0692 |
+| KID subset standard deviation | 0.0144 | 0.0067 |
+| Original color accuracy | 4.69% | 22.66% |
+| Successful color edits | 0.78% | 12.50% |
+| Original shape accuracy | 16.41% | 11.72% |
+| Color edit preserves judged shape | 95.31% | 60.16% |
+| Shape edit preserves judged color | 92.19% | 85.16% |
+| Seed-change pixel RMSE | 0.1970 | 0.0773 |
+| Parameters | 413,827 | 413,827 |
+
+The successful-color-edit gain is +11.72 points, paired interval [+2.34, +24.22].
+The primary semantic improvement criterion passes. Preservation, original
+accuracy non-regression and diversity do not. Training MSE is not the basis of
+the quality claim: [KID comparison](results/training-duration-quality-comparison.json)
+gives a full-panel difference −0.3836, interval [−0.4006, −0.3690]. These intervals
+capture prompt-panel sampling, not variability between training runs.
+
+The [current demo quality score](results/current-demo-quality.json) is 0.1678
+on the same 512 prompts. All those captions use at most 78 tokens, within its
+historical limit of 79. The [candidate-versus-demo quality comparison](results/training-duration-vs-demo-quality-comparison.json)
+has difference −0.0995, interval [−0.1095, −0.0904]. Because the demo uses the full
+training split and a different budget, this establishes a panel-level quality
+difference, not a controlled causal effect of training duration versus the demo.
+
+Complete summaries: [duration run](results/training-duration.json),
+[semantic comparison](results/training-duration-comparison.json),
+[control quality](results/training-duration-control-quality.json),
+[candidate quality](results/training-duration-candidate-quality.json).
+Generated tensors and feature panels remain in the ignored run directories.
+The saved candidate includes its model and full conditioning rows so it can be
+inspected and re-evaluated. No test/OOD evaluation was performed for selection.
+
+### Shape-judge audit and next priority
+
+`audit_shape_probe.py` evaluates the frozen judge on all 969 real validation
+images after global RGB gamma transforms. Gamma changes intensities while
+preserving geometry and the black/white endpoints. With gamma 0.7/1.3, shape
+predictions remain unchanged in only 75.54%/80.60% of cases, and shape accuracy
+falls from 72.65% to 65.43%/65.33%. The [audit](results/shape-judge-photometric-audit.json)
+records code, judge and manifest hashes. This exposes sensitivity to photometry;
+it is not a calibrated correction for preservation scores on generated images.
+The frozen gate is not retroactively relaxed or declared passed.
+
+Before further architecture changes or scaling, validate a shape-specific
+judge against photometric stress and blind geometry review. Then test partial
+caption training as a separate intervention if independent attribute edits
+still alter geometry. Full captions, extra attention and a longer run alone
+have not established reliable control of individual attributes. Keep the
+improved-quality checkpoint as a candidate, with these limits visible.
+
+```sh
+.venv/bin/python -m experiments.audit_shape_probe \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --output data/runs/shape-judge-photometric-audit.json
+```

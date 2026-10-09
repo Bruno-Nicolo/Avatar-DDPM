@@ -1,0 +1,9 @@
+{
+  "intervention": "training_duration",
+  "control_steps": 3000,
+  "candidate_steps": 8000,
+  "resume_checkpoint_sha256": "c749b33f2da7f9ae4fce95bcf5c5693ba6f8af93a925e0d29b7ca9486c2ad863",
+  "trainer_sha256": "e11642b02cf32eea1d368b5d432e94e2ccdda207332942cef1c1adddf61044bb",
+  "model_sha256": "92b809bf4754f3e34f5e821a4a33f453297923acf2d4fc139797a1564009890d",
+  "acceptance": "unchanged semantic, non-regression, diversity and parameter gates; only training budget intentionally differs"
+}

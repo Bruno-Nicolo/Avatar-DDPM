@@ -1,0 +1,26 @@
+{
+  "split": "validation",
+  "count": 969,
+  "results": [
+    {
+      "gamma": 0.7,
+      "shape_accuracy": 0.6542827657378741,
+      "shape_prediction_preserved": 0.7554179566563467
+    },
+    {
+      "gamma": 1.0,
+      "shape_accuracy": 0.7265221878224974,
+      "shape_prediction_preserved": 1.0
+    },
+    {
+      "gamma": 1.3,
+      "shape_accuracy": 0.653250773993808,
+      "shape_prediction_preserved": 0.8059855521155831
+    }
+  ],
+  "transform": "Global RGB gamma; spatial coordinates and black/white endpoints unchanged",
+  "probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "audit_source_sha256": "56f3b883bcc89e6224c2d45c0317444355ff2189d0f105119a31ded607c8d74e",
+  "limitation": "Photometric stress test, not a calibrated simulation of generated images; does not excuse generator regressions"
+}

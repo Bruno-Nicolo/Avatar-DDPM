@@ -129,7 +129,7 @@ The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from
 
 The [model improvement plan](docs/model-improvement-plan.md) defines staged experiments for image quality and prompt fidelity, with evaluation gates before scaling training.
 
-[Focused improvement experiments](experiments/README.md) record controlled caption, conditioning-path and velocity-objective pilots. None passed the promotion criteria; the demo checkpoint remains the saved baseline.
+[Focused improvement experiments](experiments/README.md) record controlled pilots. [Longer training](checkpoints/conditional-pilot-128-32x32-step8000/README.md) improves validation KID and color control without new layers, but still fails the complete conditioning gate. The candidate is saved separately; the demo remains the baseline. [Quality evaluation](docs/quality-evaluation.md) documents the metric and its uncertainty.
 
 ## Demo
 

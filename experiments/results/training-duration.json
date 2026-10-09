@@ -1,0 +1,139 @@
+{
+  "checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+  "evaluator_sha256": "7b7a5d468497b4753fa2067c4c0b688204d248d85af19ca2d194ed3c503d9394",
+  "training_config_sha256": "ee270d33f85d2d99394cb6e00a91e80746ea242a6a94e842a7fa676b1d7b7b7f",
+  "training_steps": 8000,
+  "training_examples_seen": 128000,
+  "attribute_probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "selection_seed": 42,
+  "generation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "split": "validation",
+  "heldout_pairs": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "attribute_probe_selected_epoch": 10,
+  "attribute_probe_validation": {
+    "count": 969,
+    "face_color_accuracy": 0.9865841073271414,
+    "face_shape_accuracy": 0.7265221878224974
+  },
+  "real_accuracy": {
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9865841073271414,
+      "face_shape_accuracy": 0.7265221878224974
+    }
+  },
+  "generated": {
+    "validation": {
+      "prompts": 16,
+      "seed_pairs": 128,
+      "unique_samples": 384,
+      "color_edit_success_rate": 0.125,
+      "shape_edit_success_rate": 0.0234375,
+      "color_edit_preserves_shape": 0.6015625,
+      "shape_edit_preserves_color": 0.8515625,
+      "original_color_accuracy": 0.2265625,
+      "original_shape_accuracy": 0.1171875,
+      "color_edit_target_accuracy": 0.203125,
+      "shape_edit_target_accuracy": 0.1953125,
+      "color_edit_prediction_change_rate": 0.7265625,
+      "shape_edit_prediction_change_rate": 0.2109375,
+      "mean_color_edit_rmse": 0.04446110301978479,
+      "mean_shape_edit_rmse": 0.019639545574591466,
+      "mean_seed_change_rmse": 0.07726118009304628,
+      "original_predicted_color_counts": {
+        "0": 4,
+        "1": 6,
+        "2": 15,
+        "3": 14,
+        "4": 20,
+        "5": 8,
+        "6": 13,
+        "7": 27,
+        "8": 4,
+        "9": 17,
+        "10": 0
+      },
+      "original_predicted_shape_counts": {
+        "0": 6,
+        "1": 29,
+        "2": 2,
+        "3": 11,
+        "4": 23,
+        "5": 32,
+        "6": 25
+      }
+    }
+  },
+  "train_majority_reference": {
+    "face_color": 8,
+    "face_shape": 3
+  },
+  "sampling_seconds": 121.9015551249995,
+  "seconds_per_sample": 0.3174519664713529,
+  "model_parameters": 413827,
+  "attribute_probe_parameters": 358290,
+  "process_peak_rss_mib": 302.8125,
+  "selected_prompt_ids": [
+    "cs10979839559850487386.png",
+    "cs1018743418801732067.png",
+    "cs10052010257399412429.png",
+    "cs11133867663687743440.png",
+    "cs10423041159249762729.png",
+    "cs10382433908790588783.png",
+    "cs10358050775372481772.png",
+    "cs10220833306005706599.png",
+    "cs11127973229079800388.png",
+    "cs10163051294131459764.png",
+    "cs11027727704758822538.png",
+    "cs1113266829786440678.png",
+    "cs11416201510034044037.png",
+    "cs10840545567931680527.png",
+    "cs10143732136427378123.png",
+    "cs109057168874288515.png"
+  ],
+  "training_metrics": {
+    "device": "cpu",
+    "steps": 8000,
+    "parameters": 413827,
+    "train_images": 128,
+    "validation_images": 128,
+    "examples_seen": 128000,
+    "epochs_seen": 1000.0,
+    "initial_validation_mse": 1.1892762597544448,
+    "final_validation_mse": 0.018874729597370448,
+    "best_validation_mse": 0.018874729597370448,
+    "training_seconds": 2028.9591973268944,
+    "training_images_per_second": 63.086532330781694,
+    "validation_seconds": 11.16081124900029,
+    "sampling_seconds": 14.944645415997911,
+    "process_peak_rss_mib": 371.15625
+  },
+  "training_protocol": {
+    "intervention": "training_duration",
+    "control_steps": 3000,
+    "candidate_steps": 8000,
+    "resume_checkpoint_sha256": "c749b33f2da7f9ae4fce95bcf5c5693ba6f8af93a925e0d29b7ca9486c2ad863",
+    "trainer_sha256": "e11642b02cf32eea1d368b5d432e94e2ccdda207332942cef1c1adddf61044bb",
+    "model_sha256": "92b809bf4754f3e34f5e821a4a33f453297923acf2d4fc139797a1564009890d",
+    "acceptance": "unchanged semantic, non-regression, diversity and parameter gates; only training budget intentionally differs"
+  }
+}
