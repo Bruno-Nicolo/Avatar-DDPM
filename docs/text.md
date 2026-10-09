@@ -14,9 +14,11 @@ Captions are generated from the source CSV attributes when needed. There is no c
 
 ## Vocabulary contract
 
-The tokenizer lowercases text and separates words, commas, and periods. It uses four special tokens: `<pad>`, `<unk>`, `<bos>`, and `<eos>`. `Vocabulary.from_training_captions` receives **only** records whose split is `train`; token frequencies determine a deterministic token order, and the longest training caption determines the padded length. `Vocabulary.encode` returns integer IDs and a Boolean attention mask. Unknown words map to `<unk>`; overlong prompts raise an error instead of being silently truncated.
+The tokenizer lowercases text and separates words, commas, and periods. It uses four special tokens: `<pad>`, `<unk>`, `<bos>`, and `<eos>`. `Vocabulary.from_training_captions` receives **only** records whose split is `train`; token frequencies determine a deterministic token order. `maximum_caption_length` determines the padded length by combining the longest tokenized value of each of the 18 attributes through the same caption formatter and tokenizer. This includes the prefix, commas, final period, and BOS/EOS, even when that combination never appears in training. `Vocabulary.encode` returns integer IDs and a Boolean attention mask. Unknown words map to `<unk>`; overlong prompts raise an error instead of being silently truncated.
 
-For the current split, 7,757 training captions produce 135 vocabulary entries and a padded length of 79 tokens including start and end markers. The split construction checks that every observed individual attribute value appears in training. Validation and test captions are never used to fit the vocabulary.
+For the current split, 7,757 training captions produce 135 vocabulary entries. The supported structured maximum is **82 tokens**, including start and end markers; the longest observed training caption uses only 79. The split construction checks that every observed individual attribute value appears in training. Validation and test captions are never used to fit the vocabulary; capacity comes from the predefined attribute labels.
+
+The historical demo checkpoint embeds a limit of 79 and learned positional embeddings of that size. It still rejects prompts above 79 tokens. Regenerating the vocabulary fixes new training runs; it does not extend positions already learned by a saved model. Such checkpoints require a new training run with the corrected capacity before they support every structured combination.
 
 `prepare_data` computes the split once, saves the manifest, and fits `data/prepared/vocab.json` from training records in the same run. The text encoder will load its token IDs and padded length from this file.
 

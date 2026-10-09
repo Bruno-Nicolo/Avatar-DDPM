@@ -51,9 +51,19 @@ def tokenize(text: str) -> list[str]:
     return tokens
 
 
+def maximum_caption_length() -> int:
+    """Count tokens for the longest combination of all attribute values, with BOS/EOS."""
+
+    attributes = {
+        name: max(range(len(labels)), key=lambda value: len(tokenize(labels[value])))
+        for name, labels in ATTRIBUTE_LABELS.items()
+    }
+    return len(tokenize(caption_from_attributes(attributes))) + 2
+
+
 @dataclass(frozen=True)
 class Vocabulary:
-    """A fixed mapping and sequence length learned from training captions."""
+    """Training-only token mapping with capacity for every structured caption."""
 
     tokens: tuple[str, ...]
     max_length: int
@@ -65,7 +75,9 @@ class Vocabulary:
             raise ValueError("Cannot build a vocabulary without training captions")
         counts = Counter(token for sequence in tokenized for token in sequence)
         learned = tuple(sorted(counts, key=lambda token: (-counts[token], token)))
-        max_length = max(len(sequence) for sequence in tokenized) + 2
+        max_length = maximum_caption_length()
+        if any(len(sequence) + 2 > max_length for sequence in tokenized):
+            raise ValueError(f"Training caption exceeds structured prompt capacity of {max_length} tokens")
         return cls(SPECIAL_TOKENS + learned, max_length)
 
     @classmethod

@@ -4,6 +4,8 @@ import unittest
 
 import torch
 
+from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
+from avatar_diffusion.captions import Vocabulary, caption_from_attributes, tokenize
 from avatar_diffusion.ddpm import DDPM
 from avatar_diffusion.text_encoder import ConditionalUNet, TextEncoder
 
@@ -12,6 +14,30 @@ class ConditioningTests(unittest.TestCase):
     def setUp(self):
         torch.set_num_threads(1)
         torch.manual_seed(17)
+
+    def test_longest_structured_prompt_reaches_training_and_sampling(self):
+        attributes = {
+            name: max(range(len(labels)), key=lambda value: len(tokenize(labels[value])))
+            for name, labels in ATTRIBUTE_LABELS.items()
+        }
+        prompt = caption_from_attributes(attributes)
+        vocabulary = Vocabulary.from_training_captions([prompt])
+        ids, valid = vocabulary.encode(prompt)
+        ids, valid = torch.from_numpy(ids)[None], torch.from_numpy(valid)[None]
+        model = DDPM(ConditionalUNet(len(vocabulary.tokens), vocabulary.max_length, 8), 25)
+        context = model.denoiser.encode_text(ids, valid)
+        loss = model.loss(torch.randn(1, 3, 32, 32), torch.tensor([20]),
+                          torch.randn(1, 3, 32, 32), context)
+        loss.backward()
+        last_position_grad = model.denoiser.text_encoder.positions.weight.grad[-1]
+        self.assertTrue(torch.isfinite(last_position_grad).all())
+        self.assertGreater(last_position_grad.abs().sum().item(), 0)
+        with torch.no_grad():
+            model.eval()
+            context = model.denoiser.encode_text(ids, valid)
+            sample = model.sample(1, torch.device("cpu"), torch.Generator().manual_seed(12), context)
+        self.assertEqual(sample.shape, (1, 3, 32, 32))
+        self.assertTrue(torch.isfinite(sample).all())
 
     def test_masked_tokens_cannot_change_valid_representations(self):
         encoder = TextEncoder(20, 6).eval()

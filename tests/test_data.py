@@ -44,6 +44,7 @@ class DataTests(unittest.TestCase):
 
             vocabulary = json.loads((output / "vocab.json").read_text())
             self.assertNotIn("blue", vocabulary["tokens"])
+            self.assertEqual(vocabulary["max_length"], 82)
 
     def test_heldout_pairs_never_enter_training_or_ordinary_tests(self) -> None:
         records = []
