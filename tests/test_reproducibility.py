@@ -4,9 +4,11 @@ import contextlib
 import io
 import json
 import random
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -39,7 +41,10 @@ class ReproducibilityTests(unittest.TestCase):
     def test_conditional_resume_matches_uninterrupted_training_exactly(self) -> None:
         self.check_resume(True)
 
-    def check_resume(self, conditional) -> None:
+    def test_partial_caption_resume_matches_uninterrupted_training_exactly(self) -> None:
+        self.check_resume(True, partial_captions=True)
+
+    def check_resume(self, conditional, partial_captions=False) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             pixels = np.full((32, 32, 3), 255, dtype=np.uint8)
@@ -71,6 +76,13 @@ class ReproducibilityTests(unittest.TestCase):
                 if resume:
                     args += ["--resume", str(root / resume / "checkpoint.pt")]
                 with contextlib.redirect_stdout(io.StringIO()):
+                    if partial_captions:
+                        from avatar_diffusion import train_unconditional
+                        from experiments.partial_caption_ablation import main
+                        with patch.object(sys, "argv", ["partial_caption_ablation", "train", "partial", *args, *extra]), patch.object(
+                                train_unconditional, "prepare_batch", train_unconditional.prepare_batch):
+                            main()
+                        return json.loads((root / output / "metrics.json").read_text())
                     return train(build_parser().parse_args(args + list(extra)))
 
             uninterrupted = run("full", 6)
@@ -95,7 +107,7 @@ class ReproducibilityTests(unittest.TestCase):
             pixels[0, 0] = 0
             Image.fromarray(pixels).save(root / "a.png")
             with self.assertRaisesRegex(ValueError, "training data"):
-                run("bad", 6, "partial")
+                run("bad-data", 6, "partial")
 
     def test_all_random_states_roundtrip(self) -> None:
         generator = torch.Generator().manual_seed(12)

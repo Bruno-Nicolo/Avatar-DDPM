@@ -456,3 +456,51 @@ improved-quality checkpoint as a candidate, with these limits visible.
   --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
   --output data/runs/shape-judge-photometric-audit.json
 ```
+
+### Shape supervision and partial-caption protocols
+
+`shape_probe_ablation.py` trains a matched pair of independent judges on the
+7,757 real training images for ten epochs. Same initialization, batches,
+optimizer and two forwards per update; the candidate alone applies a per-image
+RGB gamma sampled uniformly in [0.6, 1.6] to the shape-supervision forward.
+Color supervision always uses clean images. Checkpoints maximize the sum of
+clean validation color and shape accuracy, without selecting on the stress audit.
+On the 969 validation images, accept only if neither clean accuracy drops more
+than one percentage point and, at both audit gammas 0.7 and 1.3, shape accuracy
+improves at least three points and prediction preservation improves at least
+five points. This audit cannot establish correctness on generated images;
+blind geometry review remains necessary before replacing the frozen judge.
+
+The next generator intervention, `partial_caption_ablation.py`, changes only
+training text. Half of examples retain all 18 clauses; otherwise choose a count
+uniformly from 1 to 17 and that many clauses uniformly without replacement,
+preserving their original order. There are no empty or null captions. The
+step-local RNG (seed + 100000 + completed updates) leaves model/noise RNGs alone
+and reproduces captions after resume. Vocabulary, 82-token capacity, architecture,
+optimizer, first 128 train/validation images, batch 16 and 8,000 updates match
+the saved standard candidate. Compare against that candidate, whose training
+used full captions throughout. The checkpoint forward and sampler stay standard.
+
+Evaluate both arms with full captions and with captions specifying only face
+color and shape, on the same 16 validation IDs and eight seeds. Apply the existing
+paired semantic gates separately to both panels; other omitted attributes are
+free, not correctness targets. Quality uses the frozen 512-prompt full-caption
+KID panel. Accept a partial-caption candidate only if both semantic panels pass
+and the paired upper 95% bound of the full-panel KID difference is at most 0.01.
+No passing result automatically replaces the demo or proves full-split quality.
+If the judge intervention fails its checks, retain the original frozen judge
+for both generator arms and state its known photometric limitation.
+
+```sh
+.venv/bin/python -m experiments.shape_probe_ablation --output data/runs/shape-probe-control
+.venv/bin/python -m experiments.shape_probe_ablation --augmented --output data/runs/shape-probe-gamma
+.venv/bin/python -m experiments.partial_caption_ablation train partial \
+  --conditional --images 128 --validation-images 128 --steps 8000 \
+  --batch-size 16 --timesteps 100 --base-channels 32 --device cpu --seed 42 \
+  --log-every 250 --checkpoint-every 1000 --eval-every 1000 --samples 4 \
+  --output data/runs/partial-caption-8000
+.venv/bin/python -m experiments.partial_caption_ablation evaluate face \
+  --checkpoint data/runs/partial-caption-8000/checkpoint.pt \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --ordinary 16 --split validation --output data/runs/partial-caption-face
+```
