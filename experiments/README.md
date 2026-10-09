@@ -151,3 +151,67 @@ of improvement. No speed improvement is claimed from overlapping CPU runs.
   data/runs/time-conditioning-ablation-evaluation/metrics.json \
   --parameter-budget 1.02 --output data/runs/time-conditioning-comparison.json
 ```
+
+## Pooled-text result
+
+The added projection did not pass. The [comparison](results/time-conditioning-comparison.json)
+and [run summary](results/time-conditioning.json) record the negative result.
+Color-edit success is 0% versus 0.78% in control; shape-edit success remains 0%.
+All 128 original prompt/seed outputs receive shape class 4 from the judge.
+Original color accuracy falls to 3.13% and shape accuracy to 12.50%. Increased
+preservation here comes with no successful edits and therefore has no value as
+evidence of control. The extra 8,192 weights are not added to the production model.
+
+## Next isolated intervention: velocity objective
+
+`velocity_ablation.py` retains the original U-Net, full captions, schedule,
+initialization and 3,000-update budget. It changes only the diffusion target:
+
+```
+v = sqrt(alpha_bar) * noise - sqrt(1 - alpha_bar) * clean
+predicted_noise = sqrt(alpha_bar) * predicted_v + sqrt(1 - alpha_bar) * noisy
+```
+
+This parameterization is discussed in
+[Salimans and Ho, section 4 and appendix D](https://arxiv.org/html/2202.00512v2).
+Unweighted velocity MSE corresponds to `(SNR + 1)` weighting of clean-image
+reconstruction error, whereas noise MSE corresponds to SNR weighting. At low
+SNR the latter approaches zero. The experiment tests whether retaining the
+reconstruction signal in this regime improves conditional learning under this
+small budget; the previous failures do not prove that the noise objective is
+the cause. No distillation, teacher or pretrained model is used.
+
+The target adds no parameters and no extra denoiser calls. Prediction is
+converted back to noise before the existing ancestral reverse loop. Tests
+check exact velocity targets, reconstruction at the first and last timestep,
+finite gradients and an oracle reconstruction through the complete sampler.
+`training_metrics.validation_loss` continues to measure converted noise MSE;
+its initial value differs analytically from the noise-prediction baseline and
+must not be used to claim an image-quality gain. Training velocity loss is also
+not numerically comparable to baseline training noise loss.
+
+As with the pooled-text pilot, the extension is recorded in `experiment.json`
+and its source hash, outside the shared baseline checkpoint config. Velocity
+checkpoints **must** be sampled through the velocity experiment module: the
+same-shaped denoiser weights represent a different target. They are not demo
+replacements. The parameter ceiling returns to 1.0; all semantic, diversity and
+non-regression criteria remain unchanged.
+
+```sh
+.venv/bin/python -m experiments.velocity_ablation train \
+  --conditional --images 128 --validation-images 128 --batch-size 16 \
+  --steps 3000 --device cpu --threads 4 --eval-every 1000 \
+  --checkpoint-every 1000 --log-every 250 --samples 4 \
+  --output data/runs/velocity-ablation
+
+.venv/bin/python -m experiments.velocity_ablation evaluate \
+  --checkpoint data/runs/velocity-ablation/checkpoint.pt \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --split validation --ordinary 16 --seeds 0 1 2 3 4 5 6 7 \
+  --output data/runs/velocity-ablation-evaluation
+
+.venv/bin/python -m experiments.compare_ablation \
+  data/runs/caption-ablation-full-evaluation/metrics.json \
+  data/runs/velocity-ablation-evaluation/metrics.json \
+  --output data/runs/velocity-comparison.json
+```
