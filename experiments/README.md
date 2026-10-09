@@ -504,3 +504,12 @@ for both generator arms and state its known photometric limitation.
   --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
   --ordinary 16 --split validation --output data/runs/partial-caption-face
 ```
+
+The [matched judge comparison](results/shape-probe-comparison.json) fails its
+predeclared acceptance checks. Clean shape accuracy is 72.24% control / 72.14%
+candidate, and color 98.45% / 99.07%. At gamma 0.7, shape preservation improves
+78.53% → 84.73%, but shape accuracy drops 69.35% → 67.60%. At gamma 1.3,
+preservation improves 80.80% → 92.57% and accuracy 62.85% → 73.37%.
+Stability alone does not mean correctness. Keep the original frozen judge for
+both generator arms; no judge is promoted and no blind review is claimed.
+Matched checkpoints/history remain in `data/runs/shape-probe-{control,gamma}`.

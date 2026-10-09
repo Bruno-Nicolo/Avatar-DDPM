@@ -1,0 +1,145 @@
+{
+  "control": {
+    "audit": {
+      "split": "validation",
+      "count": 969,
+      "results": [
+        {
+          "gamma": 0.7,
+          "shape_accuracy": 0.6934984520123839,
+          "shape_prediction_preserved": 0.7853457172342622
+        },
+        {
+          "gamma": 1.0,
+          "shape_accuracy": 0.7223942208462333,
+          "shape_prediction_preserved": 1.0
+        },
+        {
+          "gamma": 1.3,
+          "shape_accuracy": 0.628482972136223,
+          "shape_prediction_preserved": 0.8080495356037152
+        }
+      ],
+      "transform": "Global RGB gamma; spatial coordinates and black/white endpoints unchanged",
+      "probe_sha256": "90ec43a5e9a84e6d811fa98eecb4be500539dea70cd3da961799b82d957f4b23",
+      "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+      "audit_source_sha256": "56f3b883bcc89e6224c2d45c0317444355ff2189d0f105119a31ded607c8d74e",
+      "limitation": "Photometric stress test, not a calibrated simulation of generated images; does not excuse generator regressions"
+    },
+    "clean_validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9845201238390093,
+      "face_shape_accuracy": 0.7223942208462333
+    },
+    "selected_epoch": 10,
+    "protocol": {
+      "intervention": "control",
+      "epochs": 10,
+      "seed": 42,
+      "augmentation_seed": 142,
+      "gamma_range": [
+        0.6,
+        1.6
+      ],
+      "batch_size": 128,
+      "forwards_per_update": 2,
+      "selection": "highest sum of clean validation color and shape accuracy",
+      "acceptance": {
+        "clean_accuracy_max_drop": 0.01,
+        "minimum_stress_shape_accuracy_gain": 0.03,
+        "minimum_stress_prediction_preservation_gain": 0.05
+      },
+      "train_count": 7757,
+      "validation_count": 969,
+      "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+      "source_sha256": "5618974f346a1998b198e60efd8c2c9ca809f7a023ece64c4cc439a738233d1f",
+      "environment": {
+        "python": "3.13.5",
+        "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+        "torch": "2.14.0",
+        "numpy": "2.5.3",
+        "pillow": "12.3.0",
+        "threads": 4,
+        "interop_threads": 8,
+        "deterministic_algorithms": true,
+        "cublas_workspace_config": ":4096:8"
+      }
+    }
+  },
+  "candidate": {
+    "audit": {
+      "split": "validation",
+      "count": 969,
+      "results": [
+        {
+          "gamma": 0.7,
+          "shape_accuracy": 0.675954592363261,
+          "shape_prediction_preserved": 0.847265221878225
+        },
+        {
+          "gamma": 1.0,
+          "shape_accuracy": 0.7213622291021672,
+          "shape_prediction_preserved": 1.0
+        },
+        {
+          "gamma": 1.3,
+          "shape_accuracy": 0.7337461300309598,
+          "shape_prediction_preserved": 0.9256965944272446
+        }
+      ],
+      "transform": "Global RGB gamma; spatial coordinates and black/white endpoints unchanged",
+      "probe_sha256": "bee2b33f2078dd09c1a871275c387432fd6d87951dd2bbd2413af20be71a3ad3",
+      "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+      "audit_source_sha256": "56f3b883bcc89e6224c2d45c0317444355ff2189d0f105119a31ded607c8d74e",
+      "limitation": "Photometric stress test, not a calibrated simulation of generated images; does not excuse generator regressions"
+    },
+    "clean_validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9907120743034056,
+      "face_shape_accuracy": 0.7213622291021672
+    },
+    "selected_epoch": 9,
+    "protocol": {
+      "intervention": "shape_gamma",
+      "epochs": 10,
+      "seed": 42,
+      "augmentation_seed": 142,
+      "gamma_range": [
+        0.6,
+        1.6
+      ],
+      "batch_size": 128,
+      "forwards_per_update": 2,
+      "selection": "highest sum of clean validation color and shape accuracy",
+      "acceptance": {
+        "clean_accuracy_max_drop": 0.01,
+        "minimum_stress_shape_accuracy_gain": 0.03,
+        "minimum_stress_prediction_preservation_gain": 0.05
+      },
+      "train_count": 7757,
+      "validation_count": 969,
+      "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+      "source_sha256": "5618974f346a1998b198e60efd8c2c9ca809f7a023ece64c4cc439a738233d1f",
+      "environment": {
+        "python": "3.13.5",
+        "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+        "torch": "2.14.0",
+        "numpy": "2.5.3",
+        "pillow": "12.3.0",
+        "threads": 4,
+        "interop_threads": 8,
+        "deterministic_algorithms": true,
+        "cublas_workspace_config": ":4096:8"
+      }
+    }
+  },
+  "checks": {
+    "clean_accuracies_preserved": true,
+    "gamma_0.7_accuracy_gain": false,
+    "gamma_0.7_preservation_gain": true,
+    "gamma_1.3_accuracy_gain": true,
+    "gamma_1.3_preservation_gain": true
+  },
+  "accepted": false,
+  "decision": "Retain original frozen judge for both generator arms; gamma augmentation improves stability but fails the predeclared accuracy gain at gamma 0.7. No blind review or generated-image calibration performed."
+}
