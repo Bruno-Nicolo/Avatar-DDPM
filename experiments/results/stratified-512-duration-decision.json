@@ -1,0 +1,154 @@
+{
+  "mode": "duration",
+  "checks": {
+    "semantic_edits_preserved": false,
+    "unedited_attributes_preserved": false,
+    "original_prompt_accuracy_preserved": true,
+    "seed_diversity_retained": false,
+    "model_size_unchanged": true,
+    "quality_improved": true
+  },
+  "passed": false,
+  "semantic_comparison": {
+    "caption_intervention": false,
+    "parameter_ratio": 1.0,
+    "training_budget": {
+      "intervention": "duration",
+      "control_steps": 8000,
+      "candidate_steps": 16000,
+      "control_examples_seen": 128000,
+      "candidate_examples_seen": 256000
+    },
+    "parameter_budget": 1.0,
+    "prompts": 16,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "bootstrap_unit": "prompt with all seeds; 2000 paired draws, seed 42",
+    "metrics": {
+      "color_edit_success": {
+        "control": 0.296875,
+        "candidate": 0.3515625,
+        "difference": 0.0546875,
+        "paired_95_interval": [
+          -0.09375,
+          0.1953125
+        ]
+      },
+      "shape_edit_success": {
+        "control": 0.0078125,
+        "candidate": 0.0546875,
+        "difference": 0.046875,
+        "paired_95_interval": [
+          0.0,
+          0.09375
+        ]
+      },
+      "color_edit_preserves_shape": {
+        "control": 0.6953125,
+        "candidate": 0.53125,
+        "difference": -0.1640625,
+        "paired_95_interval": [
+          -0.2421875,
+          -0.078125
+        ]
+      },
+      "shape_edit_preserves_color": {
+        "control": 0.8125,
+        "candidate": 0.921875,
+        "difference": 0.109375,
+        "paired_95_interval": [
+          0.0234375,
+          0.203125
+        ]
+      },
+      "color_edit_rmse": {
+        "control": 0.049515883718413534,
+        "candidate": 0.08221531563685858,
+        "difference": 0.03269943191844504,
+        "paired_95_interval": [
+          0.0179981433494504,
+          0.050134774535581524
+        ]
+      },
+      "shape_edit_rmse": {
+        "control": 0.017682837551092234,
+        "candidate": 0.023982540639053695,
+        "difference": 0.006299703087961461,
+        "paired_95_interval": [
+          -0.0023024786349424174,
+          0.015011400481381517
+        ]
+      },
+      "seed_change_rmse": {
+        "control": 0.12363977549830452,
+        "candidate": 0.09765342620084994,
+        "difference": -0.02598634929745458,
+        "paired_95_interval": [
+          -0.03211748836038168,
+          -0.019244168808654653
+        ]
+      },
+      "original_color_correct": {
+        "control": 0.2734375,
+        "candidate": 0.421875,
+        "difference": 0.1484375,
+        "paired_95_interval": [
+          0.0390625,
+          0.2578125
+        ]
+      },
+      "original_shape_correct": {
+        "control": 0.1328125,
+        "candidate": 0.2265625,
+        "difference": 0.09375,
+        "paired_95_interval": [
+          0.0078125,
+          0.1796875
+        ]
+      }
+    },
+    "checks": {
+      "color_semantic_improvement": false,
+      "other_semantic_metric_preserved": false,
+      "unedited_attributes_preserved": false,
+      "original_prompt_accuracy_preserved": true,
+      "seed_diversity_retained": false,
+      "parameter_budget_respected": true
+    },
+    "pilot_passed": false,
+    "promotion": "A passing pilot still requires full-split training and image-quality evaluation."
+  },
+  "quality_comparison": {
+    "full_panel_kid_control": 0.10468431414679324,
+    "full_panel_kid_candidate": 0.03230512258313922,
+    "difference": -0.07237919156365402,
+    "paired_95_interval": [
+      -0.07932389655076014,
+      -0.06636432666482943
+    ],
+    "bootstrap_unit": "validation prompt with real/control/candidate triple; 1000 draws, seed 42",
+    "prompts": 512,
+    "kernel_precision": "float64",
+    "limitation": "Empirical prompt-panel uncertainty, not uncertainty across independent training runs",
+    "control_checkpoint_sha256": "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+    "candidate_checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+    "comparator_sha256": "d8f3bf12817ff5154caa338bd7c66aeadc07521bd7e320e9621092a88c230433"
+  },
+  "training_config_sha256": {
+    "control": "241bc20b99557a3730a1133517d878dc7f0c103dae5e4d5b366460443494618f",
+    "candidate": "241bc20b99557a3730a1133517d878dc7f0c103dae5e4d5b366460443494618f"
+  },
+  "allowed_changes": [
+    "training duration"
+  ],
+  "limitation": "Paired validation-panel evidence from one training seed; demo comparison does not isolate duration",
+  "comparator_sha256": "868c11010c93d61fe0cdf0f8b2ff9d8148430319d0b8c75d5a01dd26584edca5"
+}

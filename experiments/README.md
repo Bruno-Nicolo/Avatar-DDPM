@@ -726,3 +726,75 @@ The generic ablation comparator now requires identical actual captions unless
 exactly once for every prompt. Missing pairs or different requests can no longer
 pass as a matched model comparison. Rechecking the saved stratified and CFG
 comparisons leaves their numerical results and acceptance decisions unchanged.
+
+## Stratified 512-image continuation: 8k to 16k
+
+The [prospective protocol](results/stratified-512-duration-protocol.json) fixes a
+continuation of the same 512-image checkpoint to 16,000 total updates (256,000
+examples; 500 epochs). Optimizer, sampler and RNG state resume exactly; model,
+training IDs, full captions, schedule, learning rate and validation stay fixed.
+The final checkpoint is evaluated, without choosing an intermediate loss minimum.
+
+```sh
+.venv/bin/python -m avatar_diffusion.train_unconditional --conditional \
+  --training-selection experiments/results/stratified-512-selection.json \
+  --validation-images 128 --steps 16000 --batch-size 16 --timesteps 100 \
+  --base-channels 32 --seed 42 --device cpu --threads 4 --log-every 250 \
+  --checkpoint-every 1000 --eval-every 1000 --samples 4 \
+  --resume checkpoints/conditional-stratified-512-32x32-step8000/checkpoint.pt \
+  --output data/runs/stratified-512-16000
+```
+
+`experiments.compare_training_quality` applies two separate decisions. The
+`duration` decision requires a negative upper paired 95% KID-difference bound
+against 512/8k, and semantic/edit/preservation/original-accuracy lower bounds of
+at least −5 percentage points, retained seed diversity and identical size.
+It does not require another five-point color gain. The `demo` decision additionally
+requires a five-point color-edit gain with a positive lower bound against the
+demo, and a KID-difference upper bound at most +0.01, under the same non-regression
+margins. Both decisions must pass before promotion.
+
+The same conditioning IDs, eight seeds and control edit targets are retained;
+quality uses the same 512-prompt panel. The 512/8k comparison isolates duration;
+the demo comparison also changes training data and cannot attribute differences
+to duration alone. No test/OOD data inform either decision.
+
+### Completed continuation and acceptance
+
+The [saved final checkpoint](../checkpoints/conditional-stratified-512-32x32-step16000/README.md)
+reaches 16,000 updates, 256,000 examples and 500 epochs. Resume history and training
+IDs match the source exactly; the maximum 82-token prompt generates finite output.
+No model layers or parameters change. Additional CPU training takes 1,556 seconds.
+
+KID subset mean improves from 0.10465 to 0.03294, below the demo's 0.06922.
+Full-panel paired differences are −0.072379 [−0.079324, −0.066364] against 512/8k
+and −0.036283 [−0.042154, −0.030904] against the demo. Original color/shape accuracy
+rises to 42.19%/22.66%; color/shape edit success reaches 35.16%/5.47%.
+
+The [duration decision](results/stratified-512-duration-decision.json) fails
+semantic-edit non-inferiority, unedited-attribute preservation and diversity
+retention. Shape preservation during color edits falls from 69.53% to 53.13%,
+paired difference −16.41 points [−24.22, −7.81]. Seed RMSE retains 79.0% of its
+8k value against the frozen 80% requirement. The [demo decision](results/stratified-512-duration-demo-decision.json)
+fails only unedited-attribute preservation: its shape-preservation difference
+is −7.03 points [−21.09, +5.47], which does not establish non-inferiority within
+five points or prove degradation. The shape probe is photometrically sensitive;
+these scores do not substitute for a blind geometry assessment.
+
+Both decisions must pass. The [final decision](results/stratified-512-duration-final-decision.json)
+therefore retains the demo despite the quality gain. No test/OOD evaluation or
+post-hoc threshold change is used. Full-panel uncertainty covers prompts, not
+independent training runs. See [duration KID](results/stratified-512-duration-quality-comparison.json)
+and [demo KID](results/stratified-512-duration-demo-quality-comparison.json).
+
+Recompute the duration decision from preserved reports:
+
+```sh
+.venv/bin/python -m experiments.compare_training_quality \
+  --control checkpoints/conditional-stratified-512-32x32-step8000/conditioning-metrics.json \
+  --candidate checkpoints/conditional-stratified-512-32x32-step16000/conditioning-metrics.json \
+  --control-config checkpoints/conditional-stratified-512-32x32-step8000/config.json \
+  --candidate-config checkpoints/conditional-stratified-512-32x32-step16000/config.json \
+  --quality-comparison experiments/results/stratified-512-duration-quality-comparison.json \
+  --mode duration --output data/runs/stratified-512-duration-rechecked.json
+```

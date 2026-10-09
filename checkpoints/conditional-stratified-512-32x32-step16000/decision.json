@@ -1,0 +1,37 @@
+{
+  "accepted": false,
+  "duration_passed": false,
+  "demo_comparison_passed": false,
+  "duration_checks": {
+    "semantic_edits_preserved": false,
+    "unedited_attributes_preserved": false,
+    "original_prompt_accuracy_preserved": true,
+    "seed_diversity_retained": false,
+    "model_size_unchanged": true,
+    "quality_improved": true
+  },
+  "demo_checks": {
+    "semantic_edits_preserved": true,
+    "unedited_attributes_preserved": false,
+    "original_prompt_accuracy_preserved": true,
+    "seed_diversity_retained": true,
+    "model_size_unchanged": true,
+    "quality_preserved": true,
+    "color_semantic_improvement": true
+  },
+  "checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+  "proposed_demo_checkpoint": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
+  "additional_training_seconds": 1556.2731531056997,
+  "runtime_checks": {
+    "loaded_step": 16000,
+    "prompt_capacity": 82,
+    "finite_longest_prompt_sample": true,
+    "resumed_first_8000_losses_exact": true,
+    "sampler_epoch": 500
+  },
+  "limitations": [
+    "Single training seed; intervals quantify prompt-panel variability.",
+    "Demo comparison changes data selection/count and duration together; only 512/8k vs 512/16k isolates duration.",
+    "No test/OOD selection; fixed validation panels reused across pilots."
+  ]
+}

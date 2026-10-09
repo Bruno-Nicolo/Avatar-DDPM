@@ -282,3 +282,22 @@ CFG. La suite contiene ora 79 test. Il prossimo confronto proposto riguarda
 soltanto più aggiornamenti sullo stesso sottoinsieme a 512 immagini, con qualità
 come obiettivo principale e conservazione delle capacità semantiche come vincolo.
 I criteri vanno congelati prima del run; la demo rimane sul checkpoint verificato.
+
+## Esito della continuazione a 16.000 aggiornamenti
+
+La continuazione esatta sul sottoinsieme stratificato di 512 immagini è completa,
+senza modifiche ad architettura, selezione, ottimizzatore o prompt. KID scende da
+0,10465 a 0,03294; la demo misura 0,06922. L'accuratezza del colore nei prompt
+originali sale dal 27,34% al 42,19%. Il checkpoint finale, i confronti appaiati e
+il protocollo preventivo sono nel [bundle a 16k](../checkpoints/conditional-stratified-512-32x32-step16000/README.md).
+
+Il gate di durata fallisce: la conservazione della forma durante gli edit di
+colore scende dal 69,53% al 53,13%, la non inferiorità degli edit di colore non
+è stabilita e la diversità RMSE resta al 79,0% del controllo, sotto l'80% richiesto.
+Rispetto alla demo fallisce soltanto il gate di conservazione degli attributi
+non modificati. Il probe della forma è sensibile al colore: questo risultato
+non dimostra da solo una modifica della geometria reale. La demo resta invariata.
+Il prossimo intervento dovrebbe verificare la conservazione della forma con
+una valutazione indipendente su edit appaiati, prima di aggiungere capacità al
+modello o prolungare ancora il training. Le soglie di questo esperimento restano
+immutate; una nuova valutazione richiede un protocollo dichiarato prima dei risultati.

@@ -148,3 +148,8 @@ The [512-image stratified candidate](checkpoints/conditional-stratified-512-32x3
 covers all 75 observed training color/shape pairs and improves correct color edits
 from 12.5% to 29.7% at the same update budget. Its validation KID worsens to 0.1047
 and the full conditioning gate fails, so it does not replace the demo checkpoint.
+
+The [512-image continuation to 16k updates](checkpoints/conditional-stratified-512-32x32-step16000/README.md)
+reduces validation KID to 0.03294 and improves original-prompt accuracy, with the
+same architecture. It fails the prospective unedited-attribute preservation
+gate, so the demo retains the verified quality/control choice above.
