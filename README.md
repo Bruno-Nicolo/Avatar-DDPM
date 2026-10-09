@@ -127,6 +127,8 @@ The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from
 
 [Conditional control evaluation](docs/conditioning-evaluation.md) checks ordinary and compositional prompts with paired fixed-seed text edits and an independently trained attribute judge.
 
+The [model improvement plan](docs/model-improvement-plan.md) defines staged experiments for image quality and prompt fidelity, with evaluation gates before scaling training.
+
 ## Demo
 
 The demo uses the full-split conditional 32×32 checkpoint at 5,000 training steps. Pass the prompt first and the seed second:

@@ -1,0 +1,178 @@
+# Piano di miglioramento del modello
+
+Data: 9 ottobre 2026. Questo documento definisce gli esperimenti e i criteri di
+accettazione; non presenta le modifiche proposte come già implementate o validate.
+
+## Punto di partenza verificabile
+
+La demo e il codice di questo checkout usano
+`checkpoints/conditional-full-32x32-step5000/checkpoint.pt`: DDPM a 32×32,
+413.635 parametri, U-Net con 32 canali base, Transformer a due strati di larghezza
+64 e una cross-attention a 8×8. Il training comprende 7.757 immagini, circa
+20,6 passaggi sul train e 100 timestep con schedule lineare scalata.
+
+La [valutazione salvata](conditioning-evaluation.md) trova, sui 32 prompt ordinari:
+
+| Misura | Risultato |
+| --- | ---: |
+| Colore richiesto riconosciuto, due seed | 10,94% |
+| Forma richiesta riconosciuta, due seed | 25,00% |
+| Cambio di colore predetto dopo una modifica testuale | 3,13% |
+| Cambio di forma predetta dopo una modifica testuale | 0% |
+| RMSE della modifica del colore / del cambio di seed | 0,00949 / 0,12940 |
+
+I test verificano maschere, gradienti verso il testo, sensibilità numerica al
+prompt e ripresa esatta del training. Non verificano che gli attributi generati
+corrispondano al testo. L'overfit riuscito su quattro coppie dimostra
+memorizzazione, non generalizzazione. Le immagini di valutazione mostrano
+dettagli poco definiti e cambiamenti minimi fra le modifiche del prompt.
+
+In `data/runs/` rimangono artefatti di esperimenti a 64×64 e di CFG; alcune
+directory corrispondenti sotto `checkpoints/` contengono solo cache Python.
+Non sono il modello caricato dalla demo e il codice corrente non implementa
+quelle configurazioni. Prima di riutilizzarle servono sorgenti, pesi, manifest e
+protocollo coerenti: il nome di una directory non prova che un modello sia disponibile.
+
+## 1. Rendere misurabile la fedeltà al prompt
+
+Prima di modificare il training, estendere `evaluate_conditioning.py` per usare
+un pannello fisso di prompt di validation e almeno otto seed per prompt. Tenere
+test ordinario e OOD per la valutazione finale, dopo la scelta del modello.
+Congelare ID, prompt e seed prima degli esperimenti e salvarli con gli hash.
+
+Misurare separatamente colore e forma del volto, capelli e occhiali. Per ciascun
+attributo confrontare due prompt che differiscono solo in quel campo usando
+lo stesso intero flusso di rumore. Registrare:
+
+- accuratezza del valore richiesto e accuratezza congiunta degli attributi;
+- successo della modifica: cambia verso il valore richiesto, non soltanto verso
+  un valore diverso;
+- conservazione degli attributi non modificati;
+- matrici di confusione, accuratezza per classe e diversità fra seed;
+- intervalli di confidenza con bootstrap per prompt, mantenendo insieme i suoi seed.
+
+Confrontare con caption rimescolate e con un predittore che usa solo le frequenze
+del train. Un miglioramento del RMSE da solo non basta: può indicare un cambiamento
+visivo semanticamente sbagliato. Estendere il giudice solo dopo aver verificato
+ogni nuova testa su immagini reali di validation. La forma OOD richiede una
+valutazione umana cieca: il giudice attuale riconosce solo il 38,16% e il 28,48%
+delle forme reali nelle due combinazioni escluse.
+
+## 2. Allineare descrizioni e immagini
+
+Controllare visivamente un campione stratificato del train, confrontando ogni
+frase con il relativo CSV e l'immagine. Le caption attuali descrivono 18 campi,
+anche il colore delle montature quando non ci sono occhiali: quei valori non
+sono osservabili e non devono diventare obiettivi di fedeltà visiva.
+
+Primo esperimento sui dati: descrivere solo gli attributi visibili e ridurre le
+clausole relative a dettagli non distinguibili a 32×32. Derivare nuovamente
+vocabolario e lunghezza massima esclusivamente dal train. Conservare gli stessi
+ID dei quattro split. Qualunque modifica delle caption richiede un nuovo run e
+una rappresentazione salvata coerente; non adattare silenziosamente vecchi pesi.
+
+Per supportare prompt brevi, addestrare anche su sottoinsiemi di clausole del
+train. Valutare separatamente caption complete e parziali; gli attributi omessi
+restano liberi. Nella demo rendere esplicite le parole fuori vocabolario, oggi
+convertite in `<unk>`. Il modello corrente non è addestrato per prompt italiani
+o linguaggio libero: un'interfaccia italiana può comporre le frasi inglesi
+supportate, senza fingere una comprensione linguistica non misurata.
+
+## 3. Rafforzare il condizionamento
+
+La singola cross-attention a 8×8 è un possibile collo di bottiglia, da verificare
+con un confronto controllato. Aggiungere per primo un secondo punto di
+cross-attention nel decoder a 16×16, mantenendo invariati canali, schedule,
+caption e budget. Il confronto deve isolare questo intervento.
+
+Successivamente provare classifier-free guidance (CFG): omettere l'intero testo
+nel 10% degli esempi di training e apprendere un contesto nullo valido. Non
+usare una maschera completamente vuota, che l'encoder attuale rifiuta.
+Durante il sampling usare
+`eps = eps_null + s * (eps_text - eps_null)`, con `s = 1, 2, 3` valutati sulla
+validation. `s=1` equivale alla predizione condizionata. Il ramo nullo deve
+essere addestrato; non basta aggiungere un moltiplicatore al checkpoint attuale.
+La CFG scambia qualità e diversità: scegliere il valore che migliora la fedeltà
+senza produrre campioni ripetuti o colori saturi.
+
+Riferimento: [Ho e Salimans, Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598).
+I valori proposti sono punti di partenza sperimentali, non risultati sul dataset.
+
+## 4. Migliorare contorni e dettagli
+
+Solo dopo un miglioramento semantico misurato, confrontare in sequenza:
+
+1. Media mobile esponenziale dei pesi (EMA), iniziando da decay 0,999. Salvare
+   anche lo stato EMA per una ripresa riproducibile; confrontare pesi grezzi e
+   mediati sugli stessi prompt.
+2. Schedule coseno a parità di 100 timestep, con nuovo training. Non cambiare
+   la schedule soltanto in inferenza: altererebbe il processo appreso.
+3. U-Net con 64 canali base a 32×32, poi risoluzione nativa 64×64. Separare
+   l'effetto della capacità da quello della risoluzione e misurare il costo.
+
+EMA e schedule coseno hanno precedenti nel
+[lavoro di Nichol e Dhariwal](https://arxiv.org/abs/2102.09672) e nella
+[implementazione degli autori](https://github.com/openai/improved-diffusion).
+Il loro beneficio su questi avatar resta da verificare.
+
+Usare KID con estrattore e hash dei pesi documentati, stessa trasformazione RGB
+e stesso numero di immagini per ogni confronto. Un estrattore preaddestrato
+eventualmente usato per la sola metrica resta esterno al generatore e al suo
+condizionamento; dichiararlo nel report. Riportare numerosità, subset KID,
+dispersione fra subset e intervalli fra campioni. Non interpretare piccoli
+scarti su poche immagini come miglioramenti certi.
+Affiancare una revisione cieca di contorni, simmetria, sfondo e accessori,
+includendo tutti i seed prestabiliti. Non usare sharpening come prova di
+miglioramento del modello. Registrare tempo per immagine, memoria e parametri.
+
+## Sequenza operativa e criteri di accettazione
+
+| Fase | Azione | Condizione per procedere |
+| --- | --- | --- |
+| A | Congelare baseline, pannello validation e revisione delle caption | Risultati riproducibili e giudici verificati per attributo |
+| B | Pilot su 128–256 esempi train stratificati, quattro-pair overfit come controllo | Fedeltà migliore di caption rimescolate su validation; nessun collasso fra seed |
+| C | Seconda cross-attention, poi CFG in run distinti | Miglioramento semantico e conservazione degli attributi non modificati |
+| D | EMA, coseno, larghezza, risoluzione in successione | Miglioramento visivo/KID senza regressione del controllo testuale |
+| E | Valutazione finale ordinaria e composizionale | Risultati per attributo, per seed e per combinazione, con limiti del giudice dichiarati |
+
+Come obiettivi iniziali di prodotto, da fissare prima dei run: almeno 80% di
+accuratezza sul colore ordinario, 70% di successo delle modifiche del colore e
+80% di conservazione degli altri attributi misurabili. Sono soglie proposte,
+non prestazioni raggiunte; forma, capelli e occhiali richiedono obiettivi
+separati compatibili con l'affidabilità del rispettivo giudice. Non dichiarare
+il condizionamento riuscito perché supera soltanto la baseline debole.
+
+Confrontare inizialmente a pari esempi visti, registrando anche tempo trascorso;
+ripetere soltanto il candidato migliore con tre seed di training. Stabilire
+un tetto di compute per fase, poi scegliere i checkpoint sulla validation
+usando fedeltà e qualità insieme, non soltanto la MSE sul rumore. Se il pilot
+fallisce, interrompere lo scaling e correggere dati o percorso del testo.
+
+Tutti i run principali mantengono generatore, encoder e denoiser addestrati da
+zero, come richiesto dall'assegnazione. Il piano non richiede nuovi modelli
+preaddestrati nel percorso di generazione.
+
+## Verifica del checkout
+
+Il 9 ottobre 2026: `.venv/bin/python -m unittest discover -s tests -v`:
+20 test superati. Per ripetere l'audit ridotto del checkpoint della demo:
+
+```sh
+.venv/bin/python -m avatar_diffusion.evaluate_conditioning \
+  --checkpoint checkpoints/conditional-full-32x32-step5000/checkpoint.pt \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --ordinary 8 --per-ood-pair 4 \
+  --output data/runs/conditioning-audit-20261009
+```
+
+Questo audit usa 16 prompt e 64 generazioni; è una verifica del comportamento
+attuale, non il pannello su cui ottimizzare i prossimi esperimenti.
+
+L'esecuzione è terminata in 21,30 secondi di sampling. Sugli otto prompt
+ordinari, il colore richiesto è riconosciuto nel 6,25% delle 16 generazioni
+originali; le otto modifiche della forma non cambiano mai la forma predetta.
+Il RMSE medio delle modifiche di colore è 0,01065, quello del cambio di seed
+0,13125. Il campione ridotto conferma il debole controllo osservato nella
+valutazione precedente; non sostituisce la sua stima su più prompt.
+Risultati completi, tensori e griglia sono salvati nella directory dell'audit
+indicata sopra, ignorata da Git. Nessun nuovo training è stato eseguito.
