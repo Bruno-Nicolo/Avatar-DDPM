@@ -47,7 +47,10 @@ class ReproducibilityTests(unittest.TestCase):
     def test_cfg_resume_matches_uninterrupted_training_exactly(self) -> None:
         self.check_resume(True, cfg=True)
 
-    def check_resume(self, conditional, partial_captions=False, cfg=False) -> None:
+    def test_selected_training_resume_matches_exactly_and_rejects_changed_ids(self) -> None:
+        self.check_resume(True, selection=True)
+
+    def check_resume(self, conditional, partial_captions=False, cfg=False, selection=False) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             pixels = np.full((32, 32, 3), 255, dtype=np.uint8)
@@ -62,6 +65,10 @@ class ReproducibilityTests(unittest.TestCase):
             common = ["--manifest", str(root / "manifest.json"), "--data-root", str(root),
                       "--images", "2", "--batch-size", "1", "--base-channels", "8",
                       "--timesteps", "25", "--device", "cpu", "--threads", "1", "--checkpoint-every", "2", "--eval-every", "2", "--samples", "2"]
+            if selection:
+                (root / "selection.json").write_text(json.dumps({"images": ["b.png", "a.png"]}))
+                index = common.index("--images")
+                common[index:index + 2] = ["--training-selection", str(root / "selection.json")]
             if cfg:
                 common += ["--seed", "0"]
                 null_batches = [torch.rand((), generator=torch.Generator().manual_seed(200000 + step)).item() < .1
@@ -110,6 +117,11 @@ class ReproducibilityTests(unittest.TestCase):
             self.assertEqual((root / "full/samples/step-000006.png").read_bytes(), (root / "resumed/samples/step-000006.png").read_bytes())
             with self.assertRaisesRegex(ValueError, "configuration"):
                 run("bad", 6, "partial", ["--learning-rate", "0.001"])
+            if selection:
+                (root / "selection.json").write_text(json.dumps({"images": ["a.png"]}))
+                with self.assertRaisesRegex(ValueError, "configuration"):
+                    run("bad-selection", 6, "partial")
+                (root / "selection.json").write_text(json.dumps({"images": ["a.png", "b.png"]}))
             if conditional:
                 metadata_path = root / "a.csv"
                 original = metadata_path.read_text()

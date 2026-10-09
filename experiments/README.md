@@ -665,3 +665,38 @@ Results: [training](results/cfg-training.json), [frozen protocol](results/cfg-pr
 The [fixed-prompt visual comparison](results/cfg-guidance-comparison.png) includes
 all three strengths alongside the demo. Full unpromoted sample tensors and
 quality features remain in the ignored run directories.
+
+## 512-image stratified selection
+
+The frozen [selection](results/stratified-512-selection.json) covers all 75 face
+color/shape pairs observed in the 7,757-image train split, with 6–7 distinct images
+per pair. Remaining allocation minimizes squared color and shape marginal counts;
+seed 42 fixes ties and within-pair image selection. Only train CSVs inform this
+selection. This changes sample count and stratification together, so it does not
+isolate their separate effects.
+
+Train the unchanged full-caption DDPM from scratch for 8,000 updates, batch 16
+(128,000 examples; 250 epochs). The 128-image control uses the same update budget,
+initial weights, optimizer, validation subset, noise schedule, and 82-token
+vocabulary. The model has 413,827 parameters. No CFG or caption augmentation is
+used. The [protocol](results/stratified-512-protocol.json) freezes acceptance before
+training results are available.
+
+```sh
+.venv/bin/python -m avatar_diffusion.train_unconditional --conditional \
+  --training-selection experiments/results/stratified-512-selection.json \
+  --validation-images 128 --steps 8000 --batch-size 16 --timesteps 100 \
+  --base-channels 32 --seed 42 --device cpu --threads 4 --log-every 250 \
+  --checkpoint-every 1000 --eval-every 1000 --samples 4 \
+  --output data/runs/stratified-512-8000
+```
+
+`experiments.compare_selection evaluate` fixes attribute edit targets to the
+control's observed train pairs, all covered by the candidate. The standard
+conditioning evaluator, probe, 16 validation IDs and seeds 0–7 remain unchanged.
+The wrapper records its source hash and reference checkpoint hash. Its `compare`
+command verifies both original training config hashes, permits only train count
+and source fingerprint to change, checks identical actual captions, then applies
+the existing semantic, preservation and diversity gates. Quality uses the same
+512-prompt panel and paired KID comparison as previous pilots. The current demo
+stays selected unless the combined semantic and quality gates pass.
