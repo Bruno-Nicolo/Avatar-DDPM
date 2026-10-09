@@ -63,7 +63,7 @@ output directory for the second arm:
 .venv/bin/python -m experiments.compare_ablation \
   data/runs/caption-ablation-full-evaluation/metrics.json \
   data/runs/caption-ablation-visible-evaluation/metrics.json \
-  --output data/runs/caption-ablation-comparison.json
+  --caption-intervention --output data/runs/caption-ablation-comparison.json
 ```
 
 Training and evaluation use new output directories; they do not overwrite
@@ -711,3 +711,18 @@ establish improved image quality. The demo retains the 128-image checkpoint.
 All metrics, paired comparisons and the decision are saved under
 `experiments/results/stratified-512-*`; the model bundle preserves weights,
 training state, selection, source audit, prompts and examples.
+
+## Model logic audit
+
+The [logic audit](../docs/model-logic-audit.md) checks the DDPM equations and full
+reverse chain, real-checkpoint text gradients, train/inference agreement,
+source fingerprints and processed-image split boundaries. No blocking training
+error was found in those checks. Its reproducible
+[real-checkpoint results](results/model-logic-audit.json) cover the current demo
+and the stratified 512-image candidate without updating weights.
+
+The generic ablation comparator now requires identical actual captions unless
+`--caption-intervention` is explicit, and verifies every declared seed occurs
+exactly once for every prompt. Missing pairs or different requests can no longer
+pass as a matched model comparison. Rechecking the saved stratified and CFG
+comparisons leaves their numerical results and acceptance decisions unchanged.

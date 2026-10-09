@@ -11,6 +11,7 @@ def metrics():
     for prompt in range(4):
         for seed in range(2):
             rows.append({"image": f"{prompt}.png", "seed": seed, "next_seed": 1 - seed,
+                         "captions": ["original", "color edit", "shape edit"],
                          "requested": {"face_color": 0, "face_shape": 0},
                          "edited_color": 1, "edited_shape": 1,
                          "color_edit_success": False, "shape_edit_success": False,
@@ -25,6 +26,38 @@ def metrics():
 
 
 class AblationComparisonTests(unittest.TestCase):
+    def test_changed_captions_are_rejected_in_a_model_comparison(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        for row in candidate["rows"]:
+            row["captions"][0] = "a different request"
+            row["color_edit_success"] = True
+        with self.assertRaisesRegex(ValueError, "captions differ"):
+            compare(control, candidate)
+
+    def test_missing_declared_seed_pairs_are_rejected_even_in_both_reports(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        control["rows"] = [row for row in control["rows"] if row["seed"] == 0]
+        candidate["rows"] = [row for row in candidate["rows"] if row["seed"] == 0]
+        with self.assertRaisesRegex(ValueError, "declared seeds"):
+            compare(control, candidate)
+
+    def test_caption_style_change_must_be_explicit_and_recorded(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        for row in candidate["rows"]:
+            row["captions"] = ["short original", "short color edit", "short shape edit"]
+        self.assertTrue(compare(control, candidate, caption_intervention=True)["caption_intervention"])
+
+    def test_next_seed_must_be_in_the_declared_panel(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        for report in (control, candidate):
+            report["rows"][0]["next_seed"] = 100
+        with self.assertRaisesRegex(ValueError, "Next seed"):
+            compare(control, candidate)
+
     def test_changed_pixels_without_correct_edits_cannot_pass(self):
         control = metrics()
         candidate = deepcopy(control)

@@ -272,3 +272,13 @@ dell'editing. La demo mantiene il modello precedente come compromesso verificato
 tra qualità e controllo degli attributi. Non si promuove una configurazione
 soltanto perché ottiene KID più basso; restano validi i criteri semantici
 concordati prima del confronto. Nessun layer o peso aggiuntivo è stato introdotto.
+
+## Audit prima del prossimo training
+
+L'[audit logico](model-logic-audit.md) non trova un blocco nel percorso di training,
+nel testo o nel sampler dei checkpoint attuali. Corregge due controlli mancanti
+nel comparatore, senza cambiare gli esiti salvati del candidato a 512 immagini e
+CFG. La suite contiene ora 79 test. Il prossimo confronto proposto riguarda
+soltanto più aggiornamenti sullo stesso sottoinsieme a 512 immagini, con qualità
+come obiettivo principale e conservazione delle capacità semantiche come vincolo.
+I criteri vanno congelati prima del run; la demo rimane sul checkpoint verificato.

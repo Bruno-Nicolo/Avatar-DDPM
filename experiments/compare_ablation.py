@@ -12,7 +12,7 @@ FIELDS = ("color_edit_success", "shape_edit_success", "color_edit_preserves_shap
           "original_color_correct", "original_shape_correct")
 
 
-def compare(control, candidate, parameter_budget=1.0, training_duration=False):
+def compare(control, candidate, parameter_budget=1.0, training_duration=False, caption_intervention=False):
     """Bootstrap whole prompts, keeping all paired seeds together in each draw."""
     if not np.isfinite(parameter_budget) or parameter_budget < 1:
         raise ValueError("Parameter budget must be finite and at least 1")
@@ -42,7 +42,15 @@ def compare(control, candidate, parameter_budget=1.0, training_duration=False):
         for field in ("requested", "edited_color", "edited_shape", "next_seed"):
             if left[key][field] != right[key][field]:
                 raise ValueError(f"Paired targets differ: {key}, {field}")
+        if not caption_intervention and left[key]["captions"] != right[key]["captions"]:
+            raise ValueError(f"Paired captions differ: {key}")
     prompts = sorted({name for name, seed in left})
+    seeds = control["generation_seeds"]
+    if len(seeds) < 2 or len(seeds) != len(set(seeds)) or set(left) != {
+            (name, seed) for name in prompts for seed in seeds}:
+        raise ValueError("Every prompt must contain exactly all declared seeds")
+    if any(row["next_seed"] not in seeds for row in left.values()):
+        raise ValueError("Next seed must belong to the declared seeds")
     if len(prompts) < 2:
         raise ValueError("At least two prompts are required")
     rng = np.random.default_rng(42)
@@ -72,7 +80,8 @@ def compare(control, candidate, parameter_budget=1.0, training_duration=False):
                                    .8 * results["seed_change_rmse"]["control"],
         "parameter_budget_respected": candidate["model_parameters"] <= parameter_budget * control["model_parameters"],
     }
-    return {"parameter_ratio": candidate["model_parameters"] / control["model_parameters"],
+    return {"caption_intervention": caption_intervention,
+            "parameter_ratio": candidate["model_parameters"] / control["model_parameters"],
             "training_budget": {"intervention": "duration" if training_duration else "matched",
                                 "control_steps": control["training_steps"],
                                 "candidate_steps": candidate["training_steps"],
@@ -92,9 +101,11 @@ def main():
     parser.add_argument("--parameter-budget", type=float, default=1.0)
     parser.add_argument("--training-duration", action="store_true",
                         help="Compare more updates of the same model; all other protocols must match")
+    parser.add_argument("--caption-intervention", action="store_true",
+                        help="Explicitly compare different caption styles rather than identical prompts")
     args = parser.parse_args()
     result = compare(json.loads(args.control.read_text()), json.loads(args.candidate.read_text()),
-                     args.parameter_budget, args.training_duration)
+                     args.parameter_budget, args.training_duration, args.caption_intervention)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

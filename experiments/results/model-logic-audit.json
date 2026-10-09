@@ -1,0 +1,224 @@
+{
+  "auditor_sha256": "cbb9b6ce7b064385f255d9d1e37e6814dc4294a5969e4b8ced8ba0b939ec9764",
+  "models": [
+    {
+      "checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+      "checkpoint_step": 8000,
+      "training_count": 128,
+      "validation_ids": [
+        "cs10979839559850487386.png",
+        "cs1018743418801732067.png",
+        "cs10052010257399412429.png",
+        "cs11133867663687743440.png",
+        "cs10423041159249762729.png",
+        "cs10382433908790588783.png",
+        "cs10358050775372481772.png",
+        "cs10220833306005706599.png",
+        "cs11127973229079800388.png",
+        "cs10163051294131459764.png",
+        "cs11027727704758822538.png",
+        "cs1113266829786440678.png",
+        "cs11416201510034044037.png",
+        "cs10840545567931680527.png",
+        "cs10143732136427378123.png",
+        "cs109057168874288515.png"
+      ],
+      "training_sources_match": true,
+      "train_validation_disjoint": true,
+      "train_unknown_tokens": 0,
+      "prompt_capacity": 82,
+      "max_observed_training_tokens": 78,
+      "text_gradient_norms": {
+        "text_encoder.tokens.weight": 0.0004675258242059499,
+        "text_encoder.positions.weight": 0.0003817123069893569,
+        "text_encoder.layers.0.self_attn.in_proj_weight": 0.0017261711182072759,
+        "text_encoder.layers.0.self_attn.in_proj_bias": 0.0009068119106814265,
+        "text_encoder.layers.0.self_attn.out_proj.weight": 0.0010650354670360684,
+        "text_encoder.layers.0.self_attn.out_proj.bias": 0.0009882277809083462,
+        "text_encoder.layers.0.linear1.weight": 0.0012803090503439307,
+        "text_encoder.layers.0.linear1.bias": 0.0003364271833561361,
+        "text_encoder.layers.0.linear2.weight": 0.002425090642645955,
+        "text_encoder.layers.0.linear2.bias": 0.000875067082233727,
+        "text_encoder.layers.0.norm1.weight": 0.00018443481530994177,
+        "text_encoder.layers.0.norm1.bias": 0.0009861227590590715,
+        "text_encoder.layers.0.norm2.weight": 0.00016446203517261893,
+        "text_encoder.layers.0.norm2.bias": 0.0003115881700068712,
+        "text_encoder.layers.1.self_attn.in_proj_weight": 0.0013168654404580593,
+        "text_encoder.layers.1.self_attn.in_proj_bias": 0.0006130156689323485,
+        "text_encoder.layers.1.self_attn.out_proj.weight": 0.0008483081473968923,
+        "text_encoder.layers.1.self_attn.out_proj.bias": 0.0006996907759457827,
+        "text_encoder.layers.1.linear1.weight": 0.0011160584399476647,
+        "text_encoder.layers.1.linear1.bias": 0.000262046029092744,
+        "text_encoder.layers.1.linear2.weight": 0.0020478202495723963,
+        "text_encoder.layers.1.linear2.bias": 0.0006011114455759525,
+        "text_encoder.layers.1.norm1.weight": 0.00018143936176784337,
+        "text_encoder.layers.1.norm1.bias": 0.0005600015283562243,
+        "text_encoder.layers.1.norm2.weight": 0.00015784322749823332,
+        "text_encoder.layers.1.norm2.bias": 0.00029065561830066144,
+        "text_encoder.norm.weight": 0.0006437682895921171,
+        "text_encoder.norm.bias": 0.0008865036070346832,
+        "query_norm.weight": 0.0003428699274081737,
+        "query_norm.bias": 0.00027855977532453835,
+        "cross_attention.in_proj_weight": 0.005565248429775238,
+        "cross_attention.in_proj_bias": 0.0011110610794276,
+        "cross_attention.out_proj.weight": 0.0026604372542351484,
+        "cross_attention.out_proj.bias": 0.0013444579672068357
+      },
+      "padding_embedding_gradient_zero": true,
+      "train_inference_max_difference": 1.0311603546142578e-05,
+      "caption_diagnostics": [
+        {
+          "step": 0,
+          "correct_caption_noise_mse": 0.26487603783607483,
+          "shuffled_caption_noise_mse": 0.2746385633945465,
+          "prediction_change_rmse": 0.11693966388702393
+        },
+        {
+          "step": 10,
+          "correct_caption_noise_mse": 0.049593448638916016,
+          "shuffled_caption_noise_mse": 0.07148661464452744,
+          "prediction_change_rmse": 0.1561642736196518
+        },
+        {
+          "step": 30,
+          "correct_caption_noise_mse": 0.014825497753918171,
+          "shuffled_caption_noise_mse": 0.022948607802391052,
+          "prediction_change_rmse": 0.09272608160972595
+        },
+        {
+          "step": 50,
+          "correct_caption_noise_mse": 0.005056418944150209,
+          "shuffled_caption_noise_mse": 0.006636073812842369,
+          "prediction_change_rmse": 0.04513321444392204
+        },
+        {
+          "step": 70,
+          "correct_caption_noise_mse": 0.0018232326256111264,
+          "shuffled_caption_noise_mse": 0.00191480980720371,
+          "prediction_change_rmse": 0.011191955767571926
+        },
+        {
+          "step": 99,
+          "correct_caption_noise_mse": 0.001490667462348938,
+          "shuffled_caption_noise_mse": 0.0015102444449439645,
+          "prediction_change_rmse": 0.00565708102658391
+        }
+      ],
+      "scope": "Real validation pairs and training-source fingerprints; no weight update, no test/OOD metadata",
+      "limitation": "Gradient flow and prompt sensitivity do not establish semantic generation quality"
+    },
+    {
+      "checkpoint_sha256": "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+      "checkpoint_step": 8000,
+      "training_count": 512,
+      "validation_ids": [
+        "cs10979839559850487386.png",
+        "cs1018743418801732067.png",
+        "cs10052010257399412429.png",
+        "cs11133867663687743440.png",
+        "cs10423041159249762729.png",
+        "cs10382433908790588783.png",
+        "cs10358050775372481772.png",
+        "cs10220833306005706599.png",
+        "cs11127973229079800388.png",
+        "cs10163051294131459764.png",
+        "cs11027727704758822538.png",
+        "cs1113266829786440678.png",
+        "cs11416201510034044037.png",
+        "cs10840545567931680527.png",
+        "cs10143732136427378123.png",
+        "cs109057168874288515.png"
+      ],
+      "training_sources_match": true,
+      "train_validation_disjoint": true,
+      "train_unknown_tokens": 0,
+      "prompt_capacity": 82,
+      "max_observed_training_tokens": 79,
+      "text_gradient_norms": {
+        "text_encoder.tokens.weight": 0.00015724902914371341,
+        "text_encoder.positions.weight": 0.00011147176701342687,
+        "text_encoder.layers.0.self_attn.in_proj_weight": 0.0004417496966198087,
+        "text_encoder.layers.0.self_attn.in_proj_bias": 0.00024557620054110885,
+        "text_encoder.layers.0.self_attn.out_proj.weight": 0.0003059989248868078,
+        "text_encoder.layers.0.self_attn.out_proj.bias": 0.000323819782352075,
+        "text_encoder.layers.0.linear1.weight": 0.0003729592135641724,
+        "text_encoder.layers.0.linear1.bias": 9.598138422006741e-05,
+        "text_encoder.layers.0.linear2.weight": 0.0007528006681241095,
+        "text_encoder.layers.0.linear2.bias": 0.00029668546631000936,
+        "text_encoder.layers.0.norm1.weight": 5.369350765249692e-05,
+        "text_encoder.layers.0.norm1.bias": 0.00023011544544715434,
+        "text_encoder.layers.0.norm2.weight": 4.3707746954169124e-05,
+        "text_encoder.layers.0.norm2.bias": 7.940200885059312e-05,
+        "text_encoder.layers.1.self_attn.in_proj_weight": 0.000413402245612815,
+        "text_encoder.layers.1.self_attn.in_proj_bias": 0.00017034036864060909,
+        "text_encoder.layers.1.self_attn.out_proj.weight": 0.00034611037699505687,
+        "text_encoder.layers.1.self_attn.out_proj.bias": 0.0002485159202478826,
+        "text_encoder.layers.1.linear1.weight": 0.0003329062310513109,
+        "text_encoder.layers.1.linear1.bias": 8.499981049681082e-05,
+        "text_encoder.layers.1.linear2.weight": 0.0006243404932320118,
+        "text_encoder.layers.1.linear2.bias": 0.0002330119168618694,
+        "text_encoder.layers.1.norm1.weight": 4.694829840445891e-05,
+        "text_encoder.layers.1.norm1.bias": 0.00014991595526225865,
+        "text_encoder.layers.1.norm2.weight": 4.813439227291383e-05,
+        "text_encoder.layers.1.norm2.bias": 8.461903780698776e-05,
+        "text_encoder.norm.weight": 0.0002262045454699546,
+        "text_encoder.norm.bias": 0.00038042073720134795,
+        "query_norm.weight": 0.0001440654887119308,
+        "query_norm.bias": 0.00014862870739307255,
+        "cross_attention.in_proj_weight": 0.002253900049254298,
+        "cross_attention.in_proj_bias": 0.0005396915366873145,
+        "cross_attention.out_proj.weight": 0.0016107792034745216,
+        "cross_attention.out_proj.bias": 0.0008161800797097385
+      },
+      "padding_embedding_gradient_zero": true,
+      "train_inference_max_difference": 1.0728836059570312e-05,
+      "caption_diagnostics": [
+        {
+          "step": 0,
+          "correct_caption_noise_mse": 0.28523218631744385,
+          "shuffled_caption_noise_mse": 0.29297348856925964,
+          "prediction_change_rmse": 0.0962580069899559
+        },
+        {
+          "step": 10,
+          "correct_caption_noise_mse": 0.04389181733131409,
+          "shuffled_caption_noise_mse": 0.057964980602264404,
+          "prediction_change_rmse": 0.11070214211940765
+        },
+        {
+          "step": 30,
+          "correct_caption_noise_mse": 0.012457557022571564,
+          "shuffled_caption_noise_mse": 0.018908103927969933,
+          "prediction_change_rmse": 0.07583228498697281
+        },
+        {
+          "step": 50,
+          "correct_caption_noise_mse": 0.0049166069366037846,
+          "shuffled_caption_noise_mse": 0.006512925494462252,
+          "prediction_change_rmse": 0.03751808777451515
+        },
+        {
+          "step": 70,
+          "correct_caption_noise_mse": 0.0018421256681904197,
+          "shuffled_caption_noise_mse": 0.0019526593387126923,
+          "prediction_change_rmse": 0.010510760359466076
+        },
+        {
+          "step": 99,
+          "correct_caption_noise_mse": 0.001579244970344007,
+          "shuffled_caption_noise_mse": 0.001597709022462368,
+          "prediction_change_rmse": 0.005913651082664728
+        }
+      ],
+      "scope": "Real validation pairs and training-source fingerprints; no weight update, no test/OOD metadata",
+      "limitation": "Gradient flow and prompt sensitivity do not establish semantic generation quality"
+    }
+  ],
+  "processed_pixel_audit": {
+    "selected_training_union": 629,
+    "validation_count": 969,
+    "normalized_pixel_duplicate_groups": [],
+    "cross_split_duplicate_groups": [],
+    "scope": "Actual training subsets and validation; no test/OOD source files"
+  }
+}
