@@ -383,3 +383,11 @@ examples with identical examples per update, model size, training configuration
 hash, evaluator, judge, manifest, prompts and seeds. Standard architecture and
 objective comparisons continue to reject unequal budgets. It changes none of
 the semantic or non-regression thresholds.
+
+The duration experiment also measures [validation KID](../docs/quality-evaluation.md)
+on a separate fixed panel of 512 distinct validation prompts with one seed per
+prompt. Inception-2048, RGB conversion, weight hash, 100 subsets of 128 and seed
+42 are fixed before either quality score is inspected. The subset standard
+deviation is not a confidence interval. KID and the contact sheets complement
+the semantic gates; a small KID difference cannot rescue a failed conditioning
+comparison. No claim of image-quality improvement is made from noise MSE alone.
