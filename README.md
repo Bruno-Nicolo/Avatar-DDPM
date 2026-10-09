@@ -126,3 +126,14 @@ The [saved unconditional baseline](checkpoints/unconditional-32x32-step5000/READ
 The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from scratch, cross-attention, prompt-and-seed inference, and a paired caption–image overfit check. The [saved conditional checkpoint](checkpoints/conditional-32x32-step8000/README.md) preserves the successful four-pair test.
 
 [Conditional control evaluation](docs/conditioning-evaluation.md) checks ordinary and compositional prompts with paired fixed-seed text edits and an independently trained attribute judge.
+
+## Demo
+
+The demo uses the full-split conditional 32×32 checkpoint at 5,000 training steps. Pass the prompt first and the seed second:
+
+```sh
+.venv/bin/python -m avatar_diffusion.demo \
+  "a cartoon avatar with a round face, no facial hair, short curly hair." 42
+```
+
+Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-full-32x32-step5000/sample-prompts.json` for saved examples. Prompt control is limited, as documented in [conditioning evaluation](docs/conditioning-evaluation.md).
