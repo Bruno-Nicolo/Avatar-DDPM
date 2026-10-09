@@ -22,6 +22,12 @@ The selected epoch was 10. On the 969 real validation images, the judge correctl
   --ordinary 32 --per-ood-pair 16
 ```
 
+The command above uses the current evaluator. The historical results below
+used one seed for each edit and two for the original (256 samples). The current
+two-seed command edits both attributes at both seeds (384 unique samples), so
+its aggregates are not the historical 256-sample result. Use a fresh output
+directory when preserving a comparison.
+
 The command selects 32 ordinary test records and 16 records from **each** held-out color–shape pair using Python RNG seed 42 and sorted split IDs. Source metadata yields each structured caption. The evaluator builds two new captions by changing just face color or just face shape to the next variant whose pair appears in training. Everything else in the sentence remains identical.
 
 For each selected record, it generates four images: the original caption with seeds 0 and 1, a color edit with seed 0, and a shape edit with seed 0. Thus every text intervention shares its entire DDPM noise stream with the original. It reports the fraction of generated images whose judged attribute matches the caption, the fraction of edits that change the judge's prediction, and pixel RMSE for each edit versus the seed change. Original-caption accuracy uses both seeds; edit accuracy uses one seed per prompt. These are sampled estimates, not exhaustive test-set scores. The manifest and checkpoint hashes, selected IDs, captions, labels, judge predictions, and individual pixel distances are saved in the JSON output.

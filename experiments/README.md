@@ -31,6 +31,7 @@ Before looking at candidate scores, require all of:
   with the paired prompt-bootstrap 95% interval entirely above zero.
 - The lower interval for shape-edit success and both preservation metrics must
   be at least −5 percentage points relative to control.
+- The same non-regression margin applies to original color and shape accuracy.
 - Mean pixel diversity across seed changes must remain at least 80% of control.
 - No increase in model parameters.
 
@@ -70,3 +71,6 @@ existing experiment protocols. `experiment.json` preserves the complete command
 arguments and the experiment source hash. Checkpoint, manifest, judge and
 sampling protocol hashes are preserved in evaluation results. Run times of
 training arms that overlap on the same CPU cannot establish a speed improvement.
+The comparison also requires matching training-configuration hashes, update
+counts and examples seen; original-prompt accuracy must meet its non-regression
+margin as well as the edit metrics.

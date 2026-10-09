@@ -199,6 +199,8 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
     groups = list(dict.fromkeys(row["group"] for row in rows))
     result = {"checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
               "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              "training_config_sha256": hashlib.sha256(json.dumps(saved["config"], sort_keys=True).encode()).hexdigest(),
+              "training_steps": saved["step"], "training_examples_seen": saved["examples_seen"],
               "attribute_probe_sha256": hashlib.sha256(probe_path.read_bytes()).hexdigest(),
               "manifest_sha256": manifest_hash, "selection_seed": selection_seed,
               "generation_seeds": list(seeds), "split": split, "heldout_pairs": manifest["split"]["heldout_pairs"],

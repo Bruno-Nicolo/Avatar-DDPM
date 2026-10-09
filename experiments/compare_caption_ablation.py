@@ -8,12 +8,14 @@ import numpy as np
 
 
 FIELDS = ("color_edit_success", "shape_edit_success", "color_edit_preserves_shape",
-          "shape_edit_preserves_color", "color_edit_rmse", "shape_edit_rmse", "seed_change_rmse")
+          "shape_edit_preserves_color", "color_edit_rmse", "shape_edit_rmse", "seed_change_rmse",
+          "original_color_correct", "original_shape_correct")
 
 
 def compare(control, candidate):
     """Bootstrap whole prompts, keeping all paired seeds together in each draw."""
-    for key in ("manifest_sha256", "attribute_probe_sha256", "generation_seeds", "split"):
+    for key in ("manifest_sha256", "attribute_probe_sha256", "generation_seeds", "split",
+                "evaluator_sha256", "training_config_sha256", "training_steps", "training_examples_seen"):
         if control[key] != candidate[key]:
             raise ValueError(f"Ablation protocols differ: {key}")
     if control["split"] != "validation":
@@ -50,6 +52,8 @@ def compare(control, candidate):
                                                for field in FIELDS[:2]),
         "unedited_attributes_preserved": all(results[field]["paired_95_interval"][0] >= -.05
                                               for field in FIELDS[2:4]),
+        "original_prompt_accuracy_preserved": all(results[field]["paired_95_interval"][0] >= -.05
+                                                  for field in FIELDS[7:]),
         "seed_diversity_retained": results["seed_change_rmse"]["candidate"] >=
                                    .8 * results["seed_change_rmse"]["control"],
         "no_added_parameters": candidate["model_parameters"] <= control["model_parameters"],

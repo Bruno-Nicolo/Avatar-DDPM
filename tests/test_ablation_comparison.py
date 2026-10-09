@@ -14,9 +14,12 @@ def metrics():
                          "requested": {"face_color": 0, "face_shape": 0},
                          "edited_color": 1, "edited_shape": 1,
                          "color_edit_success": False, "shape_edit_success": False,
+                         "original_color_correct": [True, True], "original_shape_correct": [True, True],
                          "color_edit_preserves_shape": True, "shape_edit_preserves_color": True,
                          "color_edit_rmse": .01, "shape_edit_rmse": .01, "seed_change_rmse": .1})
     return {"manifest_sha256": "manifest", "attribute_probe_sha256": "probe",
+            "evaluator_sha256": "evaluator", "training_config_sha256": "config",
+            "training_steps": 3000, "training_examples_seen": 48000,
             "generation_seeds": [0, 1], "split": "validation", "rows": rows,
             "model_parameters": 100}
 
