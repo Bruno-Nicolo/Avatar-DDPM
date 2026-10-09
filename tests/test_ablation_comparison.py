@@ -79,6 +79,37 @@ class AblationComparisonTests(unittest.TestCase):
         candidate["model_parameters"] = 103
         self.assertFalse(compare(control, candidate, 1.02)["pilot_passed"])
 
+    def test_duration_comparison_explicitly_records_larger_matched_batch_budget(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        candidate.update(training_steps=8000, training_examples_seen=128000)
+        with self.assertRaisesRegex(ValueError, "training_steps"):
+            compare(control, candidate)
+        result = compare(control, candidate, training_duration=True)
+        self.assertEqual(result["training_budget"]["candidate_steps"], 8000)
+        self.assertEqual(result["training_budget"]["intervention"], "duration")
+        self.assertFalse(result["pilot_passed"])
+
+    def test_duration_comparison_rejects_different_batch_size_or_model(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        candidate.update(training_steps=8000, training_examples_seen=128001)
+        with self.assertRaisesRegex(ValueError, "examples per update"):
+            compare(control, candidate, training_duration=True)
+        candidate["training_examples_seen"] = 128000
+        candidate["model_parameters"] = 101
+        with self.assertRaisesRegex(ValueError, "identical model size"):
+            compare(control, candidate, training_duration=True)
+
+    def test_duration_comparison_rejects_equal_or_smaller_budget_and_changed_config(self):
+        control = metrics()
+        candidate = deepcopy(control)
+        with self.assertRaisesRegex(ValueError, "more updates"):
+            compare(control, candidate, training_duration=True)
+        candidate.update(training_steps=8000, training_examples_seen=128000, training_config_sha256="different")
+        with self.assertRaisesRegex(ValueError, "training_config_sha256"):
+            compare(control, candidate, training_duration=True)
+
     def test_seeds_remain_inside_their_prompt_during_bootstrap(self):
         control = metrics()
         candidate = deepcopy(control)

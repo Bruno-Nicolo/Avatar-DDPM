@@ -12,14 +12,26 @@ FIELDS = ("color_edit_success", "shape_edit_success", "color_edit_preserves_shap
           "original_color_correct", "original_shape_correct")
 
 
-def compare(control, candidate, parameter_budget=1.0):
+def compare(control, candidate, parameter_budget=1.0, training_duration=False):
     """Bootstrap whole prompts, keeping all paired seeds together in each draw."""
     if not np.isfinite(parameter_budget) or parameter_budget < 1:
         raise ValueError("Parameter budget must be finite and at least 1")
     for key in ("manifest_sha256", "attribute_probe_sha256", "generation_seeds", "split",
-                "evaluator_sha256", "training_config_sha256", "training_steps", "training_examples_seen"):
+                "evaluator_sha256", "training_config_sha256"):
         if control[key] != candidate[key]:
             raise ValueError(f"Ablation protocols differ: {key}")
+    if training_duration:
+        a_steps, b_steps = control["training_steps"], candidate["training_steps"]
+        a_examples, b_examples = control["training_examples_seen"], candidate["training_examples_seen"]
+        if not (0 < a_steps < b_steps and 0 < a_examples < b_examples
+                and a_examples * b_steps == b_examples * a_steps):
+            raise ValueError("Duration comparison requires more updates with the same examples per update")
+        if control["model_parameters"] != candidate["model_parameters"]:
+            raise ValueError("Duration comparison requires identical model size")
+    else:
+        for key in ("training_steps", "training_examples_seen"):
+            if control[key] != candidate[key]:
+                raise ValueError(f"Ablation protocols differ: {key}")
     if control["split"] != "validation":
         raise ValueError("Select interventions on validation only")
     left = {(row["image"], row["seed"]): row for row in control["rows"]}
@@ -61,6 +73,11 @@ def compare(control, candidate, parameter_budget=1.0):
         "parameter_budget_respected": candidate["model_parameters"] <= parameter_budget * control["model_parameters"],
     }
     return {"parameter_ratio": candidate["model_parameters"] / control["model_parameters"],
+            "training_budget": {"intervention": "duration" if training_duration else "matched",
+                                "control_steps": control["training_steps"],
+                                "candidate_steps": candidate["training_steps"],
+                                "control_examples_seen": control["training_examples_seen"],
+                                "candidate_examples_seen": candidate["training_examples_seen"]},
             "parameter_budget": parameter_budget, "prompts": len(prompts), "seeds": control["generation_seeds"],
             "bootstrap_unit": "prompt with all seeds; 2000 paired draws, seed 42",
             "metrics": results, "checks": checks, "pilot_passed": all(checks.values()),
@@ -73,8 +90,11 @@ def main():
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--parameter-budget", type=float, default=1.0)
+    parser.add_argument("--training-duration", action="store_true",
+                        help="Compare more updates of the same model; all other protocols must match")
     args = parser.parse_args()
-    result = compare(json.loads(args.control.read_text()), json.loads(args.candidate.read_text()), args.parameter_budget)
+    result = compare(json.loads(args.control.read_text()), json.loads(args.candidate.read_text()),
+                     args.parameter_budget, args.training_duration)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

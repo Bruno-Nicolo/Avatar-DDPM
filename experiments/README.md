@@ -319,3 +319,67 @@ observed training record. No training run or test/OOD selection is changed.
 These checkpoints require the experiment loader: baseline state-dict shapes
 alone cannot identify whether attention was applied once or twice. No change
 to the demo is authorized by the experiment merely running successfully.
+
+### Shared-attention result
+
+The [shared-attention summary](results/shared-attention.json),
+[re-evaluated control](results/shared-attention-control.json) and
+[paired comparison](results/shared-attention-comparison.json) record another
+failed pilot. Successful color edits increased from 0.78% to 4.69%, a gain of
+3.91 points with interval [0, 9.38], below the fixed five-point requirement.
+Original color accuracy was 6.25% versus 4.69%; shape accuracy was 14.84%
+versus 16.41%. Shape edits preserved judged color in 86.72% versus 92.19%,
+and seed-change RMSE fell to 0.1359 versus 0.1970. Non-regression and diversity
+criteria also failed. Noise MSE was 0.023589 versus 0.023968. Attention reuse
+is not promoted and does not establish an image-quality improvement.
+
+An exploratory matched/shuffled-caption diagnostic on 128 validation images
+also found stronger text dependence at intermediate timesteps. At timestep 25,
+noise MSE changed from 0.023510 to 0.025755 for shared attention, versus
+0.023728 to 0.023750 for control. Both used fixed batches of 16, a cyclic
+one-row caption shift inside each batch, and noise seed 10042 reset per
+timestep. This diagnostic motivates further investigation; it does not replace
+semantic evaluation. Its local results are under
+`data/runs/shared-attention-text-signal-{control,candidate}.json`.
+
+## Next isolated intervention: training duration
+
+Before adding conditioning mechanisms, continue the **original noise control**
+from 3,000 to 8,000 updates on the same 128 training images. The four-pair check
+needed 8,000 updates to reconstruct its targets reliably; short-budget failures
+do not rule out undertraining on the larger pilot. This experiment changes
+only update count. It does not use shared attention or any other rejected
+extension and adds no parameters, inference calls or dependencies.
+
+The comparison deliberately allows a larger training budget, records the cost,
+and requires all other protocol fields to match. The same color-improvement,
+non-regression, diversity and parameter criteria apply unchanged. Evaluate only
+the final 8,000-step checkpoint on the frozen 16 validation prompts and eight
+seeds. Keep test/OOD untouched. A pass still requires full-split and quality
+evaluation. A longer run alone is not evidence of improved images.
+
+```sh
+.venv/bin/python -m avatar_diffusion.train_unconditional \
+  --conditional --images 128 --validation-images 128 --batch-size 16 \
+  --steps 8000 --device cpu --threads 4 --eval-every 1000 \
+  --checkpoint-every 1000 --log-every 250 --samples 4 \
+  --resume data/runs/caption-ablation-full/checkpoint.pt \
+  --output data/runs/training-duration-ablation
+
+.venv/bin/python -m avatar_diffusion.evaluate_conditioning \
+  --checkpoint data/runs/training-duration-ablation/checkpoint.pt \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --split validation --ordinary 16 --seeds 0 1 2 3 4 5 6 7 \
+  --output data/runs/training-duration-ablation-evaluation
+
+.venv/bin/python -m experiments.compare_ablation \
+  data/runs/shared-attention-control-evaluation/metrics.json \
+  data/runs/training-duration-ablation-evaluation/metrics.json \
+  --training-duration --output data/runs/training-duration-comparison.json
+```
+
+The `--training-duration` comparison requires strictly more updates and
+examples with identical examples per update, model size, training configuration
+hash, evaluator, judge, manifest, prompts and seeds. Standard architecture and
+objective comparisons continue to reject unequal budgets. It changes none of
+the semantic or non-regression thresholds.
