@@ -44,7 +44,10 @@ class ReproducibilityTests(unittest.TestCase):
     def test_partial_caption_resume_matches_uninterrupted_training_exactly(self) -> None:
         self.check_resume(True, partial_captions=True)
 
-    def check_resume(self, conditional, partial_captions=False) -> None:
+    def test_cfg_resume_matches_uninterrupted_training_exactly(self) -> None:
+        self.check_resume(True, cfg=True)
+
+    def check_resume(self, conditional, partial_captions=False, cfg=False) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             pixels = np.full((32, 32, 3), 255, dtype=np.uint8)
@@ -76,10 +79,15 @@ class ReproducibilityTests(unittest.TestCase):
                 if resume:
                     args += ["--resume", str(root / resume / "checkpoint.pt")]
                 with contextlib.redirect_stdout(io.StringIO()):
-                    if partial_captions:
+                    if partial_captions or cfg:
                         from avatar_diffusion import train_unconditional
-                        from experiments.partial_caption_ablation import main
-                        with patch.object(sys, "argv", ["partial_caption_ablation", "train", "partial", *args, *extra]), patch.object(
+                        if cfg:
+                            from experiments.cfg_ablation import main
+                            command = ["cfg_ablation", "train"]
+                        else:
+                            from experiments.partial_caption_ablation import main
+                            command = ["partial_caption_ablation", "train", "partial"]
+                        with patch.object(sys, "argv", [*command, *args, *extra]), patch.object(
                                 train_unconditional, "prepare_batch", train_unconditional.prepare_batch):
                             main()
                         return json.loads((root / output / "metrics.json").read_text())

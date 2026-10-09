@@ -567,3 +567,49 @@ checkpoint for its better measured image quality (KID 0.0692 versus 0.1678 for
 the historical demo). The failed semantic gates and rejected pilots above remain
 unchanged; this demo choice does not establish reliable independent attribute
 control. Future verified improvements must update the explicit demo checkpoint.
+
+### CFG protocol
+
+`cfg_ablation.py` isolates classifier-free guidance without new parameters or
+layers. Train from scratch on the same first 128 sorted training images and
+128 validation images as the current demo candidate: seed 42, batch 16,
+8,000 updates, noise objective, full captions, 82 positions, 100 diffusion
+steps and the unchanged optimizer. Independently replace each complete caption
+with BOS/EOS with probability 0.1. Both tokens remain valid; all other positions
+are padded. Null embeddings are learned through the existing text encoder.
+The step-local RNG (seed + 200000 + completed updates) does not consume model
+or noise RNG state, and resumes exactly. Validation MSE uses full captions.
+
+Evaluate guidance strengths 1, 2 and 3 on the same fixed 16 validation prompts
+and eight seeds, preserving the entire noise stream for every paired edit.
+The reverse chain uses `eps_null + s * (eps_text - eps_null)` before clean-image
+clipping. Scale 1 is bitwise the standard conditional sampler and needs one
+denoiser call per step; scales 2/3 use two. Both encoded contexts are cached.
+Training provenance and source hash are required to sample with guidance;
+historical weights without null-text training are rejected.
+
+Scale 2 is the primary predeclared CFG comparison against the current demo;
+scale 1 isolates the training change and scale 3 checks sensitivity to strength.
+Use the existing paired semantic gate (including non-regression and seed
+diversity), then the fixed 512-prompt KID panel with paired upper 95% difference
+bound at most 0.01. Intervals are pointwise. A promising diagnostic scale must
+be confirmed on a second, disjoint validation prompt panel before being selected
+instead of the primary scale. No test/OOD selection, postprocessing or judge
+replacement is included. The original judge's photometric limitation remains.
+Keep the existing demo unless a candidate improves the measured tradeoff.
+
+```sh
+.venv/bin/python -m experiments.cfg_ablation train \
+  --conditional --images 128 --validation-images 128 --steps 8000 \
+  --batch-size 16 --timesteps 100 --base-channels 32 --device cpu --seed 42 \
+  --log-every 250 --checkpoint-every 1000 --eval-every 1000 --samples 4 \
+  --output data/runs/cfg-8000
+.venv/bin/python -m experiments.cfg_ablation evaluate 2 \
+  --checkpoint data/runs/cfg-8000/checkpoint.pt \
+  --probe checkpoints/conditional-full-32x32-step5000/attribute-probe.pt \
+  --ordinary 16 --split validation --output data/runs/cfg-8000-scale2
+.venv/bin/python -m experiments.cfg_ablation quality 2 \
+  --checkpoint data/runs/cfg-8000/checkpoint.pt \
+  --inception-weights data/cache/metrics/weights-inception-2015-12-05-6726825d.pth \
+  --output data/runs/cfg-8000-scale2-quality
+```
