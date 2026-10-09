@@ -1,0 +1,61 @@
+{
+  "accepted": false,
+  "training_protocol": {
+    "action": "train",
+    "style": "partial",
+    "source_sha256": "292e1723388c5dcac5e861f8d72f78945f2f2ec95d4c9fb535d1ae0b26c0c1ab",
+    "arguments": [
+      "--conditional",
+      "--images",
+      "128",
+      "--validation-images",
+      "128",
+      "--steps",
+      "8000",
+      "--batch-size",
+      "16",
+      "--timesteps",
+      "100",
+      "--base-channels",
+      "32",
+      "--device",
+      "cpu",
+      "--seed",
+      "42",
+      "--log-every",
+      "250",
+      "--checkpoint-every",
+      "1000",
+      "--eval-every",
+      "1000",
+      "--samples",
+      "4",
+      "--output",
+      "data/runs/partial-caption-8000"
+    ],
+    "policy": {
+      "full_probability": 0.5,
+      "partial_clause_count": "uniform 1..17",
+      "subset": "uniform without replacement, original order",
+      "augmentation_seed": "training seed + 100000 + completed steps",
+      "validation_captions": "full"
+    }
+  },
+  "control_checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+  "candidate_checkpoint_sha256": "760e7d05d6236c2cd6544d433fe75e4fa8f8dae0ffb7c0f42bd2710040f1d9ec",
+  "paired_captions_and_targets_verified": true,
+  "maximum_prompt_runtime": {
+    "tokens": 82,
+    "capacity": 82,
+    "finite_sample": true
+  },
+  "quality_evaluation": {
+    "run": false,
+    "reason": "Both semantic panels failed the predeclared gate; no KID claim or model promotion."
+  },
+  "decision": "Retain previous 8000-update full-caption candidate and original frozen judge. Partial-caption training stays experimental; no generator or demo change.",
+  "limitations": [
+    "One training seed and 128 training images; validation panel uncertainty is not training-seed uncertainty.",
+    "Original shape judge retains known photometric sensitivity; no blind human review is claimed."
+  ]
+}

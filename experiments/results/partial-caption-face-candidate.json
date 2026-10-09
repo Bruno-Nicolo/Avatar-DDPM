@@ -1,0 +1,97 @@
+{
+  "checkpoint_sha256": "760e7d05d6236c2cd6544d433fe75e4fa8f8dae0ffb7c0f42bd2710040f1d9ec",
+  "evaluator_sha256": "7b7a5d468497b4753fa2067c4c0b688204d248d85af19ca2d194ed3c503d9394",
+  "training_config_sha256": "ee270d33f85d2d99394cb6e00a91e80746ea242a6a94e842a7fa676b1d7b7b7f",
+  "training_steps": 8000,
+  "training_examples_seen": 128000,
+  "attribute_probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "selection_seed": 42,
+  "generation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "split": "validation",
+  "heldout_pairs": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "attribute_probe_selected_epoch": 10,
+  "attribute_probe_validation": {
+    "count": 969,
+    "face_color_accuracy": 0.9865841073271414,
+    "face_shape_accuracy": 0.7265221878224974
+  },
+  "real_accuracy": {
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9865841073271414,
+      "face_shape_accuracy": 0.7265221878224974
+    }
+  },
+  "generated": {
+    "validation": {
+      "prompts": 16,
+      "seed_pairs": 128,
+      "unique_samples": 384,
+      "color_edit_success_rate": 0.0625,
+      "shape_edit_success_rate": 0.015625,
+      "color_edit_preserves_shape": 0.7109375,
+      "shape_edit_preserves_color": 0.6640625,
+      "original_color_accuracy": 0.109375,
+      "original_shape_accuracy": 0.1328125,
+      "color_edit_target_accuracy": 0.1484375,
+      "shape_edit_target_accuracy": 0.1875,
+      "color_edit_prediction_change_rate": 0.4375,
+      "shape_edit_prediction_change_rate": 0.1640625,
+      "mean_color_edit_rmse": 0.03186890119832242,
+      "mean_shape_edit_rmse": 0.021691002199077047,
+      "mean_seed_change_rmse": 0.11063772958004847,
+      "original_predicted_color_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 11,
+        "3": 18,
+        "4": 15,
+        "5": 0,
+        "6": 48,
+        "7": 11,
+        "8": 1,
+        "9": 23,
+        "10": 0
+      },
+      "original_predicted_shape_counts": {
+        "0": 0,
+        "1": 43,
+        "2": 0,
+        "3": 3,
+        "4": 35,
+        "5": 27,
+        "6": 20
+      }
+    }
+  },
+  "train_majority_reference": {
+    "face_color": 8,
+    "face_shape": 3
+  },
+  "sampling_seconds": 146.613125666001,
+  "seconds_per_sample": 0.38180501475521095,
+  "model_parameters": 413827,
+  "attribute_probe_parameters": 358290,
+  "process_peak_rss_mib": 383.75,
+  "complete_metrics_path": "data/runs/partial-caption-candidate-face/metrics.json",
+  "complete_metrics_sha256": "5ea98322641191945ebc6cc6d5870726bb6ce2b052f9c2e6febd2cf94473c471"
+}

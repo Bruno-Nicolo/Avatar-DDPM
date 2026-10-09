@@ -220,3 +220,28 @@ Questo limite non trasforma retroattivamente un pilot fallito in uno riuscito.
 I [risultati completi](../experiments/README.md#duration-result-and-saved-candidate)
 separano il miglioramento misurato della qualità dai problemi ancora aperti del
 condizionamento. Nessun nuovo layer è stato aggiunto al candidato salvato.
+
+## Esito degli step successivi: giudice e caption parziali
+
+Il confronto controllato del giudice con augmentation gamma conserva
+l'accuratezza sulle immagini originali e migliora la stabilità fotometrica,
+ma non raggiunge il miglioramento minimo dell'accuratezza a gamma 0,7.
+Il giudice originale rimane quindi quello usato per entrambi i generatori.
+Non è stata eseguita una revisione umana cieca, né dichiarata una calibrazione
+del nuovo giudice sulle immagini generate.
+
+Il training con caption parziali è stato confrontato a 8.000 aggiornamenti,
+stesse 128 immagini e stesso modello del candidato precedente. La MSE di
+validation scende a 0,01790, ma il successo delle modifiche di colore con
+caption complete scende dal 12,50% all'1,56%. Sui prompt brevi il piccolo aumento
+del successo sul colore non è conclusivo, mentre il successo delle modifiche
+della forma peggiora. Entrambi i pannelli falliscono il gate semantico.
+Non viene eseguito uno scaling né sostituito il candidato precedente.
+Il training con caption parziali resta confinato allo script sperimentale;
+nessun peso o layer aggiuntivo entra nel generatore della demo.
+
+I [risultati e i confronti appaiati](../experiments/README.md#partial-caption-result-rejected)
+distinguono il miglioramento della loss dal peggioramento del controllo testuale.
+La valutazione KID non è stata eseguita dopo questo fallimento e non si
+attribuisce al candidato una migliore qualità visiva. Il prossimo intervento
+deve ancora dimostrare un vantaggio semantico prima di essere promosso.

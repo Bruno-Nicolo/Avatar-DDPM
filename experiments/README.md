@@ -513,3 +513,48 @@ preservation improves 80.80% → 92.57% and accuracy 62.85% → 73.37%.
 Stability alone does not mean correctness. Keep the original frozen judge for
 both generator arms; no judge is promoted and no blind review is claimed.
 Matched checkpoints/history remain in `data/runs/shape-probe-{control,gamma}`.
+
+### Partial-caption result: rejected
+
+The 8,000-update partial-caption run finished on the same 128 training images,
+128 validation images and 128,000 examples as the saved full-caption candidate.
+The config, image lists, initialization seed, model size (413,827 parameters),
+and evaluation prompts/seeds match. Standard checkpoint inference still supports
+the actual 82-token longest structured prompt; a sampled output was finite.
+
+| Validation metric | Full training, full prompt | Partial training, full prompt | Full training, short prompt | Partial training, short prompt |
+| --- | ---: | ---: | ---: | ---: |
+| Original color accuracy | 22.66% | 13.28% | 15.63% | 10.94% |
+| Original shape accuracy | 11.72% | 12.50% | 17.19% | 13.28% |
+| Successful color edit | 12.50% | 1.56% | 4.69% | 6.25% |
+| Successful shape edit | 2.34% | 0.78% | 7.03% | 1.56% |
+| Color edit preserves judged shape | 60.16% | 88.28% | 60.16% | 71.09% |
+| Shape edit preserves judged color | 85.16% | 86.72% | 64.06% | 66.41% |
+| Mean seed-change RMSE | 0.07726 | 0.10154 | 0.10411 | 0.11064 |
+
+Each panel uses the same 16 validation IDs, eight seeds and 384 distinct
+generations per arm. Paired whole-prompt bootstrap gives a full-prompt color-edit
+success difference of −10.94 percentage points, 95% interval [−21.09, −2.34].
+For short prompts the difference is +1.56 points, interval [−4.69, +7.81]; shape
+edit success falls 5.47 points. Both panels fail the frozen semantic gate.
+Color-edit pixel RMSE falls from 0.04446 to 0.01151 for full prompts, and from
+0.10196 to 0.03187 for short prompts. Together with poor edit success, this
+suggests weaker response to text; greater judged preservation alone is not a
+successful intervention.
+
+Noise validation MSE improves 0.018875 → 0.017903, but does not establish prompt
+fidelity or image quality. KID was not run after the semantic rejection, and no
+quality improvement is claimed. No test/OOD data was evaluated. No judge,
+generator architecture, tokenizer or demo replacement is promoted. This is one
+training seed on a small training subset, not proof that partial captions fail
+under every training regime.
+
+Results: [full-prompt comparison](results/partial-caption-full-comparison.json),
+[short-prompt comparison](results/partial-caption-face-comparison.json),
+[training](results/partial-caption-training.json),
+[decision and provenance](results/partial-caption-decision.json).
+Metric summaries include hashes and paths of complete per-prompt JSONs in
+`data/runs/partial-caption-{control-face,candidate-full,candidate-face}`; the
+checkpoint and resumable history remain in `data/runs/partial-caption-8000`.
+The [fixed four-prompt sample comparison](results/partial-caption-samples.png)
+uses identical full captions and seeds, selected before comparing results.
