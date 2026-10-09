@@ -1,0 +1,124 @@
+{
+  "parameter_ratio": 1.0,
+  "training_budget": {
+    "intervention": "matched",
+    "control_steps": 8000,
+    "candidate_steps": 8000,
+    "control_examples_seen": 128000,
+    "candidate_examples_seen": 128000
+  },
+  "parameter_budget": 1.0,
+  "prompts": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "bootstrap_unit": "prompt with all seeds; 2000 paired draws, seed 42",
+  "metrics": {
+    "color_edit_success": {
+      "control": 0.125,
+      "candidate": 0.09375,
+      "difference": -0.03125,
+      "paired_95_interval": [
+        -0.1484375,
+        0.0625
+      ]
+    },
+    "shape_edit_success": {
+      "control": 0.0234375,
+      "candidate": 0.046875,
+      "difference": 0.0234375,
+      "paired_95_interval": [
+        -0.015625,
+        0.0625
+      ]
+    },
+    "color_edit_preserves_shape": {
+      "control": 0.6015625,
+      "candidate": 0.578125,
+      "difference": -0.0234375,
+      "paired_95_interval": [
+        -0.1640625,
+        0.09375
+      ]
+    },
+    "shape_edit_preserves_color": {
+      "control": 0.8515625,
+      "candidate": 0.6875,
+      "difference": -0.1640625,
+      "paired_95_interval": [
+        -0.234375,
+        -0.078125
+      ]
+    },
+    "color_edit_rmse": {
+      "control": 0.04446110301978479,
+      "candidate": 0.06592441704924568,
+      "difference": 0.02146331402946089,
+      "paired_95_interval": [
+        0.010573316868385519,
+        0.03384998931915106
+      ]
+    },
+    "shape_edit_rmse": {
+      "control": 0.019639545574591466,
+      "candidate": 0.03873240118082322,
+      "difference": 0.01909285560623175,
+      "paired_95_interval": [
+        0.01075746683742409,
+        0.027920243802282124
+      ]
+    },
+    "seed_change_rmse": {
+      "control": 0.07726118009304628,
+      "candidate": 0.08939780193031766,
+      "difference": 0.012136621837271377,
+      "paired_95_interval": [
+        0.005787408292235341,
+        0.019606816700979822
+      ]
+    },
+    "original_color_correct": {
+      "control": 0.2265625,
+      "candidate": 0.3203125,
+      "difference": 0.09375,
+      "paired_95_interval": [
+        -0.0546875,
+        0.25
+      ]
+    },
+    "original_shape_correct": {
+      "control": 0.1171875,
+      "candidate": 0.1328125,
+      "difference": 0.015625,
+      "paired_95_interval": [
+        -0.0625,
+        0.09375
+      ]
+    }
+  },
+  "checks": {
+    "color_semantic_improvement": false,
+    "other_semantic_metric_preserved": false,
+    "unedited_attributes_preserved": false,
+    "original_prompt_accuracy_preserved": false,
+    "seed_diversity_retained": true,
+    "parameter_budget_respected": true
+  },
+  "pilot_passed": false,
+  "promotion": "A passing pilot still requires full-split training and image-quality evaluation.",
+  "control_checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+  "candidate_checkpoint_sha256": "c0563521d60d9788b2f352c04b4bbeb730eefb0e7bfcb61e260b539fdbfe60bc",
+  "cfg_sampling": {
+    "guidance": 3.0,
+    "null_text": "BOS EOS",
+    "source_sha256": "b9b392d8390ba2c725e7d2fca03c281e86b99ff0ddbccb12c74a9ad03b4cd1c7",
+    "denoiser_calls_per_step": 2
+  }
+}

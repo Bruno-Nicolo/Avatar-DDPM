@@ -62,6 +62,11 @@ class ReproducibilityTests(unittest.TestCase):
             common = ["--manifest", str(root / "manifest.json"), "--data-root", str(root),
                       "--images", "2", "--batch-size", "1", "--base-channels", "8",
                       "--timesteps", "25", "--device", "cpu", "--threads", "1", "--checkpoint-every", "2", "--eval-every", "2", "--samples", "2"]
+            if cfg:
+                common += ["--seed", "0"]
+                null_batches = [torch.rand((), generator=torch.Generator().manual_seed(200000 + step)).item() < .1
+                                for step in range(6)]
+                self.assertTrue(any(null_batches[:3]) and any(null_batches[3:]))
 
             if conditional:
                 from avatar_diffusion.captions import Vocabulary, caption_from_attributes

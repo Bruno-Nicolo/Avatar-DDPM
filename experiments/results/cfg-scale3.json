@@ -1,0 +1,103 @@
+{
+  "checkpoint_sha256": "c0563521d60d9788b2f352c04b4bbeb730eefb0e7bfcb61e260b539fdbfe60bc",
+  "evaluator_sha256": "7b7a5d468497b4753fa2067c4c0b688204d248d85af19ca2d194ed3c503d9394",
+  "training_config_sha256": "ee270d33f85d2d99394cb6e00a91e80746ea242a6a94e842a7fa676b1d7b7b7f",
+  "training_steps": 8000,
+  "training_examples_seen": 128000,
+  "attribute_probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "selection_seed": 42,
+  "generation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "split": "validation",
+  "heldout_pairs": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "attribute_probe_selected_epoch": 10,
+  "attribute_probe_validation": {
+    "count": 969,
+    "face_color_accuracy": 0.9865841073271414,
+    "face_shape_accuracy": 0.7265221878224974
+  },
+  "real_accuracy": {
+    "validation": {
+      "count": 969,
+      "face_color_accuracy": 0.9865841073271414,
+      "face_shape_accuracy": 0.7265221878224974
+    }
+  },
+  "generated": {
+    "validation": {
+      "prompts": 16,
+      "seed_pairs": 128,
+      "unique_samples": 384,
+      "color_edit_success_rate": 0.09375,
+      "shape_edit_success_rate": 0.046875,
+      "color_edit_preserves_shape": 0.578125,
+      "shape_edit_preserves_color": 0.6875,
+      "original_color_accuracy": 0.3203125,
+      "original_shape_accuracy": 0.1328125,
+      "color_edit_target_accuracy": 0.125,
+      "shape_edit_target_accuracy": 0.2109375,
+      "color_edit_prediction_change_rate": 0.609375,
+      "shape_edit_prediction_change_rate": 0.3046875,
+      "mean_color_edit_rmse": 0.06592441704924568,
+      "mean_shape_edit_rmse": 0.03873240118082322,
+      "mean_seed_change_rmse": 0.08939780193031766,
+      "original_predicted_color_counts": {
+        "0": 21,
+        "1": 9,
+        "2": 3,
+        "3": 21,
+        "4": 15,
+        "5": 5,
+        "6": 12,
+        "7": 17,
+        "8": 15,
+        "9": 7,
+        "10": 3
+      },
+      "original_predicted_shape_counts": {
+        "0": 21,
+        "1": 26,
+        "2": 2,
+        "3": 8,
+        "4": 15,
+        "5": 29,
+        "6": 27
+      }
+    }
+  },
+  "train_majority_reference": {
+    "face_color": 8,
+    "face_shape": 3
+  },
+  "sampling_seconds": 319.1754196660004,
+  "seconds_per_sample": 0.8311859887135427,
+  "model_parameters": 413827,
+  "attribute_probe_parameters": 358290,
+  "process_peak_rss_mib": 273.3125,
+  "cfg_sampling": {
+    "guidance": 3.0,
+    "null_text": "BOS EOS",
+    "source_sha256": "b9b392d8390ba2c725e7d2fca03c281e86b99ff0ddbccb12c74a9ad03b4cd1c7",
+    "denoiser_calls_per_step": 2
+  },
+  "complete_metrics_path": "data/runs/cfg-8000-scale3/metrics.json",
+  "complete_metrics_sha256": "029381fb00ba0acb24259541db6ec720bfe8819a0b6d18b79bbe55cdbf840ec2"
+}

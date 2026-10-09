@@ -1,0 +1,8 @@
+{
+  "config_matches_control": true,
+  "training_steps": 8000,
+  "examples": 128000,
+  "null_examples": 12702,
+  "null_fraction": 0.099234375,
+  "token_capacity": 82
+}

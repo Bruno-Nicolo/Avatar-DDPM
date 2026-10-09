@@ -613,3 +613,55 @@ Keep the existing demo unless a candidate improves the measured tradeoff.
   --inception-weights data/cache/metrics/weights-inception-2015-12-05-6726825d.pth \
   --output data/runs/cfg-8000-scale2-quality
 ```
+
+### CFG result: quality improvement, semantic rejection
+
+The run finished at 8,000 updates / 128,000 examples with unchanged model size.
+Full-caption validation noise MSE is 0.018475 versus 0.018875 for the control.
+The exact null-caption count is 12,702 / 128,000. The final checkpoint produces
+finite samples of the 82-token maximum at all three guidance strengths.
+
+| Validation metric | Current demo | CFG 1 | CFG 2 (primary) | CFG 3 |
+| --- | ---: | ---: | ---: | ---: |
+| Original color accuracy | 22.66% | 16.41% | 28.91% | 32.03% |
+| Original shape accuracy | 11.72% | 8.59% | 9.38% | 13.28% |
+| Successful color edit | 12.50% | 4.69% | 7.81% | 9.38% |
+| Successful shape edit | 2.34% | 0.78% | 1.56% | 4.69% |
+| Color edit preserves judged shape | 60.16% | 76.56% | 58.59% | 57.81% |
+| Shape edit preserves judged color | 85.16% | 81.25% | 76.56% | 68.75% |
+| Mean seed-change RMSE | 0.07726 | 0.09160 | 0.08983 | 0.08940 |
+
+Each arm uses the same 16 validation IDs, eight seeds, captions and edit targets,
+with 384 distinct generations. All three semantic comparisons fail. Guidance 2
+raises point color accuracy but its paired difference interval [−7.81, +20.31]
+percentage points includes zero. Its color-edit success difference is −4.69
+points, interval [−12.50, +2.34]; unedited color preservation falls 8.59 points,
+interval [−16.41, −0.76]. Guidance 3 also decreases color-edit success and
+unedited color preservation. The second disjoint panel was not used because
+neither diagnostic scale passed the initial gate. No test/OOD data was evaluated.
+
+The primary scale's 512-prompt quality evaluation improves raw subset KID mean
+0.069217 → 0.062789 (subset standard deviations 0.006667 / 0.004985, not CIs).
+The full-panel estimates are 0.068589 / 0.062833, paired difference −0.005756,
+95% interval [−0.009900, −0.001481]. The quality gate passes, but the combined
+acceptance fails because of weaker independent attribute editing. Guidance 1/3
+KID was not measured. Sampling timings were collected with concurrent CPU jobs
+and should not be interpreted as isolated speed comparisons; guidance 2/3 use
+two denoiser calls per step, while scale 1 uses one.
+
+The [saved CFG quality candidate](../checkpoints/conditional-cfg-pilot-128-32x32-step8000/README.md)
+preserves the checkpoint, primary metrics and provenance. Keep the current demo
+for its better verified tradeoff for attribute edits. A lower KID alone does not
+override the agreed semantic acceptance criteria. This result concerns this
+single-seed pilot and does not establish that CFG fails for other training regimes.
+The original shape judge remains imperfect; no blind human review is claimed.
+
+Results: [training](results/cfg-training.json), [frozen protocol](results/cfg-protocol.json),
+[scale 1 comparison](results/cfg-scale1-comparison.json),
+[scale 2 comparison](results/cfg-scale2-comparison.json),
+[scale 3 comparison](results/cfg-scale3-comparison.json),
+[quality comparison](results/cfg-scale2-quality-comparison.json),
+[decision](results/cfg-decision.json).
+The [fixed-prompt visual comparison](results/cfg-guidance-comparison.png) includes
+all three strengths alongside the demo. Full unpromoted sample tensors and
+quality features remain in the ignored run directories.

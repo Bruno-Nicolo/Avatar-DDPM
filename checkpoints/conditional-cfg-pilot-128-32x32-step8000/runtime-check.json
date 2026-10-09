@@ -1,0 +1,23 @@
+[
+  {
+    "guidance": 1,
+    "loaded_step": 8000,
+    "prompt_tokens": 82,
+    "finite_sample": true,
+    "parameters": 413827
+  },
+  {
+    "guidance": 2,
+    "loaded_step": 8000,
+    "prompt_tokens": 82,
+    "finite_sample": true,
+    "parameters": 413827
+  },
+  {
+    "guidance": 3,
+    "loaded_step": 8000,
+    "prompt_tokens": 82,
+    "finite_sample": true,
+    "parameters": 413827
+  }
+]

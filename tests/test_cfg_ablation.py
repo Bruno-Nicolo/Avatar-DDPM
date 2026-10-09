@@ -1,5 +1,8 @@
 """Check null-text training, exact guidance algebra and standard reverse sampling."""
 
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 import torch
@@ -8,7 +11,7 @@ from avatar_diffusion.captions import Vocabulary, caption_from_attributes
 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
 from avatar_diffusion.ddpm import DDPM
 from avatar_diffusion.text_encoder import ConditionalUNet
-from experiments.cfg_ablation import GuidedDDPM, drop_text_batch, null_tokens
+from experiments.cfg_ablation import GuidedDDPM, drop_text_batch, null_tokens, source_hash, training_protocol
 
 
 class ContextDenoiser(torch.nn.Module):
@@ -84,3 +87,14 @@ class CFGTests(unittest.TestCase):
         model = GuidedDDPM(ContextDenoiser(), 25, 2)
         with self.assertRaisesRegex(ValueError, "null context"):
             model.predict(torch.zeros(1, 3, 32, 32), torch.tensor([0]), (torch.ones(1, 1, 1), None))
+
+    def test_provenance_rejects_weights_without_matching_null_training(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            protocol = {"action": "train", "source_sha256": source_hash(),
+                        "null_probability": .1, "null_text": "BOS EOS"}
+            for key, value in (("action", "evaluate"), ("source_sha256", "wrong"),
+                               ("null_probability", 0.), ("null_text", "empty mask")):
+                (root / "experiment.json").write_text(json.dumps({**protocol, key: value}))
+                with self.assertRaisesRegex(ValueError, "CFG training"):
+                    training_protocol(root / "checkpoint.pt")

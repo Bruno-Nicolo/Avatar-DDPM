@@ -254,3 +254,21 @@ e capacità di 82 token. La scelta per la demo non modifica gli esiti dei gate:
 il controllo indipendente degli attributi rimane inaffidabile. I futuri confronti
 devono aggiornare la demo quando identificano un modello migliore, mantenendo
 espliciti i risultati di qualità e condizionamento.
+
+## Esito CFG
+
+Il confronto CFG mantiene architettura, dati e 8.000 aggiornamenti, usando
+contesto BOS/EOS nel 9,92% effettivo degli esempi. Guidance 2, fissata come
+confronto principale, migliora KID da 0,0692 a 0,0628 sul pannello di 512 prompt.
+L'intervallo appaiato della differenza full-panel è [−0,00990, −0,00148].
+Le modifiche corrette del colore scendono però dal 12,50% al 7,81%, e la
+conservazione del colore dopo una modifica della forma dall'85,16% al 76,56%.
+Anche guidance 1 e 3 falliscono il gate semantico; non viene selezionata una
+scala diagnostica e non occorre il pannello di conferma disgiunto già congelato.
+
+Il [checkpoint CFG](../checkpoints/conditional-cfg-pilot-128-32x32-step8000/README.md)
+è conservato per riprodurre il miglioramento della qualità e il peggioramento
+dell'editing. La demo mantiene il modello precedente come compromesso verificato
+tra qualità e controllo degli attributi. Non si promuove una configurazione
+soltanto perché ottiene KID più basso; restano validi i criteri semantici
+concordati prima del confronto. Nessun layer o peso aggiuntivo è stato introdotto.
