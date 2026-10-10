@@ -887,3 +887,47 @@ separate [existing-criteria demo check](results/caption-order-control-demo-decis
 still fails color-gain confidence, preservation and original-accuracy margins.
 This is an additional comparison of the control, not a redefinition of the
 mixed-order pilot. The demo remains on the explicit 128/8k checkpoint.
+
+## Tiny-set acquisition of attributes across prompt orders
+
+The user rejected inference-time prompt canonicalization. This diagnostic keeps
+actual inference text intact. The [prospective protocol](results/attribute-learning-protocol.json)
+compares two from-scratch networks with the current architecture, same seed,
+optimizer, vocabulary and eight training targets. The [selection](results/attribute-learning-selection.json)
+is crossed and balanced: four colors (0,3,7,10), two shapes (0,5), one image per
+cell, no glasses or facial hair. Selection is seeded metadata-only; no pixel or
+outcome selection is used. Other attributes differ and are not balanced.
+
+Both arms receive 8,000 updates, batch eight, 64,000 examples. Canonical training
+uses fixed clause order; mixed training retains canonical order half the time
+and otherwise permutes all 18 complete clauses. The first model and batch hashes
+are recorded to verify identical initialization and inputs. Final RNG and sampler
+cursors are checked. Neither network resumes previously trained weights.
+
+```sh
+.venv/bin/python -m experiments.attribute_learning train mixed \
+  --conditional --training-selection experiments/results/attribute-learning-selection.json \
+  --validation-images 8 --steps 8000 --batch-size 8 --timesteps 100 \
+  --base-channels 32 --seed 42 --device cpu --threads 4 --log-every 500 \
+  --checkpoint-every 2000 --eval-every 2000 --samples 4 \
+  --output data/runs/attribute-learning-mixed
+```
+
+Repeat with `canonical` and a new output. Evaluate with `experiments.attribute_learning
+evaluate --checkpoint ... --data-root data/raw/cartoonset10k --probe
+checkpoints/conditional-full-32x32-step5000/attribute-probe.pt --output ...`.
+Sampling passes the exact canonical, reverse and fixed-shuffle prompts directly
+into the standard model. For each order, target acquisition requires >=95%
+nearest-target accuracy, >=90% matches inside the existing foreground radius,
+and >=6/8 accepted seeds per target. Independent color-only/shape-only caption
+contradictions must increase fixed-corruption noise MSE by >=25% overall and
+increase it on >=6/8 targets. All thresholds are frozen before training.
+
+This separates complete-caption memorization from evidence that the network uses
+the named color/shape fields. Contradiction MSE is not a semantic edit metric.
+Paired single-attribute generations are also saved and reviewed for all eight
+targets and seeds0/1. The frozen probe is calibrated on the eight real targets
+and remains secondary, with its known shape limitation. No tiny-set KID or
+diversity-quality improvement is claimed. Success does not demonstrate general
+prompt composition; failure at a finite budget does not prove an architectural
+limit. No inference canonicalizer, production change or demo promotion is made.

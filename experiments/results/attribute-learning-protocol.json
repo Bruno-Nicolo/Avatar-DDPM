@@ -1,0 +1,82 @@
+{
+  "purpose": "Diagnose whether the current architecture acquires color/shape claims and complete-caption reconstruction across clause orders on eight train targets",
+  "selection": "experiments/results/attribute-learning-selection.json",
+  "selection_sha256": "64586b649b5413761e7a9e3af817b05022b89aa27a3310e6a0248cfb0a8b158a",
+  "training": "Both arms initialized from scratch with seed 42; same standard architecture, vocabulary, data, optimizer and noise/timestep streams",
+  "arms": {
+    "canonical": "Full 18-clause captions, original order",
+    "mixed": "Same complete captions; 50% canonical, otherwise random whole-clause permutation, independent step-local RNG"
+  },
+  "training_seed": 42,
+  "steps": 8000,
+  "batch_size": 8,
+  "examples_seen_per_arm": 64000,
+  "epochs_per_arm": 8000,
+  "learning_rate": 0.0002,
+  "validation_images": 8,
+  "timesteps": 100,
+  "base_channels": 32,
+  "vocabulary": "Existing training-only 135 tokens, max_length 82; no newly pretrained component",
+  "checkpoint_selection": "Final 8000 updates only; no intermediate best-loss selection",
+  "inference": "Exact requested canonical, reverse or fixed-shuffle text is passed to the standard sampler; no canonicalizer or input repair",
+  "evaluation_orders": [
+    "canonical",
+    "reverse",
+    "shuffle with local Random(20261011), different from the earlier order diagnostic"
+  ],
+  "generation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "known_target_acquisition": {
+    "nearest_target_accuracy": ">=0.95 of 64 outputs per order",
+    "accepted_target_accuracy": ">=0.90 of 64 outputs per order, within existing foreground match radius",
+    "minimum_accepted_per_target": ">=6 of 8 seeds, each target, each order"
+  },
+  "attribute_use_probe": {
+    "corruptions": "Same fixed noise (seed10042) and timesteps10,30,50,70,90 for all prompts/orders",
+    "contradictions": "Change only color to next of (0,3,7,10), or shape to other of (0,5); other 17 values unchanged",
+    "per_field_each_order": "Wrong/correct mean noise-MSE ratio >=1.25 and increased error for >=6/8 targets"
+  },
+  "diagnostic_pass": "Target acquisition and both attribute-use checks pass for all three orders; report every arm and order regardless of outcome",
+  "interpretation": [
+    "Target reconstruction failure: acquisition not demonstrated within this finite budget, not proof of architectural impossibility",
+    "Reconstruction passes but attribute contradiction fails: whole-caption memorization is insufficient evidence of using that attribute",
+    "All checks pass: tiny-set acquisition demonstrated, not full-data generalization or independent compositional editing"
+  ],
+  "single_attribute_generation": "All eight target captions, seeds0/1, each order; color-only and shape-only edit outputs reviewed visually by assistant",
+  "probe": "checkpoints/conditional-full-32x32-step5000/attribute-probe.pt",
+  "probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "probe_role": "Secondary edit predictions only; calibrate on all eight real targets; no acquisition gate depends on shape probe",
+  "quality": "No KID on the tiny memorization panel; no image-distribution quality or diversity improvement claim",
+  "promotion": false,
+  "demo": "Unchanged; neither diagnostic network is a replacement",
+  "source_sha256": {
+    "experiments/attribute_learning.py": "6440cbbf4f66bee60dd08f8110229666830a966fb49156ced14948f917ac13a7",
+    "experiments/caption_order_training.py": "03a77121b175514e023e93e0ebcb78a2253aa3d330b6051de91edc18896f422e",
+    "experiments/caption_order.py": "6b9aa36039817e037b251550803bde0dca9b08a25e9cfeda83a06a7f827b7d0d",
+    "avatar_diffusion/train_unconditional.py": "0a0efe3c7651560dc0874a71b5b242632d3b5b6e9c243b0a869e7d7a90669f2d",
+    "avatar_diffusion/training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19",
+    "avatar_diffusion/reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+    "avatar_diffusion/dataset.py": "2046ea5e8a624ff78cc6d958fcdc31a96482f74ca45fbff71b4a5c7232cd5832",
+    "avatar_diffusion/captions.py": "e8a37bf5fe3c7d5fb02e6fcb90973a8be67728a41c8139c849fc133adc76f619",
+    "avatar_diffusion/text_encoder.py": "92b809bf4754f3e34f5e821a4a33f453297923acf2d4fc139797a1564009890d",
+    "avatar_diffusion/ddpm.py": "1c7635dc8b1e909f4355df6f8b12b49b524bd1c6c7abdddf82999f43523d8d9c",
+    "avatar_diffusion/evaluate_overfit.py": "d6514774e4ff561a22b1881ab1691b1a328474529842f7b0b48828b7e075ff88",
+    "avatar_diffusion/sample_conditional.py": "f62df8ada64d95c36f3663cd06533478c9251c1ad7ad610f53ebc12b3a642c5f"
+  },
+  "limitations": [
+    "Only four of eleven colors and two of seven shapes; other attributes are not balanced",
+    "The selected images differ in other attributes and are not exact one-attribute counterfactual pairs",
+    "Noise-MSE contradiction response is a diagnostic of conditional dependence, not proof that generated edits are semantically correct",
+    "One seed and finite budget; failure cannot rule out undertraining or another optimization regime",
+    "Training-target reconstruction, not a held-out image benchmark; no test/OOD data are read",
+    "Assistant visual review is exploratory, not blind human validation; shape probe is photometrically sensitive"
+  ]
+}
