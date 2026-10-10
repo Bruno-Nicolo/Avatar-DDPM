@@ -1,0 +1,165 @@
+{
+  "reviewer": "Assistant exploratory review; labels visible",
+  "cases": [
+    {
+      "case": 1,
+      "clear_content_change": true,
+      "note": "Face becomes much lighter and hairstyle changes."
+    },
+    {
+      "case": 2,
+      "clear_content_change": true,
+      "note": "Face becomes much lighter and hairstyle changes."
+    },
+    {
+      "case": 3,
+      "clear_content_change": true,
+      "note": "Face becomes lighter; glasses change."
+    },
+    {
+      "case": 4,
+      "clear_content_change": true,
+      "note": "Face becomes lighter; glasses change."
+    },
+    {
+      "case": 5,
+      "clear_content_change": true,
+      "note": "Face brightness and hairstyle change."
+    },
+    {
+      "case": 6,
+      "clear_content_change": true,
+      "note": "Face brightness and hairstyle change."
+    },
+    {
+      "case": 7,
+      "clear_content_change": true,
+      "note": "Hair becomes longer, with a side protrusion."
+    },
+    {
+      "case": 8,
+      "clear_content_change": true,
+      "note": "Hair becomes longer, with a side protrusion."
+    },
+    {
+      "case": 9,
+      "clear_content_change": true,
+      "note": "Hair becomes darker and glasses appear."
+    },
+    {
+      "case": 10,
+      "clear_content_change": true,
+      "note": "Hair color and length change."
+    },
+    {
+      "case": 11,
+      "clear_content_change": true,
+      "note": "Face becomes darker and hairstyle changes."
+    },
+    {
+      "case": 12,
+      "clear_content_change": true,
+      "note": "Face becomes darker and hairstyle changes."
+    },
+    {
+      "case": 13,
+      "clear_content_change": true,
+      "note": "Two side hair bunches disappear under reversal."
+    },
+    {
+      "case": 14,
+      "clear_content_change": true,
+      "note": "Two side hair bunches disappear under reversal."
+    },
+    {
+      "case": 15,
+      "clear_content_change": true,
+      "note": "Hair becomes smoother and darker."
+    },
+    {
+      "case": 16,
+      "clear_content_change": true,
+      "note": "Hair becomes smoother and darker."
+    },
+    {
+      "case": 17,
+      "clear_content_change": true,
+      "note": "Hair and glasses differ under reversal."
+    },
+    {
+      "case": 18,
+      "clear_content_change": true,
+      "note": "Hair and glasses differ under reversal."
+    },
+    {
+      "case": 19,
+      "clear_content_change": true,
+      "note": "Hair becomes wider and darker under shuffle."
+    },
+    {
+      "case": 20,
+      "clear_content_change": true,
+      "note": "Hair becomes wider and darker under shuffle."
+    },
+    {
+      "case": 21,
+      "clear_content_change": true,
+      "note": "Hair color and length change."
+    },
+    {
+      "case": 22,
+      "clear_content_change": true,
+      "note": "Hair color and length change."
+    },
+    {
+      "case": 23,
+      "clear_content_change": true,
+      "note": "Short hair becomes longer."
+    },
+    {
+      "case": 24,
+      "clear_content_change": true,
+      "note": "Short hair becomes longer."
+    },
+    {
+      "case": 25,
+      "clear_content_change": true,
+      "note": "Hair shape and glasses change."
+    },
+    {
+      "case": 26,
+      "clear_content_change": true,
+      "note": "Hair shape changes."
+    },
+    {
+      "case": 27,
+      "clear_content_change": true,
+      "note": "Hair becomes dark under shuffle."
+    },
+    {
+      "case": 28,
+      "clear_content_change": true,
+      "note": "Hair becomes dark under shuffle."
+    },
+    {
+      "case": 29,
+      "clear_content_change": true,
+      "note": "Hair becomes lighter and longer under shuffle."
+    },
+    {
+      "case": 30,
+      "clear_content_change": true,
+      "note": "Hair becomes lighter and longer under shuffle."
+    },
+    {
+      "case": 31,
+      "clear_content_change": true,
+      "note": "Hair color and shape change."
+    },
+    {
+      "case": 32,
+      "clear_content_change": true,
+      "note": "Hair color and shape change."
+    }
+  ]
+}

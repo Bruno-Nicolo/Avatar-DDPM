@@ -1,0 +1,8 @@
+{
+  "numerical_gate_passed": true,
+  "visual_cases": 32,
+  "clear_content_changes": 32,
+  "visual_gate_passed": true,
+  "continue_to_matched_training": true,
+  "limitation": "Order dependence is demonstrated; its causal role in independent editing failures is not established"
+}

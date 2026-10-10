@@ -816,3 +816,45 @@ mistake. Photometric sensitivity cannot quantify probe error on actual edits or
 excuse generator regressions. The frozen gates and demo remain unchanged. Human
 ratings on the saved sheets are the next useful check before another generator
 intervention; the rejected gamma-augmented probe is not promoted or repeated.
+
+## Complete-caption order experiment
+
+The [prospective diagnostic](results/caption-order-protocol.json) changes only
+clause order at inference for the stratified 512/16k checkpoint. On the fixed 16
+validation prompts and eight seeds, mean order-only RMSE is 0.13143 versus
+seed-change RMSE 0.09765. The paired 95% interval for order minus half seed RMSE
+is [0.06580, 0.10049]. Reversal/shuffling changes probe color predictions on
+77.34%/72.66% of originals. These are prediction changes, not measured accuracy.
+Assistant review finds clear content changes in all 32 prespecified seed-0/1
+cases. See [saved evidence](results/caption-order-diagnostic/decision.json) and
+sheets. Both predeclared screening gates pass. This does not establish the cause
+of independent-edit failures or an architecture bug.
+
+The [training protocol](results/caption-order-training-protocol.json) freezes two
+matched 2,000-update continuations from the same 16k checkpoint. The control
+retains canonical order. The candidate keeps canonical captions half the time
+and otherwise shuffles all 18 intact clauses, without dropping values. The local
+step-based augmentation RNG leaves training/noise streams unchanged. Architecture,
+optimizer, vocabulary, image selection and validation stay fixed. The experiment
+wrapper changes training batch preparation only; validation and standard
+checkpoint loading remain unchanged.
+
+```sh
+.venv/bin/python -m experiments.caption_order_training train mixed \
+  --conditional --training-selection experiments/results/stratified-512-selection.json \
+  --validation-images 128 --steps 18000 --batch-size 16 --timesteps 100 \
+  --base-channels 32 --seed 42 --device cpu --threads 4 --log-every 250 \
+  --checkpoint-every 1000 --eval-every 1000 --samples 4 \
+  --resume checkpoints/conditional-stratified-512-32x32-step16000/checkpoint.pt \
+  --output data/runs/caption-order-mixed-18000
+```
+
+Use `canonical` and a separate output for the control. Evaluate both final
+checkpoints with `experiments.compare_selection evaluate`, using the original
+128/8k demo as `--control`; this freezes actual edit targets. Evaluate order-only
+robustness with `experiments.caption_order_training robustness --checkpoint ...
+--evaluation ... --output ...`. The candidate must reduce order RMSE by at least
+25% with paired upper bound below zero and both permutations improving, while
+passing semantic, preservation, original-accuracy, diversity, size and KID
+non-regression gates. A passing pilot also needs the existing demo comparison
+before replacement. Full details are frozen in the protocol, before training.
