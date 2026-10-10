@@ -1,0 +1,19 @@
+{
+  "control_mean_order_rmse": 0.12154169310815632,
+  "candidate_mean_order_rmse": 0.12125374103197828,
+  "ratio": 0.9976308370501158,
+  "paired_95_interval": [
+    -0.0007996078638825566,
+    0.00022843813349027187
+  ],
+  "mode_differences": {
+    "reverse": -0.00020826680702157319,
+    "shuffle": -0.000367637345334515
+  },
+  "limitation": "Stability is accepted only alongside semantic, quality and diversity gates",
+  "diagnostic_25pct_improvement_passed": false,
+  "control_checkpoint_sha256": "5399eee79f0d2d1c2d4f6f85b1f958572bdd0e80afc47ec782680b099f23fd7d",
+  "candidate_checkpoint_sha256": "b3e13184f80a927d4683b1d2476c9db86e2caaf429cdce8cca1b535991526792",
+  "non_regression_passed": true,
+  "acceptance": "New semantic-first pilot uses prospective non-regression, not the previous order-improvement gate"
+}

@@ -1,0 +1,16 @@
+{
+  "full_panel_kid_control": 0.02377393822959517,
+  "full_panel_kid_candidate": 0.02361861580926039,
+  "difference": -0.00015532242033478028,
+  "paired_95_interval": [
+    -0.0003857478401914083,
+    8.369837745323404e-05
+  ],
+  "bootstrap_unit": "validation prompt with real/control/candidate triple; 1000 draws, seed 42",
+  "prompts": 512,
+  "kernel_precision": "float64",
+  "limitation": "Empirical prompt-panel uncertainty, not uncertainty across independent training runs",
+  "control_checkpoint_sha256": "5399eee79f0d2d1c2d4f6f85b1f958572bdd0e80afc47ec782680b099f23fd7d",
+  "candidate_checkpoint_sha256": "b3e13184f80a927d4683b1d2476c9db86e2caaf429cdce8cca1b535991526792",
+  "comparator_sha256": "d8f3bf12817ff5154caa338bd7c66aeadc07521bd7e320e9621092a88c230433"
+}

@@ -1,0 +1,172 @@
+{
+  "checks": {
+    "semantic_gate": false,
+    "quality_preserved": true,
+    "order_stability_preserved": true
+  },
+  "pilot_passed": false,
+  "control_checkpoint_sha256": "5399eee79f0d2d1c2d4f6f85b1f958572bdd0e80afc47ec782680b099f23fd7d",
+  "candidate_checkpoint_sha256": "b3e13184f80a927d4683b1d2476c9db86e2caaf429cdce8cca1b535991526792",
+  "promotion": false,
+  "promotion_requirement": "A passing pilot still requires the separate existing demo criteria",
+  "limitation": "One matched 2k continuation from trained weights; not a from-scratch architecture comparison",
+  "protocol_sha256": "51dbe3a0cd084870f6b5b207706cdbf71e7996bfe4535450b1e7e391258b6206",
+  "architecture": "independent_decoder_cross_attention_16x16_plus_bottleneck_8x8",
+  "semantic_comparison": {
+    "caption_intervention": false,
+    "parameter_ratio": 1.0153107457947403,
+    "training_budget": {
+      "intervention": "matched",
+      "control_steps": 18000,
+      "candidate_steps": 18000,
+      "control_examples_seen": 288000,
+      "candidate_examples_seen": 288000
+    },
+    "parameter_budget": 1.02,
+    "prompts": 16,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "bootstrap_unit": "prompt with all seeds; 2000 paired draws, seed 42",
+    "metrics": {
+      "color_edit_success": {
+        "control": 0.3515625,
+        "candidate": 0.3671875,
+        "difference": 0.015625,
+        "paired_95_interval": [
+          -0.015625,
+          0.0546875
+        ]
+      },
+      "shape_edit_success": {
+        "control": 0.078125,
+        "candidate": 0.0703125,
+        "difference": -0.0078125,
+        "paired_95_interval": [
+          -0.0234375,
+          0.0
+        ]
+      },
+      "color_edit_preserves_shape": {
+        "control": 0.6015625,
+        "candidate": 0.5859375,
+        "difference": -0.015625,
+        "paired_95_interval": [
+          -0.0546875,
+          0.015625
+        ]
+      },
+      "shape_edit_preserves_color": {
+        "control": 0.96875,
+        "candidate": 0.9453125,
+        "difference": -0.0234375,
+        "paired_95_interval": [
+          -0.046875,
+          0.0
+        ]
+      },
+      "color_edit_rmse": {
+        "control": 0.07293926176862442,
+        "candidate": 0.07309866034120205,
+        "difference": 0.00015939857257762924,
+        "paired_95_interval": [
+          -0.0004434224745637039,
+          0.0006499590261228149
+        ]
+      },
+      "shape_edit_rmse": {
+        "control": 0.021777768062747782,
+        "candidate": 0.021851748115750524,
+        "difference": 7.398005300274235e-05,
+        "paired_95_interval": [
+          -0.0003313337058898469,
+          0.0005100078283589931
+        ]
+      },
+      "seed_change_rmse": {
+        "control": 0.08123115327907726,
+        "candidate": 0.08051874313969165,
+        "difference": -0.0007124101393856108,
+        "paired_95_interval": [
+          -0.0011198088119272142,
+          -0.00038581083572353247
+        ]
+      },
+      "original_color_correct": {
+        "control": 0.421875,
+        "candidate": 0.4140625,
+        "difference": -0.0078125,
+        "paired_95_interval": [
+          -0.0234375,
+          0.0
+        ]
+      },
+      "original_shape_correct": {
+        "control": 0.1875,
+        "candidate": 0.1875,
+        "difference": 0.0,
+        "paired_95_interval": [
+          -0.03125,
+          0.03125
+        ]
+      }
+    },
+    "checks": {
+      "color_semantic_improvement": false,
+      "other_semantic_metric_preserved": true,
+      "unedited_attributes_preserved": false,
+      "original_prompt_accuracy_preserved": true,
+      "seed_diversity_retained": true,
+      "parameter_budget_respected": true
+    },
+    "pilot_passed": false,
+    "promotion": "A passing pilot still requires full-split training and image-quality evaluation.",
+    "control_checkpoint_sha256": "5399eee79f0d2d1c2d4f6f85b1f958572bdd0e80afc47ec782680b099f23fd7d",
+    "candidate_checkpoint_sha256": "b3e13184f80a927d4683b1d2476c9db86e2caaf429cdce8cca1b535991526792",
+    "comparator_sha256": "b546f1fa2ce96ce79a1ae5e62781c07e63008376915eeb8772b16c45c549c01f"
+  },
+  "quality_comparison": {
+    "full_panel_kid_control": 0.02377393822959517,
+    "full_panel_kid_candidate": 0.02361861580926039,
+    "difference": -0.00015532242033478028,
+    "paired_95_interval": [
+      -0.0003857478401914083,
+      8.369837745323404e-05
+    ],
+    "bootstrap_unit": "validation prompt with real/control/candidate triple; 1000 draws, seed 42",
+    "prompts": 512,
+    "kernel_precision": "float64",
+    "limitation": "Empirical prompt-panel uncertainty, not uncertainty across independent training runs",
+    "control_checkpoint_sha256": "5399eee79f0d2d1c2d4f6f85b1f958572bdd0e80afc47ec782680b099f23fd7d",
+    "candidate_checkpoint_sha256": "b3e13184f80a927d4683b1d2476c9db86e2caaf429cdce8cca1b535991526792",
+    "comparator_sha256": "d8f3bf12817ff5154caa338bd7c66aeadc07521bd7e320e9621092a88c230433"
+  },
+  "order_comparison": {
+    "control_mean_order_rmse": 0.12154169310815632,
+    "candidate_mean_order_rmse": 0.12125374103197828,
+    "ratio": 0.9976308370501158,
+    "paired_95_interval": [
+      -0.0007996078638825566,
+      0.00022843813349027187
+    ],
+    "mode_differences": {
+      "reverse": -0.00020826680702157319,
+      "shuffle": -0.000367637345334515
+    },
+    "limitation": "Stability is accepted only alongside semantic, quality and diversity gates",
+    "diagnostic_25pct_improvement_passed": false,
+    "control_checkpoint_sha256": "5399eee79f0d2d1c2d4f6f85b1f958572bdd0e80afc47ec782680b099f23fd7d",
+    "candidate_checkpoint_sha256": "b3e13184f80a927d4683b1d2476c9db86e2caaf429cdce8cca1b535991526792",
+    "non_regression_passed": true,
+    "acceptance": "New semantic-first pilot uses prospective non-regression, not the previous order-improvement gate"
+  },
+  "demo_checkpoint_unchanged": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
+  "visual_review": "All fixed prompts at seeds0/1 reviewed by assistant; exploratory"
+}

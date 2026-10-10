@@ -385,3 +385,30 @@ cross-attention con pesi dedicati nel decoder a 16×16, mantenendo quella a 8×8
 È distinto dal pilot respinto con pesi condivisi nell'encoder. Il confronto deve
 isolare questa aggiunta, senza cambiare anche dati, descrizioni, canali o profondità,
 e richiede un miglioramento degli edit senza regressioni di qualità/conservazione.
+
+## Esito della cross-attention dedicata nel decoder
+
+Il pilot approvato è completo: aggiunge 6.336 parametri (+1,53%) dopo la risalita
+a 16×16, mantenendo la cross-attention a 8×8. Non usa AdaGN e non cambia i prompt.
+Riparte dal checkpoint a 16k e viene confrontato con il controllo a 18k già
+conservato, sulle stesse 512 immagini e con 2.000 aggiornamenti aggiuntivi.
+Pesi e stati AdamW preesistenti, primo errore della continuazione, RNG e ordine
+dei dati sono verificati; il contributo nuovo parte da zero e riceve gradienti.
+
+Gli edit di colore passano dal 35,16% al 36,72%, ma l'intervallo del guadagno
+comprende zero e non è raggiunta la soglia di cinque punti. Gli edit di forma
+passano dal 7,81% al 7,03%. Non è dimostrata la non inferiorità richiesta della
+conservazione della forma durante gli edit di colore. Il limite noto del probe
+resta valido: questo controllo non dimostra da solo una variazione geometrica.
+
+KID 0,02446 → 0,02435 e sensibilità all'ordine 0,12154 → 0,12125 sono sostanzialmente
+invariati: entrambi gli intervalli del cambiamento comprendono zero. Ho rivisto
+tutte le otto schede dei 32 casi fissi a seed0/1: le immagini e le risposte agli
+edit sono molto simili, e restano cambiamenti di capelli/colore quando si
+riordinano le frasi. I 112 test passano, ma il pilot non supera i criteri semantici.
+
+[Pesi, protocollo, risultati e revisione](../checkpoints/decoder-attention-512-32x32-step18000/README.md)
+sono conservati. L'aggiunta non entra nella rete di produzione né nella demo.
+È una continuazione a budget finito: non dimostra che la stessa architettura
+addestrata da zero non possa migliorare. Prima di accumulare altri layer, resta
+utile verificare una maggiore varietà di esempi con la rete attuale.

@@ -1,0 +1,42 @@
+{
+  "reviewer": "assistant",
+  "method": "Exploratory labelled paired review; not blind human validation",
+  "scope": {
+    "validation_prompts": 16,
+    "seeds": [
+      0,
+      1
+    ],
+    "paired_cases": 32,
+    "arms": [
+      "canonical 18k control",
+      "dedicated decoder attention 18k"
+    ],
+    "edit_sheets": 4,
+    "order_sheets": 4,
+    "selection": "Every frozen prompt at seeds0/1; no outcome-based selection"
+  },
+  "edit_findings": [
+    "Control and candidate have very similar facial appearance and edit responses throughout all four sheets.",
+    "Large skin-color edits in P3, P4 and P8 work visibly in both models; the addition does not introduce this capability.",
+    "Many shape-only requests have small or unclear geometric effects in both models.",
+    "The color edit in P12 seed0 also changes hairstyle in both arms, so the pre-existing entanglement remains.",
+    "Original-target differences, including hair variation in P13 and glasses fidelity in P9, remain visible; there is no consistent visual quality gain."
+  ],
+  "order_findings": [
+    "Reverse and shuffled clauses continue to alter skin color and hairstyle substantially in many cases, including P0, P2, P4, P11 and P13.",
+    "The candidate and control show largely the same order-related failure patterns. The tiny numerical RMSE decrease does not resolve absolute order sensitivity."
+  ],
+  "interpretation": "No consistent visible gain justifies the new branch at this 2k continuation budget. Review agrees with the semantic rejection and does not override prospective gates. Classifier preservation failure alone is not proof of a geometric change.",
+  "sheet_sha256": {
+    "edits-1.png": "1cde45e11e2b748412c4a5386b9c018816eb559ea7440fd4754a4c84ffa337af",
+    "edits-2.png": "a1d1b1869bd4f3c00c0fed42b1464b2576a7b1f96045c33f06301ad0f51d363d",
+    "edits-3.png": "1cd7ec704cc87c53b464281875004a5161d6ba4267020daf3f975442f36d6ad6",
+    "edits-4.png": "b950b8d49e96d37c27e64b4d4a16e831ce517cfa7a11cd98e59743b440ddaeeb",
+    "orders-1.png": "0516fed168bee204654f889219b313184a374e6b451d10b2a83a7f730b7674f7",
+    "orders-2.png": "f5e22afe19b69e3c51d7b2140fbfebea9bd3dd080cd8f267b8189e02884518fe",
+    "orders-3.png": "38f51732ff9a62ca0ed138b4c122217d69489604b5e05ed7678b897a5aa4b0bf",
+    "orders-4.png": "f0c4680c12ee489969a0dbe81f89865b24611162d493d92924b8da0e04bca98c"
+  },
+  "renderer_sha256": "04e1c50efeb095ffe2dd01cce08bc5f30db676282682af85bc30143424d3d077"
+}

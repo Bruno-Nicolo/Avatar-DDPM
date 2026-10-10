@@ -165,3 +165,10 @@ reconstructs all original-order targets but fails color dependence and reordered
 prompts. Mixed-order training improves reordered reconstruction but fails every
 color/shape-dependence check. Neither network is promoted; inference prompts are
 passed through unchanged.
+
+The [dedicated decoder-attention pilot](checkpoints/decoder-attention-512-32x32-step18000/README.md)
+adds independent 16×16 text attention with 1.53% more parameters. Its matched
+16k-to-18k continuation fails semantic improvement and preservation confidence,
+while quality and order stability remain similar. The branch is not adopted in
+the production architecture or demo; its checkpoint and complete evidence are
+preserved.

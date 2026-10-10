@@ -1027,3 +1027,31 @@ KID delta upper bound must be <=0.01; order RMSE must be <=1.10 control with
 paired delta upper bound <=0.01. All gates must pass before a separate existing
 demo comparison. Final weights alone are selected; all fixed examples are
 reviewed by the assistant. No success is claimed from lower noise loss alone.
+
+### Dedicated decoder-attention result: rejected
+
+The continuation completes with all 112 tests passing and exact matching of
+training configuration, first continuation loss, source history prefix, IDs,
+final RNG and sampler state. New parameters receive 2,000 AdamW updates; existing
+parameters retain their state and reach 18k. Sampling works with the full
+82-token prompt. No AdaGN, caption augmentation or inference rewrite is used.
+
+Color-edit success changes 35.16% → 36.72%, paired gain interval [−1.56, +5.47]
+points, failing the predeclared improvement gate. Shape-edit success changes
+7.81% → 7.03%. Unedited-shape preservation changes 60.16% → 58.59%, with interval
+[−5.47, +1.56] points, failing the −5-point non-regression margin. Other semantic,
+original-accuracy, diversity and parameter checks pass.
+
+KID subset mean is 0.02446 → 0.02435. Full-panel paired delta −0.000155
+[−0.000386, +0.000084] passes quality non-regression but does not demonstrate
+improvement. Order RMSE 0.12154 → 0.12125 also passes non-regression with an
+interval containing zero. The assistant reviewed all 32 fixed seed0/1 paired
+cases in eight sheets; visible behavior is very similar and substantial order
+sensitivity remains. The review is exploratory, not human validation.
+
+The [final decision](results/decoder-attention-decision.json) rejects the pilot.
+The [complete bundle](../checkpoints/decoder-attention-512-32x32-step18000/README.md)
+preserves the final checkpoint, raw evaluation panels, quality features, paired
+control panels, protocol and visual review. This finite continuation does not
+rule out a from-scratch test; it does not justify adopting the extra branch now.
+Production architecture and the explicit demo choice remain unchanged.

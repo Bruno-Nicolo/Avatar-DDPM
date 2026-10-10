@@ -1,0 +1,17 @@
+{
+  "device": "cpu",
+  "steps": 18000,
+  "parameters": 420163,
+  "train_images": 512,
+  "validation_images": 128,
+  "examples_seen": 288000,
+  "epochs_seen": 562.5,
+  "initial_validation_mse": 1.1892762597544448,
+  "final_validation_mse": 0.012570298133683376,
+  "best_validation_mse": 0.012507884556211052,
+  "training_seconds": 3518.9702651755088,
+  "training_images_per_second": 81.84212377413652,
+  "validation_seconds": 18.387941917995704,
+  "sampling_seconds": 19.240496874006567,
+  "process_peak_rss_mib": 382.484375
+}

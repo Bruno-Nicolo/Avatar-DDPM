@@ -1,0 +1,29 @@
+{
+  "source_checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+  "control_checkpoint_sha256": "5399eee79f0d2d1c2d4f6f85b1f958572bdd0e80afc47ec782680b099f23fd7d",
+  "candidate_checkpoint_sha256": "b3e13184f80a927d4683b1d2476c9db86e2caaf429cdce8cca1b535991526792",
+  "identical_complete_training_config": true,
+  "identical_selected_train_validation_ids": true,
+  "identical_final_rng_states": true,
+  "identical_final_sampler": {
+    "epoch": 562,
+    "next_batch": 16
+  },
+  "exact_16k_history_prefix_both_arms": true,
+  "first_continuation_loss_identical": true,
+  "identical_18k_batch_sizes": true,
+  "optimizer_steps_existing_parameters": 18000,
+  "optimizer_steps_new_parameters": 2000,
+  "new_output_projection_learned": true,
+  "standard_sampling_full_82_token_prompt_finite": true,
+  "all_model_tensors_finite": true,
+  "steps": 18000,
+  "examples_seen": 288000,
+  "parameters": 420163,
+  "tests_passed": 112,
+  "all_frozen_sources_unchanged": true,
+  "all_512_probe_predictions_reproduced_exactly": true,
+  "all_128_paired_pixel_metrics_recomputed_exactly": true,
+  "all_256_order_rmse_values_recomputed_exactly": true,
+  "first_quality_generation_reproduced_exactly": true
+}
