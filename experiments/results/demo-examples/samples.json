@@ -1,0 +1,600 @@
+{
+  "checkpoint": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
+  "checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+  "seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "samples": [
+    {
+      "row": 0,
+      "title": "01  Riferimento",
+      "change": "Caption completa; nessuna modifica.",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 42,
+      "path": "experiments/results/demo-examples/samples/row01-seed42.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "42"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 0,
+      "title": "01  Riferimento",
+      "change": "Caption completa; nessuna modifica.",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 43,
+      "path": "experiments/results/demo-examples/samples/row01-seed43.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "43"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 0,
+      "title": "01  Riferimento",
+      "change": "Caption completa; nessuna modifica.",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 44,
+      "path": "experiments/results/demo-examples/samples/row01-seed44.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "44"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 0,
+      "title": "01  Riferimento",
+      "change": "Caption completa; nessuna modifica.",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 45,
+      "path": "experiments/results/demo-examples/samples/row01-seed45.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "45"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 1,
+      "title": "02  Colore della pelle",
+      "change": "golden tan skin → deep brown skin",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 42,
+      "path": "experiments/results/demo-examples/samples/row02-seed42.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "42"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 1,
+      "title": "02  Colore della pelle",
+      "change": "golden tan skin → deep brown skin",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 43,
+      "path": "experiments/results/demo-examples/samples/row02-seed43.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "43"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 1,
+      "title": "02  Colore della pelle",
+      "change": "golden tan skin → deep brown skin",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 44,
+      "path": "experiments/results/demo-examples/samples/row02-seed44.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "44"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 1,
+      "title": "02  Colore della pelle",
+      "change": "golden tan skin → deep brown skin",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 45,
+      "path": "experiments/results/demo-examples/samples/row02-seed45.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, deep brown skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "45"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 2,
+      "title": "03  Colore dei capelli",
+      "change": "auburn hair → silver white hair",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, silver white hair.",
+      "seed": 42,
+      "path": "experiments/results/demo-examples/samples/row03-seed42.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, silver white hair.",
+        "42"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 2,
+      "title": "03  Colore dei capelli",
+      "change": "auburn hair → silver white hair",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, silver white hair.",
+      "seed": 43,
+      "path": "experiments/results/demo-examples/samples/row03-seed43.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, silver white hair.",
+        "43"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 2,
+      "title": "03  Colore dei capelli",
+      "change": "auburn hair → silver white hair",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, silver white hair.",
+      "seed": 44,
+      "path": "experiments/results/demo-examples/samples/row03-seed44.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, silver white hair.",
+        "44"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 2,
+      "title": "03  Colore dei capelli",
+      "change": "auburn hair → silver white hair",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, silver white hair.",
+      "seed": 45,
+      "path": "experiments/results/demo-examples/samples/row03-seed45.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, silver white hair.",
+        "45"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 3,
+      "title": "04  Pettinatura",
+      "change": "hair in a high bun → long straight hair",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, long straight hair, auburn hair.",
+      "seed": 42,
+      "path": "experiments/results/demo-examples/samples/row04-seed42.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, long straight hair, auburn hair.",
+        "42"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 3,
+      "title": "04  Pettinatura",
+      "change": "hair in a high bun → long straight hair",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, long straight hair, auburn hair.",
+      "seed": 43,
+      "path": "experiments/results/demo-examples/samples/row04-seed43.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, long straight hair, auburn hair.",
+        "43"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 3,
+      "title": "04  Pettinatura",
+      "change": "hair in a high bun → long straight hair",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, long straight hair, auburn hair.",
+      "seed": 44,
+      "path": "experiments/results/demo-examples/samples/row04-seed44.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, long straight hair, auburn hair.",
+        "44"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 3,
+      "title": "04  Pettinatura",
+      "change": "hair in a high bun → long straight hair",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, long straight hair, auburn hair.",
+      "seed": 45,
+      "path": "experiments/results/demo-examples/samples/row04-seed45.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, no glasses, navy blue glasses frames, long straight hair, auburn hair.",
+        "45"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 4,
+      "title": "05  Forma del viso",
+      "change": "an angular face → a round face",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a round face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 42,
+      "path": "experiments/results/demo-examples/samples/row05-seed42.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a round face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "42"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 4,
+      "title": "05  Forma del viso",
+      "change": "an angular face → a round face",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a round face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 43,
+      "path": "experiments/results/demo-examples/samples/row05-seed43.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a round face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "43"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 4,
+      "title": "05  Forma del viso",
+      "change": "an angular face → a round face",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a round face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 44,
+      "path": "experiments/results/demo-examples/samples/row05-seed44.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a round face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "44"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 4,
+      "title": "05  Forma del viso",
+      "change": "an angular face → a round face",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a round face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 45,
+      "path": "experiments/results/demo-examples/samples/row05-seed45.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, a round face, no facial hair, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "45"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 5,
+      "title": "06  Occhiali",
+      "change": "no glasses → dark sunglasses",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, dark sunglasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 42,
+      "path": "experiments/results/demo-examples/samples/row06-seed42.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, dark sunglasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "42"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 5,
+      "title": "06  Occhiali",
+      "change": "no glasses → dark sunglasses",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, dark sunglasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 43,
+      "path": "experiments/results/demo-examples/samples/row06-seed43.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, dark sunglasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "43"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 5,
+      "title": "06  Occhiali",
+      "change": "no glasses → dark sunglasses",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, dark sunglasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 44,
+      "path": "experiments/results/demo-examples/samples/row06-seed44.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, dark sunglasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "44"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 5,
+      "title": "06  Occhiali",
+      "change": "no glasses → dark sunglasses",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, dark sunglasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 45,
+      "path": "experiments/results/demo-examples/samples/row06-seed45.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, no facial hair, dark sunglasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "45"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 6,
+      "title": "07  Barba",
+      "change": "no facial hair → a full beard",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, a full beard, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 42,
+      "path": "experiments/results/demo-examples/samples/row07-seed42.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, a full beard, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "42"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 6,
+      "title": "07  Barba",
+      "change": "no facial hair → a full beard",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, a full beard, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 43,
+      "path": "experiments/results/demo-examples/samples/row07-seed43.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, a full beard, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "43"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 6,
+      "title": "07  Barba",
+      "change": "no facial hair → a full beard",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, a full beard, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 44,
+      "path": "experiments/results/demo-examples/samples/row07-seed44.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, a full beard, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "44"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 6,
+      "title": "07  Barba",
+      "change": "no facial hair → a full beard",
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, a full beard, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+      "seed": 45,
+      "path": "experiments/results/demo-examples/samples/row07-seed45.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, upward slanting eyes, golden tan skin, an angular face, a full beard, no glasses, navy blue glasses frames, hair in a high bun, auburn hair.",
+        "45"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 7,
+      "title": "08  Prompt breve",
+      "change": "a cartoon avatar with golden tan skin, auburn hair.",
+      "prompt": "a cartoon avatar with golden tan skin, auburn hair.",
+      "seed": 42,
+      "path": "experiments/results/demo-examples/samples/row08-seed42.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with golden tan skin, auburn hair.",
+        "42"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 7,
+      "title": "08  Prompt breve",
+      "change": "a cartoon avatar with golden tan skin, auburn hair.",
+      "prompt": "a cartoon avatar with golden tan skin, auburn hair.",
+      "seed": 43,
+      "path": "experiments/results/demo-examples/samples/row08-seed43.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with golden tan skin, auburn hair.",
+        "43"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 7,
+      "title": "08  Prompt breve",
+      "change": "a cartoon avatar with golden tan skin, auburn hair.",
+      "prompt": "a cartoon avatar with golden tan skin, auburn hair.",
+      "seed": 44,
+      "path": "experiments/results/demo-examples/samples/row08-seed44.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with golden tan skin, auburn hair.",
+        "44"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 7,
+      "title": "08  Prompt breve",
+      "change": "a cartoon avatar with golden tan skin, auburn hair.",
+      "prompt": "a cartoon avatar with golden tan skin, auburn hair.",
+      "seed": 45,
+      "path": "experiments/results/demo-examples/samples/row08-seed45.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with golden tan skin, auburn hair.",
+        "45"
+      ],
+      "unknown_tokens": []
+    },
+    {
+      "row": 8,
+      "title": "09  Parole sconosciute",
+      "change": "Prompt breve + astronaut nebula",
+      "prompt": "a cartoon avatar with golden tan skin, auburn hair, astronaut nebula.",
+      "seed": 42,
+      "path": "experiments/results/demo-examples/samples/row09-seed42.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with golden tan skin, auburn hair, astronaut nebula.",
+        "42"
+      ],
+      "unknown_tokens": [
+        "astronaut",
+        "nebula"
+      ]
+    },
+    {
+      "row": 8,
+      "title": "09  Parole sconosciute",
+      "change": "Prompt breve + astronaut nebula",
+      "prompt": "a cartoon avatar with golden tan skin, auburn hair, astronaut nebula.",
+      "seed": 43,
+      "path": "experiments/results/demo-examples/samples/row09-seed43.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with golden tan skin, auburn hair, astronaut nebula.",
+        "43"
+      ],
+      "unknown_tokens": [
+        "astronaut",
+        "nebula"
+      ]
+    },
+    {
+      "row": 8,
+      "title": "09  Parole sconosciute",
+      "change": "Prompt breve + astronaut nebula",
+      "prompt": "a cartoon avatar with golden tan skin, auburn hair, astronaut nebula.",
+      "seed": 44,
+      "path": "experiments/results/demo-examples/samples/row09-seed44.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with golden tan skin, auburn hair, astronaut nebula.",
+        "44"
+      ],
+      "unknown_tokens": [
+        "astronaut",
+        "nebula"
+      ]
+    },
+    {
+      "row": 8,
+      "title": "09  Parole sconosciute",
+      "change": "Prompt breve + astronaut nebula",
+      "prompt": "a cartoon avatar with golden tan skin, auburn hair, astronaut nebula.",
+      "seed": 45,
+      "path": "experiments/results/demo-examples/samples/row09-seed45.png",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "avatar_diffusion.demo",
+        "a cartoon avatar with golden tan skin, auburn hair, astronaut nebula.",
+        "45"
+      ],
+      "unknown_tokens": [
+        "astronaut",
+        "nebula"
+      ]
+    }
+  ]
+}
