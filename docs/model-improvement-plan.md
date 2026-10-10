@@ -364,3 +364,24 @@ generalizzazione del modello su 512 immagini.
 [Protocollo, pesi, metriche e controllo visivo](../checkpoints/attribute-learning-8-32x32-step8000/README.md)
 sono conservati. I 102 test passano; configurazioni, pesi iniziali e stati casuali
 sono stati verificati, compreso il caricamento standard con prompt di 82 token.
+
+## Disponibilità delle coppie con un solo attributo diverso
+
+Il controllo di tutti i 7.757 esempi di training trova zero coppie esatte per
+colore e zero per forma, anche ignorando il colore degli occhiali quando sono
+assenti. Per gli otto soggetti del test, le alternative più vicine differiscono
+in almeno cinque altri attributi. Non costituiscono bersagli controfattuali.
+Il [report riproducibile](../experiments/results/attribute-pair-availability.json)
+conserva gli hash di manifest, metadati e codice. Nessun CSV di test/OOD è letto.
+
+Il renderer originale non è presente nel progetto e non è distribuito nelle
+pagine ufficiali consultate: il repository ufficiale contiene il sito web.
+L'ipotesi precedente di training su coppie esatte richiede quindi dati ulteriori.
+Queste coppie sono utili per isolare gli attributi, ma non sono indispensabili
+per apprendere da un dataset più vario. Nessuna modifica ai prompt è introdotta.
+
+L'utente ha escluso AdaGN. L'intervento architetturale approvato da valutare è una
+cross-attention con pesi dedicati nel decoder a 16×16, mantenendo quella a 8×8.
+È distinto dal pilot respinto con pesi condivisi nell'encoder. Il confronto deve
+isolare questa aggiunta, senza cambiare anche dati, descrizioni, canali o profondità,
+e richiede un miglioramento degli edit senza regressioni di qualità/conservazione.

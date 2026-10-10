@@ -960,3 +960,32 @@ criteria and actual configuration checks. All 102 tests pass. No architecture,
 inference prompt processing or demo choice is changed. These results support
 testing paired image examples that isolate one attribute; they do not justify
 claiming that more updates or a larger network will solve the conditioning issue.
+
+## Availability of single-attribute training pairs
+
+The [training-only audit](results/attribute-pair-availability.json) finds zero
+image pairs with equal other 17 attributes for either face color or face shape
+among all 7,757 training images. Ignoring glasses color only when glasses are
+absent also yields zero pairs. This exception is an audit of availability, not
+a change to captions or model inputs. The auditor binds its result to the full
+training metadata and manifest hashes and never reads validation/test/OOD CSVs.
+
+```sh
+.venv/bin/python -m experiments.attribute_pairs \
+  --output data/runs/attribute-pair-availability.json
+```
+
+The [nearest-match diagnostic](results/attribute-pair-nearest-diagnostic.json)
+checks the previous eight targets against the training set. Changing face color
+requires at least 5–6 additional attribute differences in the closest available
+images; changing face shape requires at least five. These are confounded examples,
+not exact counterfactual targets. No pair-based training is started from them.
+
+The [official dataset page](https://google.github.io/cartoonset/download.html)
+describes layered artwork and distributes raster images with attributes. The
+[official repository](https://github.com/google/cartoonset) contains the website
+code, not a renderer. No original rendering assets were found in these sources
+or in the local project. Preparing exact synthetic pairs would require a separate,
+explicitly validated data-generation method. Exact pairs would aid diagnosis;
+their absence does not prevent learning from a more varied unpaired dataset or
+testing the approved decoder cross-attention intervention. All 107 tests pass.

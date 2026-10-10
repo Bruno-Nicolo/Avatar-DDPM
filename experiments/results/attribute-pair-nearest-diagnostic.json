@@ -1,0 +1,271 @@
+{
+  "purpose": "Check whether near matches could replace missing exact pairs; they cannot isolate one attribute",
+  "reference_selection_sha256": "64586b649b5413761e7a9e3af817b05022b89aa27a3310e6a0248cfb0a8b158a",
+  "training_only": true,
+  "fields": {
+    "face_color": [
+      {
+        "source": "cs10102057291394898375.png",
+        "closest": "cs10017571654009858817.png",
+        "other_attributes_different": 6,
+        "differing_other_fields": [
+          "eye_color",
+          "eyebrow_shape",
+          "facial_hair",
+          "glasses_color",
+          "hair",
+          "hair_color"
+        ],
+        "requested_field_values": [
+          0,
+          9
+        ]
+      },
+      {
+        "source": "cs10126020588517058346.png",
+        "closest": "cs10002666825577271487.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "eye_angle",
+          "eye_color",
+          "eyebrow_thickness",
+          "glasses_color",
+          "hair"
+        ],
+        "requested_field_values": [
+          7,
+          5
+        ]
+      },
+      {
+        "source": "cs10220090519742621460.png",
+        "closest": "cs10053530777238481818.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "chin_length",
+          "eye_angle",
+          "eyebrow_shape",
+          "face_shape",
+          "hair"
+        ],
+        "requested_field_values": [
+          10,
+          2
+        ]
+      },
+      {
+        "source": "cs10401650210423844553.png",
+        "closest": "cs1026527248165289972.png",
+        "other_attributes_different": 6,
+        "differing_other_fields": [
+          "chin_length",
+          "eye_color",
+          "eyebrow_width",
+          "glasses_color",
+          "hair",
+          "hair_color"
+        ],
+        "requested_field_values": [
+          7,
+          1
+        ]
+      },
+      {
+        "source": "cs10460309507761914174.png",
+        "closest": "cs10569522588969051694.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "eye_color",
+          "eyebrow_shape",
+          "face_shape",
+          "glasses_color",
+          "hair"
+        ],
+        "requested_field_values": [
+          0,
+          7
+        ]
+      },
+      {
+        "source": "cs10568900684581735035.png",
+        "closest": "cs10398732530784945713.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "chin_length",
+          "eye_slant",
+          "eyebrow_weight",
+          "face_shape",
+          "hair"
+        ],
+        "requested_field_values": [
+          3,
+          10
+        ]
+      },
+      {
+        "source": "cs11304072142107441606.png",
+        "closest": "cs10220678318696307919.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "chin_length",
+          "eye_lashes",
+          "glasses",
+          "hair",
+          "hair_color"
+        ],
+        "requested_field_values": [
+          3,
+          10
+        ]
+      },
+      {
+        "source": "cs11399903483459984103.png",
+        "closest": "cs10667329241816898123.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "eye_color",
+          "eyebrow_weight",
+          "face_shape",
+          "glasses",
+          "hair"
+        ],
+        "requested_field_values": [
+          10,
+          8
+        ]
+      }
+    ],
+    "face_shape": [
+      {
+        "source": "cs10102057291394898375.png",
+        "closest": "cs1110846358086897321.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "eye_eyebrow_distance",
+          "eye_lid",
+          "eyebrow_shape",
+          "eyebrow_thickness",
+          "hair"
+        ],
+        "requested_field_values": [
+          5,
+          3
+        ]
+      },
+      {
+        "source": "cs10126020588517058346.png",
+        "closest": "cs10569522588969051694.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "eye_slant",
+          "eyebrow_shape",
+          "glasses_color",
+          "hair",
+          "hair_color"
+        ],
+        "requested_field_values": [
+          5,
+          3
+        ]
+      },
+      {
+        "source": "cs10220090519742621460.png",
+        "closest": "cs10053530777238481818.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "chin_length",
+          "eye_angle",
+          "eyebrow_shape",
+          "face_color",
+          "hair"
+        ],
+        "requested_field_values": [
+          0,
+          2
+        ]
+      },
+      {
+        "source": "cs10401650210423844553.png",
+        "closest": "cs11428071145101365563.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "eye_color",
+          "eye_lashes",
+          "eye_lid",
+          "glasses",
+          "hair"
+        ],
+        "requested_field_values": [
+          0,
+          6
+        ]
+      },
+      {
+        "source": "cs10460309507761914174.png",
+        "closest": "cs10284557970310644057.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "eye_angle",
+          "eyebrow_shape",
+          "eyebrow_weight",
+          "hair",
+          "hair_color"
+        ],
+        "requested_field_values": [
+          0,
+          2
+        ]
+      },
+      {
+        "source": "cs10568900684581735035.png",
+        "closest": "cs10398732530784945713.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "chin_length",
+          "eye_slant",
+          "eyebrow_weight",
+          "face_color",
+          "hair"
+        ],
+        "requested_field_values": [
+          5,
+          0
+        ]
+      },
+      {
+        "source": "cs11304072142107441606.png",
+        "closest": "cs10907415861523142263.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "eye_slant",
+          "eyebrow_shape",
+          "face_color",
+          "hair",
+          "hair_color"
+        ],
+        "requested_field_values": [
+          0,
+          5
+        ]
+      },
+      {
+        "source": "cs11399903483459984103.png",
+        "closest": "cs10667329241816898123.png",
+        "other_attributes_different": 5,
+        "differing_other_fields": [
+          "eye_color",
+          "eyebrow_weight",
+          "face_color",
+          "glasses",
+          "hair"
+        ],
+        "requested_field_values": [
+          5,
+          3
+        ]
+      }
+    ]
+  },
+  "tie_break": "First minimum in sorted training image IDs",
+  "exact_pairs_substituted": false
+}
