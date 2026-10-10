@@ -1,0 +1,17 @@
+{
+  "initial_predictions_identical_on_real_captions": true,
+  "all_shared_weights_identical": true,
+  "all_existing_AdamW_moments_identical": true,
+  "old_optimizer_parameter_order_preserved": true,
+  "control_source_history_prefix_exact": true,
+  "control_source_configuration_exact": true,
+  "source_sampler": {
+    "epoch": 500,
+    "next_batch": 0
+  },
+  "source_checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+  "control_checkpoint_sha256": "5399eee79f0d2d1c2d4f6f85b1f958572bdd0e80afc47ec782680b099f23fd7d",
+  "new_parameters": 6336,
+  "candidate_parameters": 420163,
+  "tests_passed": 112
+}

@@ -989,3 +989,41 @@ or in the local project. Preparing exact synthetic pairs would require a separat
 explicitly validated data-generation method. Exact pairs would aid diagnosis;
 their absence does not prevent learning from a more varied unpaired dataset or
 testing the approved decoder cross-attention intervention. All 107 tests pass.
+
+## Independent decoder attention: prospective pilot
+
+The user excluded AdaGN and approved one dedicated cross-attention block after
+`up16`, before the final upsampling to 32×32. Its 32-wide queries read the existing
+64-wide text tokens, with weights independent of the 8×8 bottleneck attention.
+The [frozen protocol](results/decoder-attention-protocol.json) adds 6,336 parameters
+(413,827 → 420,163, +1.53%). It changes no prompt, caption, dataset, resolution,
+base width, convolutional depth, objective or learning rate.
+
+This is a matched continuation from the 512-image 16k checkpoint to 18k. The
+canonical 18k control from the previous experiment is reused with full provenance
+and identical configuration. All existing weights, AdamW moments, history,
+sampler and RNG states transfer unchanged. Only the new attention parameters
+start fresh; the output projection is zero so initial predictions are identical.
+The experiment preserves original optimizer parameter ordering and appends the
+new parameters. The shared checkpoint config describes the unchanged training
+setup; `experiment.json` explicitly identifies the additional architecture.
+Experimental weights require this module's loader patch and cannot silently load
+as a baseline model.
+
+```sh
+.venv/bin/python -m experiments.decoder_attention train \
+  --conditional --resume checkpoints/conditional-stratified-512-32x32-step16000/checkpoint.pt \
+  --training-selection experiments/results/stratified-512-selection.json \
+  --validation-images 128 --steps 18000 --batch-size 16 --timesteps 100 \
+  --base-channels 32 --seed 42 --device cpu --threads 4 --log-every 500 \
+  --checkpoint-every 1000 --eval-every 1000 --samples 4 \
+  --output data/runs/decoder-attention-18000
+```
+
+The existing semantic gate requires >=5-point color-edit gain with positive
+paired lower bound, non-regression for both edits, preservation and original
+accuracy, >=80% seed diversity and <=2% parameter growth. In addition, full-panel
+KID delta upper bound must be <=0.01; order RMSE must be <=1.10 control with
+paired delta upper bound <=0.01. All gates must pass before a separate existing
+demo comparison. Final weights alone are selected; all fixed examples are
+reviewed by the assistant. No success is claimed from lower noise loss alone.
