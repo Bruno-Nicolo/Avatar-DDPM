@@ -1,0 +1,16 @@
+{
+  "steps": 18000,
+  "examples_seen": 288000,
+  "same_configuration_and_image_ids": true,
+  "source_16000_loss_prefix_exact": true,
+  "sampler": {
+    "epoch": 562,
+    "next_batch": 16
+  },
+  "training_rng_cursors_identical": true,
+  "standard_loader_and_82_token_prompt_finite_for_both": true,
+  "checkpoint_sha256": {
+    "canonical": "5399eee79f0d2d1c2d4f6f85b1f958572bdd0e80afc47ec782680b099f23fd7d",
+    "mixed": "0658d310b3c2c12cb5eea65e6cdfd27f9372abadffe302c341b80671244dae65"
+  }
+}

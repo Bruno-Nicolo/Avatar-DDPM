@@ -153,3 +153,8 @@ The [512-image continuation to 16k updates](checkpoints/conditional-stratified-5
 reduces validation KID to 0.03294 and improves original-prompt accuracy, with the
 same architecture. It fails the prospective unedited-attribute preservation
 gate, so the demo retains the verified quality/control choice above.
+
+The [matched caption-order experiment](checkpoints/caption-order-512-32x32-step18000/README.md)
+reduces sensitivity to clause order but worsens color control and KID, so it is
+rejected. Its canonical 18k control improves KID to 0.02446, while failing the
+existing demo acceptance margins. The explicit demo choice remains unchanged.

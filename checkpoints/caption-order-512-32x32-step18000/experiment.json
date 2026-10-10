@@ -1,0 +1,63 @@
+{
+  "intervention": "Complete-clause order augmentation; matched continuation from 16k to 18k",
+  "initial_checkpoint": "checkpoints/conditional-stratified-512-32x32-step16000/checkpoint.pt",
+  "initial_checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+  "diagnostic_decision_sha256": "b66193214ff10d9e60e57c58227c06ac6d10d73010363da799aa07d545741553",
+  "initial_step": 16000,
+  "final_step": 18000,
+  "additional_updates_per_arm": 2000,
+  "additional_examples_per_arm": 32000,
+  "batch_size": 16,
+  "training_seed": 42,
+  "control": "Canonical order for all training captions",
+  "candidate": "Per caption: canonical probability 0.5, otherwise shuffle all 18 intact clauses",
+  "augmentation_rng": "Local Python Random(training seed + 100000 + completed optimizer steps), independent of training/noise RNG",
+  "unchanged": [
+    "512 selected train IDs",
+    "128 validation IDs",
+    "82-token vocabulary",
+    "all attribute values",
+    "model and parameter count",
+    "optimizer and learning rate",
+    "training noise/timestep streams",
+    "validation and sampling"
+  ],
+  "checkpoint_selection": "Final step 18000 only; no best-loss selection",
+  "semantic_panel": "Same 16 validation prompts, seeds 0..7, canonical captions; edit pairs fixed by original 128/8k demo reference",
+  "order_panel": "Same 16 prompts and 8 seeds; reversed and Random(20261010)-shuffled clauses",
+  "quality_panel": "Existing fixed 512 validation prompts, seeds 42000..42511, external Inception KID",
+  "pilot_acceptance": {
+    "order_robustness": "Mean order RMSE <=0.75 of matched control, paired 95% difference upper bound <0, and both permutations improve",
+    "semantic_edits": "Both edit success delta lower paired 95% bounds >=-0.05",
+    "unedited_attributes": "Both preservation delta lower paired 95% bounds >=-0.05",
+    "original_prompt_accuracy": "Both accuracy delta lower paired 95% bounds >=-0.05",
+    "diversity": "Mean seed-change RMSE >=0.8 matched control",
+    "quality": "Full-panel paired KID difference upper 95% bound <=0.01",
+    "model_size": "Identical",
+    "extra_color_gain_required": false
+  },
+  "promotion": "Requires all new pilot gates plus a separate passing comparison against current demo under existing demo criteria; never rewrite failed 16k historical gates",
+  "visual_review": "Assistant reviews fixed seed-0/1 examples; does not override numerical gates",
+  "source_sha256": {
+    "experiments/caption_order_training.py": "03a77121b175514e023e93e0ebcb78a2253aa3d330b6051de91edc18896f422e",
+    "experiments/caption_order.py": "6b9aa36039817e037b251550803bde0dca9b08a25e9cfeda83a06a7f827b7d0d",
+    "avatar_diffusion/train_unconditional.py": "0a0efe3c7651560dc0874a71b5b242632d3b5b6e9c243b0a869e7d7a90669f2d",
+    "avatar_diffusion/training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19",
+    "avatar_diffusion/reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+    "avatar_diffusion/dataset.py": "2046ea5e8a624ff78cc6d958fcdc31a96482f74ca45fbff71b4a5c7232cd5832",
+    "avatar_diffusion/captions.py": "e8a37bf5fe3c7d5fb02e6fcb90973a8be67728a41c8139c849fc133adc76f619",
+    "avatar_diffusion/text_encoder.py": "92b809bf4754f3e34f5e821a4a33f453297923acf2d4fc139797a1564009890d",
+    "avatar_diffusion/ddpm.py": "1c7635dc8b1e909f4355df6f8b12b49b524bd1c6c7abdddf82999f43523d8d9c",
+    "experiments/compare_selection.py": "a02f7c2b40c6c51ce372dac521598cbc292f55085edf2c42dbcbed6aaefb2029",
+    "experiments/compare_ablation.py": "b546f1fa2ce96ce79a1ae5e62781c07e63008376915eeb8772b16c45c549c01f",
+    "avatar_diffusion/evaluate_conditioning.py": "7b7a5d468497b4753fa2067c4c0b688204d248d85af19ca2d194ed3c503d9394",
+    "avatar_diffusion/evaluate_quality.py": "f5d155219114dbc72c4232fea522f7107596f79b21e380980c319ee32a38c70d",
+    "experiments/compare_quality.py": "d8f3bf12817ff5154caa338bd7c66aeadc07521bd7e320e9621092a88c230433"
+  },
+  "limitations": [
+    "One training seed and repeated validation panels",
+    "Pixel order stability alone is not semantic correctness",
+    "Frozen shape probe is photometrically sensitive",
+    "No test/OOD selection or human-validation claim"
+  ]
+}

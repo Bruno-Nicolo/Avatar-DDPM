@@ -313,3 +313,24 @@ originali a 16k. Le predizioni originali sono riprodotte esattamente, quindi non
 è emerso un errore di allineamento delle valutazioni. Prima di modificare il
 training, servono giudizi umani sui contorni nelle schede già preparate. Pesi,
 architettura e demo restano invariati.
+
+## Esito dell'esperimento sull'ordine degli attributi
+
+Su richiesta dell'utente, il controllo visivo è affidato all'assistente; non è
+richiesta una revisione degli esempi da parte dell'utente. La revisione resta
+esplorativa e non viene presentata come validazione umana.
+
+Il test senza training conferma una forte sensibilità all'ordine delle 18 frasi,
+con contenuti e seed invariati. Due continuazioni identiche a budget di 2.000
+aggiornamenti confrontano ordine fisso e 50% ordine fisso / 50% mescolato. Il
+mescolamento riduce la sensibilità del 39%, ma peggiora gli edit di colore
+(35,16% → 18,75%), l'accuratezza del colore originale (42,19% → 21,88%) e KID
+(0,02446 → 0,03510). La modifica è respinta, senza cambiare architettura o demo.
+La loss sul rumore leggermente migliore non compensa questi peggioramenti.
+
+Il controllo a ordine fisso raggiunge KID 0,02446, migliore dello 0,03294 a 16k,
+ma non supera tutti i margini del confronto con la demo. I gate storici restano
+immutati. [Pesi, protocollo e controlli visivi](../checkpoints/caption-order-512-32x32-step18000/README.md)
+sono conservati. Questo esito non giustifica aggiungere layer o prolungare ancora
+il mescolamento automaticamente: la robustezza all'ordine, da sola, non equivale
+a un miglioramento del condizionamento semantico.

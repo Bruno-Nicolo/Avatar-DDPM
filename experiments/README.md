@@ -858,3 +858,32 @@ robustness with `experiments.caption_order_training robustness --checkpoint ...
 passing semantic, preservation, original-accuracy, diversity, size and KID
 non-regression gates. A passing pilot also needs the existing demo comparison
 before replacement. Full details are frozen in the protocol, before training.
+
+### Complete-caption order result: rejected
+
+Both matched runs finish at 18k updates, 288,000 examples and 562.5 epochs. They
+preserve the exact 16k history prefix and share final training RNG/sampler
+cursors. Both standard checkpoint loaders generate finite output for the full
+82-token prompt. All 98 tests pass.
+
+Mixed-order training reduces order RMSE 0.12154 → 0.07394 (39.16%), paired delta
+interval [−0.06326, −0.03137], passing the primary robustness gate. But canonical
+color-edit success falls 35.16% → 18.75%, and original color accuracy 42.19% →
+21.88%; paired differences have intervals [−32.81, −0.78] and [−35.16, −6.23]
+percentage points. The semantic-edit, preservation and original-accuracy gates
+fail. KID subset mean worsens 0.02446 → 0.03510; full-panel paired difference
++0.010248 [0.007810, 0.013033] fails the +0.01 upper-bound margin. Diversity and
+parameter-count gates pass. See the [final decision](results/caption-order-decision.json).
+
+Assistant review of all 32 fixed seed-0/1 cases confirms less severe order
+sensitivity but uneven responses to requested color edits. This is not blind
+human validation and does not override the frozen gates. The [bundle](../checkpoints/caption-order-512-32x32-step18000/README.md)
+preserves both checkpoints, complete reports, sample sheets, review and source
+hashes. This pilot does not establish that order augmentation always fails;
+only this continuation and budget were tested. No production change is adopted.
+
+The canonical 18k control improves KID versus 16k (0.02446 versus 0.03294). A
+separate [existing-criteria demo check](results/caption-order-control-demo-decision.json)
+still fails color-gain confidence, preservation and original-accuracy margins.
+This is an additional comparison of the control, not a redefinition of the
+mixed-order pilot. The demo remains on the explicit 128/8k checkpoint.

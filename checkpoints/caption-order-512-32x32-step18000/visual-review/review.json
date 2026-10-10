@@ -1,0 +1,13 @@
+{
+  "reviewer": "Assistant exploratory visual review; model and condition labels visible",
+  "selection": "All 16 fixed validation prompts, seeds 0 and 1; 32 cases in both order and edit panels",
+  "order_observation": "Mixed-order training reduces large hairstyle and color changes across permutations in most reviewed examples. Differences remain, including cases 13, 14 and 25. This is not complete invariance.",
+  "edit_observation": "Color response remains uneven. In cases 15/16, the mixed model stays dark when the requested edit is peach skin; in 23/24 it changes little for a lighter skin request. Cases 7/8 and 9/10 still show clear responses to a dark-skin edit.",
+  "quality_observation": "Images remain recognizable avatars in both arms; visual inspection alone does not establish distribution-level quality.",
+  "decision": "Visual review does not rescue the candidate from the measured color accuracy/edit regressions.",
+  "limitations": [
+    "No blind human review",
+    "Coarse 32x32 boundaries and closely spaced skin-color labels limit visual accuracy judgments",
+    "Observations are qualitative and do not override predeclared numeric gates"
+  ]
+}

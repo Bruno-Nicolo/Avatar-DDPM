@@ -1,0 +1,15 @@
+{
+  "control_mean_order_rmse": 0.12154169310815632,
+  "candidate_mean_order_rmse": 0.0739446100560599,
+  "ratio": 0.608388843080035,
+  "paired_95_interval": [
+    -0.06326197991438676,
+    -0.03136997833644273
+  ],
+  "mode_differences": {
+    "reverse": -0.045423894276609644,
+    "shuffle": -0.0497702718275832
+  },
+  "passed": true,
+  "limitation": "Stability is accepted only alongside semantic, quality and diversity gates"
+}
