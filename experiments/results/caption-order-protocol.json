@@ -1,0 +1,40 @@
+{
+  "intervention": "Diagnostic only: reorder all 18 complete attribute clauses without changing values or generation seeds",
+  "checkpoint": "checkpoints/conditional-stratified-512-32x32-step16000/checkpoint.pt",
+  "checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+  "source_evaluation": "data/runs/stratified-512-16000-conditioning",
+  "split": "validation",
+  "prompts": 16,
+  "generation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "variants": [
+    "reverse",
+    "shuffle with local Random(20261010)"
+  ],
+  "numerical_gate": "Lower paired prompt-bootstrap 95% bound of mean(order RMSE - 0.5 * seed-change RMSE) > 0, averaging both variants",
+  "visual_gate": "At least 4 of all 32 prespecified prompt/seed-0-or-1 cases show a clear content change in either permutation; uncertain cases do not count",
+  "visual_reviewer": "Assistant, exploratory; original/reverse/shuffle labels visible; no human validation claimed",
+  "continue_only_if": "Both numerical and visual diagnostic gates pass",
+  "conditional_next_experiment": "Two equal 2000-update continuations from the same 16k checkpoint, original clause order versus shuffled complete clauses; freeze a separate training protocol before either run",
+  "source_sha256": {
+    "experiments/caption_order.py": "6b9aa36039817e037b251550803bde0dca9b08a25e9cfeda83a06a7f827b7d0d",
+    "avatar_diffusion/captions.py": "e8a37bf5fe3c7d5fb02e6fcb90973a8be67728a41c8139c849fc133adc76f619",
+    "avatar_diffusion/sample_conditional.py": "f62df8ada64d95c36f3663cd06533478c9251c1ad7ad610f53ebc12b3a642c5f",
+    "avatar_diffusion/text_encoder.py": "92b809bf4754f3e34f5e821a4a33f453297923acf2d4fc139797a1564009890d",
+    "avatar_diffusion/ddpm.py": "1c7635dc8b1e909f4355df6f8b12b49b524bd1c6c7abdddf82999f43523d8d9c"
+  },
+  "limitations": [
+    "Order sensitivity does not prove attribute entanglement is caused by positional shortcuts",
+    "A large pixel difference is not by itself a loss of semantic fidelity",
+    "Probe shape predictions remain photometrically sensitive; no acceptance decision uses them alone",
+    "Reused validation panel, one training seed, no test/OOD or change to frozen historical gates"
+  ]
+}
