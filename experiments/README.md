@@ -798,3 +798,21 @@ Recompute the duration decision from preserved reports:
   --quality-comparison experiments/results/stratified-512-duration-quality-comparison.json \
   --mode duration --output data/runs/stratified-512-duration-rechecked.json
 ```
+
+## Label-hidden shape-edit review
+
+The [exploratory review](results/shape-edit-review/README.md) compares 512/8k and
+512/16k on all 16 fixed validation prompts and seeds 0/1, with shuffled model
+labels and pair order. Ratings were recorded before opening the key. On 32
+color-edit pairs per model, assistant review finds 26/21 with no clear outline
+change, 0/2 visibly different and 6/9 uncertain. This is not human validation or
+evidence of non-inferiority. Sixteen identity and sixteen gamma controls produce
+no false visible-change judgments, with one uncertain case in each group.
+
+Global gamma changes the frozen probe's shape prediction on 28–40% of 16k
+original generations and 34–45% of 8k originals without moving pixels. All 1,024
+saved shape predictions reproduce exactly, excluding a row/image alignment
+mistake. Photometric sensitivity cannot quantify probe error on actual edits or
+excuse generator regressions. The frozen gates and demo remain unchanged. Human
+ratings on the saved sheets are the next useful check before another generator
+intervention; the rejected gamma-augmented probe is not promoted or repeated.

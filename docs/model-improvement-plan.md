@@ -301,3 +301,15 @@ Il prossimo intervento dovrebbe verificare la conservazione della forma con
 una valutazione indipendente su edit appaiati, prima di aggiungere capacità al
 modello o prolungare ancora il training. Le soglie di questo esperimento restano
 immutate; una nuova valutazione richiede un protocollo dichiarato prima dei risultati.
+
+## Controllo indipendente degli edit
+
+La [revisione con etichette nascoste](../experiments/results/shape-edit-review/README.md)
+è completa come analisi esplorativa dell'assistente. Su 32 coppie per modello,
+512/8k ha 0 cambiamenti visibili e 6 casi incerti; 512/16k ha 2 cambiamenti visibili
+e 9 incerti. Questo non costituisce una verifica umana o un superamento dei gate.
+Il probe cambia classe anche applicando soltanto gamma al 28–40% delle immagini
+originali a 16k. Le predizioni originali sono riprodotte esattamente, quindi non
+è emerso un errore di allineamento delle valutazioni. Prima di modificare il
+training, servono giudizi umani sui contorni nelle schede già preparate. Pesi,
+architettura e demo restano invariati.

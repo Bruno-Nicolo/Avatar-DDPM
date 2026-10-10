@@ -1,0 +1,31 @@
+{
+  "models": [
+    "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+    "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73"
+  ],
+  "selection": "All 16 existing validation prompts, seeds 0 and 1; no visual selection",
+  "task": "Compare visible face outline only; ignore color, hair, eyes and accessories",
+  "labels": [
+    "same",
+    "different",
+    "uncertain"
+  ],
+  "uncertain": "Use when the face boundary is obscured or too poorly defined",
+  "controls": "16 identical pairs and 16 global gamma-0.7 pairs; fixed spatial coordinates",
+  "random_seed": 20261010,
+  "reviewer": "Assistant visual review; exploratory, not human validation",
+  "decision": "No automatic promotion or replacement of frozen acceptance gates",
+  "source_sha256": "cff32a4b307145ae74c78f6ff640ef2238dfea93d7745cddaeae1a1fdddc51a3",
+  "probe_sha256": "64b1bb6407ce2590bb6e9849e73a53e292b7885c4f1fa79bb108d48511f0573f",
+  "inputs": {
+    "data/runs/stratified-512-conditioning/metrics.json": "16604399cdca52b9929ef4832f14eb8ccc0f0b8facfe27e3cabcf5f48328838f",
+    "data/runs/stratified-512-conditioning/samples.pt": "035f93f08344f7ae9316d8049bbde5d38df7eb62263201aa45e1ebefa8a2a08a",
+    "data/runs/stratified-512-16000-conditioning/metrics.json": "5e3f479faf4cfe43f33e0f264cbd45c61509746c49b6328eaf1496bec5855f5c",
+    "data/runs/stratified-512-16000-conditioning/samples.pt": "a7566da5c287f293fd4f2ec1f17444a534cde8de2ccc17107bac8b367eba032e"
+  },
+  "limitations": [
+    "Model labels hidden, but appearances and prior results can reveal identity",
+    "32x32 face outlines can be ambiguous; no calibrated visual reviewer",
+    "Gamma is a photometric stress test, not a simulation of prompt color edits"
+  ]
+}

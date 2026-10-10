@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "checkpoint_sha256": "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+      "gamma": 0.7,
+      "count": 128,
+      "shape_prediction_change_rate": 0.453125
+    },
+    {
+      "checkpoint_sha256": "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+      "gamma": 1.0,
+      "count": 128,
+      "shape_prediction_change_rate": 0.0
+    },
+    {
+      "checkpoint_sha256": "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+      "gamma": 1.3,
+      "count": 128,
+      "shape_prediction_change_rate": 0.34375
+    },
+    {
+      "checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+      "gamma": 0.7,
+      "count": 128,
+      "shape_prediction_change_rate": 0.3984375
+    },
+    {
+      "checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+      "gamma": 1.0,
+      "count": 128,
+      "shape_prediction_change_rate": 0.0
+    },
+    {
+      "checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+      "gamma": 1.3,
+      "count": 128,
+      "shape_prediction_change_rate": 0.28125
+    }
+  ],
+  "limitation": "Gamma is a photometric stress test, not a simulation of prompt color edits"
+}

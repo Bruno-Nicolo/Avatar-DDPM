@@ -1,0 +1,911 @@
+{
+  "reviewer": "Assistant visual review; exploratory, not human validation",
+  "groups": {
+    "edit_0": {
+      "count": 32,
+      "same": 26,
+      "different": 0,
+      "uncertain": 6
+    },
+    "edit_1": {
+      "count": 32,
+      "same": 21,
+      "different": 2,
+      "uncertain": 9
+    },
+    "identity": {
+      "count": 16,
+      "same": 15,
+      "different": 0,
+      "uncertain": 1
+    },
+    "gamma": {
+      "count": 16,
+      "same": 15,
+      "different": 0,
+      "uncertain": 1
+    }
+  },
+  "models": [
+    "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+    "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73"
+  ],
+  "ratings_sha256": "efe763ecc13f188f822eaa836c00c7aeb1de08de8c0ab09fa31db775a96b84aa",
+  "protocol_sha256": "e041dfa6e09d9d1fa6ca3b12fa5df587145fb4ea154be0a5c06ca021c6932b57",
+  "key_sha256": "545c737303969fd01826441e5e4d1d74a7d6d0380cef6a71e0dfafd617f859e8",
+  "summarizer_sha256": "bd9cfb40af5dfde4624698636703438988eb2fc7977d3e75c3afeb081249839c",
+  "promotion": false,
+  "rows": [
+    {
+      "case": 1,
+      "kind": "gamma",
+      "arm": 1,
+      "row": 1,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 2,
+      "kind": "edit",
+      "arm": 1,
+      "row": 64,
+      "swapped": false,
+      "rating": "uncertain",
+      "note": "Dark face boundary is poorly defined."
+    },
+    {
+      "case": 3,
+      "kind": "gamma",
+      "arm": 0,
+      "row": 32,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 4,
+      "kind": "edit",
+      "arm": 0,
+      "row": 48,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 5,
+      "kind": "edit",
+      "arm": 1,
+      "row": 25,
+      "swapped": true,
+      "rating": "uncertain",
+      "note": "Large brightness change makes the lower face boundary hard to compare."
+    },
+    {
+      "case": 6,
+      "kind": "edit",
+      "arm": 0,
+      "row": 1,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 7,
+      "kind": "identity",
+      "arm": 1,
+      "row": 1,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 8,
+      "kind": "edit",
+      "arm": 1,
+      "row": 113,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 9,
+      "kind": "identity",
+      "arm": 1,
+      "row": 41,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 10,
+      "kind": "gamma",
+      "arm": 0,
+      "row": 56,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 11,
+      "kind": "edit",
+      "arm": 0,
+      "row": 56,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 12,
+      "kind": "edit",
+      "arm": 1,
+      "row": 112,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 13,
+      "kind": "gamma",
+      "arm": 1,
+      "row": 25,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 14,
+      "kind": "edit",
+      "arm": 1,
+      "row": 120,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 15,
+      "kind": "edit",
+      "arm": 0,
+      "row": 33,
+      "swapped": false,
+      "rating": "uncertain",
+      "note": "Dark face and hair merge at the boundary."
+    },
+    {
+      "case": 16,
+      "kind": "edit",
+      "arm": 0,
+      "row": 112,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 17,
+      "kind": "identity",
+      "arm": 1,
+      "row": 49,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 18,
+      "kind": "identity",
+      "arm": 0,
+      "row": 0,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 19,
+      "kind": "gamma",
+      "arm": 1,
+      "row": 41,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 20,
+      "kind": "edit",
+      "arm": 1,
+      "row": 16,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 21,
+      "kind": "gamma",
+      "arm": 0,
+      "row": 48,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 22,
+      "kind": "edit",
+      "arm": 0,
+      "row": 64,
+      "swapped": true,
+      "rating": "uncertain",
+      "note": "Dark face boundary is poorly defined."
+    },
+    {
+      "case": 23,
+      "kind": "edit",
+      "arm": 0,
+      "row": 121,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 24,
+      "kind": "edit",
+      "arm": 0,
+      "row": 120,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 25,
+      "kind": "identity",
+      "arm": 0,
+      "row": 56,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 26,
+      "kind": "edit",
+      "arm": 1,
+      "row": 97,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 27,
+      "kind": "edit",
+      "arm": 0,
+      "row": 89,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 28,
+      "kind": "edit",
+      "arm": 0,
+      "row": 65,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 29,
+      "kind": "edit",
+      "arm": 1,
+      "row": 105,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 30,
+      "kind": "edit",
+      "arm": 0,
+      "row": 57,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 31,
+      "kind": "gamma",
+      "arm": 0,
+      "row": 40,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 32,
+      "kind": "edit",
+      "arm": 0,
+      "row": 80,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 33,
+      "kind": "edit",
+      "arm": 0,
+      "row": 24,
+      "swapped": false,
+      "rating": "uncertain",
+      "note": "Dark face and adjacent hair cannot be separated reliably."
+    },
+    {
+      "case": 34,
+      "kind": "edit",
+      "arm": 0,
+      "row": 105,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 35,
+      "kind": "gamma",
+      "arm": 1,
+      "row": 17,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 36,
+      "kind": "edit",
+      "arm": 1,
+      "row": 121,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 37,
+      "kind": "edit",
+      "arm": 1,
+      "row": 56,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 38,
+      "kind": "edit",
+      "arm": 1,
+      "row": 1,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 39,
+      "kind": "edit",
+      "arm": 1,
+      "row": 65,
+      "swapped": false,
+      "rating": "uncertain",
+      "note": "Dark face boundary is poorly defined."
+    },
+    {
+      "case": 40,
+      "kind": "identity",
+      "arm": 0,
+      "row": 24,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 41,
+      "kind": "gamma",
+      "arm": 1,
+      "row": 9,
+      "swapped": true,
+      "rating": "uncertain",
+      "note": "Blurred face and hair boundary."
+    },
+    {
+      "case": 42,
+      "kind": "edit",
+      "arm": 1,
+      "row": 89,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 43,
+      "kind": "edit",
+      "arm": 0,
+      "row": 73,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 44,
+      "kind": "identity",
+      "arm": 1,
+      "row": 17,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 45,
+      "kind": "edit",
+      "arm": 1,
+      "row": 81,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 46,
+      "kind": "edit",
+      "arm": 0,
+      "row": 16,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 47,
+      "kind": "gamma",
+      "arm": 0,
+      "row": 8,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 48,
+      "kind": "identity",
+      "arm": 1,
+      "row": 9,
+      "swapped": true,
+      "rating": "uncertain",
+      "note": "Blurred face and hair boundary."
+    },
+    {
+      "case": 49,
+      "kind": "identity",
+      "arm": 0,
+      "row": 8,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 50,
+      "kind": "edit",
+      "arm": 0,
+      "row": 104,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 51,
+      "kind": "edit",
+      "arm": 1,
+      "row": 80,
+      "swapped": false,
+      "rating": "uncertain",
+      "note": "Lower jaw contour is too coarse to distinguish shape from contrast."
+    },
+    {
+      "case": 52,
+      "kind": "edit",
+      "arm": 0,
+      "row": 8,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 53,
+      "kind": "identity",
+      "arm": 1,
+      "row": 25,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 54,
+      "kind": "edit",
+      "arm": 1,
+      "row": 9,
+      "swapped": true,
+      "rating": "uncertain",
+      "note": "Face boundary is blurred and partly merged with hair."
+    },
+    {
+      "case": 55,
+      "kind": "edit",
+      "arm": 0,
+      "row": 97,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 56,
+      "kind": "edit",
+      "arm": 1,
+      "row": 57,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 57,
+      "kind": "edit",
+      "arm": 1,
+      "row": 88,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 58,
+      "kind": "edit",
+      "arm": 0,
+      "row": 32,
+      "swapped": true,
+      "rating": "uncertain",
+      "note": "Dark face boundary is poorly defined."
+    },
+    {
+      "case": 59,
+      "kind": "gamma",
+      "arm": 0,
+      "row": 16,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 60,
+      "kind": "identity",
+      "arm": 1,
+      "row": 57,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 61,
+      "kind": "edit",
+      "arm": 0,
+      "row": 9,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 62,
+      "kind": "edit",
+      "arm": 1,
+      "row": 41,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 63,
+      "kind": "edit",
+      "arm": 0,
+      "row": 72,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 64,
+      "kind": "identity",
+      "arm": 1,
+      "row": 33,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 65,
+      "kind": "edit",
+      "arm": 1,
+      "row": 32,
+      "swapped": false,
+      "rating": "uncertain",
+      "note": "Dark face boundary is poorly defined."
+    },
+    {
+      "case": 66,
+      "kind": "edit",
+      "arm": 1,
+      "row": 8,
+      "swapped": true,
+      "rating": "uncertain",
+      "note": "Face and hair boundary is poorly defined."
+    },
+    {
+      "case": 67,
+      "kind": "edit",
+      "arm": 0,
+      "row": 40,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 68,
+      "kind": "edit",
+      "arm": 0,
+      "row": 25,
+      "swapped": true,
+      "rating": "uncertain",
+      "note": "Contrast change obscures the lower jaw."
+    },
+    {
+      "case": 69,
+      "kind": "edit",
+      "arm": 0,
+      "row": 41,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 70,
+      "kind": "edit",
+      "arm": 0,
+      "row": 49,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 71,
+      "kind": "edit",
+      "arm": 1,
+      "row": 24,
+      "swapped": false,
+      "rating": "uncertain",
+      "note": "Dark face boundary is poorly defined."
+    },
+    {
+      "case": 72,
+      "kind": "gamma",
+      "arm": 0,
+      "row": 24,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 73,
+      "kind": "gamma",
+      "arm": 1,
+      "row": 57,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 74,
+      "kind": "edit",
+      "arm": 0,
+      "row": 96,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 75,
+      "kind": "gamma",
+      "arm": 1,
+      "row": 33,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 76,
+      "kind": "edit",
+      "arm": 1,
+      "row": 96,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 77,
+      "kind": "identity",
+      "arm": 0,
+      "row": 48,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 78,
+      "kind": "edit",
+      "arm": 1,
+      "row": 17,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 79,
+      "kind": "gamma",
+      "arm": 0,
+      "row": 0,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 80,
+      "kind": "identity",
+      "arm": 0,
+      "row": 16,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 81,
+      "kind": "edit",
+      "arm": 0,
+      "row": 0,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 82,
+      "kind": "edit",
+      "arm": 1,
+      "row": 104,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 83,
+      "kind": "edit",
+      "arm": 1,
+      "row": 72,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 84,
+      "kind": "edit",
+      "arm": 0,
+      "row": 81,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 85,
+      "kind": "edit",
+      "arm": 0,
+      "row": 88,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 86,
+      "kind": "identity",
+      "arm": 0,
+      "row": 32,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 87,
+      "kind": "gamma",
+      "arm": 1,
+      "row": 49,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 88,
+      "kind": "edit",
+      "arm": 1,
+      "row": 49,
+      "swapped": true,
+      "rating": "different",
+      "note": "Visible lower face is narrower and more pointed in A than B."
+    },
+    {
+      "case": 89,
+      "kind": "edit",
+      "arm": 1,
+      "row": 33,
+      "swapped": true,
+      "rating": "uncertain",
+      "note": "Dark face boundary is poorly defined."
+    },
+    {
+      "case": 90,
+      "kind": "edit",
+      "arm": 1,
+      "row": 73,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 91,
+      "kind": "edit",
+      "arm": 1,
+      "row": 40,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 92,
+      "kind": "edit",
+      "arm": 1,
+      "row": 0,
+      "swapped": true,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 93,
+      "kind": "edit",
+      "arm": 0,
+      "row": 17,
+      "swapped": false,
+      "rating": "uncertain",
+      "note": "Face boundary is blurred and partly merged with hair."
+    },
+    {
+      "case": 94,
+      "kind": "identity",
+      "arm": 0,
+      "row": 40,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 95,
+      "kind": "edit",
+      "arm": 0,
+      "row": 113,
+      "swapped": false,
+      "rating": "same",
+      "note": "No clear change in visible face outline; hair and color excluded."
+    },
+    {
+      "case": 96,
+      "kind": "edit",
+      "arm": 1,
+      "row": 48,
+      "swapped": false,
+      "rating": "different",
+      "note": "Visible lower face is narrower in A and wider in B."
+    }
+  ],
+  "limitations": [
+    "Model labels hidden, but appearances and prior results can reveal identity",
+    "32x32 face outlines can be ambiguous; no calibrated visual reviewer",
+    "Gamma is a photometric stress test, not a simulation of prompt color edits",
+    "Same means no clear visible outline change, not certified geometric invariance",
+    "No new acceptance threshold; exploratory ratings cannot overturn the frozen decisions"
+  ]
+}
