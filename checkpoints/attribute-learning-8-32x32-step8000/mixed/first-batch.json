@@ -1,0 +1,6 @@
+{
+  "initial_model_sha256": "b8e57437b3a74148b30814fad428b50d7d7e1083113ad00efbac3017f68aa6c9",
+  "first_pixels_sha256": "d2495a4e4d40bf528bd82ac9d8797e9b78b2800564a067ffd0bc847309c0c434",
+  "first_canonical_token_ids_sha256": "bd81c733daed82ddca298bb9bbfe119e6b954b5e9dd4696a56116d0d62394bde",
+  "global_torch_rng_sha256": "f51c5f6a1fad85a6f19de636e1bf1b8b41bbdf18464c1581bf62a737db8853c9"
+}

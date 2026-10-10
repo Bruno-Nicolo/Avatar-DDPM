@@ -931,3 +931,32 @@ and remains secondary, with its known shape limitation. No tiny-set KID or
 diversity-quality improvement is claimed. Success does not demonstrate general
 prompt composition; failure at a finite budget does not prove an architectural
 limit. No inference canonicalizer, production change or demo promotion is made.
+
+### Tiny-set result: acquisition not demonstrated
+
+Both from-scratch runs finish at 8k updates with identical initial weights,
+canonical first batch, complete configuration and final RNG/sampler states.
+Canonical training reconstructs all 64 original-order requests inside the
+target match radius, but only 2/64 reverse and 1/64 shuffled requests. Its
+color contradiction ratio is 1.113, below 1.25; its shape ratio is 2.520.
+The latter is dependence, not proof of correct independent editing.
+
+Mixed-order training accepts 55/64 canonical, 50/64 reverse and 45/64 shuffled
+requests, improving reordered reconstruction. It still fails the declared
+reconstruction gates. All color/shape contradiction checks fail: ratios are
+1.001–1.025. Neither arm passes the prospective acquisition decision.
+
+The classifier recognizes all eight real colors/shapes correctly. Canonical-order
+color edits score 0/16 for both arms; shape edits score 2/16 and 0/16 respectively.
+Assistant review of all 96 fixed target/seed/order/arm triplets confirms mostly
+unchanged colors and some changes to hairstyle/identity during canonical shape
+edits. Review is exploratory; edited captions have no exact ground-truth targets.
+
+The [complete bundle](../checkpoints/attribute-learning-8-32x32-step8000/README.md)
+preserves both final checkpoints, all evaluation tensors, reports and sheets.
+[Decision](results/attribute-learning-decision.json) and
+[runtime audit](results/attribute-learning-runtime.json) preserve the frozen
+criteria and actual configuration checks. All 102 tests pass. No architecture,
+inference prompt processing or demo choice is changed. These results support
+testing paired image examples that isolate one attribute; they do not justify
+claiming that more updates or a larger network will solve the conditioning issue.

@@ -1,0 +1,50 @@
+{
+  "reviewer": "assistant",
+  "method": "Exploratory review with visible target/column labels; no blind human validation",
+  "scope": {
+    "arms": [
+      "canonical",
+      "mixed"
+    ],
+    "orders": [
+      "canonical",
+      "reverse",
+      "shuffle"
+    ],
+    "targets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "seeds": [
+      0,
+      1
+    ],
+    "original_edit_triplets": 96,
+    "sheets": 6
+  },
+  "canonical": {
+    "canonical": "Original prompts closely reconstruct the target identities. Color-edit columns remain largely unchanged, including the requested very-pale to deep-brown transitions. Shape edits for targets 1, 3 and 7 visibly replace hairstyles/identity rather than isolating facial geometry; several other shape edits are nearly unchanged.",
+    "reverse": "Most originals resemble a small set of other identities, often gray-haired or short-haired medium-brown faces. Color edits remain almost identical to originals; shape edits sometimes switch hairstyle. Original target identities are poorly retained.",
+    "shuffle": "Originals again concentrate on a few other identities. Color edits mostly leave face color unchanged; occasional identity changes in shape edits do not establish independent shape control."
+  },
+  "mixed": {
+    "canonical": "Most originals resemble their intended targets, but target 6 is unstable and the second seed resembles another identity. Color and shape edits usually retain the original appearance; target 1 second-seed edits change hairstyle, not just the requested field.",
+    "reverse": "Target identities are more recognizable than under fixed-order training with reverse prompts. Targets 1, 3 and 6 remain unstable between seeds. Color edits mostly preserve the original skin tone; shape-edit geometry is usually nearly unchanged.",
+    "shuffle": "Identity recognition remains substantially better than the fixed-order shuffled panel, with failures concentrated in targets 1, 3 and 6 and an identity change at target 0 seed1. Edits rarely show the requested independent color/geometry change."
+  },
+  "interpretation": "Visual evidence agrees with failure of independent conditioning; improved order robustness alone is insufficient. No exact counterfactual edited target exists, and the review does not override prospective gates.",
+  "sheet_sha256": {
+    "canonical/canonical": "b2153173542aaf5dac3176368520e1632809a993e0b9c77157dbe7369321e6c6",
+    "canonical/reverse": "21c5e9d6e4c6ef441023ef9d682667afe844768b73af93c7d54ba9f8b79d51c2",
+    "canonical/shuffle": "9760673e9c44c2c1130e9f10cfa0324d01483d5b5158d992a40466824336fdca",
+    "mixed/canonical": "35bf825297771af41543bb349f02bc7960556b98c230c194744f89164a67b64e",
+    "mixed/reverse": "ce1b378645df854af5daf18239101558ac7a0174323cd4c4023f6bc98f33c34e",
+    "mixed/shuffle": "d8a2be91042588e0251647eb0240817087e959075a2e41a9ec560b0d08ad2be2"
+  }
+}

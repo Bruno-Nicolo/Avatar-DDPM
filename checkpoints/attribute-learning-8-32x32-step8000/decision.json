@@ -1,0 +1,243 @@
+{
+  "purpose": "Bounded tiny-set attribute acquisition diagnostic; no model promotion",
+  "protocol_sha256": "521ea480bbc0490d58414485c0acc7562b616cee12e3bf9859bc972b47b9b77f",
+  "arms": {
+    "canonical": {
+      "checkpoint_sha256": "5fa179314ef0b44d6064ad62b32d190e135bc36c3e8d31be9711c20a1cbd36d6",
+      "modes": {
+        "canonical": {
+          "nearest_target_accuracy": 1.0,
+          "accepted_target_accuracy": 1.0,
+          "accepted_counts_per_target": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "reconstruction_passed": true,
+          "attribute_use": {
+            "face_color": {
+              "wrong_to_correct_ratio": 1.1125949621200562,
+              "targets_with_positive_increase": 7,
+              "passed": false
+            },
+            "face_shape": {
+              "wrong_to_correct_ratio": 2.519573926925659,
+              "targets_with_positive_increase": 8,
+              "passed": true
+            }
+          },
+          "acquisition_passed": false,
+          "secondary_probe_edits": {
+            "color_edit_requested_accuracy": 0.0,
+            "shape_edit_requested_accuracy": 0.125,
+            "color_edit_predicted_shape_preservation": 0.9375,
+            "shape_edit_predicted_color_preservation": 0.625
+          }
+        },
+        "reverse": {
+          "nearest_target_accuracy": 0.328125,
+          "accepted_target_accuracy": 0.03125,
+          "accepted_counts_per_target": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "reconstruction_passed": false,
+          "attribute_use": {
+            "face_color": {
+              "wrong_to_correct_ratio": 1.025242567062378,
+              "targets_with_positive_increase": 6,
+              "passed": false
+            },
+            "face_shape": {
+              "wrong_to_correct_ratio": 1.0655263662338257,
+              "targets_with_positive_increase": 6,
+              "passed": false
+            }
+          },
+          "acquisition_passed": false,
+          "secondary_probe_edits": {
+            "color_edit_requested_accuracy": 0.0625,
+            "shape_edit_requested_accuracy": 0.5,
+            "color_edit_predicted_shape_preservation": 0.875,
+            "shape_edit_predicted_color_preservation": 0.5625
+          }
+        },
+        "shuffle": {
+          "nearest_target_accuracy": 0.375,
+          "accepted_target_accuracy": 0.015625,
+          "accepted_counts_per_target": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reconstruction_passed": false,
+          "attribute_use": {
+            "face_color": {
+              "wrong_to_correct_ratio": 1.0162577629089355,
+              "targets_with_positive_increase": 5,
+              "passed": false
+            },
+            "face_shape": {
+              "wrong_to_correct_ratio": 1.1232320070266724,
+              "targets_with_positive_increase": 6,
+              "passed": false
+            }
+          },
+          "acquisition_passed": false,
+          "secondary_probe_edits": {
+            "color_edit_requested_accuracy": 0.0,
+            "shape_edit_requested_accuracy": 0.375,
+            "color_edit_predicted_shape_preservation": 1.0,
+            "shape_edit_predicted_color_preservation": 0.6875
+          }
+        }
+      },
+      "all_orders_acquisition_passed": false,
+      "interpretation": "Acquisition not demonstrated within the declared finite budget: target reconstruction fails in at least one order",
+      "real_target_probe_accuracy": {
+        "color_accuracy": 1.0,
+        "shape_accuracy": 1.0
+      }
+    },
+    "mixed": {
+      "checkpoint_sha256": "005e98cdbb987277b3b69f17a5dd5f255cb75d9968f6e30e6f89a9b76e6444f0",
+      "modes": {
+        "canonical": {
+          "nearest_target_accuracy": 0.90625,
+          "accepted_target_accuracy": 0.859375,
+          "accepted_counts_per_target": [
+            8,
+            8,
+            8,
+            6,
+            7,
+            8,
+            2,
+            8
+          ],
+          "reconstruction_passed": false,
+          "attribute_use": {
+            "face_color": {
+              "wrong_to_correct_ratio": 1.0007996559143066,
+              "targets_with_positive_increase": 3,
+              "passed": false
+            },
+            "face_shape": {
+              "wrong_to_correct_ratio": 1.0131936073303223,
+              "targets_with_positive_increase": 5,
+              "passed": false
+            }
+          },
+          "acquisition_passed": false,
+          "secondary_probe_edits": {
+            "color_edit_requested_accuracy": 0.0,
+            "shape_edit_requested_accuracy": 0.0,
+            "color_edit_predicted_shape_preservation": 1.0,
+            "shape_edit_predicted_color_preservation": 0.875
+          }
+        },
+        "reverse": {
+          "nearest_target_accuracy": 0.859375,
+          "accepted_target_accuracy": 0.78125,
+          "accepted_counts_per_target": [
+            8,
+            4,
+            8,
+            3,
+            7,
+            8,
+            4,
+            8
+          ],
+          "reconstruction_passed": false,
+          "attribute_use": {
+            "face_color": {
+              "wrong_to_correct_ratio": 1.0015615224838257,
+              "targets_with_positive_increase": 4,
+              "passed": false
+            },
+            "face_shape": {
+              "wrong_to_correct_ratio": 1.0249114036560059,
+              "targets_with_positive_increase": 6,
+              "passed": false
+            }
+          },
+          "acquisition_passed": false,
+          "secondary_probe_edits": {
+            "color_edit_requested_accuracy": 0.0,
+            "shape_edit_requested_accuracy": 0.0,
+            "color_edit_predicted_shape_preservation": 1.0,
+            "shape_edit_predicted_color_preservation": 0.6875
+          }
+        },
+        "shuffle": {
+          "nearest_target_accuracy": 0.8125,
+          "accepted_target_accuracy": 0.703125,
+          "accepted_counts_per_target": [
+            7,
+            3,
+            8,
+            2,
+            7,
+            8,
+            2,
+            8
+          ],
+          "reconstruction_passed": false,
+          "attribute_use": {
+            "face_color": {
+              "wrong_to_correct_ratio": 1.0015344619750977,
+              "targets_with_positive_increase": 3,
+              "passed": false
+            },
+            "face_shape": {
+              "wrong_to_correct_ratio": 1.014185905456543,
+              "targets_with_positive_increase": 4,
+              "passed": false
+            }
+          },
+          "acquisition_passed": false,
+          "secondary_probe_edits": {
+            "color_edit_requested_accuracy": 0.0625,
+            "shape_edit_requested_accuracy": 0.0,
+            "color_edit_predicted_shape_preservation": 1.0,
+            "shape_edit_predicted_color_preservation": 0.875
+          }
+        }
+      },
+      "all_orders_acquisition_passed": false,
+      "interpretation": "Acquisition not demonstrated within the declared finite budget: target reconstruction fails in at least one order",
+      "real_target_probe_accuracy": {
+        "color_accuracy": 1.0,
+        "shape_accuracy": 1.0
+      }
+    }
+  },
+  "promotion": false,
+  "inference_prompt_rewriting": false,
+  "demo_checkpoint": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
+  "limitations": [
+    "Only four of eleven colors and two of seven shapes; other attributes are not balanced",
+    "The selected images differ in other attributes and are not exact one-attribute counterfactual pairs",
+    "Noise-MSE contradiction response is a diagnostic of conditional dependence, not proof that generated edits are semantically correct",
+    "One seed and finite budget; failure cannot rule out undertraining or another optimization regime",
+    "Training-target reconstruction, not a held-out image benchmark; no test/OOD data are read",
+    "Assistant visual review is exploratory, not blind human validation; shape probe is photometrically sensitive"
+  ]
+}

@@ -334,3 +334,33 @@ immutati. [Pesi, protocollo e controlli visivi](../checkpoints/caption-order-512
 sono conservati. Questo esito non giustifica aggiungere layer o prolungare ancora
 il mescolamento automaticamente: la robustezza all'ordine, da sola, non equivale
 a un miglioramento del condizionamento semantico.
+
+## Acquisizione su otto immagini bilanciate
+
+Il test è completo e non modifica il testo in generazione. Due reti identiche
+partono da zero e ricevono 8.000 aggiornamenti su quattro colori × due forme.
+La rete a ordine fisso ricostruisce correttamente tutti i 64 prompt originali,
+ma solo il 3,13% dei prompt invertiti e l'1,56% di quelli mescolati. Contraddire
+il colore aumenta l'errore sul rumore dell'11,26%, sotto il 25% richiesto.
+La risposta alla forma supera questo controllo, ma alcuni edit cambiano anche
+capelli e identità: non è un controllo indipendente riuscito.
+
+La rete con ordine variato ricostruisce l'85,94% / 78,13% / 70,31% dei casi
+nei tre ordini, ma contraddire colore o forma cambia l'errore soltanto dello
+0,08–2,49%. Falliscono tutti i controlli di uso dei singoli attributi. Ho
+controllato tutte le sei schede di edit: molti cambiamenti richiesti vengono
+ignorati. Nessuna rete supera il protocollo; la demo resta invariata.
+
+Il risultato dimostra che la rete può ricostruire le otto identità nell'ordine
+appreso, senza dimostrare che controlli separatamente gli attributi. Gli altri
+attributi distinguono le immagini: usarli come scorciatoia è un'ipotesi plausibile,
+non una causa provata. Il passo mirato successivo è preparare esempi appaiati in
+cui cambia un solo attributo, verificandone disponibilità e provenienza, e usare
+sempre descrizioni complete e fedeli. Prima di aggiungere capacità alla rete,
+questo permetterebbe di dare un segnale di apprendimento più diretto. Il test
+attuale non esclude un diverso regime di ottimizzazione e non misura la
+generalizzazione del modello su 512 immagini.
+
+[Protocollo, pesi, metriche e controllo visivo](../checkpoints/attribute-learning-8-32x32-step8000/README.md)
+sono conservati. I 102 test passano; configurazioni, pesi iniziali e stati casuali
+sono stati verificati, compreso il caricamento standard con prompt di 82 token.

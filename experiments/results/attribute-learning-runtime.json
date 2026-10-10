@@ -1,0 +1,33 @@
+{
+  "identical_first_batch_audit": {
+    "initial_model_sha256": "b8e57437b3a74148b30814fad428b50d7d7e1083113ad00efbac3017f68aa6c9",
+    "first_pixels_sha256": "d2495a4e4d40bf528bd82ac9d8797e9b78b2800564a067ffd0bc847309c0c434",
+    "first_canonical_token_ids_sha256": "bd81c733daed82ddca298bb9bbfe119e6b954b5e9dd4696a56116d0d62394bde",
+    "global_torch_rng_sha256": "f51c5f6a1fad85a6f19de636e1bf1b8b41bbdf18464c1581bf62a737db8853c9"
+  },
+  "identical_full_configuration": true,
+  "identical_final_rng_states": true,
+  "identical_final_sampler": {
+    "epoch": 8000,
+    "next_batch": 0
+  },
+  "identical_training_and_validation_ids": true,
+  "different_final_weights": true,
+  "all_actual_hyperparameters_match_protocol": true,
+  "all_frozen_sources_unchanged": true,
+  "standard_loader_full_82_token_prompt_finite_both_arms": true,
+  "steps_per_arm": 8000,
+  "examples_per_arm": 64000,
+  "parameters": 413827,
+  "checkpoints": {
+    "canonical": "5fa179314ef0b44d6064ad62b32d190e135bc36c3e8d31be9711c20a1cbd36d6",
+    "mixed": "005e98cdbb987277b3b69f17a5dd5f255cb75d9968f6e30e6f89a9b76e6444f0"
+  },
+  "tests": {
+    "runner": "python -m unittest discover -s tests -q",
+    "passed": 102
+  },
+  "all_six_target_match_panels_recomputed_exactly": true,
+  "all_edited_probe_predictions_recomputed_exactly": true,
+  "first_prompt_seed0_each_arm_order_reproduced_exactly": true
+}

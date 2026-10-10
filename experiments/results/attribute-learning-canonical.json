@@ -1,0 +1,4227 @@
+{
+  "checkpoint_sha256": "5fa179314ef0b44d6064ad62b32d190e135bc36c3e8d31be9711c20a1cbd36d6",
+  "protocol_sha256": "521ea480bbc0490d58414485c0acc7562b616cee12e3bf9859bc972b47b9b77f",
+  "training_images": [
+    "cs10102057291394898375.png",
+    "cs10126020588517058346.png",
+    "cs10220090519742621460.png",
+    "cs10401650210423844553.png",
+    "cs10460309507761914174.png",
+    "cs10568900684581735035.png",
+    "cs11304072142107441606.png",
+    "cs11399903483459984103.png"
+  ],
+  "parameters": 413827,
+  "steps": 8000,
+  "examples_seen": 64000,
+  "real_target_probe_accuracy": {
+    "color_accuracy": 1.0,
+    "shape_accuracy": 1.0
+  },
+  "modes": {
+    "canonical": {
+      "prompts": [
+        "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, subtle eyelids, softly arched eyebrows, bold eyebrow strokes, very thick eyebrows, narrow eyebrows, green eyes, close eyebrow spacing, level eye slant, deep brown skin, a round face, no facial hair, no glasses, red glasses frames, long tight curls, silver white hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, feathered eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, fair beige skin, a round face, no facial hair, no glasses, red glasses frames, braided pigtails, golden blond hair.",
+        "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, defined eyelids, broad arched eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, green eyes, wide eyebrow spacing, level eye slant, very pale skin, a pointed face, no facial hair, no glasses, red glasses frames, a receding hairline, copper hair.",
+        "a cartoon avatar with a long chin, outward angled eyes, no visible eyelashes, defined eyelids, feathered eyebrows, bold eyebrow strokes, very thin eyebrows, medium width eyebrows, brown eyes, medium eyebrow spacing, downward slanting eyes, fair beige skin, a pointed face, no facial hair, no glasses, gray glasses frames, a close buzz cut, black hair.",
+        "a cartoon avatar with a short chin, inward angled eyes, no visible eyelashes, subtle eyelids, flat eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, deep brown skin, a pointed face, no facial hair, no glasses, navy blue glasses frames, short curly hair, slate gray hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, defined eyelids, thick rounded eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, warm brown skin, a round face, no facial hair, no glasses, black glasses frames, short curly hair, black hair.",
+        "a cartoon avatar with a long chin, inward angled eyes, visible eyelashes, subtle eyelids, rounded eyebrows, bold eyebrow strokes, very thick eyebrows, medium width eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, warm brown skin, a pointed face, no facial hair, no glasses, black glasses frames, a close buzz cut, silver white hair.",
+        "a cartoon avatar with a medium length chin, inward angled eyes, no visible eyelashes, subtle eyelids, angled eyebrows, light eyebrow strokes, very thick eyebrows, medium width eyebrows, gray eyes, wide eyebrow spacing, level eye slant, very pale skin, a round face, no facial hair, no glasses, cream glasses frames, hair in a high bun, dark brown hair."
+      ],
+      "nearest_target_accuracy": 1.0,
+      "accepted_target_accuracy": 1.0,
+      "accepted_counts_per_target": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "contradiction_probe": {
+        "correct_mean_noise_mse": 0.004139123484492302,
+        "face_color": {
+          "wrong_mean_noise_mse": 0.0046051680110394955,
+          "wrong_to_correct_ratio": 1.1125949621200562,
+          "targets_with_positive_increase": 7,
+          "per_target_correct": [
+            0.003697627456858754,
+            0.006126785185188055,
+            0.0038069922011345625,
+            0.003966951277107,
+            0.0031978613696992397,
+            0.004336643498390913,
+            0.0031536854803562164,
+            0.0048264386132359505
+          ],
+          "per_target_wrong": [
+            0.004175794776529074,
+            0.006255892105400562,
+            0.003911045379936695,
+            0.004026195965707302,
+            0.006016590632498264,
+            0.004292902536690235,
+            0.0032591193448752165,
+            0.004903803579509258
+          ],
+          "passed": false
+        },
+        "face_shape": {
+          "wrong_mean_noise_mse": 0.01042882725596428,
+          "wrong_to_correct_ratio": 2.519573926925659,
+          "targets_with_positive_increase": 8,
+          "per_target_correct": [
+            0.003697627456858754,
+            0.006126785185188055,
+            0.0038069922011345625,
+            0.003966951277107,
+            0.0031978613696992397,
+            0.004336643498390913,
+            0.0031536854803562164,
+            0.0048264386132359505
+          ],
+          "per_target_wrong": [
+            0.00383240869268775,
+            0.019505763426423073,
+            0.0039315116591751575,
+            0.015474317595362663,
+            0.006797130219638348,
+            0.005053230095654726,
+            0.003387392032891512,
+            0.025448868051171303
+          ],
+          "passed": true
+        }
+      },
+      "acquisition_passed": false,
+      "target_matches": {
+        "foreground_pixels": 421,
+        "target_match_radii": [
+          0.07952773571014404,
+          0.10224238783121109,
+          0.09400691837072372,
+          0.09677670150995255,
+          0.07952773571014404,
+          0.1186993420124054,
+          0.09364057332277298,
+          0.17192688584327698
+        ],
+        "nearest_counts": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "matched_counts": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "rejected_count": 0,
+        "samples": [
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.05754782631993294,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.05754782631993294,
+              0.3332839906215668,
+              0.35677477717399597,
+              0.3448713421821594,
+              0.15714183449745178,
+              0.33166781067848206,
+              0.22168755531311035,
+              0.4517724812030792
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.03775358945131302,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.03775358945131302,
+              0.3180338144302368,
+              0.3363198935985565,
+              0.32853737473487854,
+              0.15463507175445557,
+              0.3246634602546692,
+              0.19727200269699097,
+              0.449387788772583
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.0453832671046257,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.0453832671046257,
+              0.32766637206077576,
+              0.34897997975349426,
+              0.3402729034423828,
+              0.1490660011768341,
+              0.3299843668937683,
+              0.21196748316287994,
+              0.4508442282676697
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.05514121800661087,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.05514121800661087,
+              0.32988181710243225,
+              0.3524306118488312,
+              0.3385617733001709,
+              0.15475717186927795,
+              0.32493600249290466,
+              0.21640315651893616,
+              0.44962751865386963
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.04386049881577492,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.04386049881577492,
+              0.32738929986953735,
+              0.34142255783081055,
+              0.3385663330554962,
+              0.16186711192131042,
+              0.33805763721466064,
+              0.20759086310863495,
+              0.45837536454200745
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.04293051362037659,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.04293051362037659,
+              0.329928457736969,
+              0.34817272424697876,
+              0.3403890132904053,
+              0.15703558921813965,
+              0.3349645435810089,
+              0.21229387819766998,
+              0.45483875274658203
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.04038768634200096,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.04038768634200096,
+              0.31974029541015625,
+              0.3381485939025879,
+              0.3308311998844147,
+              0.14610375463962555,
+              0.32355207204818726,
+              0.20301903784275055,
+              0.4468877911567688
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.0263618566095829,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.0263618566095829,
+              0.32053619623184204,
+              0.3350445330142975,
+              0.33144721388816833,
+              0.1543947160243988,
+              0.33014658093452454,
+              0.1970595419406891,
+              0.45061299204826355
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 1,
+            "foreground_rmse": 0.060189422219991684,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3044639527797699,
+              0.060189422219991684,
+              0.23379585146903992,
+              0.23794859647750854,
+              0.3022453188896179,
+              0.28114014863967896,
+              0.22310423851013184,
+              0.3526351749897003
+            ],
+            "full_image_nearest_target": 1
+          },
+          {
+            "nearest_target": 1,
+            "foreground_rmse": 0.048863548785448074,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3101370930671692,
+              0.048863548785448074,
+              0.21592219173908234,
+              0.2272017002105713,
+              0.30877429246902466,
+              0.2815367579460144,
+              0.21661733090877533,
+              0.35317787528038025
+            ],
+            "full_image_nearest_target": 1
+          },
+          {
+            "nearest_target": 1,
+            "foreground_rmse": 0.05144264176487923,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.30619093775749207,
+              0.05144264176487923,
+              0.2235175222158432,
+              0.2324911653995514,
+              0.3032945990562439,
+              0.2805623412132263,
+              0.21810875833034515,
+              0.35085538029670715
+            ],
+            "full_image_nearest_target": 1
+          },
+          {
+            "nearest_target": 1,
+            "foreground_rmse": 0.05904541164636612,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.30733463168144226,
+              0.05904541164636612,
+              0.22910240292549133,
+              0.23228968679904938,
+              0.3041594922542572,
+              0.2772102355957031,
+              0.22195827960968018,
+              0.3511884808540344
+            ],
+            "full_image_nearest_target": 1
+          },
+          {
+            "nearest_target": 1,
+            "foreground_rmse": 0.043433528393507004,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3051813840866089,
+              0.043433528393507004,
+              0.20449098944664001,
+              0.224754199385643,
+              0.30610641837120056,
+              0.28577229380607605,
+              0.209587961435318,
+              0.3527405261993408
+            ],
+            "full_image_nearest_target": 1
+          },
+          {
+            "nearest_target": 1,
+            "foreground_rmse": 0.04570457339286804,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3064720928668976,
+              0.04570457339286804,
+              0.21551132202148438,
+              0.22676125168800354,
+              0.3057040274143219,
+              0.28288623690605164,
+              0.2150260955095291,
+              0.35058751702308655
+            ],
+            "full_image_nearest_target": 1
+          },
+          {
+            "nearest_target": 1,
+            "foreground_rmse": 0.04687593877315521,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.31263402104377747,
+              0.04687593877315521,
+              0.21642442047595978,
+              0.2312881499528885,
+              0.30984383821487427,
+              0.2849377989768982,
+              0.2214423418045044,
+              0.35056644678115845
+            ],
+            "full_image_nearest_target": 1
+          },
+          {
+            "nearest_target": 1,
+            "foreground_rmse": 0.0388537161052227,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.31553351879119873,
+              0.0388537161052227,
+              0.20694006979465485,
+              0.22799327969551086,
+              0.31553536653518677,
+              0.28982439637184143,
+              0.2176319658756256,
+              0.3517768383026123
+            ],
+            "full_image_nearest_target": 1
+          },
+          {
+            "nearest_target": 2,
+            "foreground_rmse": 0.064592145383358,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.28648823499679565,
+              0.17638805508613586,
+              0.064592145383358,
+              0.1650157868862152,
+              0.2930479347705841,
+              0.2842528522014618,
+              0.15383262932300568,
+              0.3577730059623718
+            ],
+            "full_image_nearest_target": 2
+          },
+          {
+            "nearest_target": 2,
+            "foreground_rmse": 0.048804063349962234,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.30421799421310425,
+              0.18185536563396454,
+              0.048804063349962234,
+              0.16662240028381348,
+              0.3102245032787323,
+              0.2947221100330353,
+              0.1672225296497345,
+              0.36231181025505066
+            ],
+            "full_image_nearest_target": 2
+          },
+          {
+            "nearest_target": 2,
+            "foreground_rmse": 0.05502602085471153,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.29316243529319763,
+              0.17949870228767395,
+              0.05502602085471153,
+              0.16859416663646698,
+              0.29874706268310547,
+              0.2903081476688385,
+              0.15764625370502472,
+              0.36068886518478394
+            ],
+            "full_image_nearest_target": 2
+          },
+          {
+            "nearest_target": 2,
+            "foreground_rmse": 0.06400112807750702,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.2958531081676483,
+              0.1783023178577423,
+              0.06400112807750702,
+              0.15921330451965332,
+              0.29998359084129333,
+              0.2814880609512329,
+              0.16230107843875885,
+              0.35494446754455566
+            ],
+            "full_image_nearest_target": 2
+          },
+          {
+            "nearest_target": 2,
+            "foreground_rmse": 0.040276721119880676,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.302916944026947,
+              0.1886431872844696,
+              0.040276721119880676,
+              0.17573390901088715,
+              0.31134551763534546,
+              0.3039452135562897,
+              0.1685383915901184,
+              0.3656061291694641
+            ],
+            "full_image_nearest_target": 2
+          },
+          {
+            "nearest_target": 2,
+            "foreground_rmse": 0.04908187687397003,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.29788702726364136,
+              0.18293187022209167,
+              0.04908187687397003,
+              0.16949789226055145,
+              0.3044573962688446,
+              0.29583656787872314,
+              0.16272369027137756,
+              0.3616163730621338
+            ],
+            "full_image_nearest_target": 2
+          },
+          {
+            "nearest_target": 2,
+            "foreground_rmse": 0.04385929927229881,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.30326202511787415,
+              0.18458005785942078,
+              0.04385929927229881,
+              0.1710909754037857,
+              0.3086014688014984,
+              0.296493798494339,
+              0.1691480129957199,
+              0.3613640069961548
+            ],
+            "full_image_nearest_target": 2
+          },
+          {
+            "nearest_target": 2,
+            "foreground_rmse": 0.030686654150485992,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.31472471356391907,
+              0.1925145536661148,
+              0.030686654150485992,
+              0.1807069033384323,
+              0.3225867748260498,
+              0.3104386031627655,
+              0.17662665247917175,
+              0.36932113766670227
+            ],
+            "full_image_nearest_target": 2
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.06325848400592804,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.30828553438186646,
+              0.24203602969646454,
+              0.2260027825832367,
+              0.06325848400592804,
+              0.2826378047466278,
+              0.20099107921123505,
+              0.21505680680274963,
+              0.3477683365345001
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.03819309175014496,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3190521001815796,
+              0.238499715924263,
+              0.21160359680652618,
+              0.03819309175014496,
+              0.297719806432724,
+              0.22166024148464203,
+              0.21453426778316498,
+              0.3543018698692322
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.05289981886744499,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3125264346599579,
+              0.23975549638271332,
+              0.2182130664587021,
+              0.05289981886744499,
+              0.28655532002449036,
+              0.20708075165748596,
+              0.21347366273403168,
+              0.3492962419986725
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.055210452526807785,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3158484101295471,
+              0.24251064658164978,
+              0.22270870208740234,
+              0.055210452526807785,
+              0.29027363657951355,
+              0.20269182324409485,
+              0.21842196583747864,
+              0.34760451316833496
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.034716662019491196,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.313405841588974,
+              0.2390976846218109,
+              0.20866575837135315,
+              0.034716662019491196,
+              0.29343363642692566,
+              0.2232683151960373,
+              0.21082399785518646,
+              0.3535977602005005
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.04288339614868164,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.31276243925094604,
+              0.24027594923973083,
+              0.2157137095928192,
+              0.04288339614868164,
+              0.2909657061100006,
+              0.21804745495319366,
+              0.21248434484004974,
+              0.3523787558078766
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.039173442870378494,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.31703367829322815,
+              0.23900653421878815,
+              0.21219052374362946,
+              0.039173442870378494,
+              0.29305097460746765,
+              0.21423174440860748,
+              0.2154274433851242,
+              0.3500405550003052
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.030488427728414536,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3210222125053406,
+              0.23923048377037048,
+              0.2048942595720291,
+              0.030488427728414536,
+              0.30124926567077637,
+              0.22617916762828827,
+              0.2135794758796692,
+              0.35369911789894104
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.05229206755757332,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.17103511095046997,
+              0.3418204188346863,
+              0.36703139543533325,
+              0.33218833804130554,
+              0.05229206755757332,
+              0.27944034337997437,
+              0.25323253870010376,
+              0.42918550968170166
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.03778813034296036,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.16667306423187256,
+              0.32380205392837524,
+              0.34504234790802,
+              0.3084864020347595,
+              0.03778813034296036,
+              0.26123449206352234,
+              0.23151895403862,
+              0.42119789123535156
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.045107413083314896,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.17576593160629272,
+              0.33920523524284363,
+              0.361726313829422,
+              0.32734495401382446,
+              0.045107413083314896,
+              0.2764500379562378,
+              0.2498220056295395,
+              0.42661499977111816
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.05543838068842888,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.1808812916278839,
+              0.33770912885665894,
+              0.36316385865211487,
+              0.3211354613304138,
+              0.05543838068842888,
+              0.2629522979259491,
+              0.25213631987571716,
+              0.42154327034950256
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.03877272829413414,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.15601404011249542,
+              0.3314874768257141,
+              0.3479049801826477,
+              0.32142752408981323,
+              0.03877272829413414,
+              0.2840456962585449,
+              0.23401711881160736,
+              0.4352424442768097
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.04163059964776039,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.16586729884147644,
+              0.33684489130973816,
+              0.3574114143848419,
+              0.3244234025478363,
+              0.04163059964776039,
+              0.28018322587013245,
+              0.24405428767204285,
+              0.4288873076438904
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.039763253182172775,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.17255304753780365,
+              0.3302338421344757,
+              0.3514801263809204,
+              0.3180392384529114,
+              0.039763253182172775,
+              0.27018535137176514,
+              0.24210350215435028,
+              0.4237825274467468
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.03181145712733269,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.16370967030525208,
+              0.3273303508758545,
+              0.343858927488327,
+              0.3148873448371887,
+              0.03181145712733269,
+              0.2742082178592682,
+              0.23125602304935455,
+              0.42265745997428894
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.06071891263127327,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3220967948436737,
+              0.32761597633361816,
+              0.3591509759426117,
+              0.2666073739528656,
+              0.25604864954948425,
+              0.06071891263127327,
+              0.3020413815975189,
+              0.35769668221473694
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.032450828701257706,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.3316435217857361,
+              0.3139735758304596,
+              0.339182049036026,
+              0.24556854367256165,
+              0.26937854290008545,
+              0.032450828701257706,
+              0.2931710481643677,
+              0.3483254909515381
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.04777517169713974,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.32757848501205444,
+              0.32241085171699524,
+              0.3506835103034973,
+              0.25913625955581665,
+              0.2602175176143646,
+              0.04777517169713974,
+              0.2986394762992859,
+              0.3544796109199524
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.04948600009083748,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.33173269033432007,
+              0.32746291160583496,
+              0.35652077198028564,
+              0.2631010115146637,
+              0.2658001780509949,
+              0.04948600009083748,
+              0.3046632707118988,
+              0.35630732774734497
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.0395982600748539,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.32220542430877686,
+              0.31459715962409973,
+              0.3386533856391907,
+              0.24598124623298645,
+              0.2586703896522522,
+              0.0395982600748539,
+              0.2897301912307739,
+              0.35068491101264954
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.04392407089471817,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.32582351565361023,
+              0.3203478157520294,
+              0.3476463556289673,
+              0.25367996096611023,
+              0.2611317038536072,
+              0.04392407089471817,
+              0.2963942587375641,
+              0.35194483399391174
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.03654327243566513,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.33245861530303955,
+              0.31868720054626465,
+              0.3455890119075775,
+              0.2539610266685486,
+              0.26712507009506226,
+              0.03654327243566513,
+              0.2997828423976898,
+              0.34876570105552673
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.035131871700286865,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.32792070508003235,
+              0.31213152408599854,
+              0.3342294692993164,
+              0.24189192056655884,
+              0.2659204602241516,
+              0.035131871700286865,
+              0.2888532280921936,
+              0.34704673290252686
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.07252845913171768,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.13571220636367798,
+              0.23527006804943085,
+              0.2383277863264084,
+              0.23520486056804657,
+              0.17082419991493225,
+              0.2696225643157959,
+              0.07252845913171768,
+              0.407125324010849
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.0418940968811512,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.17055553197860718,
+              0.21466580033302307,
+              0.20753277838230133,
+              0.20777447521686554,
+              0.19984067976474762,
+              0.2655356526374817,
+              0.0418940968811512,
+              0.39728057384490967
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.06018149480223656,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.15000033378601074,
+              0.22852276265621185,
+              0.22704997658729553,
+              0.2263265997171402,
+              0.17872901260852814,
+              0.26686596870422363,
+              0.06018149480223656,
+              0.4031689763069153
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.06386750191450119,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.15326108038425446,
+              0.22634656727313995,
+              0.227338507771492,
+              0.2180756777524948,
+              0.1805778294801712,
+              0.2581908404827118,
+              0.06386750191450119,
+              0.39871469140052795
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.047532159835100174,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.15184497833251953,
+              0.2272714078426361,
+              0.21653394401073456,
+              0.22524869441986084,
+              0.19055844843387604,
+              0.2790430188179016,
+              0.047532159835100174,
+              0.40681132674217224
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.052547235041856766,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.15013311803340912,
+              0.228338822722435,
+              0.2233603298664093,
+              0.2245730310678482,
+              0.18585282564163208,
+              0.2736207842826843,
+              0.052547235041856766,
+              0.4050145745277405
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.044580403715372086,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.16419845819473267,
+              0.2155834436416626,
+              0.20737914741039276,
+              0.20858906209468842,
+              0.19113829731941223,
+              0.26137417554855347,
+              0.044580403715372086,
+              0.3945782780647278
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.03378099948167801,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.16715112328529358,
+              0.22246919572353363,
+              0.20733635127544403,
+              0.21723738312721252,
+              0.20304454863071442,
+              0.27748215198516846,
+              0.03378099948167801,
+              0.40444085001945496
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 7,
+            "foreground_rmse": 0.05947934836149216,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.44715866446495056,
+              0.3760750889778137,
+              0.4049871563911438,
+              0.3698669970035553,
+              0.4170509874820709,
+              0.3357889652252197,
+              0.41551917791366577,
+              0.05947934836149216
+            ],
+            "full_image_nearest_target": 7
+          },
+          {
+            "nearest_target": 7,
+            "foreground_rmse": 0.035468924790620804,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.4500783383846283,
+              0.3663312494754791,
+              0.38822633028030396,
+              0.35834595561027527,
+              0.4209347367286682,
+              0.33410370349884033,
+              0.4080270230770111,
+              0.035468924790620804
+            ],
+            "full_image_nearest_target": 7
+          },
+          {
+            "nearest_target": 7,
+            "foreground_rmse": 0.04924028366804123,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.45231693983078003,
+              0.3756924569606781,
+              0.4016627073287964,
+              0.37017935514450073,
+              0.4207662343978882,
+              0.33714017271995544,
+              0.4167569875717163,
+              0.04924028366804123
+            ],
+            "full_image_nearest_target": 7
+          },
+          {
+            "nearest_target": 7,
+            "foreground_rmse": 0.06094224005937576,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.45344626903533936,
+              0.37923797965049744,
+              0.4064868092536926,
+              0.3713308572769165,
+              0.4212562143802643,
+              0.3325015604496002,
+              0.4196681082248688,
+              0.06094224005937576
+            ],
+            "full_image_nearest_target": 7
+          },
+          {
+            "nearest_target": 7,
+            "foreground_rmse": 0.03316865861415863,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.44333362579345703,
+              0.3627263903617859,
+              0.38167673349380493,
+              0.3532433807849884,
+              0.4144502878189087,
+              0.3301886022090912,
+              0.40187934041023254,
+              0.03316865861415863
+            ],
+            "full_image_nearest_target": 7
+          },
+          {
+            "nearest_target": 7,
+            "foreground_rmse": 0.04336065798997879,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.450842022895813,
+              0.3741568922996521,
+              0.39774349331855774,
+              0.36587801575660706,
+              0.42076724767684937,
+              0.3362516164779663,
+              0.413836270570755,
+              0.04336065798997879
+            ],
+            "full_image_nearest_target": 7
+          },
+          {
+            "nearest_target": 7,
+            "foreground_rmse": 0.031671226024627686,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.45711463689804077,
+              0.3749699890613556,
+              0.3982102870941162,
+              0.3699057996273041,
+              0.42668023705482483,
+              0.3423846364021301,
+              0.41794928908348083,
+              0.031671226024627686
+            ],
+            "full_image_nearest_target": 7
+          },
+          {
+            "nearest_target": 7,
+            "foreground_rmse": 0.03527923300862312,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.4539085328578949,
+              0.3714216351509094,
+              0.3907318413257599,
+              0.36351776123046875,
+              0.4249601364135742,
+              0.34070202708244324,
+              0.41247424483299255,
+              0.03527923300862312
+            ],
+            "full_image_nearest_target": 7
+          }
+        ]
+      },
+      "edit_rows": [
+        {
+          "target": 0,
+          "seed": 0,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 5
+          },
+          "edited_color": 3,
+          "edited_shape": 0,
+          "original_predicted_color": 0,
+          "original_predicted_shape": 6,
+          "color_edit_predicted_color": 0,
+          "color_edit_predicted_shape": 6,
+          "shape_edit_predicted_color": 0,
+          "shape_edit_predicted_shape": 6
+        },
+        {
+          "target": 0,
+          "seed": 1,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 5
+          },
+          "edited_color": 3,
+          "edited_shape": 0,
+          "original_predicted_color": 0,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 0,
+          "color_edit_predicted_shape": 6,
+          "shape_edit_predicted_color": 0,
+          "shape_edit_predicted_shape": 5
+        },
+        {
+          "target": 1,
+          "seed": 0,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 5
+          },
+          "edited_color": 10,
+          "edited_shape": 0,
+          "original_predicted_color": 5,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 5,
+          "color_edit_predicted_shape": 5,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 1,
+          "seed": 1,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 5
+          },
+          "edited_color": 10,
+          "edited_shape": 0,
+          "original_predicted_color": 5,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 5,
+          "color_edit_predicted_shape": 5,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 2,
+          "seed": 0,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 0
+          },
+          "edited_color": 0,
+          "edited_shape": 5,
+          "original_predicted_color": 8,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 8,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 8,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 2,
+          "seed": 1,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 0
+          },
+          "edited_color": 0,
+          "edited_shape": 5,
+          "original_predicted_color": 8,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 8,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 8,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 3,
+          "seed": 0,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 0
+          },
+          "edited_color": 10,
+          "edited_shape": 5,
+          "original_predicted_color": 5,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 5,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 5,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 3,
+          "seed": 1,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 0
+          },
+          "edited_color": 10,
+          "edited_shape": 5,
+          "original_predicted_color": 5,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 5,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 7,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 4,
+          "seed": 0,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 0
+          },
+          "edited_color": 3,
+          "edited_shape": 5,
+          "original_predicted_color": 0,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 0,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 0,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 4,
+          "seed": 1,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 0
+          },
+          "edited_color": 3,
+          "edited_shape": 5,
+          "original_predicted_color": 0,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 2,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 0,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 5,
+          "seed": 0,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 5
+          },
+          "edited_color": 7,
+          "edited_shape": 0,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 5,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 5
+        },
+        {
+          "target": 5,
+          "seed": 1,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 5
+          },
+          "edited_color": 7,
+          "edited_shape": 0,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 5,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 5
+        },
+        {
+          "target": 6,
+          "seed": 0,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 0
+          },
+          "edited_color": 7,
+          "edited_shape": 5,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 2,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 6,
+          "seed": 1,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 0
+          },
+          "edited_color": 7,
+          "edited_shape": 5,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 7,
+          "seed": 0,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 5
+          },
+          "edited_color": 0,
+          "edited_shape": 0,
+          "original_predicted_color": 8,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 8,
+          "color_edit_predicted_shape": 5,
+          "shape_edit_predicted_color": 5,
+          "shape_edit_predicted_shape": 4
+        },
+        {
+          "target": 7,
+          "seed": 1,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 5
+          },
+          "edited_color": 0,
+          "edited_shape": 0,
+          "original_predicted_color": 8,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 8,
+          "color_edit_predicted_shape": 5,
+          "shape_edit_predicted_color": 5,
+          "shape_edit_predicted_shape": 5
+        }
+      ]
+    },
+    "reverse": {
+      "prompts": [
+        "a cartoon avatar with silver white hair, long tight curls, red glasses frames, no glasses, no facial hair, a round face, deep brown skin, level eye slant, close eyebrow spacing, green eyes, narrow eyebrows, very thick eyebrows, bold eyebrow strokes, softly arched eyebrows, subtle eyelids, visible eyelashes, level eyes, a medium length chin.",
+        "a cartoon avatar with golden blond hair, braided pigtails, red glasses frames, no glasses, no facial hair, a round face, fair beige skin, upward slanting eyes, medium eyebrow spacing, blue eyes, medium width eyebrows, very thin eyebrows, light eyebrow strokes, feathered eyebrows, subtle eyelids, no visible eyelashes, inward angled eyes, a short chin.",
+        "a cartoon avatar with copper hair, a receding hairline, red glasses frames, no glasses, no facial hair, a pointed face, very pale skin, level eye slant, wide eyebrow spacing, green eyes, medium width eyebrows, thick eyebrows, light eyebrow strokes, broad arched eyebrows, defined eyelids, visible eyelashes, outward angled eyes, a short chin.",
+        "a cartoon avatar with black hair, a close buzz cut, gray glasses frames, no glasses, no facial hair, a pointed face, fair beige skin, downward slanting eyes, medium eyebrow spacing, brown eyes, medium width eyebrows, very thin eyebrows, bold eyebrow strokes, feathered eyebrows, defined eyelids, no visible eyelashes, outward angled eyes, a long chin.",
+        "a cartoon avatar with slate gray hair, short curly hair, navy blue glasses frames, no glasses, no facial hair, a pointed face, deep brown skin, downward slanting eyes, medium eyebrow spacing, green eyes, medium width eyebrows, very thin eyebrows, light eyebrow strokes, flat eyebrows, subtle eyelids, no visible eyelashes, inward angled eyes, a short chin.",
+        "a cartoon avatar with black hair, short curly hair, black glasses frames, no glasses, no facial hair, a round face, warm brown skin, upward slanting eyes, wide eyebrow spacing, green eyes, medium width eyebrows, thick eyebrows, light eyebrow strokes, thick rounded eyebrows, defined eyelids, visible eyelashes, inward angled eyes, a long chin.",
+        "a cartoon avatar with silver white hair, a close buzz cut, black glasses frames, no glasses, no facial hair, a pointed face, warm brown skin, downward slanting eyes, medium eyebrow spacing, green eyes, medium width eyebrows, very thick eyebrows, bold eyebrow strokes, rounded eyebrows, subtle eyelids, visible eyelashes, inward angled eyes, a long chin.",
+        "a cartoon avatar with dark brown hair, hair in a high bun, cream glasses frames, no glasses, no facial hair, a round face, very pale skin, level eye slant, wide eyebrow spacing, gray eyes, medium width eyebrows, very thick eyebrows, light eyebrow strokes, angled eyebrows, subtle eyelids, no visible eyelashes, inward angled eyes, a medium length chin."
+      ],
+      "nearest_target_accuracy": 0.328125,
+      "accepted_target_accuracy": 0.03125,
+      "accepted_counts_per_target": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "contradiction_probe": {
+        "correct_mean_noise_mse": 0.019573228433728218,
+        "face_color": {
+          "wrong_mean_noise_mse": 0.020067308098077774,
+          "wrong_to_correct_ratio": 1.025242567062378,
+          "targets_with_positive_increase": 6,
+          "per_target_correct": [
+            0.012427354231476784,
+            0.024624282494187355,
+            0.015219253487884998,
+            0.014242919161915779,
+            0.014593467116355896,
+            0.017140928655862808,
+            0.006251497659832239,
+            0.05208612605929375
+          ],
+          "per_target_wrong": [
+            0.014347692020237446,
+            0.024760810658335686,
+            0.015262691304087639,
+            0.014129584655165672,
+            0.014766049571335316,
+            0.01721600629389286,
+            0.006239232607185841,
+            0.05381639674305916
+          ],
+          "passed": false
+        },
+        "face_shape": {
+          "wrong_mean_noise_mse": 0.020855791866779327,
+          "wrong_to_correct_ratio": 1.0655263662338257,
+          "targets_with_positive_increase": 6,
+          "per_target_correct": [
+            0.012427354231476784,
+            0.024624282494187355,
+            0.015219253487884998,
+            0.014242919161915779,
+            0.014593467116355896,
+            0.017140928655862808,
+            0.006251497659832239,
+            0.05208612605929375
+          ],
+          "per_target_wrong": [
+            0.01176961325109005,
+            0.027970751747488976,
+            0.014824454672634602,
+            0.01927441544830799,
+            0.015134158544242382,
+            0.017186332494020462,
+            0.006907475180923939,
+            0.053779132664203644
+          ],
+          "passed": false
+        }
+      },
+      "acquisition_passed": false,
+      "target_matches": {
+        "foreground_pixels": 421,
+        "target_match_radii": [
+          0.07952773571014404,
+          0.10224238783121109,
+          0.09400691837072372,
+          0.09677670150995255,
+          0.07952773571014404,
+          0.1186993420124054,
+          0.09364057332277298,
+          0.17192688584327698
+        ],
+        "nearest_counts": [
+          0,
+          0,
+          0,
+          14,
+          2,
+          9,
+          39,
+          0
+        ],
+        "matched_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        "rejected_count": 59,
+        "samples": [
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.184469535946846,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.27179762721061707,
+              0.21178710460662842,
+              0.23743782937526703,
+              0.184469535946846,
+              0.2443544566631317,
+              0.18744012713432312,
+              0.2125059813261032,
+              0.2590540945529938
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.15439623594284058,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2842094302177429,
+              0.20219604671001434,
+              0.210427388548851,
+              0.15439623594284058,
+              0.2582222819328308,
+              0.1825437992811203,
+              0.20317336916923523,
+              0.2699286639690399
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.18218664824962616,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2919461131095886,
+              0.21930436789989471,
+              0.2375943809747696,
+              0.18441814184188843,
+              0.25867998600006104,
+              0.18218664824962616,
+              0.22646141052246094,
+              0.24689604341983795
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.17298264801502228,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.29920196533203125,
+              0.2296733558177948,
+              0.2464292347431183,
+              0.18743395805358887,
+              0.26498520374298096,
+              0.17298264801502228,
+              0.23656700551509857,
+              0.24496908485889435
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.15295428037643433,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2600023150444031,
+              0.19062983989715576,
+              0.1960848867893219,
+              0.15295428037643433,
+              0.2405133694410324,
+              0.1925700306892395,
+              0.17923177778720856,
+              0.2801930010318756
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.16415686905384064,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2750095725059509,
+              0.20502449572086334,
+              0.21701081097126007,
+              0.16415686905384064,
+              0.24890507757663727,
+              0.18673469126224518,
+              0.2023240327835083,
+              0.2656303942203522
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.15588533878326416,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.26372432708740234,
+              0.18306443095207214,
+              0.1935988813638687,
+              0.15588533878326416,
+              0.2429855465888977,
+              0.1963651031255722,
+              0.17984528839588165,
+              0.2822238802909851
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.15660692751407623,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2742311358451843,
+              0.19626876711845398,
+              0.1959708333015442,
+              0.15660692751407623,
+              0.25584113597869873,
+              0.20779889822006226,
+              0.19039472937583923,
+              0.2745802402496338
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.14032715559005737,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.15593962371349335,
+              0.2360774725675583,
+              0.2674899399280548,
+              0.23211964964866638,
+              0.14032715559005737,
+              0.22410106658935547,
+              0.15848706662654877,
+              0.35090383887290955
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.15583668649196625,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.22166575491428375,
+              0.1986207365989685,
+              0.2196389138698578,
+              0.1624041050672531,
+              0.20269030332565308,
+              0.189239963889122,
+              0.15583668649196625,
+              0.3243045210838318
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.15719155967235565,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.18619610369205475,
+              0.22039183974266052,
+              0.2484647035598755,
+              0.20376886427402496,
+              0.16183482110500336,
+              0.2037443071603775,
+              0.15719155967235565,
+              0.3342605531215668
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.17021074891090393,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.19864942133426666,
+              0.22458618879318237,
+              0.25324100255966187,
+              0.1963072270154953,
+              0.17138612270355225,
+              0.18787989020347595,
+              0.17021074891090393,
+              0.3280409276485443
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.12377285212278366,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.14546367526054382,
+              0.22282986342906952,
+              0.2407032549381256,
+              0.21974772214889526,
+              0.14398884773254395,
+              0.23353329300880432,
+              0.12377285212278366,
+              0.3598232865333557
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.14212626218795776,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1645471751689911,
+              0.22340945899486542,
+              0.2470775693655014,
+              0.21133576333522797,
+              0.15207740664482117,
+              0.21999932825565338,
+              0.14212626218795776,
+              0.3459412455558777
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.14410610496997833,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2045130580663681,
+              0.1915885955095291,
+              0.21676376461982727,
+              0.17866921424865723,
+              0.18791556358337402,
+              0.2016669064760208,
+              0.14410610496997833,
+              0.32536742091178894
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.13486038148403168,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.19168634712696075,
+              0.20322051644325256,
+              0.21952088177204132,
+              0.18492965400218964,
+              0.1809842884540558,
+              0.21234358847141266,
+              0.13486038148403168,
+              0.33172881603240967
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.125015527009964,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.14734578132629395,
+              0.2325560748577118,
+              0.24621042609214783,
+              0.2236592173576355,
+              0.1406831294298172,
+              0.23495995998382568,
+              0.125015527009964,
+              0.3619624674320221
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.12069480866193771,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.21444839239120483,
+              0.1975942999124527,
+              0.19341106712818146,
+              0.15275201201438904,
+              0.20485414564609528,
+              0.20873470604419708,
+              0.12069480866193771,
+              0.33964434266090393
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1211160197854042,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.17507407069206238,
+              0.2192557156085968,
+              0.2268555760383606,
+              0.1974227875471115,
+              0.16015006601810455,
+              0.21982493996620178,
+              0.1211160197854042,
+              0.34809404611587524
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.13016857206821442,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.18601346015930176,
+              0.21829116344451904,
+              0.22694940865039825,
+              0.18413706123828888,
+              0.16839860379695892,
+              0.2029668241739273,
+              0.13016857206821442,
+              0.341777503490448
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.09094841778278351,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.15086157619953156,
+              0.22054141759872437,
+              0.21727515757083893,
+              0.20995518565177917,
+              0.15898506343364716,
+              0.24603307247161865,
+              0.09094841778278351,
+              0.36948972940444946
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.10507950931787491,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.16243992745876312,
+              0.2192326933145523,
+              0.2215794026851654,
+              0.20233172178268433,
+              0.16182053089141846,
+              0.23569762706756592,
+              0.10507950931787491,
+              0.3570207953453064
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1068568080663681,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.19654415547847748,
+              0.19610871374607086,
+              0.19092309474945068,
+              0.17043590545654297,
+              0.18991106748580933,
+              0.21921513974666595,
+              0.1068568080663681,
+              0.3415380120277405
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.09292004257440567,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.18614114820957184,
+              0.20451194047927856,
+              0.19313350319862366,
+              0.1824377477169037,
+              0.18790559470653534,
+              0.2354975938796997,
+              0.09292004257440567,
+              0.35077571868896484
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1472385823726654,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.22000698745250702,
+              0.20790399610996246,
+              0.2186562418937683,
+              0.1592172086238861,
+              0.19728773832321167,
+              0.17828106880187988,
+              0.1472385823726654,
+              0.3336251676082611
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.12336484342813492,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2539616823196411,
+              0.20266713201999664,
+              0.19742871820926666,
+              0.12336484342813492,
+              0.23276618123054504,
+              0.18005412817001343,
+              0.15820641815662384,
+              0.3323616087436676
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.1435428261756897,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.24301664531230927,
+              0.2089599370956421,
+              0.21186916530132294,
+              0.1435428261756897,
+              0.21447132527828217,
+              0.17022371292114258,
+              0.1606500744819641,
+              0.3263004422187805
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.14249032735824585,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2518075108528137,
+              0.21629291772842407,
+              0.2211993783712387,
+              0.14249032735824585,
+              0.2220780849456787,
+              0.15708017349243164,
+              0.1741499900817871,
+              0.3250669836997986
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.12543733417987823,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2206851840019226,
+              0.19852815568447113,
+              0.19061703979969025,
+              0.1404159963130951,
+              0.20790687203407288,
+              0.19534853100776672,
+              0.12543733417987823,
+              0.34108585119247437
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.13897086679935455,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2298368662595749,
+              0.20323865115642548,
+              0.2013622671365738,
+              0.13897086679935455,
+              0.2113148421049118,
+              0.18663518130779266,
+              0.14103563129901886,
+              0.33493679761886597
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.13175512850284576,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2459074705839157,
+              0.1971387416124344,
+              0.1919853836297989,
+              0.13175512850284576,
+              0.22392769157886505,
+              0.18085959553718567,
+              0.15184421837329865,
+              0.3277713358402252
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.12769785523414612,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.24254852533340454,
+              0.1975453943014145,
+              0.1832396537065506,
+              0.12769785523414612,
+              0.22700200974941254,
+              0.1942482739686966,
+              0.140056312084198,
+              0.3334985375404358
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.11484985798597336,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1190190464258194,
+              0.25874122977256775,
+              0.27598607540130615,
+              0.24849867820739746,
+              0.11484985798597336,
+              0.24202847480773926,
+              0.13656532764434814,
+              0.40013352036476135
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.11178872734308243,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1845756471157074,
+              0.21886448562145233,
+              0.22366613149642944,
+              0.1771957129240036,
+              0.17484202980995178,
+              0.20481377840042114,
+              0.11178872734308243,
+              0.3705493211746216
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.12563081085681915,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.14338959753513336,
+              0.2455296367406845,
+              0.25873303413391113,
+              0.2262488752603531,
+              0.1283722221851349,
+              0.22483369708061218,
+              0.12563081085681915,
+              0.38776350021362305
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1352163553237915,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.15800978243350983,
+              0.2440360188484192,
+              0.2595888376235962,
+              0.21279755234718323,
+              0.13781318068504333,
+              0.20489241182804108,
+              0.1352163553237915,
+              0.38002973794937134
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.10821624100208282,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.11982899904251099,
+              0.248215451836586,
+              0.25337228178977966,
+              0.23858876526355743,
+              0.1338413506746292,
+              0.25377357006073,
+              0.10821624100208282,
+              0.40342170000076294
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.11480563879013062,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1298200935125351,
+              0.24680067598819733,
+              0.25651443004608154,
+              0.23045600950717926,
+              0.1328369677066803,
+              0.24097256362438202,
+              0.11480563879013062,
+              0.39520376920700073
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.09913647174835205,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.16235563158988953,
+              0.22149774432182312,
+              0.22525343298912048,
+              0.19726009666919708,
+              0.15817497670650482,
+              0.21991600096225739,
+              0.09913647174835205,
+              0.3777753412723541
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.08869946002960205,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.1488630175590515,
+              0.23100444674491882,
+              0.23066650331020355,
+              0.21175086498260498,
+              0.15697459876537323,
+              0.23839280009269714,
+              0.08869946002960205,
+              0.3887585997581482
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.1686118096113205,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.22305350005626678,
+              0.24518518149852753,
+              0.2720184624195099,
+              0.20627540349960327,
+              0.17531155049800873,
+              0.1686118096113205,
+              0.19598935544490814,
+              0.3174129128456116
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.15406882762908936,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2558068037033081,
+              0.22447413206100464,
+              0.2365470677614212,
+              0.1593133509159088,
+              0.2185748666524887,
+              0.15406882762908936,
+              0.18814992904663086,
+              0.3127690553665161
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.15421180427074432,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.24655887484550476,
+              0.23979364335536957,
+              0.2595958709716797,
+              0.18765097856521606,
+              0.1980324387550354,
+              0.15421180427074432,
+              0.20029667019844055,
+              0.30778762698173523
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.13999854028224945,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2561511695384979,
+              0.24680925905704498,
+              0.2671327590942383,
+              0.18868260085582733,
+              0.20734430849552155,
+              0.13999854028224945,
+              0.21173624694347382,
+              0.3062424957752228
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1635390967130661,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.20887841284275055,
+              0.23016878962516785,
+              0.24420346319675446,
+              0.18486961722373962,
+              0.17057901620864868,
+              0.1750362515449524,
+              0.1635390967130661,
+              0.32864296436309814
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.16523303091526031,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.23213422298431396,
+              0.2348596602678299,
+              0.2518477439880371,
+              0.18215411901474,
+              0.1902771294116974,
+              0.16523303091526031,
+              0.18521951138973236,
+              0.3136887848377228
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.16168265044689178,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.24445421993732452,
+              0.2177213877439499,
+              0.2327852100133896,
+              0.16751700639724731,
+              0.20667065680027008,
+              0.16168265044689178,
+              0.18133272230625153,
+              0.30730003118515015
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.16640114784240723,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.24161426723003387,
+              0.22418728470802307,
+              0.23169897496700287,
+              0.16640114784240723,
+              0.20657728612422943,
+              0.17083974182605743,
+              0.17745283246040344,
+              0.30927717685699463
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.11543850600719452,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.16039234399795532,
+              0.22604569792747498,
+              0.23731525242328644,
+              0.20361948013305664,
+              0.14829032123088837,
+              0.21403469145298004,
+              0.11543850600719452,
+              0.36683177947998047
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.11742080748081207,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2141817957162857,
+              0.20193259418010712,
+              0.19730795919895172,
+              0.1469590812921524,
+              0.20259857177734375,
+              0.2012554258108139,
+              0.11742080748081207,
+              0.3517948091030121
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.11642226576805115,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.18425333499908447,
+              0.21747303009033203,
+              0.22247959673404694,
+              0.18205346167087555,
+              0.16565430164337158,
+              0.2032497227191925,
+              0.11642226576805115,
+              0.3570663332939148
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.13235674798488617,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1990523338317871,
+              0.21902503073215485,
+              0.22576621174812317,
+              0.1688578724861145,
+              0.17670594155788422,
+              0.18432147800922394,
+              0.13235674798488617,
+              0.3506295382976532
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.08712129294872284,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.1657627522945404,
+              0.21463970839977264,
+              0.21029388904571533,
+              0.18813244998455048,
+              0.16694912314414978,
+              0.2267066389322281,
+              0.08712129294872284,
+              0.3707555830478668
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.10079724341630936,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.17361581325531006,
+              0.2163756936788559,
+              0.21738828718662262,
+              0.18368934094905853,
+              0.16765370965003967,
+              0.21772247552871704,
+              0.10079724341630936,
+              0.36426249146461487
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.10350381582975388,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.19850267469882965,
+              0.199942484498024,
+              0.19387252628803253,
+              0.1606431007385254,
+              0.1890246570110321,
+              0.20773565769195557,
+              0.10350381582975388,
+              0.3534809648990631
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.0882154330611229,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.1912420243024826,
+              0.20497551560401917,
+              0.19310596585273743,
+              0.16831333935260773,
+              0.18976806104183197,
+              0.22185273468494415,
+              0.0882154330611229,
+              0.36116012930870056
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.12838414311408997,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.15993863344192505,
+              0.23121261596679688,
+              0.2489733248949051,
+              0.2089824378490448,
+              0.14230479300022125,
+              0.20051096379756927,
+              0.12838414311408997,
+              0.3696834444999695
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.14259862899780273,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.23423996567726135,
+              0.21038560569286346,
+              0.21299827098846436,
+              0.14259862899780273,
+              0.2112061083316803,
+              0.16662001609802246,
+              0.14887891709804535,
+              0.34413206577301025
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.13854126632213593,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.19592615962028503,
+              0.22323903441429138,
+              0.2355814427137375,
+              0.18124060332775116,
+              0.16700921952724457,
+              0.17400391399860382,
+              0.13854126632213593,
+              0.3537137508392334
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.15199387073516846,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.21843774616718292,
+              0.22831197082996368,
+              0.24128015339374542,
+              0.17171765863895416,
+              0.18582016229629517,
+              0.15199387073516846,
+              0.1599450558423996,
+              0.34742531180381775
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.10120265185832977,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.16412493586540222,
+              0.22000791132450104,
+              0.2241290956735611,
+              0.19495704770088196,
+              0.1598704308271408,
+              0.2130080908536911,
+              0.10120265185832977,
+              0.37251558899879456
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.12132587283849716,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.18425725400447845,
+              0.21990148723125458,
+              0.22869710624217987,
+              0.17995478212833405,
+              0.16794535517692566,
+              0.19065088033676147,
+              0.12132587283849716,
+              0.3603057265281677
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.127663254737854,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.21048982441425323,
+              0.20525941252708435,
+              0.20863750576972961,
+              0.15896426141262054,
+              0.19173479080200195,
+              0.1805272400379181,
+              0.127663254737854,
+              0.3490307629108429
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.11175775527954102,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2007427215576172,
+              0.20877183973789215,
+              0.20655837655067444,
+              0.16227933764457703,
+              0.18949662148952484,
+              0.19372539222240448,
+              0.11175775527954102,
+              0.35675105452537537
+            ],
+            "full_image_nearest_target": 6
+          }
+        ]
+      },
+      "edit_rows": [
+        {
+          "target": 0,
+          "seed": 0,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 5
+          },
+          "edited_color": 3,
+          "edited_shape": 0,
+          "original_predicted_color": 5,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 5,
+          "color_edit_predicted_shape": 4,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 0,
+          "seed": 1,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 5
+          },
+          "edited_color": 3,
+          "edited_shape": 0,
+          "original_predicted_color": 5,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 7,
+          "color_edit_predicted_shape": 4,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 1,
+          "seed": 0,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 5
+          },
+          "edited_color": 10,
+          "edited_shape": 0,
+          "original_predicted_color": 2,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 2,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 0,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 1,
+          "seed": 1,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 5
+          },
+          "edited_color": 10,
+          "edited_shape": 0,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 2,
+          "seed": 0,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 0
+          },
+          "edited_color": 0,
+          "edited_shape": 5,
+          "original_predicted_color": 2,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 2,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 2,
+          "seed": 1,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 0
+          },
+          "edited_color": 0,
+          "edited_shape": 5,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 3,
+          "seed": 0,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 0
+          },
+          "edited_color": 10,
+          "edited_shape": 5,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 5,
+          "shape_edit_predicted_shape": 4
+        },
+        {
+          "target": 3,
+          "seed": 1,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 0
+          },
+          "edited_color": 10,
+          "edited_shape": 5,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 5,
+          "shape_edit_predicted_shape": 4
+        },
+        {
+          "target": 4,
+          "seed": 0,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 0
+          },
+          "edited_color": 3,
+          "edited_shape": 5,
+          "original_predicted_color": 0,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 0,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 2,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 4,
+          "seed": 1,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 0
+          },
+          "edited_color": 3,
+          "edited_shape": 5,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 5,
+          "seed": 0,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 5
+          },
+          "edited_color": 7,
+          "edited_shape": 0,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 5,
+          "seed": 1,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 5
+          },
+          "edited_color": 7,
+          "edited_shape": 0,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 6,
+          "seed": 0,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 0
+          },
+          "edited_color": 7,
+          "edited_shape": 5,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 6,
+          "seed": 1,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 0
+          },
+          "edited_color": 7,
+          "edited_shape": 5,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 7,
+          "seed": 0,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 5
+          },
+          "edited_color": 0,
+          "edited_shape": 0,
+          "original_predicted_color": 2,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 2,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 2,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 7,
+          "seed": 1,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 5
+          },
+          "edited_color": 0,
+          "edited_shape": 0,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        }
+      ]
+    },
+    "shuffle": {
+      "prompts": [
+        "a cartoon avatar with subtle eyelids, close eyebrow spacing, no facial hair, level eyes, visible eyelashes, very thick eyebrows, level eye slant, green eyes, long tight curls, narrow eyebrows, no glasses, a round face, a medium length chin, softly arched eyebrows, bold eyebrow strokes, silver white hair, deep brown skin, red glasses frames.",
+        "a cartoon avatar with subtle eyelids, medium eyebrow spacing, no facial hair, inward angled eyes, no visible eyelashes, very thin eyebrows, upward slanting eyes, blue eyes, braided pigtails, medium width eyebrows, no glasses, a round face, a short chin, feathered eyebrows, light eyebrow strokes, golden blond hair, fair beige skin, red glasses frames.",
+        "a cartoon avatar with defined eyelids, wide eyebrow spacing, no facial hair, outward angled eyes, visible eyelashes, thick eyebrows, level eye slant, green eyes, a receding hairline, medium width eyebrows, no glasses, a pointed face, a short chin, broad arched eyebrows, light eyebrow strokes, copper hair, very pale skin, red glasses frames.",
+        "a cartoon avatar with defined eyelids, medium eyebrow spacing, no facial hair, outward angled eyes, no visible eyelashes, very thin eyebrows, downward slanting eyes, brown eyes, a close buzz cut, medium width eyebrows, no glasses, a pointed face, a long chin, feathered eyebrows, bold eyebrow strokes, black hair, fair beige skin, gray glasses frames.",
+        "a cartoon avatar with subtle eyelids, medium eyebrow spacing, no facial hair, inward angled eyes, no visible eyelashes, very thin eyebrows, downward slanting eyes, green eyes, short curly hair, medium width eyebrows, no glasses, a pointed face, a short chin, flat eyebrows, light eyebrow strokes, slate gray hair, deep brown skin, navy blue glasses frames.",
+        "a cartoon avatar with defined eyelids, wide eyebrow spacing, no facial hair, inward angled eyes, visible eyelashes, thick eyebrows, upward slanting eyes, green eyes, short curly hair, medium width eyebrows, no glasses, a round face, a long chin, thick rounded eyebrows, light eyebrow strokes, black hair, warm brown skin, black glasses frames.",
+        "a cartoon avatar with subtle eyelids, medium eyebrow spacing, no facial hair, inward angled eyes, visible eyelashes, very thick eyebrows, downward slanting eyes, green eyes, a close buzz cut, medium width eyebrows, no glasses, a pointed face, a long chin, rounded eyebrows, bold eyebrow strokes, silver white hair, warm brown skin, black glasses frames.",
+        "a cartoon avatar with subtle eyelids, wide eyebrow spacing, no facial hair, inward angled eyes, no visible eyelashes, very thick eyebrows, level eye slant, gray eyes, hair in a high bun, medium width eyebrows, no glasses, a round face, a medium length chin, angled eyebrows, light eyebrow strokes, dark brown hair, very pale skin, cream glasses frames."
+      ],
+      "nearest_target_accuracy": 0.375,
+      "accepted_target_accuracy": 0.015625,
+      "accepted_counts_per_target": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "contradiction_probe": {
+        "correct_mean_noise_mse": 0.017614217475056648,
+        "face_color": {
+          "wrong_mean_noise_mse": 0.017900586128234863,
+          "wrong_to_correct_ratio": 1.0162577629089355,
+          "targets_with_positive_increase": 5,
+          "per_target_correct": [
+            0.00942917913198471,
+            0.03236101567745209,
+            0.01683064177632332,
+            0.010533364489674568,
+            0.013499836437404156,
+            0.0163558516651392,
+            0.008531859144568443,
+            0.03337198868393898
+          ],
+          "per_target_wrong": [
+            0.010139832273125648,
+            0.03195565193891525,
+            0.015535982325673103,
+            0.010474255308508873,
+            0.014284196309745312,
+            0.016744624823331833,
+            0.009266810491681099,
+            0.03480334207415581
+          ],
+          "passed": false
+        },
+        "face_shape": {
+          "wrong_mean_noise_mse": 0.019784852862358093,
+          "wrong_to_correct_ratio": 1.1232320070266724,
+          "targets_with_positive_increase": 6,
+          "per_target_correct": [
+            0.00942917913198471,
+            0.03236101567745209,
+            0.01683064177632332,
+            0.010533364489674568,
+            0.013499836437404156,
+            0.0163558516651392,
+            0.008531859144568443,
+            0.03337198868393898
+          ],
+          "per_target_wrong": [
+            0.009758012369275093,
+            0.031755682080984116,
+            0.016278324648737907,
+            0.013196730986237526,
+            0.01359826885163784,
+            0.01641635224223137,
+            0.009185747243463993,
+            0.04808969423174858
+          ],
+          "passed": false
+        }
+      },
+      "acquisition_passed": false,
+      "target_matches": {
+        "foreground_pixels": 421,
+        "target_match_radii": [
+          0.07952773571014404,
+          0.10224238783121109,
+          0.09400691837072372,
+          0.09677670150995255,
+          0.07952773571014404,
+          0.1186993420124054,
+          0.09364057332277298,
+          0.17192688584327698
+        ],
+        "nearest_counts": [
+          6,
+          0,
+          0,
+          18,
+          5,
+          13,
+          22,
+          0
+        ],
+        "matched_counts": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected_count": 63,
+        "samples": [
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.1115368977189064,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1115368977189064,
+              0.27149197459220886,
+              0.3026416003704071,
+              0.2756548225879669,
+              0.11443827301263809,
+              0.2540203332901001,
+              0.177139014005661,
+              0.3874707818031311
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.15078747272491455,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.16924650967121124,
+              0.22879236936569214,
+              0.25571170449256897,
+              0.21148863434791565,
+              0.15373028814792633,
+              0.1978253424167633,
+              0.15078747272491455,
+              0.3522269129753113
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.11496355384588242,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1283525973558426,
+              0.26081180572509766,
+              0.2903982698917389,
+              0.2606186866760254,
+              0.11496355384588242,
+              0.2389647215604782,
+              0.16898009181022644,
+              0.3772752285003662
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.12276764214038849,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.13912826776504517,
+              0.2595061659812927,
+              0.2911164164543152,
+              0.2513367533683777,
+              0.12276764214038849,
+              0.22166332602500916,
+              0.17441534996032715,
+              0.3703632056713104
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.10198776423931122,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.10198776423931122,
+              0.25806230306625366,
+              0.27766284346580505,
+              0.26212358474731445,
+              0.11821535229682922,
+              0.2569434940814972,
+              0.1476825475692749,
+              0.39186766743659973
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.11693960428237915,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.11693960428237915,
+              0.2592834532260895,
+              0.28490737080574036,
+              0.2583218812942505,
+              0.11891739070415497,
+              0.245380699634552,
+              0.1598370373249054,
+              0.38090795278549194
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.13468025624752045,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1502538025379181,
+              0.23364995419979095,
+              0.2611912190914154,
+              0.22903944551944733,
+              0.13468025624752045,
+              0.21437132358551025,
+              0.1498851180076599,
+              0.35893020033836365
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.1308887004852295,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1308887004852295,
+              0.24112607538700104,
+              0.2612020969390869,
+              0.23853161931037903,
+              0.13205964863300323,
+              0.23528388142585754,
+              0.1387803554534912,
+              0.3694736957550049
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.14696915447711945,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.14696915447711945,
+              0.24943304061889648,
+              0.2776646316051483,
+              0.246335968375206,
+              0.153543159365654,
+              0.23775628209114075,
+              0.17216333746910095,
+              0.3411819338798523
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.16418692469596863,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2166050225496292,
+              0.20791004598140717,
+              0.22144778072834015,
+              0.18442882597446442,
+              0.21129728853702545,
+              0.21381326019763947,
+              0.16418692469596863,
+              0.3037450313568115
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.16882358491420746,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.17757348716259003,
+              0.23395825922489166,
+              0.25656941533088684,
+              0.2224166840314865,
+              0.17317050695419312,
+              0.22386114299297333,
+              0.16882358491420746,
+              0.3207927644252777
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.1778789758682251,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1838846057653427,
+              0.23935946822166443,
+              0.26279881596565247,
+              0.22040493786334991,
+              0.1778789758682251,
+              0.2147306203842163,
+              0.17810821533203125,
+              0.3193453848361969
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 0,
+            "foreground_rmse": 0.13468356430530548,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.13468356430530548,
+              0.23375949263572693,
+              0.2485809028148651,
+              0.23074570298194885,
+              0.1548606902360916,
+              0.2435491532087326,
+              0.13663671910762787,
+              0.3508243262767792
+            ],
+            "full_image_nearest_target": 0
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1549474000930786,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.162005215883255,
+              0.23263438045978546,
+              0.25153782963752747,
+              0.22211050987243652,
+              0.1684155911207199,
+              0.23207911849021912,
+              0.1549474000930786,
+              0.3305130898952484
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1586967557668686,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.20062579214572906,
+              0.20954899489879608,
+              0.22563762962818146,
+              0.1973581314086914,
+              0.19435285031795502,
+              0.21602913737297058,
+              0.1586967557668686,
+              0.30625462532043457
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.15096020698547363,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.18892431259155273,
+              0.2193627953529358,
+              0.22719918191432953,
+              0.20613552629947662,
+              0.1944180130958557,
+              0.23472541570663452,
+              0.15096020698547363,
+              0.31564754247665405
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.15092967450618744,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.25501370429992676,
+              0.23346561193466187,
+              0.24242553114891052,
+              0.15821059048175812,
+              0.21574267745018005,
+              0.15092967450618744,
+              0.19428052008152008,
+              0.31302836537361145
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.12463568896055222,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.27219054102897644,
+              0.22071805596351624,
+              0.21534033119678497,
+              0.12463568896055222,
+              0.24050821363925934,
+              0.16358299553394318,
+              0.1873486489057541,
+              0.31855472922325134
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.1481831818819046,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.26737838983535767,
+              0.23049964010715485,
+              0.23270778357982635,
+              0.1481831818819046,
+              0.226748988032341,
+              0.15234027802944183,
+              0.19617719948291779,
+              0.3091425895690918
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.13507385551929474,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2758069336414337,
+              0.24057349562644958,
+              0.24512489140033722,
+              0.15448632836341858,
+              0.23378226161003113,
+              0.13507385551929474,
+              0.21009744703769684,
+              0.3088027238845825
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.1295301616191864,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.25181400775909424,
+              0.2217722237110138,
+              0.214727520942688,
+              0.1295301616191864,
+              0.22170481085777283,
+              0.1669761836528778,
+              0.17360855638980865,
+              0.3243037760257721
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.1374633014202118,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.25919413566589355,
+              0.22775298357009888,
+              0.2265494018793106,
+              0.1374633014202118,
+              0.2244451493024826,
+              0.16093021631240845,
+              0.18630065023899078,
+              0.31656092405319214
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.13224969804286957,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.26517999172210693,
+              0.21699348092079163,
+              0.2126530408859253,
+              0.13224969804286957,
+              0.23153068125247955,
+              0.16320984065532684,
+              0.18362519145011902,
+              0.3129689395427704
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.12390593439340591,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2669995427131653,
+              0.21947124600410461,
+              0.20623666048049927,
+              0.12390593439340591,
+              0.23801347613334656,
+              0.17504143714904785,
+              0.18032988905906677,
+              0.31531086564064026
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.1330012083053589,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.23417168855667114,
+              0.2104465514421463,
+              0.21212466061115265,
+              0.1330012083053589,
+              0.2138832062482834,
+              0.1867865025997162,
+              0.15330170094966888,
+              0.331468403339386
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.09667564928531647,
+            "matched": true,
+            "all_target_foreground_rmse": [
+              0.265695184469223,
+              0.2077142298221588,
+              0.19337056577205658,
+              0.09667564928531647,
+              0.24746742844581604,
+              0.19598311185836792,
+              0.16511765122413635,
+              0.33516767621040344
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.1173146441578865,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2530813217163086,
+              0.20995545387268066,
+              0.20383693277835846,
+              0.1173146441578865,
+              0.22905486822128296,
+              0.1862817406654358,
+              0.16266654431819916,
+              0.3277856111526489
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.11481866240501404,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2594892084598541,
+              0.21541635692119598,
+              0.2105928659439087,
+              0.11481866240501404,
+              0.23516912758350372,
+              0.17664910852909088,
+              0.17302817106246948,
+              0.3260854482650757
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.10732882469892502,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.24254003167152405,
+              0.2058873027563095,
+              0.18876352906227112,
+              0.10732882469892502,
+              0.22885774075984955,
+              0.2011239230632782,
+              0.14435231685638428,
+              0.3394406735897064
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.1087159812450409,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2502914369106293,
+              0.20933224260807037,
+              0.19848860800266266,
+              0.1087159812450409,
+              0.23200002312660217,
+              0.19503290951251984,
+              0.15692777931690216,
+              0.33292293548583984
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.10422713309526443,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.25871774554252625,
+              0.20384784042835236,
+              0.18995541334152222,
+              0.10422713309526443,
+              0.23808592557907104,
+              0.1908475011587143,
+              0.1610357165336609,
+              0.3287423253059387
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.09980300813913345,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2587035000324249,
+              0.20425549149513245,
+              0.18120189011096954,
+              0.09980300813913345,
+              0.24391613900661469,
+              0.20478010177612305,
+              0.15341217815876007,
+              0.3336780071258545
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 4,
+            "foreground_rmse": 0.12050220370292664,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1418483406305313,
+              0.24795514345169067,
+              0.26646196842193604,
+              0.22797954082489014,
+              0.12050220370292664,
+              0.2215913087129593,
+              0.13977228105068207,
+              0.3773980140686035
+            ],
+            "full_image_nearest_target": 4
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.1340094804763794,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.23646485805511475,
+              0.22147181630134583,
+              0.2207784652709961,
+              0.1340094804763794,
+              0.21086178719997406,
+              0.1753142774105072,
+              0.15855811536312103,
+              0.34434521198272705
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1414911150932312,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.18608032166957855,
+              0.2328667789697647,
+              0.2439684420824051,
+              0.18767645955085754,
+              0.15505920350551605,
+              0.191071555018425,
+              0.1414911150932312,
+              0.3564029335975647
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1583319455385208,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.20198877155780792,
+              0.23742593824863434,
+              0.25006020069122314,
+              0.17916299402713776,
+              0.16813398897647858,
+              0.17267027497291565,
+              0.1583319455385208,
+              0.35181528329849243
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.10819948464632034,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.14220751821994781,
+              0.23541665077209473,
+              0.24015909433364868,
+              0.2140517681837082,
+              0.1406194567680359,
+              0.2336549013853073,
+              0.10819948464632034,
+              0.3815002143383026
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1240319237112999,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1711072027683258,
+              0.2302234023809433,
+              0.23778963088989258,
+              0.18879036605358124,
+              0.15502716600894928,
+              0.2082606852054596,
+              0.1240319237112999,
+              0.36372166872024536
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1316106766462326,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.20350143313407898,
+              0.21543164551258087,
+              0.21678324043750763,
+              0.15768733620643616,
+              0.18259449303150177,
+              0.19001226127147675,
+              0.1316106766462326,
+              0.3499215841293335
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.11260733753442764,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1887071281671524,
+              0.2186363786458969,
+              0.21497370302677155,
+              0.16922596096992493,
+              0.17767289280891418,
+              0.2086186707019806,
+              0.11260733753442764,
+              0.35917970538139343
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.16636158525943756,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2791781425476074,
+              0.27323195338249207,
+              0.2948431074619293,
+              0.2174762487411499,
+              0.23070047795772552,
+              0.16636158525943756,
+              0.248311385512352,
+              0.2719706594944
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.15297167003154755,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.286526620388031,
+              0.25229334831237793,
+              0.26171597838401794,
+              0.17829830944538116,
+              0.24269609153270721,
+              0.15297167003154755,
+              0.2278584986925125,
+              0.28099673986434937
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.16238172352313995,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2872456908226013,
+              0.2685270309448242,
+              0.28460511565208435,
+              0.2084198147058487,
+              0.23731625080108643,
+              0.16238172352313995,
+              0.24590174853801727,
+              0.26833829283714294
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.14918175339698792,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2949894964694977,
+              0.2754966914653778,
+              0.29101529717445374,
+              0.21080924570560455,
+              0.24494218826293945,
+              0.14918175339698792,
+              0.2544436752796173,
+              0.26932263374328613
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.14890222251415253,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.27088871598243713,
+              0.25397539138793945,
+              0.262644499540329,
+              0.1790635883808136,
+              0.2257411628961563,
+              0.14890222251415253,
+              0.22048665583133698,
+              0.28714582324028015
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.16130466759204865,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.28287896513938904,
+              0.2657678723335266,
+              0.27885860204696655,
+              0.19844374060630798,
+              0.23615676164627075,
+              0.16130466759204865,
+              0.2394062578678131,
+              0.2729215919971466
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.14664115011692047,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2859143614768982,
+              0.2551546096801758,
+              0.26580536365509033,
+              0.1862892359495163,
+              0.23720598220825195,
+              0.14664115011692047,
+              0.23230861127376556,
+              0.2761989235877991
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.177338644862175,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2830641567707062,
+              0.2594693601131439,
+              0.26378294825553894,
+              0.1877429336309433,
+              0.242576465010643,
+              0.177338644862175,
+              0.2303677797317505,
+              0.27347493171691895
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.15398280322551727,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.20257426798343658,
+              0.2255529910326004,
+              0.24428190290927887,
+              0.18270346522331238,
+              0.17134013772010803,
+              0.17483742535114288,
+              0.15398280322551727,
+              0.34379640221595764
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.13518722355365753,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.25123560428619385,
+              0.21032488346099854,
+              0.2128480225801468,
+              0.13518722355365753,
+              0.22525016963481903,
+              0.16707372665405273,
+              0.1642349660396576,
+              0.3332577049732208
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.1593908667564392,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2353065013885498,
+              0.22203592956066132,
+              0.23211675882339478,
+              0.15983730554580688,
+              0.19971904158592224,
+              0.1593908667564392,
+              0.16699674725532532,
+              0.33172187209129333
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.14439307153224945,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.24729973077774048,
+              0.2292015552520752,
+              0.24122048914432526,
+              0.16031581163406372,
+              0.21032853424549103,
+              0.14439307153224945,
+              0.18257801234722137,
+              0.32940733432769775
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1234118714928627,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.19898323714733124,
+              0.21128049492835999,
+              0.21458134055137634,
+              0.16459882259368896,
+              0.1828264743089676,
+              0.19358964264392853,
+              0.1234118714928627,
+              0.35076239705085754
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.14750464260578156,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2209516018629074,
+              0.21560008823871613,
+              0.22199180722236633,
+              0.15426847338676453,
+              0.1962447166442871,
+              0.17712454497814178,
+              0.14750464260578156,
+              0.33942508697509766
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.14362703263759613,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.23909668624401093,
+              0.20373424887657166,
+              0.2070138156414032,
+              0.14362703263759613,
+              0.2135840654373169,
+              0.17198579013347626,
+              0.15400660037994385,
+              0.33189669251441956
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 3,
+            "foreground_rmse": 0.14069442451000214,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.23442958295345306,
+              0.20665699243545532,
+              0.20195379853248596,
+              0.14069442451000214,
+              0.21425752341747284,
+              0.18358488380908966,
+              0.1434193253517151,
+              0.33701083064079285
+            ],
+            "full_image_nearest_target": 3
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.14639414846897125,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1982356160879135,
+              0.21347327530384064,
+              0.23270414769649506,
+              0.18668977916240692,
+              0.17885421216487885,
+              0.18512868881225586,
+              0.14639414846897125,
+              0.3278951644897461
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.14392156898975372,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.23601138591766357,
+              0.1943262219429016,
+              0.195280522108078,
+              0.14955943822860718,
+              0.22064857184886932,
+              0.18410281836986542,
+              0.14392156898975372,
+              0.32407525181770325
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.15452250838279724,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.2236771583557129,
+              0.20851702988147736,
+              0.2197135090827942,
+              0.16882793605327606,
+              0.198547825217247,
+              0.17412851750850677,
+              0.15452250838279724,
+              0.3172253370285034
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 5,
+            "foreground_rmse": 0.160171240568161,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.23367728292942047,
+              0.2152777910232544,
+              0.22695699334144592,
+              0.16572338342666626,
+              0.20670457184314728,
+              0.160171240568161,
+              0.16797871887683868,
+              0.314683735370636
+            ],
+            "full_image_nearest_target": 5
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.11858643591403961,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.1989121437072754,
+              0.20025046169757843,
+              0.20205654203891754,
+              0.17030441761016846,
+              0.19100429117679596,
+              0.198835089802742,
+              0.11858643591403961,
+              0.3360227644443512
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.13703759014606476,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.21159780025482178,
+              0.203775092959404,
+              0.21115009486675262,
+              0.16620153188705444,
+              0.1961239129304886,
+              0.1873222291469574,
+              0.13703759014606476,
+              0.3256623446941376
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.1368165910243988,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.22621655464172363,
+              0.18967977166175842,
+              0.19082359969615936,
+              0.15845364332199097,
+              0.21183568239212036,
+              0.19049017131328583,
+              0.1368165910243988,
+              0.3220009207725525
+            ],
+            "full_image_nearest_target": 6
+          },
+          {
+            "nearest_target": 6,
+            "foreground_rmse": 0.13155809044837952,
+            "matched": false,
+            "all_target_foreground_rmse": [
+              0.22485783696174622,
+              0.19460268318653107,
+              0.18917138874530792,
+              0.1554233431816101,
+              0.21393722295761108,
+              0.19719171524047852,
+              0.13155809044837952,
+              0.32453665137290955
+            ],
+            "full_image_nearest_target": 6
+          }
+        ]
+      },
+      "edit_rows": [
+        {
+          "target": 0,
+          "seed": 0,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 5
+          },
+          "edited_color": 3,
+          "edited_shape": 0,
+          "original_predicted_color": 0,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 2,
+          "color_edit_predicted_shape": 5,
+          "shape_edit_predicted_color": 0,
+          "shape_edit_predicted_shape": 5
+        },
+        {
+          "target": 0,
+          "seed": 1,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 5
+          },
+          "edited_color": 3,
+          "edited_shape": 0,
+          "original_predicted_color": 2,
+          "original_predicted_shape": 5,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 5,
+          "shape_edit_predicted_color": 2,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 1,
+          "seed": 0,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 5
+          },
+          "edited_color": 10,
+          "edited_shape": 0,
+          "original_predicted_color": 2,
+          "original_predicted_shape": 4,
+          "color_edit_predicted_color": 2,
+          "color_edit_predicted_shape": 4,
+          "shape_edit_predicted_color": 2,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 1,
+          "seed": 1,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 5
+          },
+          "edited_color": 10,
+          "edited_shape": 0,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 4,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 4,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 5
+        },
+        {
+          "target": 2,
+          "seed": 0,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 0
+          },
+          "edited_color": 0,
+          "edited_shape": 5,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 4
+        },
+        {
+          "target": 2,
+          "seed": 1,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 0
+          },
+          "edited_color": 0,
+          "edited_shape": 5,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 5,
+          "shape_edit_predicted_shape": 4
+        },
+        {
+          "target": 3,
+          "seed": 0,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 0
+          },
+          "edited_color": 10,
+          "edited_shape": 5,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 3,
+          "seed": 1,
+          "requested": {
+            "face_color": 7,
+            "face_shape": 0
+          },
+          "edited_color": 10,
+          "edited_shape": 5,
+          "original_predicted_color": 5,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 5,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 4,
+          "seed": 0,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 0
+          },
+          "edited_color": 3,
+          "edited_shape": 5,
+          "original_predicted_color": 0,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 2,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 2,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 4,
+          "seed": 1,
+          "requested": {
+            "face_color": 0,
+            "face_shape": 0
+          },
+          "edited_color": 3,
+          "edited_shape": 5,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 5,
+          "seed": 0,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 5
+          },
+          "edited_color": 7,
+          "edited_shape": 0,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 4,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 4,
+          "shape_edit_predicted_color": 2,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 5,
+          "seed": 1,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 5
+          },
+          "edited_color": 7,
+          "edited_shape": 0,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 4,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 4,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 6,
+          "seed": 0,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 0
+          },
+          "edited_color": 7,
+          "edited_shape": 5,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 6,
+          "seed": 1,
+          "requested": {
+            "face_color": 3,
+            "face_shape": 0
+          },
+          "edited_color": 7,
+          "edited_shape": 5,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 7,
+          "seed": 0,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 5
+          },
+          "edited_color": 0,
+          "edited_shape": 0,
+          "original_predicted_color": 3,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 3,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 3,
+          "shape_edit_predicted_shape": 0
+        },
+        {
+          "target": 7,
+          "seed": 1,
+          "requested": {
+            "face_color": 10,
+            "face_shape": 5
+          },
+          "edited_color": 0,
+          "edited_shape": 0,
+          "original_predicted_color": 4,
+          "original_predicted_shape": 0,
+          "color_edit_predicted_color": 4,
+          "color_edit_predicted_shape": 0,
+          "shape_edit_predicted_color": 4,
+          "shape_edit_predicted_shape": 0
+        }
+      ]
+    }
+  },
+  "limitation": [
+    "Only four of eleven colors and two of seven shapes; other attributes are not balanced",
+    "The selected images differ in other attributes and are not exact one-attribute counterfactual pairs",
+    "Noise-MSE contradiction response is a diagnostic of conditional dependence, not proof that generated edits are semantically correct",
+    "One seed and finite budget; failure cannot rule out undertraining or another optimization regime",
+    "Training-target reconstruction, not a held-out image benchmark; no test/OOD data are read",
+    "Assistant visual review is exploratory, not blind human validation; shape probe is photometrically sensitive"
+  ],
+  "all_orders_acquisition_passed": false,
+  "promotion": false
+}

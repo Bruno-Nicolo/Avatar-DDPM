@@ -158,3 +158,10 @@ The [matched caption-order experiment](checkpoints/caption-order-512-32x32-step1
 reduces sensitivity to clause order but worsens color control and KID, so it is
 rejected. Its canonical 18k control improves KID to 0.02446, while failing the
 existing demo acceptance margins. The explicit demo choice remains unchanged.
+
+The [eight-target acquisition diagnostic](checkpoints/attribute-learning-8-32x32-step8000/README.md)
+separates full-caption reconstruction from attribute control. Fixed-order training
+reconstructs all original-order targets but fails color dependence and reordered
+prompts. Mixed-order training improves reordered reconstruction but fails every
+color/shape-dependence check. Neither network is promoted; inference prompts are
+passed through unchanged.
