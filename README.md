@@ -129,6 +129,11 @@ The [text-conditioned DDPM](docs/conditional.md) adds a Transformer trained from
 
 The [model improvement plan](docs/model-improvement-plan.md) defines staged experiments for image quality and prompt fidelity, with evaluation gates before scaling training.
 
+The next training dataset uses a frozen [1,024-image train selection](experiments/results/stratified-1024-selection.json),
+including the previous 512 images and covering all 75 observed color/shape pairs.
+See [selection checks and usage](experiments/README.md#current-training-selection-1024-images).
+This dataset expansion has not yet been trained or promoted to the demo.
+
 [Focused improvement experiments](experiments/README.md) record controlled pilots. [Longer training](checkpoints/conditional-pilot-128-32x32-step8000/README.md) improves validation KID and color control without new layers, but still fails the complete conditioning gate. The demo uses this checkpoint for its better measured image quality. [Quality evaluation](docs/quality-evaluation.md) documents the metric and its uncertainty.
 
 ## Demo

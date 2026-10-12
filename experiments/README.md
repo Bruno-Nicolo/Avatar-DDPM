@@ -666,6 +666,35 @@ The [fixed-prompt visual comparison](results/cfg-guidance-comparison.png) includ
 all three strengths alongside the demo. Full unpromoted sample tensors and
 quality features remain in the ignored run directories.
 
+## Current training selection: 1,024 images
+
+The next training dataset is the frozen
+[1,024-image selection](results/stratified-1024-selection.json), requested by the
+user. It includes all 512 images from the earlier selection and 512 additional
+train images. The existing selector and seed 42 cover all 75 observed train
+color/shape pairs with 13–14 images per pair. All values of the 18 attributes
+are represented, including all 111 hairstyles; this does not imply balanced
+joint coverage of all attributes.
+
+```sh
+.venv/bin/python -m experiments.stratified_selection --count 1024 --seed 42 \
+  --output experiments/results/stratified-1024-selection.json
+```
+
+The output is frozen; regeneration requires a new path. Future training commands
+must explicitly pass
+`--training-selection experiments/results/stratified-1024-selection.json`.
+Historical runs below keep their original selections and results.
+
+The [verification](results/stratified-1024-verification.json) confirms train-only
+unique IDs, inclusion of the previous selection, deterministic regeneration,
+attribute coverage, dataset loading and captions without unknown tokens. The
+longest selected caption uses 79 tokens within the unchanged 82-token capacity.
+All five selection tests pass. This request prepares the dataset; no new training
+or model promotion has occurred. Network, inference prompt handling and demo
+checkpoint remain unchanged. Image quality and conditioning gains require a new
+evaluated training run.
+
 ## 512-image stratified selection
 
 The frozen [selection](results/stratified-512-selection.json) covers all 75 face
