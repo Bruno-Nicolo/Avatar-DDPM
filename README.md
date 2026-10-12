@@ -132,7 +132,10 @@ The [model improvement plan](docs/model-improvement-plan.md) defines staged expe
 The next training dataset uses a frozen [1,024-image train selection](experiments/results/stratified-1024-selection.json),
 including the previous 512 images and covering all 75 observed color/shape pairs.
 See [selection checks and usage](experiments/README.md#current-training-selection-1024-images).
-This dataset expansion has not yet been trained or promoted to the demo.
+The [completed 8k training](checkpoints/conditional-stratified-1024-32x32-step8000/README.md)
+does not improve color/shape edit success over the 512/8k pilot and fails the
+existing semantic/quality demo gates. Its checkpoint is preserved; the demo
+retains the verified quality/control choice below.
 
 [Focused improvement experiments](experiments/README.md) record controlled pilots. [Longer training](checkpoints/conditional-pilot-128-32x32-step8000/README.md) improves validation KID and color control without new layers, but still fails the complete conditioning gate. The demo uses this checkpoint for its better measured image quality. [Quality evaluation](docs/quality-evaluation.md) documents the metric and its uncertainty.
 

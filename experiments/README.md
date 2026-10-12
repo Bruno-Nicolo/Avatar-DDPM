@@ -690,10 +690,9 @@ The [verification](results/stratified-1024-verification.json) confirms train-onl
 unique IDs, inclusion of the previous selection, deterministic regeneration,
 attribute coverage, dataset loading and captions without unknown tokens. The
 longest selected caption uses 79 tokens within the unchanged 82-token capacity.
-All five selection tests pass. This request prepares the dataset; no new training
-or model promotion has occurred. Network, inference prompt handling and demo
-checkpoint remain unchanged. Image quality and conditioning gains require a new
-evaluated training run.
+All five selection tests pass. Selection alone does not establish model
+improvement; the completed training result follows below. Network, inference
+prompt handling and demo checkpoint remain unchanged.
 
 ### 1,024-image training protocol
 
@@ -718,6 +717,35 @@ criteria are frozen before training. A descriptive 512/8k comparison is also
 reported. Assistant review covers every fixed seed0/1 edit case. No promotion
 follows from training loss or image quality alone; all existing demo gates must
 pass.
+
+### 1,024-image result: training completed, promotion rejected
+
+The final checkpoint completes 8,000 updates, 128,000 examples and 125 epochs.
+Fixed validation noise MSE is 0.01678684. Complete configuration matches 512/8k
+except selected train count/fingerprint; initial validation MSE and all final
+training RNG states match exactly. All 112 tests pass, the full 82-token standard
+sample is finite, and cached evaluation sampling/predictions reproduce exactly.
+
+Color-edit success is 29.69%, equal to 512/8k and above the demo's 12.50%, but the
+demo paired gain interval [−5.47,+39.08] points fails improvement confidence.
+Shape-edit success is 0.78%; its non-regression lower bound −5.47 points fails
+the −5-point margin. Original-color accuracy non-regression also fails. Both
+unedited-attribute preservation gates, diversity and parameter count pass.
+
+Validation KID subset mean is 0.10665 versus 0.06922 for the demo and 0.10465 for
+512/8k. Full-panel demo difference +0.037446 [+0.030202,+0.045680] fails quality
+non-regression. Against 512/8k the descriptive difference +0.001350
+[−0.004083,+0.007088] establishes no quality improvement or worsening; color
+preservation during shape edits improves 81.25%→95.31%. All 32 fixed visual
+cases were reviewed: some color edits work, but many shape edits remain nearly
+unchanged. Review remains exploratory and does not replace the frozen decision.
+
+The [complete bundle](../checkpoints/conditional-stratified-1024-32x32-step8000/README.md)
+preserves weights, source protocol, candidate/control tensors/features, audits
+and review. The [decision](results/stratified-1024-decision.json) rejects promotion;
+the explicit demo remains unchanged. This tests increased variety at fixed
+updates, with half the exposures per image; it does not settle whether a longer
+training budget or a separate caption-order experiment would help.
 
 ## 512-image stratified selection
 

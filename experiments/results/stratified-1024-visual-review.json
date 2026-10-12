@@ -1,0 +1,43 @@
+{
+  "reviewer": "assistant",
+  "method": "Exploratory labeled review; not blind human validation",
+  "scope": {
+    "validation_prompts": 16,
+    "seeds": [
+      0,
+      1
+    ],
+    "paired_cases": 32,
+    "sheets": 8,
+    "models": [
+      "current demo 128/8k",
+      "1024/8k"
+    ],
+    "columns": [
+      "original",
+      "color-only edit",
+      "shape-only edit"
+    ]
+  },
+  "notes": {
+    "sheet-01": "Candidate changes color visibly on cases8/9, while cases0/1 are nearly unchanged. Shape columns remain almost identical. Candidate portraits are softer and larger than the demo in several cases.",
+    "sheet-02": "High-contrast color changes (very pale to deep brown, cases24/25) are evident. Cases16/17 also change skin tone. Shape edits are nearly unchanged; some color edits also alter apparent hair or outline details.",
+    "sheet-03": "Cases32/33 show strong skin-color changes with largely retained hairstyle. The subtle requested fair-beige to light-beige transition in cases40/41 is not consistently reflected. Shape edits remain nearly identical.",
+    "sheet-04": "Color edits for cases48/49 and56/57 are weak or inconsistent; shape edits mostly preserve the original geometry. Candidate faces differ in hairstyle from the demo across models, which is not itself evidence of an edit failure.",
+    "sheet-05": "Cases64/65 show clear darkening after the color edit; cases72/73 show little change despite requesting very pale skin. Shape edits are almost unchanged.",
+    "sheet-06": "Original, color and shape columns look very similar for cases80/81 and88/89. These subtle light-color requests are poorly represented in several candidate originals.",
+    "sheet-07": "Cases96/97 and104/105 show limited color response and largely unchanged shapes. The candidate images retain soft boundaries and inconsistent fine facial detail.",
+    "sheet-08": "Cases112/113 do not show a clear transition to very pale skin; cases120/121 also show weak requested lightening. Shape edits remain almost unchanged."
+  },
+  "conclusion": "Some color responses improve over the demo, but independent shape control remains weak. Review does not override the failed semantic/quality acceptance. No demo promotion.",
+  "sheet_sha256": {
+    "sheet-01.png": "87ee923ce5834c556e8c9a2c2bd94a836ffc1a3b3b8748b886ed70648f26d9ed",
+    "sheet-02.png": "455f2e50a613e29033376988a113caf573a7138fa471bf5e79b14cf6a738c2a0",
+    "sheet-03.png": "1fa203bd5976d61237d9ef7a21ef6a6725fc44e078e09c8e953f98d216fce397",
+    "sheet-04.png": "08d0fb689e2cfefa09daa533760bcbb865b3b2435722cc6d66f4cf5227038135",
+    "sheet-05.png": "b084ae5ff056f108c2676b60dbb007dfd0e73b3c226ef1ae41999269aa7d4099",
+    "sheet-06.png": "641848df7c0308824fd9e2390351158f1ef67256554c3f92468e682149cb1591",
+    "sheet-07.png": "764bbb64aedbe12ba31eb6d2af013537b6b3ba9ad2f74258f2e7f9e954ebf229",
+    "sheet-08.png": "83b49357e64049cb2b469590b66c7fbd861d7786210fdbceb3d85076c264fc50"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "metrics": {
+    "color_edit_success": {
+      "control": 0.296875,
+      "candidate": 0.296875,
+      "difference": 0.0,
+      "paired_95_interval": [
+        -0.1484375,
+        0.1328125
+      ]
+    },
+    "shape_edit_success": {
+      "control": 0.0078125,
+      "candidate": 0.0078125,
+      "difference": 0.0,
+      "paired_95_interval": [
+        -0.0234375,
+        0.0234375
+      ]
+    },
+    "color_edit_preserves_shape": {
+      "control": 0.6953125,
+      "candidate": 0.6953125,
+      "difference": 0.0,
+      "paired_95_interval": [
+        -0.1171875,
+        0.1171875
+      ]
+    },
+    "shape_edit_preserves_color": {
+      "control": 0.8125,
+      "candidate": 0.953125,
+      "difference": 0.140625,
+      "paired_95_interval": [
+        0.046875,
+        0.2421875
+      ]
+    },
+    "color_edit_rmse": {
+      "control": 0.049515883718413534,
+      "candidate": 0.052187531653544283,
+      "difference": 0.00267164793513075,
+      "paired_95_interval": [
+        -0.0035114668076403175,
+        0.008357691869923654
+      ]
+    },
+    "shape_edit_rmse": {
+      "control": 0.017682837551092234,
+      "candidate": 0.011484260589440964,
+      "difference": -0.00619857696165127,
+      "paired_95_interval": [
+        -0.014985704427988366,
+        -0.00028019172751783206
+      ]
+    },
+    "seed_change_rmse": {
+      "control": 0.12363977549830452,
+      "candidate": 0.12964743963675573,
+      "difference": 0.006007664138451219,
+      "paired_95_interval": [
+        0.003307043453969527,
+        0.008899126021424304
+      ]
+    },
+    "original_color_correct": {
+      "control": 0.2734375,
+      "candidate": 0.2421875,
+      "difference": -0.03125,
+      "paired_95_interval": [
+        -0.15625,
+        0.0859375
+      ]
+    },
+    "original_shape_correct": {
+      "control": 0.1328125,
+      "candidate": 0.1796875,
+      "difference": 0.046875,
+      "paired_95_interval": [
+        -0.015625,
+        0.109375
+      ]
+    }
+  },
+  "training_budget": {
+    "intervention": "matched",
+    "control_steps": 8000,
+    "candidate_steps": 8000,
+    "control_examples_seen": 128000,
+    "candidate_examples_seen": 128000
+  },
+  "bootstrap_unit": "prompt with all seeds; 2000 paired draws, seed 42",
+  "prompts": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "purpose": "Descriptive same-update dataset comparison; not a replacement for demo acceptance",
+  "original_training_config_sha256": {
+    "512": "241bc20b99557a3730a1133517d878dc7f0c103dae5e4d5b366460443494618f",
+    "1024": "7c79a6c4a70a37daad276459324644467f67759040f30f146545445fa0da97ab"
+  },
+  "allowed_config_differences": [
+    "train_count",
+    "train_source_sha256"
+  ],
+  "control_checkpoint_sha256": "124b2a795547f98a0efe526353a60207bfaf02bf43042c71b07caddb00ef70ee",
+  "candidate_checkpoint_sha256": "7e24ad5e60b15c3dea8cc838ddfbd11bd20009ebc4dcd0971f35430eca6a6539"
+}

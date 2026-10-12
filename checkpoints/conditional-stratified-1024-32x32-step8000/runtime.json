@@ -1,0 +1,22 @@
+{
+  "checkpoint_sha256": "7e24ad5e60b15c3dea8cc838ddfbd11bd20009ebc4dcd0971f35430eca6a6539",
+  "steps": 8000,
+  "examples_seen": 128000,
+  "sampler": {
+    "epoch": 125,
+    "next_batch": 0
+  },
+  "parameters": 413827,
+  "all_frozen_sources_match": true,
+  "all_weights_finite": true,
+  "training_selection_exact": true,
+  "historical512_configuration_differs_only_in_selection_and_count": true,
+  "historical512_final_rng_states_match_exactly": true,
+  "standard_loader_full_82_token_sample_finite": true,
+  "tests_passed": 112,
+  "checkpoint_selection": "Final step8000, not best-validation",
+  "initial_model_sha256": "b8e57437b3a74148b30814fad428b50d7d7e1083113ad00efbac3017f68aa6c9",
+  "historical512_initial_validation_mse_matches_exactly": true,
+  "first_original_sample_reproduced_exactly": true,
+  "all_512_stored_probe_predictions_reproduced_exactly": true
+}

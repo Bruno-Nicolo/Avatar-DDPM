@@ -412,3 +412,29 @@ sono conservati. L'aggiunta non entra nella rete di produzione né nella demo.
 È una continuazione a budget finito: non dimostra che la stessa architettura
 addestrata da zero non possa migliorare. Prima di accumulare altri layer, resta
 utile verificare una maggiore varietà di esempi con la rete attuale.
+
+## Training su 1.024 immagini, rete invariata
+
+Il training da zero è completo: 8.000 aggiornamenti, batch 16, 128.000 esempi e
+125 epoche. Usa descrizioni complete a ordine fisso e il tokenizer da 82 token.
+La loss di validazione sul rumore termina a 0,01679. Il mescolamento delle frasi
+non è attivo: questo esperimento misura l'espansione del dataset a pari budget.
+
+Rispetto al pilot 512/8k, il successo degli edit resta uguale: 29,69% per il
+colore e 0,78% per la forma. Migliora la conservazione del colore durante gli edit
+di forma, 81,25%→95,31%. KID è 0,10665 contro 0,10465: l'intervallo appaiato della
+differenza sul pannello completo comprende zero, quindi non dimostra un
+miglioramento o peggioramento della qualità rispetto a 512/8k.
+
+Rispetto alla demo falliscono la confidenza del guadagno di colore, la non
+inferiorità degli edit di forma, quella dell'accuratezza del colore originale e
+la qualità. KID della demo è 0,06922; la differenza appaiata completa è
++0,037446 [0,030202;0,045680]. Passano conservazione degli attributi non modificati,
+diversità e numero di parametri. Ho controllato tutte le 32 coppie visive:
+alcuni cambi di colore funzionano, ma molti cambi di forma sono quasi ignorati.
+
+La demo resta invariata. [Pesi, protocollo, metriche e revisione](../checkpoints/conditional-stratified-1024-32x32-step8000/README.md)
+sono salvati; i 112 test passano e gli stati casuali finali coincidono con il
+pilot precedente. Questo risultato riguarda 125 esposizioni per immagine,
+contro 250 nel pilot 512/8k: non esclude che un diverso budget aiuti, ma non
+dimostra che aumentare soltanto il dataset risolva il condizionamento.
