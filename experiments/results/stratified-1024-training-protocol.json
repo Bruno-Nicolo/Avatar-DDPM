@@ -21,7 +21,7 @@
   "checkpoint_selection": "Final step8000 only; best-validation weights are not used for acceptance",
   "semantic_evaluation": "Existing validation 16-prompt/eight-seed frozen paired edit panel with current demo edit reference",
   "quality_evaluation": "Existing fixed 512 validation prompts and Inception weights; paired prompt-bootstrap KID comparison",
-  "acceptance": "All existing compare_training_quality.decide(mode=demo) checks must pass: color edit gain >=5 points with positive paired lower CI; edits, unedited preservation and original accuracy lower CI >=-5 points; seed diversity >=80%; unchanged parameter count; paired KID delta upper CI <=+0.01",
+  "acceptance": "Matched-8k compare_selection.compare_reports must pass all existing semantic gates; additionally paired KID delta upper 95% CI <=+0.01. Color edit gain >=5 points with positive paired lower CI; edits, unedited preservation and original accuracy lower CI >=-5 points; seed diversity >=80%; unchanged parameter count.",
   "historical_512_comparison": "Descriptive matched-update comparison only: same 8000 updates/128000 examples, fewer epochs (125 versus250). Do not treat it as a substitute for the demo acceptance decision",
   "visual_review": "Assistant reviews every fixed seed0/1 case, all16 validation prompts, with requested edits; exploratory, not human validation",
   "promotion": "Keep current demo unless the predeclared acceptance passes and visual review reveals no material new failure",
@@ -48,5 +48,6 @@
     "experiments/compare_training_quality.py": "868c11010c93d61fe0cdf0f8b2ff9d8148430319d0b8c75d5a01dd26584edca5",
     "experiments/compare_quality.py": "d8f3bf12817ff5154caa338bd7c66aeadc07521bd7e320e9621092a88c230433",
     "experiments/compare_ablation.py": "b546f1fa2ce96ce79a1ae5e62781c07e63008376915eeb8772b16c45c549c01f"
-  }
+  },
+  "comparator_choice": "Use the matched-budget selection comparator. compare_training_quality.decide requires increased update counts and does not apply to this matched-8k run. Thresholds are unchanged; choice clarified before final weights/evaluation."
 }
