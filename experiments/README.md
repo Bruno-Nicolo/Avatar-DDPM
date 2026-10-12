@@ -695,6 +695,30 @@ or model promotion has occurred. Network, inference prompt handling and demo
 checkpoint remain unchanged. Image quality and conditioning gains require a new
 evaluated training run.
 
+### 1,024-image training protocol
+
+The [prospective protocol](results/stratified-1024-training-protocol.json) fixes
+from-scratch canonical-caption training at 8,000 updates, batch 16, seed 42,
+128,000 examples and 125 epochs. Architecture, vocabulary, optimizer and sampling
+remain unchanged. Only final weights are evaluated. This isolates dataset
+expansion at the historical 512-image pilot's update budget; caption-order
+augmentation is a separate intervention and is not enabled in this run.
+
+```sh
+.venv/bin/python -m avatar_diffusion.train_unconditional --conditional \
+  --training-selection experiments/results/stratified-1024-selection.json \
+  --validation-images 128 --steps 8000 --batch-size 16 --timesteps 100 \
+  --base-channels 32 --learning-rate 0.0002 --seed 42 --device cpu --threads 4 \
+  --log-every 500 --checkpoint-every 2000 --eval-every 2000 --samples 4 \
+  --output data/runs/stratified-1024-8000
+```
+
+The existing paired semantic and quality evaluation panels and demo acceptance
+criteria are frozen before training. A descriptive 512/8k comparison is also
+reported. Assistant review covers every fixed seed0/1 edit case. No promotion
+follows from training loss or image quality alone; all existing demo gates must
+pass.
+
 ## 512-image stratified selection
 
 The frozen [selection](results/stratified-512-selection.json) covers all 75 face
