@@ -1,0 +1,28 @@
+{
+  "reviewer": "assistant",
+  "method": "Exploratory labeled visual comparison; all 16 frozen validation prompts at seeds 0 and 1, three models and original/color-edit/shape-edit columns",
+  "cases_reviewed": 32,
+  "sheets_reviewed": [
+    "visual-review/sheet-01.png",
+    "visual-review/sheet-02.png",
+    "visual-review/sheet-03.png",
+    "visual-review/sheet-04.png",
+    "visual-review/sheet-05.png",
+    "visual-review/sheet-06.png",
+    "visual-review/sheet-07.png",
+    "visual-review/sheet-08.png"
+  ],
+  "observations": [
+    "The 32k generations generally have clearer face and hair contours than the demo. This qualitative observation is consistent with the paired KID improvement, not a replacement for it.",
+    "Strong light-to-dark color edits remain effective in cases 24/25, 32/33 and 64/65. Dark-to-lighter edits are more evident in cases 8/9 and 16/17.",
+    "Edits are not fully independent: hair color/outline can move with a face-color edit, notably cases 8/9, 48/49 and 104/105. Small requested color differences remain visually ambiguous.",
+    "Shape edits often leave the face geometry nearly unchanged, or affect hair and apparent identity. These examples do not establish reliable shape control.",
+    "At 32k many original generations at seeds 0 and 1 are very similar, including cases 24/25, 32/33 and 64/65. This supports the measured loss of seed-dependent variation."
+  ],
+  "limitations": [
+    "Assistant review, not blind human validation.",
+    "32x32 output and color-sensitive shape probe limit geometric interpretation.",
+    "No acceptance thresholds changed after inspection."
+  ],
+  "conclusion": "Quality and face-color control improve substantially, while shape control and diversity remain unresolved. Retain the experimental checkpoint and current demo under the frozen promotion rules."
+}

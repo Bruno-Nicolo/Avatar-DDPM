@@ -438,3 +438,17 @@ sono salvati; i 112 test passano e gli stati casuali finali coincidono con il
 pilot precedente. Questo risultato riguarda 125 esposizioni per immagine,
 contro 250 nel pilot 512/8k: non esclude che un diverso budget aiuti, ma non
 dimostra che aumentare soltanto il dataset risolva il condizionamento.
+
+
+### Completed 512-image training at equal mean exposure
+
+The [32k checkpoint](../checkpoints/conditional-stratified-512-32x32-step32000/README.md)
+reaches 1,000 mean exposures per image, matching demo 128/8k. Additional training
+from 16k improves KID 0.03294 → **0.01642**, color-edit success 35.16% → **68.75%**,
+and original-color accuracy 42.19% → **64.84%**, with paired evidence for all three.
+Shape-edit success remains 6.25%. Seed RMSE falls 0.09765 → 0.05386. The frozen
+preservation and diversity gates fail, so the demo stays unchanged. This is a
+quality/color improvement with unresolved shape control and a diversity tradeoff,
+not evidence that more training generally worsens the model. All 32 fixed visual
+cases were inspected by the assistant; all 112 tests pass. Full reports, protocol,
+raw samples, control features and exact-resume checks are in the checkpoint bundle.

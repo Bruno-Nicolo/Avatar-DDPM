@@ -1136,3 +1136,48 @@ preserves the final checkpoint, raw evaluation panels, quality features, paired
 control panels, protocol and visual review. This finite continuation does not
 rule out a from-scratch test; it does not justify adopting the extra branch now.
 Production architecture and the explicit demo choice remain unchanged.
+
+## Equal mean exposure: 512 images, 32,000 updates
+
+The [prospective protocol](results/stratified-512-exposure-protocol.json) continues
+canonical training from the unchanged 512-image 16k checkpoint to 32k. With batch
+16, this gives 512,000 examples and 1,000 mean exposures per training image,
+matching the demo's 128 images × 1,000 exposures at 8k. Equal exposure requires
+four times the demo's total updates and examples; this is not equal compute.
+
+Model, optimizer, sampler and RNG state resume exactly. Training selection,
+canonical complete captions, learning rate, architecture and inference remain
+unchanged. No AdaGN or inference-time prompt rewriting is introduced. The final
+32k checkpoint is selected prospectively, independently of intermediate loss.
+
+```sh
+.venv/bin/python -m avatar_diffusion.train_unconditional \
+  --conditional \
+  --resume checkpoints/conditional-stratified-512-32x32-step16000/checkpoint.pt \
+  --training-selection experiments/results/stratified-512-selection.json \
+  --validation-images 128 --steps 32000 --batch-size 16 --timesteps 100 \
+  --base-channels 32 --learning-rate 0.0002 --seed 42 --device cpu --threads 4 \
+  --log-every 500 --checkpoint-every 2000 --eval-every 2000 --samples 4 \
+  --output data/runs/stratified-512-32000
+```
+
+The 16k-to-32k comparison isolates additional training. The demo comparison
+changes training data and compute while matching mean exposure. Both use the
+frozen validation prompts, generation seeds, attribute probe and paired KID
+protocol. Existing duration and demo acceptance thresholds remain unchanged;
+both must pass before promotion, followed by assistant visual inspection.
+One training seed and reused validation panels limit claims of generalization.
+
+
+### Completed 512-image training at equal mean exposure
+
+The [32k checkpoint](../checkpoints/conditional-stratified-512-32x32-step32000/README.md)
+reaches 1,000 mean exposures per image, matching demo 128/8k. Additional training
+from 16k improves KID 0.03294 → **0.01642**, color-edit success 35.16% → **68.75%**,
+and original-color accuracy 42.19% → **64.84%**, with paired evidence for all three.
+Shape-edit success remains 6.25%. Seed RMSE falls 0.09765 → 0.05386. The frozen
+preservation and diversity gates fail, so the demo stays unchanged. This is a
+quality/color improvement with unresolved shape control and a diversity tradeoff,
+not evidence that more training generally worsens the model. All 32 fixed visual
+cases were inspected by the assistant; all 112 tests pass. Full reports, protocol,
+raw samples, control features and exact-resume checks are in the checkpoint bundle.

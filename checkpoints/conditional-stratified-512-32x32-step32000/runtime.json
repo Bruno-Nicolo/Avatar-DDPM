@@ -1,0 +1,22 @@
+{
+  "checkpoint_sha256": "3997d476594b600d645364e67b5e63ce67cb3c4cc403306a8249a5d8293b180e",
+  "steps": 32000,
+  "examples_seen": 512000,
+  "mean_exposures": 1000,
+  "sampler": {
+    "epoch": 1000,
+    "next_batch": 0
+  },
+  "parameters": 413827,
+  "source_checkpoint_and_selection_hashes_verified": true,
+  "frozen_source_hashes_verified": true,
+  "resumed_config_and_training_and_validation_ids_match_exactly": true,
+  "first_16000_losses_and_prior_validations_match_exactly": true,
+  "all_weights_and_losses_finite": true,
+  "standard_loader_full_82_token_sample_finite": true,
+  "first_original_sample_reproduced_exactly": true,
+  "all_512_stored_probe_predictions_reproduced_exactly": true,
+  "tests_passed": 112,
+  "additional_training_seconds": 3135.518950589717,
+  "checkpoint_selection": "Final step 32000, not intermediate best"
+}

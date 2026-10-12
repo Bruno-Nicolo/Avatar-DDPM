@@ -180,3 +180,9 @@ adds independent 16×16 text attention with 1.53% more parameters. Its matched
 while quality and order stability remain similar. The branch is not adopted in
 the production architecture or demo; its checkpoint and complete evidence are
 preserved.
+
+
+The [512-image / 32k experiment](checkpoints/conditional-stratified-512-32x32-step32000/README.md)
+matches the demo's 1,000 mean exposures per training image. It improves KID to
+0.01642 and color-edit success to 68.75%, but fails preservation and diversity
+promotion criteria. It remains experimental; the demo still uses 128 images / 8k.

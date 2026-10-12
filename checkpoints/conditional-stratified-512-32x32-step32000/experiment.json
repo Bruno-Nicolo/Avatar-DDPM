@@ -1,0 +1,87 @@
+{
+  "intervention": "Continue the unchanged canonical 512-image DDPM from 16000 to 32000 updates, matching demo mean per-image exposure",
+  "control_checkpoint": "checkpoints/conditional-stratified-512-32x32-step16000/checkpoint.pt",
+  "control_checkpoint_sha256": "71aa9747458854921daf95ee765363194c88b51cc94e6693b701cadaf4b46d73",
+  "demo_checkpoint": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
+  "demo_checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+  "selection": "experiments/results/stratified-512-selection.json",
+  "selection_sha256": "8274055b9891e20a7b086be745ae26ad745d412f42c0bbf5aeda3c569312fb87",
+  "initial_step": 16000,
+  "final_step": 32000,
+  "batch_size": 16,
+  "total_examples_seen": 512000,
+  "additional_examples_seen": 256000,
+  "epochs": 1000,
+  "training_seed": 42,
+  "model_parameters": 413827,
+  "model_changes": false,
+  "optimizer_changes": false,
+  "checkpoint_selection": "Final step 32000 only; intermediate checkpoints are diagnostic",
+  "conditioning": {
+    "ordinary": 16,
+    "selection_seed": 42,
+    "generation_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "split": "validation",
+    "edit_reference_checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+    "probe": "checkpoints/conditional-full-32x32-step5000/attribute-probe.pt"
+  },
+  "quality": {
+    "count": 512,
+    "selection_seed": 31415,
+    "generation_seeds": "42000..42511",
+    "split": "validation",
+    "paired_bootstrap_draws": 1000,
+    "paired_bootstrap_seed": 42
+  },
+  "duration_acceptance": {
+    "quality": "paired 95% KID delta upper bound < 0 vs 512/8k",
+    "semantic_edits": "both edit success deltas lower paired 95% bound >= -0.05",
+    "preservation": "both unedited-attribute deltas lower paired 95% bound >= -0.05",
+    "original_accuracy": "both deltas lower paired 95% bound >= -0.05",
+    "seed_diversity": "candidate mean RMSE >= 0.8 * control",
+    "model_size": "identical",
+    "additional_color_gain_required": false
+  },
+  "demo_acceptance": {
+    "quality": "paired 95% KID delta upper bound <= 0.01 vs demo",
+    "color_gain": "at least 0.05 absolute edit-success gain with paired lower 95% bound > 0",
+    "other_gates": "same semantic non-regression, preservation, original accuracy and diversity margins",
+    "promotion": "Both duration and demo criteria must pass; otherwise retain current demo"
+  },
+  "limitations": [
+    "Single training seed; intervals quantify prompt-panel variability.",
+    "512/16k vs 512/32k isolates additional duration; demo comparison matches mean exposure but also changes training data and total compute.",
+    "No test/OOD selection; fixed validation panels reused across pilots."
+  ],
+  "source_sha256": {
+    "avatar_diffusion/train_unconditional.py": "0a0efe3c7651560dc0874a71b5b242632d3b5b6e9c243b0a869e7d7a90669f2d",
+    "avatar_diffusion/dataset.py": "2046ea5e8a624ff78cc6d958fcdc31a96482f74ca45fbff71b4a5c7232cd5832",
+    "avatar_diffusion/ddpm.py": "1c7635dc8b1e909f4355df6f8b12b49b524bd1c6c7abdddf82999f43523d8d9c",
+    "avatar_diffusion/text_encoder.py": "92b809bf4754f3e34f5e821a4a33f453297923acf2d4fc139797a1564009890d",
+    "experiments/compare_ablation.py": "b546f1fa2ce96ce79a1ae5e62781c07e63008376915eeb8772b16c45c549c01f",
+    "experiments/compare_selection.py": "a02f7c2b40c6c51ce372dac521598cbc292f55085edf2c42dbcbed6aaefb2029",
+    "experiments/compare_training_quality.py": "868c11010c93d61fe0cdf0f8b2ff9d8148430319d0b8c75d5a01dd26584edca5",
+    "avatar_diffusion/evaluate_quality.py": "f5d155219114dbc72c4232fea522f7107596f79b21e380980c319ee32a38c70d",
+    "experiments/compare_quality.py": "d8f3bf12817ff5154caa338bd7c66aeadc07521bd7e320e9621092a88c230433"
+  },
+  "exposure_comparison": {
+    "demo_train_count": 128,
+    "demo_updates": 8000,
+    "demo_batch_size": 16,
+    "demo_mean_exposures": 1000,
+    "candidate_train_count": 512,
+    "candidate_updates": 32000,
+    "candidate_batch_size": 16,
+    "candidate_mean_exposures": 1000,
+    "limitation": "Equal mean exposures; candidate uses four times the total updates and examples. This is not a matched-compute comparison."
+  }
+}

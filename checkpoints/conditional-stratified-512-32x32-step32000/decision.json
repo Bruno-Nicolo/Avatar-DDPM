@@ -1,0 +1,35 @@
+{
+  "accepted_by_measured_gates": false,
+  "duration_passed": false,
+  "demo_comparison_passed": false,
+  "duration_checks": {
+    "semantic_edits_preserved": false,
+    "unedited_attributes_preserved": false,
+    "original_prompt_accuracy_preserved": false,
+    "seed_diversity_retained": false,
+    "model_size_unchanged": true,
+    "quality_improved": true
+  },
+  "demo_checks": {
+    "semantic_edits_preserved": true,
+    "unedited_attributes_preserved": false,
+    "original_prompt_accuracy_preserved": true,
+    "seed_diversity_retained": false,
+    "model_size_unchanged": true,
+    "quality_preserved": true,
+    "color_semantic_improvement": true
+  },
+  "checkpoint_sha256": "3997d476594b600d645364e67b5e63ce67cb3c4cc403306a8249a5d8293b180e",
+  "protocol_sha256": "0af9c1d97b0c20a151a2b832c0624181bf0e27c5b035460b0db1449952a26a98",
+  "visual_review_completed": true,
+  "demo_promotion_pending_visual_review": false,
+  "limitations": [
+    "Single training seed; intervals quantify prompt-panel variability.",
+    "512/16k vs 512/32k isolates additional duration; demo comparison matches mean exposure but also changes training data and total compute.",
+    "No test/OOD selection; fixed validation panels reused across pilots."
+  ],
+  "visual_review_cases": 32,
+  "demo_promoted": false,
+  "retained_demo_checkpoint": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
+  "interpretation": "More exposure improves validation KID and face-color conditioning; frozen preservation and diversity gates remain unmet. This is not a general performance regression."
+}
