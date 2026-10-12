@@ -137,20 +137,24 @@ does not improve color/shape edit success over the 512/8k pilot and fails the
 existing semantic/quality demo gates. Its checkpoint is preserved; the demo
 retains the verified quality/control choice below.
 
-[Focused improvement experiments](experiments/README.md) record controlled pilots. [Longer training](checkpoints/conditional-pilot-128-32x32-step8000/README.md) improves validation KID and color control without new layers, but still fails the complete conditioning gate. The demo uses this checkpoint for its better measured image quality. [Quality evaluation](docs/quality-evaluation.md) documents the metric and its uncertainty.
+[Focused improvement experiments](experiments/README.md) record controlled pilots. [Longer training](checkpoints/conditional-pilot-128-32x32-step8000/README.md) improves validation KID and color control without new layers, but still fails the complete conditioning gate. This was the previous demo checkpoint; the current choice is documented below. [Quality evaluation](docs/quality-evaluation.md) documents the metric and its uncertainty.
 
 ## Demo
 
-The demo uses the conditional 32×32 checkpoint trained on 128 images for 8,000 updates, with an 82-token prompt capacity. Its validation KID is 0.0692 versus 0.1678 for the historical full-split checkpoint. Pass the prompt first and the seed second:
+The demo uses the conditional 32×32 checkpoint trained on **512 images for 32,000 updates**, with an 82-token prompt capacity. Its validation KID is **0.01642**, versus 0.06922 for the previous 128-image / 8k demo. Correct color edits improve from 12.50% to **68.75%**. The user selected this model for image quality and color control, accepting reduced seed diversity. Attribute preservation and shape control remain incomplete; the original experimental acceptance decisions remain failed. Pass the prompt first and the seed second:
 
 ```sh
 .venv/bin/python -m avatar_diffusion.demo \
   "a cartoon avatar with a round face, no facial hair, short curly hair." 42
 ```
 
-Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-pilot-128-32x32-step8000/sample-prompts.json` for saved examples. Independent attribute control remains unreliable; see the [checkpoint evaluation](checkpoints/conditional-pilot-128-32x32-step8000/README.md). Keep the demo on the best evaluated checkpoint as new experiments are completed; an experiment's recency alone does not establish improvement.
+Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-stratified-512-32x32-step32000/sample-prompts.json` for saved examples. Independent attribute control remains unreliable; see the [checkpoint evaluation](checkpoints/conditional-stratified-512-32x32-step32000/README.md). Keep the demo on the best evaluated checkpoint as new experiments are completed; an experiment's recency alone does not establish improvement.
 
-The [CFG pilot](checkpoints/conditional-cfg-pilot-128-32x32-step8000/README.md) achieves lower validation KID (0.0628), but worsens independent edits and unedited color preservation. The demo retains the full-caption checkpoint for the better verified quality/control tradeoff under the agreed acceptance criteria.
+### Earlier experiment decisions
+
+The following decisions describe the original experiments against the former 128-image / 8k demo. The current 512-image / 32k selection is an explicit user decision and does not change those results.
+
+The [CFG pilot](checkpoints/conditional-cfg-pilot-128-32x32-step8000/README.md) achieves lower validation KID (0.0628), but worsens independent edits and unedited color preservation. The full-caption checkpoint was retained at the time for its measured quality/control tradeoff.
 
 The [512-image stratified candidate](checkpoints/conditional-stratified-512-32x32-step8000/README.md)
 covers all 75 observed training color/shape pairs and improves correct color edits
@@ -160,12 +164,12 @@ and the full conditioning gate fails, so it does not replace the demo checkpoint
 The [512-image continuation to 16k updates](checkpoints/conditional-stratified-512-32x32-step16000/README.md)
 reduces validation KID to 0.03294 and improves original-prompt accuracy, with the
 same architecture. It fails the prospective unedited-attribute preservation
-gate, so the demo retains the verified quality/control choice above.
+gate, so it was not promoted at the time.
 
 The [matched caption-order experiment](checkpoints/caption-order-512-32x32-step18000/README.md)
 reduces sensitivity to clause order but worsens color control and KID, so it is
 rejected. Its canonical 18k control improves KID to 0.02446, while failing the
-existing demo acceptance margins. The explicit demo choice remains unchanged.
+then-current demo acceptance margins and was not promoted.
 
 The [eight-target acquisition diagnostic](checkpoints/attribute-learning-8-32x32-step8000/README.md)
 separates full-caption reconstruction from attribute control. Fixed-order training
@@ -183,6 +187,7 @@ preserved.
 
 
 The [512-image / 32k experiment](checkpoints/conditional-stratified-512-32x32-step32000/README.md)
-matches the demo's 1,000 mean exposures per training image. It improves KID to
-0.01642 and color-edit success to 68.75%, but fails preservation and diversity
-promotion criteria. It remains experimental; the demo still uses 128 images / 8k.
+matches the previous demo's 1,000 mean exposures per training image. It improves KID to
+0.01642 and color-edit success to 68.75%, but fails the original preservation and diversity
+promotion criteria. The user subsequently selected it for the demo, prioritizing image
+quality and color control. Attribute control is the next improvement priority.

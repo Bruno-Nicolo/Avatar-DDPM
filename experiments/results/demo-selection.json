@@ -1,0 +1,17 @@
+{
+  "checkpoint": "checkpoints/conditional-stratified-512-32x32-step32000/checkpoint.pt",
+  "checkpoint_sha256": "3997d476594b600d645364e67b5e63ce67cb3c4cc403306a8249a5d8293b180e",
+  "previous_checkpoint": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
+  "selection_basis": "Explicit user request after measured quality/color gains and visual review; reduced seed diversity is secondary to the user.",
+  "priorities": [
+    "image quality",
+    "prompt conditioning, especially attribute control"
+  ],
+  "known_limitations": [
+    "Weak shape control",
+    "Incomplete independent attribute preservation",
+    "Reduced variation between generation seeds"
+  ],
+  "historical_acceptance_decision": "experiments/results/stratified-512-exposure-decision.json",
+  "historical_acceptance_passed": false
+}

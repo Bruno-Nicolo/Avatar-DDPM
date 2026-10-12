@@ -3,8 +3,10 @@
 Continuing the same full-caption DDPM from 16k to 32k improves validation image
 quality and face-color conditioning substantially. This is the lowest KID measured
 in this experiment series. Shape control remains weak and seed diversity falls;
-the frozen preservation and diversity criteria fail, so the demo remains at
-128 images / 8k. This does not mean the demo is best on every metric.
+the frozen preservation and diversity criteria fail. The user subsequently
+selected this checkpoint for the demo, prioritizing quality and color control
+and considering seed diversity secondary. Historical acceptance decisions
+remain failed; attribute control and preservation are the next priority.
 
 ## Training and integrity
 
@@ -57,7 +59,8 @@ bound does not by itself prove a regression. Seed RMSE, however, falls from
 0.09765 to 0.05386 (55.15% retained); its paired difference interval is entirely
 negative. Against the demo, quality, color gain and original accuracy pass, but
 preservation and seed-diversity criteria fail (69.71% of demo RMSE retained).
-Both predeclared decisions must pass before promotion; neither passes.
+Neither predeclared decision passes. The subsequent explicit user selection
+for the demo accepts this tradeoff and does not change either experiment result.
 
 Assistant review covers all 32 fixed cases at seeds 0/1, comparing demo, 16k and
 32k. Contours are generally clearer and color responses stronger at 32k. Shape

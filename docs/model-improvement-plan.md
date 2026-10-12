@@ -452,3 +452,13 @@ quality/color improvement with unresolved shape control and a diversity tradeoff
 not evidence that more training generally worsens the model. All 32 fixed visual
 cases were inspected by the assistant; all 112 tests pass. Full reports, protocol,
 raw samples, control features and exact-resume checks are in the checkpoint bundle.
+
+
+### Current demo selection: explicit user priority
+
+The user subsequently requested replacing the demo with `conditional-stratified-512-32x32-step32000`.
+Measured image quality and color control take priority; reduced seed diversity is
+secondary. The original failed experimental decisions above remain unchanged.
+The demo now uses the final 512-image / 32k checkpoint explicitly, with exact
+requested prompt text. Attribute control and preservation are the next priority.
+Selection and checkpoint hash are recorded in `experiments/results/demo-selection.json`.
