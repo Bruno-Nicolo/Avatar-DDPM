@@ -29,7 +29,9 @@ prompt at seed42 has no clear facial hair and does not pass the declared gate.
 Another32 full-prompt color/shape-edit cases were visually reviewed. Independent
 preservation remains incomplete; shape-control improvement is not established.
 
-The current demo remains `conditional-stratified-512-32x32-step32000`. Correcting
+The demo initially remained on the previous checkpoint after this experiment.
+The user subsequently explicitly selected this corrected-caption checkpoint for
+the demo, accepting partial gains despite the failed acceptance result. Correcting
 supervision does not by itself teach short requests or unseen word combinations.
 The historical partial-caption pilot remains rejected. The next useful intervention
 is a separate, prospectively declared matched short-caption continuation using

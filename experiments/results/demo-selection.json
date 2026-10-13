@@ -1,19 +1,19 @@
 {
-  "checkpoint": "checkpoints/conditional-stratified-512-32x32-step32000/checkpoint.pt",
-  "checkpoint_sha256": "3997d476594b600d645364e67b5e63ce67cb3c4cc403306a8249a5d8293b180e",
-  "previous_checkpoint": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
-  "selection_basis": "Explicit user request after measured quality/color gains and visual review; reduced seed diversity is secondary to the user.",
+  "checkpoint": "checkpoints/conditional-corrected-labels-512-32x32-step32000/checkpoint.pt",
+  "checkpoint_sha256": "433216c32198b7873a3a1b9b6bb7562c0ac8ba34d0c4dcb2161e5796b48098e0",
+  "previous_checkpoint": "checkpoints/conditional-stratified-512-32x32-step32000/checkpoint.pt",
+  "selection_basis": "Explicit user request to use corrected-caption model after discussing partial gains; preserve the failed prospective experiment result.",
   "priorities": [
     "image quality",
-    "prompt conditioning, especially attribute control"
+    "attribute and prompt conditioning",
+    "corrected training supervision"
   ],
   "known_limitations": [
-    "Weak shape control",
-    "Incomplete independent attribute preservation",
-    "Reduced variation between generation seeds",
-    "Reported short-prompt hair and facial-hair compliance limitation at seed42; diagnosis in experiments/results/demo-prompt-regression/README.md"
+    "Short-prompt hair and beard compliance remains weak",
+    "Quality and color point-estimate gains are not established by confidence intervals",
+    "Independent attribute preservation remains incomplete"
   ],
-  "historical_acceptance_decision": "experiments/results/stratified-512-exposure-decision.json",
+  "historical_acceptance_decision": "experiments/results/corrected-labels-decision.json",
   "historical_acceptance_passed": false,
-  "short_prompt_regression_report": "experiments/results/demo-prompt-regression/diagnosis.json"
+  "long_test_prompts": "experiments/results/demo-long-prompts.json"
 }

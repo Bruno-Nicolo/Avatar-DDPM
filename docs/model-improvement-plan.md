@@ -487,7 +487,7 @@ not proof of the entire old/new demo difference.
 Next training must use corrected labels and the regenerated training vocabulary,
 then evaluate actual hair/beard/short-request compliance and quality/color on
 matched prompt text. Do not add layers before testing corrected supervision.
-The current 32k demo and exact seed42 output remain unchanged. Existing model
+The current 32k demo and exact seed 42 output remain unchanged. Existing model
 weights have not learned these corrections. Quality comparisons now require
 actual `prompts`, so changed captions cannot masquerade as a matched panel.
 
@@ -503,3 +503,12 @@ request fails. All32 short and32 full-edit cases were inspected. The current dem
 stays unchanged; correcting labels alone is not evidence of robust short-text
 understanding. The corrected-label checkpoint remains available as a clean
 starting point for a separately declared short-caption experiment.
+
+
+### User-selected corrected-caption demo
+
+The user subsequently requested the demo use `conditional-corrected-labels-512-32x32-step32000`.
+The checkpoint is now selected explicitly; original failed acceptance reports
+remain unchanged. Four complete 18-attribute test prompts and commands are saved
+in `docs/demo-prompts.md`, with exact token/metadata records in
+`experiments/results/demo-long-prompts.json`. Short-prompt limitations remain.

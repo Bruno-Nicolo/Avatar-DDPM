@@ -1207,7 +1207,7 @@ IDs and 15 facial-hair IDs. It revises 66 hairstyle descriptions and six facial-
 hair descriptions without changing numeric metadata, splits, images or inference.
 The training-only vocabulary was regenerated; capacity remains 82 tokens.
 
-The current user-selected demo still produces exactly the same reported seed42
+The current user-selected demo still produces exactly the same reported seed 42
 image. Data-label corrections do not update learned weights. A new prospectively
 declared training run must use the corrected captions; do not silently bridge
 old caption semantics by weakening strict checkpoint resume checks.
@@ -1243,7 +1243,7 @@ comparison, not a perfectly matched initial-weight ablation.
 Evaluate the current demo and final candidate again on identical actual corrected
 captions and seed panels. Historical KID 0.01642 is not a comparable control for
 these changed requests. The fixed short panel includes the exact reported user
-prompt at seed42 and matched hair/beard requests. Promotion requires the frozen
+prompt at seed 42 and matched hair/beard requests. Promotion requires the frozen
 short-compliance, quality and color gates plus visual preservation review. Seed
 variation is reported as secondary. No test/OOD evaluation informs selection.
 
@@ -1259,3 +1259,12 @@ request fails. All32 short and32 full-edit cases were inspected. The current dem
 stays unchanged; correcting labels alone is not evidence of robust short-text
 understanding. The corrected-label checkpoint remains available as a clean
 starting point for a separately declared short-caption experiment.
+
+
+### User-selected corrected-caption demo
+
+The user subsequently requested the demo use `conditional-corrected-labels-512-32x32-step32000`.
+The checkpoint is now selected explicitly; original failed acceptance reports
+remain unchanged. Four complete 18-attribute test prompts and commands are saved
+in `docs/demo-prompts.md`, with exact token/metadata records in
+`experiments/results/demo-long-prompts.json`. Short-prompt limitations remain.

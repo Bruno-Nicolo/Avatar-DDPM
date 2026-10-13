@@ -141,16 +141,18 @@ retains the verified quality/control choice below.
 
 ## Demo
 
-The demo uses the conditional 32×32 checkpoint trained on **512 images for 32,000 updates**, with an 82-token prompt capacity. Its validation KID is **0.01642**, versus 0.06922 for the previous 128-image / 8k demo. Correct color edits improve from 12.50% to **68.75%**. The user selected this model for image quality and color control, accepting reduced seed diversity. Attribute preservation and shape control remain incomplete; the original experimental acceptance decisions remain failed. Pass the prompt first and the seed second:
+The demo uses the conditional 32×32 checkpoint with **corrected hair/facial-hair descriptions**, trained on **512 images for 32,000 updates**, with an 82-token prompt capacity. On matched corrected captions its KID is **0.01473**, versus 0.01643 for the previous demo; color-edit success is **74.22%**, versus 69.53%. Confidence intervals do not establish definite improvement. The user explicitly selected it for these measured gains and corrected supervision; the historical acceptance result remains failed and short-prompt compliance remains weak. Pass the prompt first and the seed second:
 
 ```sh
 .venv/bin/python -m avatar_diffusion.demo \
   "a cartoon avatar with a round face, no facial hair, short curly hair." 42
 ```
 
-Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-stratified-512-32x32-step32000/sample-prompts.json` for saved examples. Independent attribute control remains unreliable; see the [checkpoint evaluation](checkpoints/conditional-stratified-512-32x32-step32000/README.md). Keep the demo on the best evaluated checkpoint as new experiments are completed; an experiment's recency alone does not establish improvement.
+Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-corrected-labels-512-32x32-step32000/sample-prompts.json` for saved examples. Independent attribute control remains unreliable; see the [checkpoint evaluation](checkpoints/conditional-corrected-labels-512-32x32-step32000/README.md). Keep the demo on the best evaluated checkpoint as new experiments are completed; an experiment's recency alone does not establish improvement.
 
 Short descriptions can still miss requested hair and facial hair. The [reported prompt regression](experiments/results/demo-prompt-regression/README.md) reproduces the exact seed-42 request and documents the limits of the current evaluation. The quality/color gains above do not establish improved adherence for every prompt.
+
+[Four complete prompts](docs/demo-prompts.md) provide copyable commands and controlled beard/hair comparisons, all checked against the selected checkpoint vocabulary.
 
 ### Earlier experiment decisions
 
@@ -208,4 +210,4 @@ completed training and matched-text evaluation. KID is 0.01473 versus the
 reevaluated demo's 0.01643; improvement is not established by the paired interval.
 Color-edit success is 74.22% versus 69.53%, with inconclusive confidence bounds.
 The exact reported short prompt and the short beard/hair review still fail.
-The demo remains on the explicitly selected original-label 512/32k checkpoint.
+At evaluation time the original-label 512/32k demo was retained; the user subsequently selected the corrected-label checkpoint explicitly.
