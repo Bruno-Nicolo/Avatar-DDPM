@@ -1,0 +1,62 @@
+{
+  "0": {
+    "image": "cs10048811907393193648.png",
+    "label": "a small chin patch"
+  },
+  "1": {
+    "image": "cs10077506302357146484.png",
+    "label": "a thin mustache"
+  },
+  "2": {
+    "image": "cs10046892863896118967.png",
+    "label": "a full beard"
+  },
+  "3": {
+    "image": "cs10015619914598192239.png",
+    "label": "a chin beard"
+  },
+  "4": {
+    "image": "cs10004505777887826464.png",
+    "label": "a pointed goatee"
+  },
+  "5": {
+    "image": "cs10009611866157218967.png",
+    "label": "a small goatee"
+  },
+  "6": {
+    "image": "cs10276084753992009617.png",
+    "label": "a short mustache"
+  },
+  "7": {
+    "image": "cs10069111138833911647.png",
+    "label": "a mustache and goatee"
+  },
+  "8": {
+    "image": "cs10022086692749527475.png",
+    "label": "a chinstrap beard"
+  },
+  "9": {
+    "image": "cs10042239137684375659.png",
+    "label": "a short beard"
+  },
+  "10": {
+    "image": "cs10031424663895019286.png",
+    "label": "a thick beard"
+  },
+  "11": {
+    "image": "cs10005067115145416813.png",
+    "label": "light beard stubble"
+  },
+  "12": {
+    "image": "cs10000354665834323549.png",
+    "label": "a chin tuft"
+  },
+  "13": {
+    "image": "cs1014821565455589196.png",
+    "label": "a faint mustache"
+  },
+  "14": {
+    "image": "cs10000972928333981659.png",
+    "label": "no facial hair"
+  }
+}

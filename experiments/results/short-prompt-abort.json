@@ -1,0 +1,20 @@
+{
+  "status": "Aborted before candidate completion due inconsistent supervision discovered during image audit",
+  "accepted": false,
+  "acceptance_evaluated": false,
+  "reason": "Targeted short-caption training would inherit mislabeled hairstyle and facial-hair descriptions. Correct those before comparing new training policies.",
+  "full_control_completed_step": 34000,
+  "full_control_examples_seen": 544000,
+  "full_control_final_validation_mse": 0.013158371374531248,
+  "full_control_checkpoint_sha256": "15a990d7364164e157ff9ed5240ce6d0722fb771034052ba0586e9ac6b2cdb40",
+  "full_control_resume_prefix_matches_exactly": true,
+  "candidate_completed": false,
+  "candidate_final_checkpoint_exists": false,
+  "candidate_stop": "SIGINT to only the observed targeted training process; no final candidate checkpoint or evaluation",
+  "prototype_source_commit": "7809e77",
+  "prototype_code": "Removed from executable experiment paths after abort; available in source commit",
+  "new_caption_training_started": false,
+  "demo_changed": false,
+  "user_prompt_behavior_fixed": false,
+  "next_training_requirement": "Prospectively declare new training with corrected captions and regenerated vocabulary; old checkpoints store the old vocabulary and learned text semantics. No hidden prompt translation or weakened resume checks."
+}

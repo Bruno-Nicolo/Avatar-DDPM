@@ -1,0 +1,398 @@
+[
+  {
+    "hair": 2,
+    "image": "cs10015347669269020684.png",
+    "old_label": "a close buzz cut",
+    "new_label": "a receding hairline"
+  },
+  {
+    "hair": 109,
+    "image": "cs10012972889335780045.png",
+    "old_label": "short spiky hair",
+    "new_label": "a receding hairline"
+  },
+  {
+    "hair": 4,
+    "image": "cs10013737332978541113.png",
+    "old_label": "braided pigtails",
+    "new_label": "wavy pigtails"
+  },
+  {
+    "hair": 28,
+    "image": "cs10005617178179455458.png",
+    "old_label": "curly pigtails",
+    "new_label": "wavy pigtails"
+  },
+  {
+    "hair": 96,
+    "image": "cs10012571774755397887.png",
+    "old_label": "curly pigtails",
+    "new_label": "straight pigtails"
+  },
+  {
+    "hair": 7,
+    "image": "cs1000460930586783436.png",
+    "old_label": "long tight curls",
+    "new_label": "medium length curly hair"
+  },
+  {
+    "hair": 14,
+    "image": "cs10009352872467270837.png",
+    "old_label": "a spiky afro",
+    "new_label": "short curly hair"
+  },
+  {
+    "hair": 16,
+    "image": "cs10016991474244105179.png",
+    "old_label": "long tight curls",
+    "new_label": "short curly hair"
+  },
+  {
+    "hair": 25,
+    "image": "cs10065091550503944940.png",
+    "old_label": "long tight curls",
+    "new_label": "long wavy hair"
+  },
+  {
+    "hair": 33,
+    "image": "cs10047743190177418365.png",
+    "old_label": "loose wavy hair",
+    "new_label": "long wavy hair"
+  },
+  {
+    "hair": 78,
+    "image": "cs10000592242416795426.png",
+    "old_label": "long tight curls",
+    "new_label": "long wavy hair"
+  },
+  {
+    "hair": 85,
+    "image": "cs10005067115145416813.png",
+    "old_label": "a wavy bob",
+    "new_label": "long wavy hair"
+  },
+  {
+    "hair": 90,
+    "image": "cs10073872129919170315.png",
+    "old_label": "short curly hair",
+    "new_label": "long wavy hair"
+  },
+  {
+    "hair": 93,
+    "image": "cs10027165526405979994.png",
+    "old_label": "loose wavy hair",
+    "new_label": "long wavy hair"
+  },
+  {
+    "hair": 100,
+    "image": "cs10010111071064484973.png",
+    "old_label": "loose wavy hair",
+    "new_label": "long wavy hair"
+  },
+  {
+    "hair": 101,
+    "image": "cs10000898984263089511.png",
+    "old_label": "loose wavy hair",
+    "new_label": "long wavy hair"
+  },
+  {
+    "hair": 103,
+    "image": "cs10051252161199264462.png",
+    "old_label": "short curly hair",
+    "new_label": "long wavy hair"
+  },
+  {
+    "hair": 31,
+    "image": "cs10033522059345509496.png",
+    "old_label": "short curly hair",
+    "new_label": "short wavy hair"
+  },
+  {
+    "hair": 32,
+    "image": "cs10016674572352311225.png",
+    "old_label": "short curly hair",
+    "new_label": "short wavy hair"
+  },
+  {
+    "hair": 37,
+    "image": "cs10036449507763893082.png",
+    "old_label": "short curly hair",
+    "new_label": "short wavy hair"
+  },
+  {
+    "hair": 39,
+    "image": "cs10002060197048039955.png",
+    "old_label": "short curly hair",
+    "new_label": "short wavy hair"
+  },
+  {
+    "hair": 43,
+    "image": "cs10098005327380882334.png",
+    "old_label": "short side swept hair",
+    "new_label": "short wavy hair"
+  },
+  {
+    "hair": 44,
+    "image": "cs10015744595751185021.png",
+    "old_label": "hair in a high bun",
+    "new_label": "short wavy hair"
+  },
+  {
+    "hair": 45,
+    "image": "cs10005725292345246680.png",
+    "old_label": "short side swept hair",
+    "new_label": "short wavy hair"
+  },
+  {
+    "hair": 89,
+    "image": "cs10067523414842638931.png",
+    "old_label": "short curly hair",
+    "new_label": "short wavy hair"
+  },
+  {
+    "hair": 9,
+    "image": "cs10034660431742620896.png",
+    "old_label": "short curly hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 10,
+    "image": "cs10041735287654397966.png",
+    "old_label": "short curly hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 24,
+    "image": "cs10024464511352920941.png",
+    "old_label": "short curly hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 30,
+    "image": "cs10016687633452839413.png",
+    "old_label": "short curly hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 34,
+    "image": "cs10003571127927331234.png",
+    "old_label": "loose wavy hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 36,
+    "image": "cs10001479193453098026.png",
+    "old_label": "short curly hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 38,
+    "image": "cs10037251954321982245.png",
+    "old_label": "loose wavy hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 42,
+    "image": "cs1004010402323573094.png",
+    "old_label": "long straight hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 48,
+    "image": "cs10011811371292014735.png",
+    "old_label": "a side ponytail",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 91,
+    "image": "cs10009425835903086631.png",
+    "old_label": "short curly hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 97,
+    "image": "cs10070350021541690164.png",
+    "old_label": "short curly hair",
+    "new_label": "a wavy bob"
+  },
+  {
+    "hair": 60,
+    "image": "cs10003853515944172307.png",
+    "old_label": "a wavy bob",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 66,
+    "image": "cs10013761848423993647.png",
+    "old_label": "a wavy bob",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 69,
+    "image": "cs10057810017819967079.png",
+    "old_label": "a wavy bob",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 71,
+    "image": "cs10005584227532028304.png",
+    "old_label": "a wavy bob",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 73,
+    "image": "cs10026121417305977424.png",
+    "old_label": "short side swept hair",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 75,
+    "image": "cs10014622987619560404.png",
+    "old_label": "a wavy bob",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 80,
+    "image": "cs10033856992097064228.png",
+    "old_label": "a wavy bob",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 81,
+    "image": "cs10013129892725972897.png",
+    "old_label": "a wavy bob",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 82,
+    "image": "cs1001518991733380912.png",
+    "old_label": "a wavy bob",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 86,
+    "image": "cs10039153296142717554.png",
+    "old_label": "a wavy bob",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 88,
+    "image": "cs10075805254121093901.png",
+    "old_label": "short curly hair",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 98,
+    "image": "cs10005048055020896604.png",
+    "old_label": "short curly hair",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 106,
+    "image": "cs10052872198740641938.png",
+    "old_label": "short curly hair",
+    "new_label": "a straight bob"
+  },
+  {
+    "hair": 74,
+    "image": "cs10004964341334397178.png",
+    "old_label": "short side swept hair",
+    "new_label": "hair in a high bun"
+  },
+  {
+    "hair": 27,
+    "image": "cs10052469178687042463.png",
+    "old_label": "hair in a high bun",
+    "new_label": "a high ponytail"
+  },
+  {
+    "hair": 35,
+    "image": "cs10026161647557252723.png",
+    "old_label": "hair in a high bun",
+    "new_label": "a high ponytail"
+  },
+  {
+    "hair": 41,
+    "image": "cs10004505777887826464.png",
+    "old_label": "curly pigtails",
+    "new_label": "a high ponytail"
+  },
+  {
+    "hair": 56,
+    "image": "cs10009673650581084591.png",
+    "old_label": "hair in a high bun",
+    "new_label": "a high ponytail"
+  },
+  {
+    "hair": 59,
+    "image": "cs10009824204083994855.png",
+    "old_label": "a side ponytail",
+    "new_label": "a high ponytail"
+  },
+  {
+    "hair": 95,
+    "image": "cs10002397183263905210.png",
+    "old_label": "loose wavy hair",
+    "new_label": "a high ponytail"
+  },
+  {
+    "hair": 87,
+    "image": "cs10047839680157143112.png",
+    "old_label": "hair in a high bun",
+    "new_label": "a side ponytail"
+  },
+  {
+    "hair": 102,
+    "image": "cs10029255432906592320.png",
+    "old_label": "hair in a high bun",
+    "new_label": "a side ponytail"
+  },
+  {
+    "hair": 64,
+    "image": "cs10036919033545463738.png",
+    "old_label": "a side ponytail",
+    "new_label": "long straight hair"
+  },
+  {
+    "hair": 70,
+    "image": "cs10001691874423045519.png",
+    "old_label": "a side ponytail",
+    "new_label": "long straight hair"
+  },
+  {
+    "hair": 94,
+    "image": "cs10002580278779611648.png",
+    "old_label": "loose wavy hair",
+    "new_label": "long straight hair"
+  },
+  {
+    "hair": 107,
+    "image": "cs10014823546903596325.png",
+    "old_label": "short curly hair",
+    "new_label": "long straight hair"
+  },
+  {
+    "hair": 61,
+    "image": "cs10026145134608357767.png",
+    "old_label": "a close buzz cut",
+    "new_label": "short side swept hair"
+  },
+  {
+    "hair": 67,
+    "image": "cs10031424663895019286.png",
+    "old_label": "a wavy bob",
+    "new_label": "short side swept hair"
+  },
+  {
+    "hair": 76,
+    "image": "cs10016625027848658603.png",
+    "old_label": "a close buzz cut",
+    "new_label": "short side swept hair"
+  },
+  {
+    "hair": 99,
+    "image": "cs10017928954453473821.png",
+    "old_label": "short curly hair",
+    "new_label": "short side swept hair"
+  }
+]

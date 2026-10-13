@@ -1191,3 +1191,30 @@ secondary. The original failed experimental decisions above remain unchanged.
 The demo now uses the final 512-image / 32k checkpoint explicitly, with exact
 requested prompt text. Attribute control and preservation are the next priority.
 Selection and checkpoint hash are recorded in `experiments/results/demo-selection.json`.
+
+## Short-prompt pilot aborted after supervision audit
+
+The [frozen short-prompt proposal](results/short-prompt-protocol.json) began with
+matched 32k-to-34k continuations. The full-caption control completed; the targeted
+candidate was interrupted when original-image inspection exposed inconsistent
+hair/facial-hair descriptions. No candidate acceptance result is claimed.
+The [abort record](results/short-prompt-abort.json) and
+[preserved control](../checkpoints/short-prompt-aborted-34000/README.md) document it.
+The unused prototype/tests were removed; commit `7809e77` preserves their source.
+
+The [training-image audit](results/hair-label-audit/README.md) reviews 111 hairstyle
+IDs and 15 facial-hair IDs. It revises 66 hairstyle descriptions and six facial-
+hair descriptions without changing numeric metadata, splits, images or inference.
+The training-only vocabulary was regenerated; capacity remains 82 tokens.
+
+The current user-selected demo still produces exactly the same reported seed42
+image. Data-label corrections do not update learned weights. A new prospectively
+declared training run must use the corrected captions; do not silently bridge
+old caption semantics by weakening strict checkpoint resume checks.
+
+Future quality comparisons must save and match actual prompt text, not just
+validation image IDs. `evaluate_quality` now records `prompts`; `compare_quality`
+rejects changed or missing prompt text before loading features. Historic reports
+remain untouched and cannot be combined with a corrected-caption panel without
+reevaluating both models on the same actual requests. The short-request templates
+remain in the frozen proposal for future evaluation, not as an accepted policy.

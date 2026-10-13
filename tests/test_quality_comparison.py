@@ -1,11 +1,16 @@
 """Check paired KID uncertainty against identical and clearly different panels."""
 
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
 from importlib.util import find_spec
 import unittest
 
 import torch
 
-from experiments.compare_quality import compare_features
+from experiments.compare_quality import compare_features, main
 
 
 @unittest.skipUnless(find_spec("torch_fidelity"), "Requires optional metrics dependencies")
@@ -26,6 +31,23 @@ class QualityComparisonTests(unittest.TestCase):
     def test_different_prompt_counts_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "matching"):
             compare_features(torch.zeros(8, 4), torch.zeros(7, 4), torch.zeros(8, 4))
+
+    def test_same_image_ids_with_different_captions_are_rejected_before_features(self):
+        for omit_captions in (False, True):
+            with self.subTest(omit_captions=omit_captions), TemporaryDirectory() as directory:
+                root = Path(directory)
+                shared = {"manifest_sha256": "manifest", "evaluator_sha256": "evaluator",
+                          "prompt_ids": ["same-image"], "prompts": ["long curly hair"]}
+                candidate = {**shared, "prompts": ["short straight hair"]}
+                if omit_captions:
+                    candidate.pop("prompts")
+                for name, report in (("control", shared), ("candidate", candidate)):
+                    (root / f"{name}.json").write_text(json.dumps(report))
+                args = ["compare_quality", str(root / "control.json"),
+                        str(root / "candidate.json"), "--output", str(root / "out.json")]
+                with patch("sys.argv", args), self.assertRaisesRegex(ValueError, "prompts"):
+                    main()
+                self.assertFalse((root / "out.json").exists())
 
 
 if __name__ == "__main__":

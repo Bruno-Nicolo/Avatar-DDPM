@@ -1,0 +1,38 @@
+[
+  {
+    "facial_hair": 0,
+    "image": "cs10048811907393193648.png",
+    "old_label": "a small chin patch",
+    "new_label": "a short beard"
+  },
+  {
+    "facial_hair": 5,
+    "image": "cs10009611866157218967.png",
+    "old_label": "a small goatee",
+    "new_label": "a thick mustache"
+  },
+  {
+    "facial_hair": 6,
+    "image": "cs10276084753992009617.png",
+    "old_label": "a short mustache",
+    "new_label": "a mustache and goatee"
+  },
+  {
+    "facial_hair": 10,
+    "image": "cs10031424663895019286.png",
+    "old_label": "a thick beard",
+    "new_label": "a rounded beard"
+  },
+  {
+    "facial_hair": 11,
+    "image": "cs10005067115145416813.png",
+    "old_label": "light beard stubble",
+    "new_label": "a full beard"
+  },
+  {
+    "facial_hair": 12,
+    "image": "cs10000354665834323549.png",
+    "old_label": "a chin tuft",
+    "new_label": "a chinstrap beard"
+  }
+]

@@ -193,3 +193,11 @@ matches the previous demo's 1,000 mean exposures per training image. It improves
 0.01642 and color-edit success to 68.75%, but fails the original preservation and diversity
 promotion criteria. The user subsequently selected it for the demo, prioritizing image
 quality and color control. Attribute control is the next improvement priority.
+
+
+A [training-caption audit](experiments/results/hair-label-audit/README.md) found
+inconsistent hairstyle and facial-hair descriptions. These labels are corrected
+for future training; the local training vocabulary has been regenerated. This
+does not update the current demo's learned weights or resolve the reported
+short-prompt issue yet. Quality comparisons now require identical actual prompt
+text, so old scores must not be mixed with a corrected-caption panel.

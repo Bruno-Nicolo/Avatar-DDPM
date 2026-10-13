@@ -1,0 +1,47 @@
+{
+  "status": "Training caption labels corrected; existing model weights are not retrained",
+  "scope": "111 hairstyle IDs and 15 facial-hair IDs reviewed using training-only 500x500 original images; 17 focused hairstyle examples and 18 focused facial-hair examples across six IDs each",
+  "changed_hair_ids": 66,
+  "training_images_validated": 7757,
+  "all_training_captions_encode_without_unknown_tokens": true,
+  "prompt_capacity": 82,
+  "vocabulary_size": 129,
+  "previous_vocabulary_sha256": "67e1fba15c85254910cacfb05412ea6f107260420db626e6a4881df00e5a9036",
+  "updated_vocabulary_sha256": "b6783dcd90cc39f94e839541f314fc253128e99d2223b40a3a35535b130400e5",
+  "manifest_sha256_unchanged": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "numeric_metadata_and_image_splits_changed": false,
+  "inference_changed": false,
+  "demo_changed": false,
+  "reviewer": "assistant",
+  "rubric": {
+    "length": "Describe long hair only when it extends clearly below the jaw; use bob or medium for borderline lengths.",
+    "texture": "Use curly for visible ringlets or tight curls; use wavy for broad flowing bends, and straight when neither is apparent.",
+    "arrangement": "Distinguish pigtails, ponytail, bun, bob, short swept hair and receding hairline from the original silhouette."
+  },
+  "specific_contradictions": {
+    "16": "long tight curls -> short curly hair",
+    "25": "long tight curls -> long wavy hair",
+    "78": "long tight curls -> long wavy hair",
+    "7": "long tight curls -> medium length curly hair",
+    "61": "a close buzz cut -> short side swept hair",
+    "67": "a wavy bob -> short side swept hair",
+    "74": "short side swept hair -> hair in a high bun",
+    "90": "short curly hair -> long wavy hair",
+    "94": "loose wavy hair -> long straight hair",
+    "96": "curly pigtails -> straight pigtails",
+    "107": "short curly hair -> long straight hair",
+    "109": "short spiky hair -> a receding hairline"
+  },
+  "limitations": [
+    "Assistant visual descriptions, not official Google names or independently verified human annotations.",
+    "Not every hairstyle was reviewed on multiple examples; the six implicated IDs have repeated original-image examples.",
+    "This identifies inconsistent supervision, not proof that it explains all old/new demo differences.",
+    "Existing pretrained checkpoints retain their old text vocabulary and learned semantics; corrected captions require a new prospectively declared training run.",
+    "The user-reported prompt behavior is not fixed by changing label text alone."
+  ],
+  "changed_facial_hair_ids": 6,
+  "attribute_labels_sha256": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+  "tests_passed": 113,
+  "existing_demo_exact_user_prompt_output_unchanged": true,
+  "quality_comparator_requires_identical_actual_prompt_text": true
+}

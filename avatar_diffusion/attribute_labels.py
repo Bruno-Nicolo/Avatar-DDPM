@@ -1,29 +1,36 @@
 """Human-readable descriptions for Cartoon Set's numeric variants.
 
 These are approximate visual descriptions, not names supplied by Google.
-Similar artwork variants deliberately share a phrase.
+Similar artwork variants share a phrase. Hair and facial-hair descriptions are based on the
+training-image visual audit in experiments/results/hair-label-audit/; they are
+not official metadata names. Length and texture refer to the visible hairstyle.
 """
 
 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
 
 
 HAIR_GROUPS = {
-    "a bald head": (0,),
-    "a receding hairline": (1, 108, 110),
-    "a close buzz cut": (2, 18, 19, 20, 21, 22, 61, 76),
-    "curly pigtails": (3, 28, 29, 41, 96),
-    "braided pigtails": (4,),
-    "a rounded afro": (5, 15),
-    "a spiky afro": (8, 14),
-    "long tight curls": (6, 7, 13, 16, 25, 78),
-    "loose wavy hair": (33, 34, 38, 93, 94, 95, 100, 101),
-    "short curly hair": (9, 10, 11, 12, 17, 23, 24, 30, 31, 32, 36, 37, 39, 88, 89, 90, 91, 97, 98, 99, 103, 106, 107),
-    "a wavy bob": (26, 60, 66, 67, 69, 71, 75, 80, 81, 82, 85, 86),
-    "hair in a high bun": (27, 35, 44, 55, 56, 68, 84, 87, 102),
-    "a side ponytail": (48, 59, 64, 70),
-    "long straight hair": (40, 42, 47, 57, 58, 63, 65, 79),
-    "short side swept hair": (43, 45, 49, 50, 51, 52, 53, 54, 62, 72, 73, 74, 83, 92, 104, 105),
-    "short spiky hair": (46, 77, 109),
+    'a bald head': (0,),
+    'a receding hairline': (1, 2, 108, 109, 110),
+    'a close buzz cut': (18, 19, 20, 21, 22),
+    'curly pigtails': (3, 29),
+    'wavy pigtails': (4, 28),
+    'straight pigtails': (96,),
+    'a rounded afro': (5, 15),
+    'a spiky afro': (8,),
+    'long tight curls': (6, 13),
+    'medium length curly hair': (7,),
+    'short curly hair': (11, 12, 14, 16, 17, 23),
+    'long wavy hair': (25, 33, 78, 85, 90, 93, 100, 101, 103),
+    'short wavy hair': (31, 32, 37, 39, 43, 44, 45, 89),
+    'a wavy bob': (9, 10, 24, 26, 30, 34, 36, 38, 42, 48, 91, 97),
+    'a straight bob': (60, 66, 69, 71, 73, 75, 80, 81, 82, 86, 88, 98, 106),
+    'hair in a high bun': (55, 68, 74, 84),
+    'a high ponytail': (27, 35, 41, 56, 59, 95),
+    'a side ponytail': (87, 102),
+    'long straight hair': (40, 47, 57, 58, 63, 64, 65, 70, 79, 94, 107),
+    'short side swept hair': (49, 50, 51, 52, 53, 54, 61, 62, 67, 72, 76, 83, 92, 99, 104, 105),
+    'short spiky hair': (46, 77),
 }
 
 
@@ -71,10 +78,10 @@ ATTRIBUTE_LABELS = {
         "an angular face", "a round face", "a broad face",
     ),
     "facial_hair": (
-        "a small chin patch", "a thin mustache", "a full beard", "a chin beard",
-        "a pointed goatee", "a small goatee", "a short mustache",
+        "a short beard", "a thin mustache", "a full beard", "a chin beard",
+        "a pointed goatee", "a thick mustache", "a mustache and goatee",
         "a mustache and goatee", "a chinstrap beard", "a short beard",
-        "a thick beard", "light beard stubble", "a chin tuft",
+        "a rounded beard", "a full beard", "a chinstrap beard",
         "a faint mustache", "no facial hair",
     ),
     "glasses": (

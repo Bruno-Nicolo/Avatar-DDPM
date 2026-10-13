@@ -49,11 +49,13 @@ def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512):
     if saved["config"]["manifest_sha256"] != manifest_hash:
         raise ValueError("Checkpoint and quality panel must use the same manifest")
     output.mkdir(parents=True)
-    real, generated = [], []
+    real, generated, prompts = [], [], []
     started = time.perf_counter()
     for index, name in enumerate(names):
         attributes = read_attributes((data_root / name).with_suffix(".csv"))
-        generated.append(sample_prompt(model, vocabulary, caption_from_attributes(attributes), 42000 + index))
+        prompt = caption_from_attributes(attributes)
+        prompts.append(prompt)
+        generated.append(sample_prompt(model, vocabulary, prompt, 42000 + index))
         real.append(torch.from_numpy(load_normalized_image(data_root / name)))
         if (index + 1) % 64 == 0:
             print(f"quality samples {index + 1}/{count}", flush=True)
@@ -73,7 +75,7 @@ def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512):
               "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "manifest_sha256": manifest_hash, "training_steps": saved["step"],
               "training_examples_seen": saved["examples_seen"], "split": "validation",
-              "prompt_ids": names, "count_real": count, "count_generated": count,
+              "prompt_ids": names, "prompts": prompts, "count_real": count, "count_generated": count,
               "selection_seed": 31415, "generation_seeds": list(range(42000, 42000 + count)),
               "metric": "unbiased polynomial KID", "torch_fidelity_version": version("torch-fidelity"),
               "inception_weights_sha256": weights_hash, "feature_layer": "2048",
@@ -85,7 +87,7 @@ def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512):
               "model_parameters": sum(p.numel() for p in model.parameters()), **metric}
     (output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({key: value for key, value in result.items()
-                      if key not in ("prompt_ids", "generation_seeds")}, indent=2))
+                      if key not in ("prompt_ids", "prompts", "generation_seeds")}, indent=2))
     return result
 
 

@@ -473,3 +473,20 @@ or token-limit bug. Hair/beard and short-caption compliance were missing from
 the promotion evidence. Add these explicit semantic/preservation cases before
 choosing the next training intervention; current metrics alone do not justify
 adding attention. No new training or prompt rewriting is introduced.
+
+
+### Corrected hair/facial-hair supervision before further training
+
+The short-caption continuation was aborted after the [original-image audit](../experiments/results/hair-label-audit/README.md).
+The complete-caption control reached 34k; the candidate has no final checkpoint
+or acceptance result. Inconsistent project-written labels were revised for
+66 hairstyle IDs and six facial-hair IDs, including short curls described as
+long and a mustache described as a goatee. This is a plausible learning obstacle,
+not proof of the entire old/new demo difference.
+
+Next training must use corrected labels and the regenerated training vocabulary,
+then evaluate actual hair/beard/short-request compliance and quality/color on
+matched prompt text. Do not add layers before testing corrected supervision.
+The current 32k demo and exact seed42 output remain unchanged. Existing model
+weights have not learned these corrections. Quality comparisons now require
+actual `prompts`, so changed captions cannot masquerade as a matched panel.

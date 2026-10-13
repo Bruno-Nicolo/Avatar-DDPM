@@ -42,10 +42,10 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     a, b = (json.loads(path.read_text()) for path in (args.control, args.candidate))
-    for key in ("manifest_sha256", "evaluator_sha256", "prompt_ids", "generation_seeds", "split",
+    for key in ("manifest_sha256", "evaluator_sha256", "prompt_ids", "prompts", "generation_seeds", "split",
                 "count_real", "count_generated", "inception_weights_sha256", "feature_layer", "preprocessing",
                 "kernel", "torch_fidelity_version", "kid_subsets", "kid_subset_size", "kid_seed"):
-        if a[key] != b[key]:
+        if key not in a or key not in b or a[key] != b[key]:
             raise ValueError(f"Quality protocols differ: {key}")
     if a["split"] != "validation":
         raise ValueError("Quality comparisons for selection require validation")
