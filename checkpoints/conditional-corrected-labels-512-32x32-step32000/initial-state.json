@@ -1,0 +1,11 @@
+{
+  "step": 0,
+  "initial_model_sha256": "06dd39482935579a5fa9661d1758a4eed13a130c48190e870d082612f12b7976",
+  "initial_validation_mse": 1.1876093493661408,
+  "parameters": 413443,
+  "training_and_validation_ids_match_baseline_exactly": true,
+  "new_vocab_is_subset_of_baseline_vocab": true,
+  "derived_vocabulary_size": 129,
+  "initialization_matches_baseline": false,
+  "reason": "Regenerated vocabulary has six fewer embeddings and consumes a different initialization RNG stream."
+}

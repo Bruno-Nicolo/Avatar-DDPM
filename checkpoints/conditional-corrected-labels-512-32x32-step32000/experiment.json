@@ -1,0 +1,155 @@
+{
+  "intervention": "From-scratch 512-image DDPM with visually corrected hair and facial-hair captions and regenerated train-only vocabulary",
+  "training": {
+    "steps": 32000,
+    "batch_size": 16,
+    "examples_seen": 512000,
+    "epochs": 1000,
+    "seed": 42,
+    "learning_rate": 0.0002,
+    "timesteps": 100,
+    "base_channels": 32,
+    "device": "cpu",
+    "threads": 4,
+    "selection": "experiments/results/stratified-512-selection.json",
+    "selection_sha256": "8274055b9891e20a7b086be745ae26ad745d412f42c0bbf5aeda3c569312fb87",
+    "vocabulary": "data/prepared/vocab.json",
+    "vocabulary_sha256": "b6783dcd90cc39f94e839541f314fc253128e99d2223b40a3a35535b130400e5",
+    "vocabulary_size": 129,
+    "max_length": 82,
+    "resume": false,
+    "checkpoint_selection": "Final step 32000 only; intermediate best-validation weights cannot replace it"
+  },
+  "baseline_checkpoint": "checkpoints/conditional-stratified-512-32x32-step32000/checkpoint.pt",
+  "baseline_checkpoint_sha256": "3997d476594b600d645364e67b5e63ce67cb3c4cc403306a8249a5d8293b180e",
+  "caption_policy": "Complete fixed-order captions only. No short-caption augmentation, paraphrases, AdaGN, CFG or inference rewriting. Isolate corrected supervision before adding another training policy.",
+  "architecture": "Same conditional U-Net and text encoder widths/layers; embedding vocabulary shrinks 135 to129, reducing 384 parameters. This is a derived data change, not a new layer.",
+  "short_panel": {
+    "requests": [
+      {
+        "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, with facial hair, short curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, short curly hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "straight"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, long straight hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "long",
+          "hair_texture": "straight"
+        }
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      7,
+      42
+    ],
+    "cases": 32,
+    "review": "Assistant exploratory visual review with randomized two-model columns; record ratings before opening model key. Not human validation.",
+    "scoring": "For each image, score facial-hair presence, hair length, hair texture as correct/incorrect/uncertain. Uncertain counts as failure. Round-face and unrequested changes noted qualitatively.",
+    "gate": "Mean three-attribute success gains at least 10 percentage points over current32k, each attribute delta >= -5 points, exact original user prompt seed42 clearly satisfies beard presence, long hair and curly texture. Uncertain counts as failure.",
+    "reported_case_index": 3
+  },
+  "semantic_panel": {
+    "split": "validation",
+    "ordinary_prompts": 16,
+    "selection_seed": 42,
+    "generation_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "probe": "checkpoints/conditional-full-32x32-step5000/attribute-probe.pt",
+    "edit_reference": "Direct evaluator uses same 512 training IDs and therefore same observed-pair targets for both models. Rerun both on identical corrected captions; do not reuse historical semantic reports.",
+    "gate": "Color-edit success and original-color accuracy paired prompt-bootstrap 95% lower deltas >= -0.05; report shape/preservation, and reject any clear systematic visual alteration of unrequested features."
+  },
+  "quality_panel": {
+    "split": "validation",
+    "count": 512,
+    "selection_seed": 31415,
+    "generation_seeds": "42000..42511",
+    "gate": "Paired95 KID delta upper bound <= +0.01 versus reevaluated current32k on identical actual prompt strings",
+    "historical_scores": "Historical0.01642 is not used as a directly comparable control; prompt captions changed."
+  },
+  "diversity": "Report only; user considers seed variation secondary.",
+  "promotion": "Require short-panel and quality/color gates plus visual preservation review; otherwise retain the explicitly selected current32k demo. No automatic newest-checkpoint selection.",
+  "limitations": [
+    "One training seed, not training-run confidence.",
+    "Caption correction and derived vocabulary change are tested together. Fewer embedding parameters alter the random initialization stream; same seed does not imply identical starting weights.",
+    "Assistant label review and semantic ratings are not independent human validation.",
+    "Fixed short-request templates include the reported prompt; they do not prove general language comprehension.",
+    "Only training data used to correct labels; test/OOD are excluded from selection and evaluation."
+  ],
+  "source_sha256": {
+    "avatar_diffusion/train_unconditional.py": "0a0efe3c7651560dc0874a71b5b242632d3b5b6e9c243b0a869e7d7a90669f2d",
+    "avatar_diffusion/dataset.py": "2046ea5e8a624ff78cc6d958fcdc31a96482f74ca45fbff71b4a5c7232cd5832",
+    "avatar_diffusion/data.py": "41377221292d637fdc293dea633957832ca67202de340a5062fa4d0ab18e4735",
+    "avatar_diffusion/ddpm.py": "1c7635dc8b1e909f4355df6f8b12b49b524bd1c6c7abdddf82999f43523d8d9c",
+    "avatar_diffusion/text_encoder.py": "92b809bf4754f3e34f5e821a4a33f453297923acf2d4fc139797a1564009890d",
+    "avatar_diffusion/captions.py": "e8a37bf5fe3c7d5fb02e6fcb90973a8be67728a41c8139c849fc133adc76f619",
+    "avatar_diffusion/attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+    "avatar_diffusion/sample_conditional.py": "f62df8ada64d95c36f3663cd06533478c9251c1ad7ad610f53ebc12b3a642c5f",
+    "avatar_diffusion/evaluate_conditioning.py": "7b7a5d468497b4753fa2067c4c0b688204d248d85af19ca2d194ed3c503d9394",
+    "avatar_diffusion/evaluate_quality.py": "1c8c2b2bf2b85f20f0244600d0c2bd5a4bd2adf69e4353ca31850067e0b9fccb",
+    "experiments/compare_quality.py": "6c75647b83953c43c19f9ffa2bc6c627f33b4d07163e09113595fde3ffffee91",
+    "experiments/compare_ablation.py": "b546f1fa2ce96ce79a1ae5e62781c07e63008376915eeb8772b16c45c549c01f"
+  }
+}

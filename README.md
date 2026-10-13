@@ -201,3 +201,11 @@ for future training; the local training vocabulary has been regenerated. This
 does not update the current demo's learned weights or resolve the reported
 short-prompt issue yet. Quality comparisons now require identical actual prompt
 text, so old scores must not be mixed with a corrected-caption panel.
+
+
+The [corrected-caption 512-image / 32k run](checkpoints/conditional-corrected-labels-512-32x32-step32000/README.md)
+completed training and matched-text evaluation. KID is 0.01473 versus the
+reevaluated demo's 0.01643; improvement is not established by the paired interval.
+Color-edit success is 74.22% versus 69.53%, with inconclusive confidence bounds.
+The exact reported short prompt and the short beard/hair review still fail.
+The demo remains on the explicitly selected original-label 512/32k checkpoint.

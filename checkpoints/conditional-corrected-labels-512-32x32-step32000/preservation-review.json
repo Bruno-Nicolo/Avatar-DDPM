@@ -1,0 +1,13 @@
+{
+  "reviewer": "assistant",
+  "cases": 32,
+  "all_eight_sheets_inspected": true,
+  "no_systematic_unrequested_change_gate_passed": false,
+  "observations": [
+    "Strong skin-color edits remain evident in both models in cases24/25,32/33,64/65.",
+    "Shape edits often leave face geometry nearly unchanged.",
+    "Color edits can change hair appearance and face details, including cases48/49 and104/105; independent preservation remains incomplete.",
+    "No general shape-control improvement is established by the color-sensitive probe."
+  ],
+  "limitation": "Exploratory assistant review, not blind human geometry validation."
+}

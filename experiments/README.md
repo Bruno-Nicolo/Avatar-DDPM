@@ -1218,3 +1218,44 @@ rejects changed or missing prompt text before loading features. Historic reports
 remain untouched and cannot be combined with a corrected-caption panel without
 reevaluating both models on the same actual requests. The short-request templates
 remain in the frozen proposal for future evaluation, not as an accepted policy.
+
+## Corrected-label training: 512 images, 32k from scratch
+
+The [frozen protocol](results/corrected-labels-training-protocol.json) trains the
+unchanged network widths/depth on the same 512 train IDs for 32,000 updates,
+512,000 examples and 1,000 epochs. Captions use the visually corrected hair and
+facial-hair descriptions. No short-caption augmentation or paraphrase policy is
+adopted in this run; corrected supervision is evaluated first. The derived train-
+only vocabulary shrinks 135 to129, removing 384 embedding parameters. Same seed
+therefore does not imply the same initial model weights; this is a data/vocabulary
+comparison, not a perfectly matched initial-weight ablation.
+
+```sh
+.venv/bin/python -m avatar_diffusion.train_unconditional --conditional \
+  --training-selection experiments/results/stratified-512-selection.json \
+  --vocab data/prepared/vocab.json --validation-images 128 --steps 32000 \
+  --batch-size 16 --timesteps 100 --base-channels 32 --learning-rate 0.0002 \
+  --seed 42 --device cpu --threads 4 --log-every 1000 \
+  --checkpoint-every 2000 --eval-every 2000 --samples 4 \
+  --output data/runs/corrected-labels-512-32000
+```
+
+Evaluate the current demo and final candidate again on identical actual corrected
+captions and seed panels. Historical KID 0.01642 is not a comparable control for
+these changed requests. The fixed short panel includes the exact reported user
+prompt at seed42 and matched hair/beard requests. Promotion requires the frozen
+short-compliance, quality and color gates plus visual preservation review. Seed
+variation is reported as secondary. No test/OOD evaluation informs selection.
+
+
+### Corrected-label 32k result
+
+The [final corrected-caption checkpoint](../checkpoints/conditional-corrected-labels-512-32x32-step32000/README.md)
+completes 32k updates/1,000 exposures. Matched actual-text KID is 0.01473 versus
+0.01643 for the reevaluated current demo; paired interval does not establish a
+quality improvement. Color edits are 74.22% versus 69.53%; confidence non-inferiority
+is not established. Short beard/hair compliance remains weak and the exact user
+request fails. All32 short and32 full-edit cases were inspected. The current demo
+stays unchanged; correcting labels alone is not evidence of robust short-text
+understanding. The corrected-label checkpoint remains available as a clean
+starting point for a separately declared short-caption experiment.

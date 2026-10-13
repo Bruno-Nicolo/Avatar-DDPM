@@ -1,0 +1,39 @@
+{
+  "reviewer": "assistant",
+  "human_validation": false,
+  "cases": 32,
+  "ratings_recorded_before_key_opening": true,
+  "scores": {
+    "control": {
+      "beard": 0.75,
+      "length": 0.65625,
+      "texture": 0.0,
+      "mean": 0.46875
+    },
+    "candidate": {
+      "beard": 0.40625,
+      "length": 0.375,
+      "texture": 0.0,
+      "mean": 0.2604166666666667
+    }
+  },
+  "uncertain_attribute_ratings": {
+    "control": 26,
+    "candidate": 55
+  },
+  "reported_case_triplets": {
+    "control": "NYU",
+    "candidate": "NUU"
+  },
+  "checks": {
+    "mean_attribute_gain_at_least_10_points": false,
+    "individual_attributes_preserved": false,
+    "reported_seed42_case_all_three_correct": false
+  },
+  "passed": false,
+  "limitations": [
+    "Exploratory assistant scoring, not human validation.",
+    "Texture often uncertain at32px; uncertainty counted as failure.",
+    "One training seed and eight request templates; no general language-comprehension claim."
+  ]
+}

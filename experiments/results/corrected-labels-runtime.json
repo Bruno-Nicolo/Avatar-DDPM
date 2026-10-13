@@ -1,0 +1,20 @@
+{
+  "step": 32000,
+  "examples_seen": 512000,
+  "sampler": {
+    "epoch": 1000,
+    "next_batch": 0
+  },
+  "parameters": 413443,
+  "all_weights_and_losses_finite": true,
+  "training_and_validation_ids_match_baseline_exactly": true,
+  "allowed_configuration_differences_verified": true,
+  "all_frozen_sources_verified": true,
+  "source_vocabulary_and_selection_hashes_verified": true,
+  "training_noise_generator_final_state_matches_baseline": true,
+  "initial_weights_differ_due_to_derived_vocabulary": true,
+  "first_original_generation_reproduced_exactly": true,
+  "all_512_probe_predictions_reproduced_exactly": true,
+  "longest82_token_sample_finite": true,
+  "tests_passed": 113
+}

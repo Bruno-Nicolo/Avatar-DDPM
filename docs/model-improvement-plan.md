@@ -490,3 +490,16 @@ matched prompt text. Do not add layers before testing corrected supervision.
 The current 32k demo and exact seed42 output remain unchanged. Existing model
 weights have not learned these corrections. Quality comparisons now require
 actual `prompts`, so changed captions cannot masquerade as a matched panel.
+
+
+### Corrected-label 32k result
+
+The [final corrected-caption checkpoint](../checkpoints/conditional-corrected-labels-512-32x32-step32000/README.md)
+completes 32k updates/1,000 exposures. Matched actual-text KID is 0.01473 versus
+0.01643 for the reevaluated current demo; paired interval does not establish a
+quality improvement. Color edits are 74.22% versus 69.53%; confidence non-inferiority
+is not established. Short beard/hair compliance remains weak and the exact user
+request fails. All32 short and32 full-edit cases were inspected. The current demo
+stays unchanged; correcting labels alone is not evidence of robust short-text
+understanding. The corrected-label checkpoint remains available as a clean
+starting point for a separately declared short-caption experiment.

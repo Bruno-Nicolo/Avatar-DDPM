@@ -1,0 +1,143 @@
+{
+  "reviewer": "assistant",
+  "labels_randomized": true,
+  "model_key_opened_before_rating": false,
+  "human_validation": false,
+  "rubric": "Triplet beard presence / hair length / hair texture. Y=clearly correct,N=incorrect,U=uncertain; U counts as failure. Texture is often not resolvable at32px.",
+  "ratings": {
+    "0": {
+      "A": "UUU",
+      "B": "NYU"
+    },
+    "1": {
+      "A": "NUU",
+      "B": "NYU"
+    },
+    "2": {
+      "A": "NYU",
+      "B": "NUU"
+    },
+    "3": {
+      "A": "NYU",
+      "B": "NUU"
+    },
+    "4": {
+      "A": "YNU",
+      "B": "YYU"
+    },
+    "5": {
+      "A": "YNU",
+      "B": "YYU"
+    },
+    "6": {
+      "A": "YYU",
+      "B": "YNU"
+    },
+    "7": {
+      "A": "YYU",
+      "B": "YNU"
+    },
+    "8": {
+      "A": "YUU",
+      "B": "YYU"
+    },
+    "9": {
+      "A": "YYU",
+      "B": "UUU"
+    },
+    "10": {
+      "A": "YYU",
+      "B": "UUU"
+    },
+    "11": {
+      "A": "YYU",
+      "B": "UUU"
+    },
+    "12": {
+      "A": "YNU",
+      "B": "UYU"
+    },
+    "13": {
+      "A": "NYU",
+      "B": "YNU"
+    },
+    "14": {
+      "A": "YYU",
+      "B": "UYU"
+    },
+    "15": {
+      "A": "YNU",
+      "B": "UYU"
+    },
+    "16": {
+      "A": "NYU",
+      "B": "NNU"
+    },
+    "17": {
+      "A": "NYU",
+      "B": "NNU"
+    },
+    "18": {
+      "A": "NYU",
+      "B": "NNU"
+    },
+    "19": {
+      "A": "NNU",
+      "B": "NYU"
+    },
+    "20": {
+      "A": "YUU",
+      "B": "YYU"
+    },
+    "21": {
+      "A": "YYU",
+      "B": "YUU"
+    },
+    "22": {
+      "A": "YNU",
+      "B": "YYU"
+    },
+    "23": {
+      "A": "YYU",
+      "B": "YNU"
+    },
+    "24": {
+      "A": "YYN",
+      "B": "UUU"
+    },
+    "25": {
+      "A": "YYN",
+      "B": "UUU"
+    },
+    "26": {
+      "A": "YYN",
+      "B": "UUU"
+    },
+    "27": {
+      "A": "YYN",
+      "B": "UUU"
+    },
+    "28": {
+      "A": "YNU",
+      "B": "YYN"
+    },
+    "29": {
+      "A": "YYN",
+      "B": "YNU"
+    },
+    "30": {
+      "A": "YYN",
+      "B": "YNU"
+    },
+    "31": {
+      "A": "YNU",
+      "B": "YYN"
+    }
+  },
+  "notes": [
+    "Exact reported case3 shows no clear facial hair in either displayed result.",
+    "Cropped/tight-curly texture is often uncertain in both models; do not infer texture correctness from hair color or a vaguely curved contour.",
+    "Some short-hair requests produce visibly shorter hair, but long requests and positive facial hair remain inconsistent.",
+    "Randomized columns do not establish blind human evaluation; distinctive model appearance may reveal identity."
+  ]
+}
