@@ -1,0 +1,164 @@
+[
+  {
+    "model": "previous",
+    "variant": "user",
+    "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "previous-0.png"
+  },
+  {
+    "model": "previous",
+    "variant": "specific beard",
+    "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "previous-1.png"
+  },
+  {
+    "model": "previous",
+    "variant": "no beard",
+    "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "previous-2.png"
+  },
+  {
+    "model": "previous",
+    "variant": "short curly",
+    "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "previous-3.png"
+  },
+  {
+    "model": "previous",
+    "variant": "long straight",
+    "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "previous-4.png"
+  },
+  {
+    "model": "previous",
+    "variant": "long tight curls",
+    "prompt": "a cartoon avatar with a round face, a full beard, long tight curls.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "previous-5.png"
+  },
+  {
+    "model": "previous",
+    "variant": "beard alone",
+    "prompt": "a cartoon avatar with a full beard.",
+    "seed": 42,
+    "tokens": 10,
+    "unknown_tokens": 0,
+    "image": "previous-6.png"
+  },
+  {
+    "model": "previous",
+    "variant": "complete beard",
+    "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, medium eyebrow spacing, level eye slant, deep brown skin, a round face, a full beard, colored sunglasses, pink glasses frames, long tight curls, chestnut brown hair.",
+    "seed": 42,
+    "tokens": 71,
+    "unknown_tokens": 0,
+    "image": "previous-7.png"
+  },
+  {
+    "model": "previous",
+    "variant": "complete no beard",
+    "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, medium eyebrow spacing, level eye slant, deep brown skin, a round face, no facial hair, colored sunglasses, pink glasses frames, long tight curls, chestnut brown hair.",
+    "seed": 42,
+    "tokens": 71,
+    "unknown_tokens": 0,
+    "image": "previous-8.png"
+  },
+  {
+    "model": "current",
+    "variant": "user",
+    "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "current-0.png"
+  },
+  {
+    "model": "current",
+    "variant": "specific beard",
+    "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "current-1.png"
+  },
+  {
+    "model": "current",
+    "variant": "no beard",
+    "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "current-2.png"
+  },
+  {
+    "model": "current",
+    "variant": "short curly",
+    "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "current-3.png"
+  },
+  {
+    "model": "current",
+    "variant": "long straight",
+    "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "current-4.png"
+  },
+  {
+    "model": "current",
+    "variant": "long tight curls",
+    "prompt": "a cartoon avatar with a round face, a full beard, long tight curls.",
+    "seed": 42,
+    "tokens": 18,
+    "unknown_tokens": 0,
+    "image": "current-5.png"
+  },
+  {
+    "model": "current",
+    "variant": "beard alone",
+    "prompt": "a cartoon avatar with a full beard.",
+    "seed": 42,
+    "tokens": 10,
+    "unknown_tokens": 0,
+    "image": "current-6.png"
+  },
+  {
+    "model": "current",
+    "variant": "complete beard",
+    "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, medium eyebrow spacing, level eye slant, deep brown skin, a round face, a full beard, colored sunglasses, pink glasses frames, long tight curls, chestnut brown hair.",
+    "seed": 42,
+    "tokens": 71,
+    "unknown_tokens": 0,
+    "image": "current-7.png"
+  },
+  {
+    "model": "current",
+    "variant": "complete no beard",
+    "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, rounded eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, gray eyes, medium eyebrow spacing, level eye slant, deep brown skin, a round face, no facial hair, colored sunglasses, pink glasses frames, long tight curls, chestnut brown hair.",
+    "seed": 42,
+    "tokens": 71,
+    "unknown_tokens": 0,
+    "image": "current-8.png"
+  }
+]

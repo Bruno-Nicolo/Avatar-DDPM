@@ -10,8 +10,10 @@
   "known_limitations": [
     "Weak shape control",
     "Incomplete independent attribute preservation",
-    "Reduced variation between generation seeds"
+    "Reduced variation between generation seeds",
+    "Reported short-prompt hair and facial-hair compliance limitation at seed42; diagnosis in experiments/results/demo-prompt-regression/README.md"
   ],
   "historical_acceptance_decision": "experiments/results/stratified-512-exposure-decision.json",
-  "historical_acceptance_passed": false
+  "historical_acceptance_passed": false,
+  "short_prompt_regression_report": "experiments/results/demo-prompt-regression/diagnosis.json"
 }

@@ -150,6 +150,8 @@ The demo uses the conditional 32×32 checkpoint trained on **512 images for 32,0
 
 Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-stratified-512-32x32-step32000/sample-prompts.json` for saved examples. Independent attribute control remains unreliable; see the [checkpoint evaluation](checkpoints/conditional-stratified-512-32x32-step32000/README.md). Keep the demo on the best evaluated checkpoint as new experiments are completed; an experiment's recency alone does not establish improvement.
 
+Short descriptions can still miss requested hair and facial hair. The [reported prompt regression](experiments/results/demo-prompt-regression/README.md) reproduces the exact seed-42 request and documents the limits of the current evaluation. The quality/color gains above do not establish improved adherence for every prompt.
+
 ### Earlier experiment decisions
 
 The following decisions describe the original experiments against the former 128-image / 8k demo. The current 512-image / 32k selection is an explicit user decision and does not change those results.

@@ -1,0 +1,58 @@
+{
+  "prompts": [
+    "a cartoon avatar with a round face, with facial hair, long curly hair.",
+    "a cartoon avatar with a round face, with facial hair, short curly hair.",
+    "a cartoon avatar with a round face, no facial hair, long curly hair."
+  ],
+  "rows": [
+    {
+      "model": "previous",
+      "seed": 0,
+      "hair_edit_global_rmse": 0.19835294783115387,
+      "facial_hair_edit_global_rmse": 0.057423047721385956
+    },
+    {
+      "model": "previous",
+      "seed": 1,
+      "hair_edit_global_rmse": 0.151863694190979,
+      "facial_hair_edit_global_rmse": 0.06631843745708466
+    },
+    {
+      "model": "previous",
+      "seed": 7,
+      "hair_edit_global_rmse": 0.1186869665980339,
+      "facial_hair_edit_global_rmse": 0.04952690377831459
+    },
+    {
+      "model": "previous",
+      "seed": 42,
+      "hair_edit_global_rmse": 0.2725754976272583,
+      "facial_hair_edit_global_rmse": 0.03810624033212662
+    },
+    {
+      "model": "current",
+      "seed": 0,
+      "hair_edit_global_rmse": 0.21931198239326477,
+      "facial_hair_edit_global_rmse": 0.05412754416465759
+    },
+    {
+      "model": "current",
+      "seed": 1,
+      "hair_edit_global_rmse": 0.2676434814929962,
+      "facial_hair_edit_global_rmse": 0.038654860109090805
+    },
+    {
+      "model": "current",
+      "seed": 7,
+      "hair_edit_global_rmse": 0.18031860888004303,
+      "facial_hair_edit_global_rmse": 0.054752420634031296
+    },
+    {
+      "model": "current",
+      "seed": 42,
+      "hair_edit_global_rmse": 0.16197389364242554,
+      "facial_hair_edit_global_rmse": 0.0615672767162323
+    }
+  ],
+  "limitation": "Global pixel sensitivity is not semantic correctness; assistant visual review required."
+}

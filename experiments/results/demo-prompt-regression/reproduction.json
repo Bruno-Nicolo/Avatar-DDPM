@@ -1,0 +1,26 @@
+{
+  "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+  "seed": 42,
+  "models": [
+    {
+      "model": "previous",
+      "checkpoint": "checkpoints/conditional-pilot-128-32x32-step8000/checkpoint.pt",
+      "checkpoint_sha256": "215842eb2adcdd369c6ec067e76c6f925fb05c921fb00aef4045ed08d09ec8f9",
+      "step": 8000,
+      "tokens": 18,
+      "unknown_tokens": 0,
+      "repeat_bit_exact": true,
+      "image_sha256": "61711e1f5b3514935de233fb92a039cbc56ee0184a0bd63871fa20d5d3d13b45"
+    },
+    {
+      "model": "current",
+      "checkpoint": "checkpoints/conditional-stratified-512-32x32-step32000/checkpoint.pt",
+      "checkpoint_sha256": "3997d476594b600d645364e67b5e63ce67cb3c4cc403306a8249a5d8293b180e",
+      "step": 32000,
+      "tokens": 18,
+      "unknown_tokens": 0,
+      "repeat_bit_exact": true,
+      "image_sha256": "a82e3bc6ebf63a6fd88d8a9eb5b7a368b9435a380adb651e65197a2361ddf648"
+    }
+  ]
+}

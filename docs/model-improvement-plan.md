@@ -462,3 +462,14 @@ secondary. The original failed experimental decisions above remain unchanged.
 The demo now uses the final 512-image / 32k checkpoint explicitly, with exact
 requested prompt text. Attribute control and preservation are the next priority.
 Selection and checkpoint hash are recorded in `experiments/results/demo-selection.json`.
+
+
+### Reported short-prompt compliance limitation
+
+The [seed-42 diagnosis](../experiments/results/demo-prompt-regression/README.md)
+reproduces the user request on previous/current checkpoints, verifies exact CLI
+output and checks four seeds with matched hair/beard requests. There is no loading
+or token-limit bug. Hair/beard and short-caption compliance were missing from
+the promotion evidence. Add these explicit semantic/preservation cases before
+choosing the next training intervention; current metrics alone do not justify
+adding attention. No new training or prompt rewriting is introduced.

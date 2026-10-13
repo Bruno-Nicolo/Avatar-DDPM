@@ -1,0 +1,50 @@
+{
+  "status": "Reproduced and diagnosed as learned conditioning limitation; not fixed",
+  "user_prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+  "seed": 42,
+  "cli_matches_current_checkpoint_bit_exactly": true,
+  "both_checkpoints_repeat_bit_exactly": true,
+  "tokens_including_bos_eos": 18,
+  "token_capacity": 82,
+  "unknown_tokens": 0,
+  "assistant_visual_review": {
+    "exact_pair": "Current image has long side hair, but no unambiguous facial hair and no clear tight curls. Previous image also has ambiguous beard/texture; do not score it as fully correct.",
+    "specific_beard_counterfactual": "At seed42 replacing only with facial hair by a full beard produces a clearer dark chin/beard region in the current model. This demonstrates wording sensitivity, not a fix.",
+    "hair_counterfactual": "With a full beard held fixed at seed42, the previous model distinguishes long curly hair from short curly hair more clearly. The current model keeps more similar side hair.",
+    "four_seed_counterfactual": "At seeds0/1/7/42, changing only long curly hair to short curly hair changes both models; current generations can retain side hair. The new model does not ignore all hair requests. Neither model reliably renders facial hair for the generic phrase.",
+    "complete_caption": "The complete-caption variants add unspecified attributes, so they cannot isolate caption length or establish a causal explanation.",
+    "assessment_limits": "Exploratory assistant visual review at 32x32, not blind human scoring. No validated automated beard/hair semantic test exists here; pixel RMSE measures response, not correctness."
+  },
+  "training_phrase_audit": {
+    "previous": {
+      "count": 128,
+      "with_facial_hair": 0,
+      "long_curly_hair": 0,
+      "short_curly_hair": 22,
+      "long_tight_curls": 6,
+      "no_facial_hair": 60
+    },
+    "current": {
+      "count": 512,
+      "with_facial_hair": 0,
+      "long_curly_hair": 0,
+      "short_curly_hair": 96,
+      "long_tight_curls": 29,
+      "no_facial_hair": 263
+    }
+  },
+  "findings": [
+    "No loading, unknown-token, truncation or seed reproducibility defect reproduced.",
+    "Known tokens do not establish learned understanding of their new combinations.",
+    "Current training captions are complete fixed-order 18-attribute descriptions; user requests only three attributes.",
+    "The published KID/color/shape panels did not validate short-prompt hair and facial-hair compliance. Those measured gains remain valid but do not establish general prompt improvement."
+  ],
+  "causal_limits": [
+    "This comparison changes data count/selection and training duration together; it cannot attribute the limitation solely to extra training.",
+    "Absent exact phrase is evidence of a text-generalization challenge, not proof that arbitrary synonyms must fail."
+  ],
+  "next_step": "Freeze exact user prompt plus short matched beard/hair counterfactuals as evaluation cases; establish semantic and preservation checks before selecting a targeted training intervention. Prior rejected partial-caption and attention pilots remain rejected unless a new prospective comparison supplies evidence.",
+  "demo_checkpoint_changed": false,
+  "inference_prompt_rewritten": false,
+  "training_started": false
+}
