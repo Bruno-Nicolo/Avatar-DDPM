@@ -1,0 +1,171 @@
+{
+  "intervention": "Expand corrected-caption training from 512 to 1024 stratified images at the same 32000-update budget; from scratch, 500 epochs.",
+  "training": {
+    "steps": 32000,
+    "batch_size": 16,
+    "examples_seen": 512000,
+    "epochs": 500,
+    "seed": 42,
+    "learning_rate": 0.0002,
+    "timesteps": 100,
+    "base_channels": 32,
+    "device": "cpu",
+    "threads": 4,
+    "selection": "experiments/results/stratified-1024-selection.json",
+    "selection_sha256": "7b2427f1b15faec95f2622151119b2f7d7f5473ec6abef41bd4c2bcf469d5859",
+    "vocabulary": "data/runs/corrected-labels-1024-32000/vocab.json",
+    "vocabulary_sha256": "b6783dcd90cc39f94e839541f314fc253128e99d2223b40a3a35535b130400e5",
+    "vocabulary_size": 129,
+    "max_length": 82,
+    "resume": false,
+    "checkpoint_selection": "Final step 32000 only; intermediate best-validation weights cannot replace it"
+  },
+  "baseline_checkpoint": "checkpoints/conditional-corrected-labels-512-32x32-step32000/checkpoint.pt",
+  "baseline_checkpoint_sha256": "433216c32198b7873a3a1b9b6bb7562c0ac8ba34d0c4dcb2161e5796b48098e0",
+  "caption_policy": "Complete corrected fixed-order captions only; no caption/order augmentation, dropout, CFG, inference rewriting or architectural changes.",
+  "architecture": "Identical 413443-parameter conditional U-Net and 129-token text encoder; same initialization seed42 and vocabulary as baseline.",
+  "short_panel": {
+    "requests": [
+      {
+        "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, with facial hair, short curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, short curly hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "straight"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, long straight hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "long",
+          "hair_texture": "straight"
+        }
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      7,
+      42
+    ],
+    "cases": 32,
+    "review": "Assistant exploratory visual review with randomized two-model columns; record ratings before opening model key. Not human validation.",
+    "scoring": "For each image, score facial-hair presence, hair length, hair texture as correct/incorrect/uncertain. Uncertain counts as failure. Round-face and unrequested changes noted qualitatively.",
+    "gate": "Mean three-attribute success gains at least 10 percentage points over current32k, each attribute delta >= -5 points, exact original user prompt seed42 clearly satisfies beard presence, long hair and curly texture. Uncertain counts as failure.",
+    "reported_case_index": 3
+  },
+  "semantic_panel": {
+    "split": "validation",
+    "ordinary_prompts": 16,
+    "selection_seed": 42,
+    "generation_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "probe": "checkpoints/conditional-full-32x32-step5000/attribute-probe.pt",
+    "edit_reference": "Both models must use identical actual prompts and edited target values; freeze targets from the baseline 512 training IDs, not candidate-specific pairs.",
+    "gate": "Color-edit success and original-color accuracy paired prompt-bootstrap 95% lower deltas >= -0.05; report shape/preservation, and reject any clear systematic visual alteration of unrequested features."
+  },
+  "quality_panel": {
+    "split": "validation",
+    "count": 512,
+    "selection_seed": 31415,
+    "generation_seeds": "42000..42511",
+    "gate": "Paired95 KID delta upper bound <= +0.01 versus reevaluated current32k on identical actual prompt strings",
+    "historical_scores": "Baseline is corrected-caption512/32k. Reuse archived features only after exact prompt/seed/feature provenance checks; otherwise reevaluate."
+  },
+  "comparison_visual_panel": "Reuse all 12 cases and both seeds from experiments/results/demo-comparison-2026-10-14/comparison.json with baseline512 versus candidate1024.",
+  "diversity": "Reported as secondary, following user priorities.",
+  "promotion": "Require inherited short, quality and color confidence gates plus visual unedited-attribute preservation; no automatic demo update.",
+  "budget_decision": "Evaluate final32000 only. Any 48000 continuation requires a separately recorded decision after this result.",
+  "limitations": [
+    "One training seed; prompt-panel intervals do not measure training-run variance.",
+    "Dataset expansion and reduced per-image exposure are tested together at equal updates.",
+    "Assistant visual ratings are exploratory; no independent human validation.",
+    "No test/OOD split used for model selection."
+  ],
+  "source_sha256": {
+    "avatar_diffusion/train_unconditional.py": "0a0efe3c7651560dc0874a71b5b242632d3b5b6e9c243b0a869e7d7a90669f2d",
+    "avatar_diffusion/dataset.py": "2046ea5e8a624ff78cc6d958fcdc31a96482f74ca45fbff71b4a5c7232cd5832",
+    "avatar_diffusion/data.py": "41377221292d637fdc293dea633957832ca67202de340a5062fa4d0ab18e4735",
+    "avatar_diffusion/ddpm.py": "1c7635dc8b1e909f4355df6f8b12b49b524bd1c6c7abdddf82999f43523d8d9c",
+    "avatar_diffusion/text_encoder.py": "92b809bf4754f3e34f5e821a4a33f453297923acf2d4fc139797a1564009890d",
+    "avatar_diffusion/captions.py": "e8a37bf5fe3c7d5fb02e6fcb90973a8be67728a41c8139c849fc133adc76f619",
+    "avatar_diffusion/attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+    "avatar_diffusion/sample_conditional.py": "f62df8ada64d95c36f3663cd06533478c9251c1ad7ad610f53ebc12b3a642c5f",
+    "avatar_diffusion/evaluate_conditioning.py": "7b7a5d468497b4753fa2067c4c0b688204d248d85af19ca2d194ed3c503d9394",
+    "avatar_diffusion/evaluate_quality.py": "1c8c2b2bf2b85f20f0244600d0c2bd5a4bd2adf69e4353ca31850067e0b9fccb",
+    "experiments/compare_quality.py": "6c75647b83953c43c19f9ffa2bc6c627f33b4d07163e09113595fde3ffffee91",
+    "experiments/compare_ablation.py": "b546f1fa2ce96ce79a1ae5e62781c07e63008376915eeb8772b16c45c549c01f"
+  },
+  "preflight": {
+    "train_count": 1024,
+    "validation_count": 128,
+    "train_only_vocabulary_captions": 7757,
+    "train_and_validation_disjoint": true,
+    "retains_baseline512": true,
+    "all1024_training_images_finite": true,
+    "all_training_and_validation_captions_without_unknown_tokens": true,
+    "token_capacity": 82,
+    "vocabulary_size": 129,
+    "same_vocabulary_as_baseline": true,
+    "train_fingerprint": "7beb73b11ea4dd50dc924581065e4e81fb87635202f353e1033b40320776e034",
+    "validation_fingerprint": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+    "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01"
+  }
+}

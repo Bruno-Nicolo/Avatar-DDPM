@@ -1268,3 +1268,37 @@ The checkpoint is now selected explicitly; original failed acceptance reports
 remain unchanged. Four complete 18-attribute test prompts and commands are saved
 in `docs/demo-prompts.md`, with exact token/metadata records in
 `experiments/results/demo-long-prompts.json`. Short-prompt limitations remain.
+
+## Corrected-label training: 1024 images, 500 epochs
+
+The user requested doubling the corrected-caption dataset while reducing epochs.
+The [frozen protocol](results/corrected-labels-1024-training-protocol.json) uses the
+existing stratified 1024-image train-only selection, retains all baseline512 IDs,
+and starts from scratch for 32,000 updates, batch16: 512,000 examples / 500 epochs.
+Architecture, optimizer, seed42 and the regenerated train-only 129-token vocabulary
+match the corrected-caption512/32k demo. Descriptions remain complete and ordered;
+no architecture or caption augmentation is added. This compares data breadth and
+per-image exposure at the same total update budget.
+
+Preflight regenerated vocabulary from all 7,757 train captions and checked exact
+identity with the baseline vocabulary, 82-token capacity, finite input images,
+absence of unknown tokens, train/validation separation and baseline512 inclusion.
+A frozen vocabulary copy and protocol are stored in the run directory.
+
+```sh
+.venv/bin/python -m avatar_diffusion.train_unconditional --conditional \
+  --training-selection experiments/results/stratified-1024-selection.json \
+  --vocab data/runs/corrected-labels-1024-32000/vocab.json \
+  --validation-images 128 --steps 32000 --batch-size 16 --timesteps 100 \
+  --base-channels 32 --learning-rate 0.0002 --seed 42 --device cpu --threads 4 \
+  --log-every 500 --checkpoint-every 2000 --eval-every 2000 --samples 4 \
+  --output data/runs/corrected-labels-1024-32000
+```
+
+Only final32k weights are the declared evaluation candidate; `best.pt` is a
+training diagnostic. Evaluate quality, color/shape edits, short hair/beard prompts,
+attribute preservation, reordered and OOV prompts against the corrected512 demo.
+Actual prompts and edit targets must match between models. Seed diversity is
+secondary. No automatic demo promotion or 48k continuation follows from loss.
+The training log is `data/runs/corrected-labels-1024-32000/training.log`;
+`checkpoint.pt` and `history.json` are saved every 2,000 updates.
