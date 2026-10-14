@@ -1,0 +1,6 @@
+{
+  "checkpoint_hash_verified": true,
+  "quality_prompt_texts_and_ids_verified": true,
+  "semantic_prompt_texts_and_targets_verified": true,
+  "first_quality_and_semantic_samples_reproduced_exactly": true
+}

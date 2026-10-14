@@ -1,0 +1,436 @@
+{
+  "caption_intervention": false,
+  "parameter_ratio": 1.0,
+  "training_budget": {
+    "intervention": "matched",
+    "control_steps": 32000,
+    "candidate_steps": 32000,
+    "control_examples_seen": 512000,
+    "candidate_examples_seen": 512000
+  },
+  "parameter_budget": 1.0,
+  "prompts": 16,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "bootstrap_unit": "prompt with all seeds; 2000 paired draws, seed 42",
+  "metrics": {
+    "color_edit_success": {
+      "control": 0.7421875,
+      "candidate": 0.765625,
+      "difference": 0.0234375,
+      "paired_95_interval": [
+        -0.046875,
+        0.1171875
+      ]
+    },
+    "shape_edit_success": {
+      "control": 0.0546875,
+      "candidate": 0.1171875,
+      "difference": 0.0625,
+      "paired_95_interval": [
+        -0.0078125,
+        0.125
+      ]
+    },
+    "color_edit_preserves_shape": {
+      "control": 0.546875,
+      "candidate": 0.703125,
+      "difference": 0.15625,
+      "paired_95_interval": [
+        0.0625,
+        0.25
+      ]
+    },
+    "shape_edit_preserves_color": {
+      "control": 0.9375,
+      "candidate": 0.9296875,
+      "difference": -0.0078125,
+      "paired_95_interval": [
+        -0.0703125,
+        0.046875
+      ]
+    },
+    "color_edit_rmse": {
+      "control": 0.06712521974986885,
+      "candidate": 0.06157636587158777,
+      "difference": -0.005548853878281079,
+      "paired_95_interval": [
+        -0.013847027754127338,
+        0.0021106268741277745
+      ]
+    },
+    "shape_edit_rmse": {
+      "control": 0.030054443170229206,
+      "candidate": 0.02160786505373835,
+      "difference": -0.008446578116490855,
+      "paired_95_interval": [
+        -0.01540535331337196,
+        -0.0026444848680966973
+      ]
+    },
+    "seed_change_rmse": {
+      "control": 0.05048614596307743,
+      "candidate": 0.07101659820182249,
+      "difference": 0.020530452238745056,
+      "paired_95_interval": [
+        0.015661940985592083,
+        0.025780829575523967
+      ]
+    },
+    "original_color_correct": {
+      "control": 0.765625,
+      "candidate": 0.7578125,
+      "difference": -0.0078125,
+      "paired_95_interval": [
+        -0.0859375,
+        0.078125
+      ]
+    },
+    "original_shape_correct": {
+      "control": 0.2890625,
+      "candidate": 0.28125,
+      "difference": -0.0078125,
+      "paired_95_interval": [
+        -0.1875,
+        0.1796875
+      ]
+    }
+  },
+  "checks": {
+    "color_semantic_improvement": false,
+    "other_semantic_metric_preserved": true,
+    "unedited_attributes_preserved": false,
+    "original_prompt_accuracy_preserved": false,
+    "seed_diversity_retained": true,
+    "parameter_budget_respected": true
+  },
+  "pilot_passed": false,
+  "promotion": "A passing pilot still requires full-split training and image-quality evaluation.",
+  "training_selection": {
+    "control_config_sha256": "22ce7f33c005c7817e9a8fe60975fc440871cb30040ea45de946bd9c4ea0b295",
+    "candidate_config_sha256": "ba13e42b7b2bb5543b0f04ac628e23378264e1e9956a16b70bcc08813ff22da3",
+    "control_count": 512,
+    "candidate_count": 1024,
+    "allowed_config_differences": [
+      "train_count",
+      "train_source_sha256"
+    ],
+    "edit_reference": {
+      "checkpoint_sha256": "433216c32198b7873a3a1b9b6bb7562c0ac8ba34d0c4dcb2161e5796b48098e0",
+      "pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          6
+        ]
+      ],
+      "wrapper_sha256": "a02f7c2b40c6c51ce372dac521598cbc292f55085edf2c42dbcbed6aaefb2029"
+    },
+    "limitation": "Sample count and stratification change together; single training seed"
+  },
+  "control_checkpoint_sha256": "433216c32198b7873a3a1b9b6bb7562c0ac8ba34d0c4dcb2161e5796b48098e0",
+  "candidate_checkpoint_sha256": "ed8a594423c32855986d7fe1044604466d2ac02664088c013f25b273b7432d0d"
+}

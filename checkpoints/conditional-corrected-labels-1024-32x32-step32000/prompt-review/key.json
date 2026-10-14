@@ -1,0 +1,98 @@
+{
+  "0": {
+    "A": "candidate",
+    "B": "control"
+  },
+  "1": {
+    "A": "candidate",
+    "B": "control"
+  },
+  "2": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "3": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "4": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "5": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "6": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "7": {
+    "A": "candidate",
+    "B": "control"
+  },
+  "8": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "9": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "10": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "11": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "12": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "13": {
+    "A": "candidate",
+    "B": "control"
+  },
+  "14": {
+    "A": "candidate",
+    "B": "control"
+  },
+  "15": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "16": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "17": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "18": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "19": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "20": {
+    "A": "control",
+    "B": "candidate"
+  },
+  "21": {
+    "A": "candidate",
+    "B": "control"
+  },
+  "22": {
+    "A": "candidate",
+    "B": "control"
+  },
+  "23": {
+    "A": "control",
+    "B": "candidate"
+  }
+}

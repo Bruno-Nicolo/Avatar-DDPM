@@ -1,0 +1,137 @@
+{
+  "reviewer": "assistant",
+  "human_validation": false,
+  "legend": "Triplets: requested facial-hair presence/absence, hair length, hair texture. Y correct; N incorrect; U uncertain. U counts as failure.",
+  "ratings": {
+    "0": {
+      "A": "NNU",
+      "B": "NUU"
+    },
+    "1": {
+      "A": "NUU",
+      "B": "NUU"
+    },
+    "2": {
+      "A": "NUU",
+      "B": "NNU"
+    },
+    "3": {
+      "A": "NUU",
+      "B": "NUU"
+    },
+    "4": {
+      "A": "YNU",
+      "B": "YUU"
+    },
+    "5": {
+      "A": "YNU",
+      "B": "YUU"
+    },
+    "6": {
+      "A": "YNU",
+      "B": "YUU"
+    },
+    "7": {
+      "A": "YUU",
+      "B": "YNU"
+    },
+    "8": {
+      "A": "UUU",
+      "B": "YNU"
+    },
+    "9": {
+      "A": "NUU",
+      "B": "UUU"
+    },
+    "10": {
+      "A": "YUU",
+      "B": "UNU"
+    },
+    "11": {
+      "A": "UUU",
+      "B": "UUU"
+    },
+    "12": {
+      "A": "UYU",
+      "B": "YYU"
+    },
+    "13": {
+      "A": "UYU",
+      "B": "UYU"
+    },
+    "14": {
+      "A": "UYU",
+      "B": "UYU"
+    },
+    "15": {
+      "A": "UYU",
+      "B": "YYU"
+    },
+    "16": {
+      "A": "NYU",
+      "B": "UYU"
+    },
+    "17": {
+      "A": "NYU",
+      "B": "NYU"
+    },
+    "18": {
+      "A": "UYU",
+      "B": "NYU"
+    },
+    "19": {
+      "A": "NYU",
+      "B": "UYU"
+    },
+    "20": {
+      "A": "YYU",
+      "B": "YYU"
+    },
+    "21": {
+      "A": "YYU",
+      "B": "YYU"
+    },
+    "22": {
+      "A": "YYU",
+      "B": "YYU"
+    },
+    "23": {
+      "A": "YYU",
+      "B": "YYU"
+    },
+    "24": {
+      "A": "YNU",
+      "B": "NUU"
+    },
+    "25": {
+      "A": "UUU",
+      "B": "NUU"
+    },
+    "26": {
+      "A": "NUU",
+      "B": "UUU"
+    },
+    "27": {
+      "A": "UUU",
+      "B": "NUU"
+    },
+    "28": {
+      "A": "YUU",
+      "B": "YNU"
+    },
+    "29": {
+      "A": "YUU",
+      "B": "YNU"
+    },
+    "30": {
+      "A": "YNU",
+      "B": "YUU"
+    },
+    "31": {
+      "A": "YNU",
+      "B": "YUU"
+    }
+  },
+  "key_opened": false,
+  "note": "Short/medium border and beard/chin outlines frequently uncertain at native32x32."
+}

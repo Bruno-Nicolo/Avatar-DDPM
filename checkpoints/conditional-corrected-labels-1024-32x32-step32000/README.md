@@ -17,11 +17,47 @@ The 129-token vocabulary and 82-token capacity are identical. Captions remain
 complete and fixed-order; no architecture change, dropout, prompt rewriting,
 caption augmentation or CFG is included.
 
-Evaluation is in progress under `experiments/evaluate_corrected_1024.py`:
-512 matched actual-text validation KID samples, paired color/shape edits with
-baseline training-pair targets, the frozen32 short cases, and24 prompt/seed cases
-covering short, complete, reordered and OOV requests. Baseline caches are reused
-only after checkpoint/evaluator/config/text/target checks and exact sample replay.
-Visual preservation review and the final prospective decision remain pending.
-The demo stays on the user-selected corrected512 model until evaluation finishes.
-Noise MSE alone does not establish better image quality or prompt adherence.
+## Matched final evaluation
+
+Both models use identical actual corrected validation prompts, seeds, feature
+extractor and baseline-derived edit targets. Baseline caches pass provenance
+checks and exact first-sample replay. All 32 short,32 preservation and 24 supplementary
+prompt/seed cases were inspected; every sample is retained.
+
+| Measure | Corrected512 baseline | Corrected1024 candidate |
+|---|---:|---:|
+| KID subset mean, lower is better | 0.01473413 | 0.01125856 |
+| Full-panel KID | 0.01415542 | 0.01074477 |
+| Color-edit success | 74.22% | 76.56% |
+| Shape-edit success | 5.47% | 11.72% |
+| Shape preserved during color edits | 54.69% | 70.31% |
+| Color preserved during shape edits | 93.75% | 92.97% |
+| Original-color accuracy | 76.56% | 75.78% |
+| Seed-change RMSE | 0.05049 | 0.07102 |
+
+Full-panel KID delta is −0.00341066, paired95 interval
+[−0.00506802,−0.00186686]: quality improves on this validation panel. The
+shape-preservation gain during color edits is +15.63 points [6.25,25.00].
+Color-edit gain +2.34 points [−4.69,11.72] is inconclusive but passes the −5-point
+non-inferiority margin. Shape-edit gain +6.25 points [−0.78,12.50] remains
+inconclusive. Original-color delta −0.78 points [−8.59,7.81] fails the
+non-inferiority confidence gate; this does not establish an actual regression.
+
+Fresh exploratory blind 32-case short ratings, with uncertain counted as failure:
+beard correctness 40.63%→50.00%, length 37.50%→37.50%, texture 0%→0%; mean 26.04%→29.17%.
+The mean gain fails the required 10 points. The exact user prompt seed42 remains
+without clear requested facial hair; long/curly hair remains uncertain. Texture0%
+means no case was clearly correct under this review, not proof that all images
+lack any curls. These are assistant ratings, not independent human validation.
+
+All 12 supplementary prompts with both seeds confirm unresolved order sensitivity
+and short-prompt compliance. Both corrected models map freckles,violet,stubble,
+loose to unknown tokens. Some unedited hair/eyewear details change in the32 edit
+triples; full independent visual preservation is not established.
+
+The prospective decision is **failed** despite demonstrated quality and partial
+conditioning gains. The demo stays on corrected512, and no 48k continuation is
+started. One training seed and prompt-panel uncertainty limit generalization.
+See decision.json, quality-comparison.json, semantic-comparison.json,
+short-review.json, preservation-review.json and prompt-review.json. Training and
+assessment are complete; the monitoring heartbeat is no longer needed.

@@ -1,0 +1,21 @@
+{
+  "reviewer": "assistant",
+  "human_validation": false,
+  "cases": 32,
+  "seeds": [
+    0,
+    1
+  ],
+  "columns": "baseline512 left, candidate1024 right; original/color/shape triples",
+  "all_cases_reviewed": true,
+  "passed": false,
+  "observations": [
+    "Many shape edits produce little visible geometric change.",
+    "Some edit triples also change hair silhouette or eyewear detail; full independent preservation is not established.",
+    "Color changes often preserve the overall avatar, but occasionally remain subtle or ineffective."
+  ],
+  "limitations": [
+    "Exploratory unblinded preservation review; native32x32 limits certainty.",
+    "Failure to establish preservation does not establish that every edit or the whole model is worse."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "reviewer": "assistant",
+  "human_validation": false,
+  "cases": 32,
+  "ratings_recorded_before_key_opening": true,
+  "scores": {
+    "control": {
+      "beard": 0.40625,
+      "length": 0.375,
+      "texture": 0.0,
+      "mean": 0.2604166666666667,
+      "reported_seed42": "NUU"
+    },
+    "candidate": {
+      "beard": 0.5,
+      "length": 0.375,
+      "texture": 0.0,
+      "mean": 0.2916666666666667,
+      "reported_seed42": "NUU"
+    }
+  },
+  "checks": {
+    "mean_attribute_gain_at_least_10_points": false,
+    "individual_attributes_preserved": true,
+    "reported_seed42_case_all_three_correct": false
+  },
+  "passed": false,
+  "limitations": [
+    "Exploratory assistant ratings; no independent human validation.",
+    "Uncertain ratings count as failures; textures frequently uncertain at native32x32.",
+    "Fresh paired ratings; not directly interchangeable with previous reviews scoring the baseline."
+  ]
+}

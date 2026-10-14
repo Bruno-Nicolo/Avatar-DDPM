@@ -1,0 +1,19 @@
+{
+  "reviewer": "assistant",
+  "human_validation": false,
+  "cases": 24,
+  "all_cases_reviewed": true,
+  "categories": [
+    "short",
+    "complete",
+    "reordered",
+    "OOV"
+  ],
+  "observations": {
+    "short": "Reported generic hair/beard request remains unsatisfied at seed42. Some explicit full-beard requests give clearer facial hair with1024.",
+    "complete": "Canonical short-curly-hair request is distinguishable from long-hair request, but long tight curls remain visually ambiguous.",
+    "reordered": "Outputs still change visibly when identical clauses are permuted; no demonstrated order invariance.",
+    "OOV": "Freckles,violet,stubble,loose remain unknown in both corrected models; these requests cannot test learned meaning of those words."
+  },
+  "scope": "Descriptive supplementary review, not a new acceptance benchmark."
+}

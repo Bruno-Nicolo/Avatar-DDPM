@@ -1,0 +1,146 @@
+[
+  {
+    "id": "B01",
+    "category": "brevi",
+    "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+    "seed": 42
+  },
+  {
+    "id": "B01",
+    "category": "brevi",
+    "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+    "seed": 7
+  },
+  {
+    "id": "B02",
+    "category": "brevi",
+    "prompt": "a cartoon avatar with a round face, a full beard, long tight curls.",
+    "seed": 42
+  },
+  {
+    "id": "B02",
+    "category": "brevi",
+    "prompt": "a cartoon avatar with a round face, a full beard, long tight curls.",
+    "seed": 7
+  },
+  {
+    "id": "B03",
+    "category": "brevi",
+    "prompt": "a cartoon avatar with an oval face, no facial hair, long straight hair.",
+    "seed": 42
+  },
+  {
+    "id": "B03",
+    "category": "brevi",
+    "prompt": "a cartoon avatar with an oval face, no facial hair, long straight hair.",
+    "seed": 7
+  },
+  {
+    "id": "L01",
+    "category": "lunghi",
+    "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, a full beard, thin framed glasses, black glasses frames, long tight curls, dark brown hair.",
+    "seed": 42
+  },
+  {
+    "id": "L01",
+    "category": "lunghi",
+    "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, a full beard, thin framed glasses, black glasses frames, long tight curls, dark brown hair.",
+    "seed": 7
+  },
+  {
+    "id": "L02",
+    "category": "lunghi",
+    "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, no facial hair, thin framed glasses, black glasses frames, long tight curls, dark brown hair.",
+    "seed": 42
+  },
+  {
+    "id": "L02",
+    "category": "lunghi",
+    "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, no facial hair, thin framed glasses, black glasses frames, long tight curls, dark brown hair.",
+    "seed": 7
+  },
+  {
+    "id": "L03",
+    "category": "lunghi",
+    "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, a full beard, thin framed glasses, black glasses frames, short curly hair, dark brown hair.",
+    "seed": 42
+  },
+  {
+    "id": "L03",
+    "category": "lunghi",
+    "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, a full beard, thin framed glasses, black glasses frames, short curly hair, dark brown hair.",
+    "seed": 7
+  },
+  {
+    "id": "R01",
+    "category": "riordinati",
+    "prompt": "a cartoon avatar with dark brown hair, long tight curls, black glasses frames, thin framed glasses, a full beard, a round face, fair beige skin, level eye slant, medium eyebrow spacing, blue eyes, medium width eyebrows, thick eyebrows, bold eyebrow strokes, high arched eyebrows, defined eyelids, visible eyelashes, level eyes, a medium length chin.",
+    "seed": 42
+  },
+  {
+    "id": "R01",
+    "category": "riordinati",
+    "prompt": "a cartoon avatar with dark brown hair, long tight curls, black glasses frames, thin framed glasses, a full beard, a round face, fair beige skin, level eye slant, medium eyebrow spacing, blue eyes, medium width eyebrows, thick eyebrows, bold eyebrow strokes, high arched eyebrows, defined eyelids, visible eyelashes, level eyes, a medium length chin.",
+    "seed": 7
+  },
+  {
+    "id": "R02",
+    "category": "riordinati",
+    "prompt": "a cartoon avatar with a medium length chin, visible eyelashes, a full beard, defined eyelids, black glasses frames, level eyes, thick eyebrows, fair beige skin, thin framed glasses, level eye slant, long tight curls, blue eyes, medium eyebrow spacing, medium width eyebrows, a round face, high arched eyebrows, bold eyebrow strokes, dark brown hair.",
+    "seed": 42
+  },
+  {
+    "id": "R02",
+    "category": "riordinati",
+    "prompt": "a cartoon avatar with a medium length chin, visible eyelashes, a full beard, defined eyelids, black glasses frames, level eyes, thick eyebrows, fair beige skin, thin framed glasses, level eye slant, long tight curls, blue eyes, medium eyebrow spacing, medium width eyebrows, a round face, high arched eyebrows, bold eyebrow strokes, dark brown hair.",
+    "seed": 7
+  },
+  {
+    "id": "R03",
+    "category": "riordinati",
+    "prompt": "a cartoon avatar with long tight curls, a full beard, a round face, a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, thin framed glasses, black glasses frames, dark brown hair.",
+    "seed": 42
+  },
+  {
+    "id": "R03",
+    "category": "riordinati",
+    "prompt": "a cartoon avatar with long tight curls, a full beard, a round face, a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, thin framed glasses, black glasses frames, dark brown hair.",
+    "seed": 7
+  },
+  {
+    "id": "V01",
+    "category": "fuori_vocab",
+    "prompt": "a cartoon avatar with a round face, a full beard, long tight curls, freckles.",
+    "seed": 42
+  },
+  {
+    "id": "V01",
+    "category": "fuori_vocab",
+    "prompt": "a cartoon avatar with a round face, a full beard, long tight curls, freckles.",
+    "seed": 7
+  },
+  {
+    "id": "V02",
+    "category": "fuori_vocab",
+    "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, violet eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, a full beard, thin framed glasses, black glasses frames, long tight curls, dark brown hair.",
+    "seed": 42
+  },
+  {
+    "id": "V02",
+    "category": "fuori_vocab",
+    "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, violet eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, a full beard, thin framed glasses, black glasses frames, long tight curls, dark brown hair.",
+    "seed": 7
+  },
+  {
+    "id": "V03",
+    "category": "fuori_vocab",
+    "prompt": "a cartoon avatar with an oval face, light beard stubble, loose wavy hair.",
+    "seed": 42
+  },
+  {
+    "id": "V03",
+    "category": "fuori_vocab",
+    "prompt": "a cartoon avatar with an oval face, light beard stubble, loose wavy hair.",
+    "seed": 7
+  }
+]

@@ -1255,7 +1255,7 @@ completes 32k updates/1,000 exposures. Matched actual-text KID is 0.01473 versus
 0.01643 for the reevaluated current demo; paired interval does not establish a
 quality improvement. Color edits are 74.22% versus 69.53%; confidence non-inferiority
 is not established. Short beard/hair compliance remains weak and the exact user
-request fails. All32 short and32 full-edit cases were inspected. The current demo
+request fails. All 32 short and 32 full-edit cases were inspected. The current demo
 stays unchanged; correcting labels alone is not evidence of robust short-text
 understanding. The corrected-label checkpoint remains available as a clean
 starting point for a separately declared short-caption experiment.
@@ -1302,3 +1302,15 @@ Actual prompts and edit targets must match between models. Seed diversity is
 secondary. No automatic demo promotion or 48k continuation follows from loss.
 The training log is `data/runs/corrected-labels-1024-32000/training.log`;
 `checkpoint.pt` and `history.json` are saved every 2,000 updates.
+
+### Corrected1024/32k result
+
+The [final bundle](../checkpoints/conditional-corrected-labels-1024-32x32-step32000/README.md)
+completes 500 epochs and 512000 examples. KID subset mean improves 0.01473→0.01126;
+full-panel paired delta −0.003411 [−0.005068,−0.001867] establishes improvement on
+this validation panel. Color edits 74.22%→76.56% pass non-inferiority; shape
+preservation during color edits 54.69%→70.31% improves. Original-color confidence,
+short-request improvement and visual preservation gates fail. All 32 short,32
+preservation and 24 supplementary prompt cases were reviewed. Partial gains do
+not resolve short hair/beard requests; the demo remains corrected512. Full data,
+features, ratings, provenance and decision are archived.

@@ -1,0 +1,21 @@
+{
+  "protocol_sha256": "e82e157ecf725e16335cdf5d4895074824b131f47c23afec234a5ff7116cd31b",
+  "checkpoint_sha256": "ed8a594423c32855986d7fe1044604466d2ac02664088c013f25b273b7432d0d",
+  "checks": {
+    "quality_non_regression": true,
+    "quality_improvement_on_this_prompt_panel": true,
+    "color_edit_non_inferiority": true,
+    "original_color_non_inferiority": false,
+    "short_prompt_gate": false,
+    "visual_preservation": false
+  },
+  "accepted": false,
+  "demo_promoted": false,
+  "retained_demo_checkpoint": "checkpoints/conditional-corrected-labels-512-32x32-step32000/checkpoint.pt",
+  "interpretation": "Image quality and preservation of shape during color edits improve on the paired validation panel. Short-request compliance remains weak; original-color non-inferiority confidence and visual preservation gates fail. This is partial improvement, not an overall regression or a demonstrated solution to prompt conditioning.",
+  "limitations": [
+    "One training seed; prompt bootstrap confidence is not training-run uncertainty.",
+    "Assistant semantic reviews are exploratory and not human validation.",
+    "Fixed structured English captions; unchanged vocabulary and inference."
+  ]
+}

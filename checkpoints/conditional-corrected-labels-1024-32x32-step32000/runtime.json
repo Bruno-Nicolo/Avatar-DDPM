@@ -8,5 +8,8 @@
   "same_final_training_noise_rng": true,
   "same_validation_ids": true,
   "retains_baseline512": true,
-  "evaluation_script_sha256": "e9526f92ac78139d9857b273dbc686f919354b50c7a62a7c05f790d6d3e70fa0"
+  "evaluation_script_sha256": "e9526f92ac78139d9857b273dbc686f919354b50c7a62a7c05f790d6d3e70fa0",
+  "first_final_quality_and_semantic_samples_reproduced_exactly": true,
+  "all_declared_visual_panels_reviewed": true,
+  "evaluation_support_tests_passed": 13
 }
