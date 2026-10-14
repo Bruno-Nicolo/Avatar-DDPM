@@ -1,13 +1,13 @@
 # Prompt completi per la demo
 
-La demo usa il modello con descrizioni corrette: 512 immagini, 32.000 aggiornamenti.
+La demo usa il modello con descrizioni corrette: 1.024 immagini, 32.000 aggiornamenti (500 epoche).
 Questi testi contengono tutti i 18 attributi, nel formato usato nel training.
 Ogni prompt è stato verificato nel vocabolario del checkpoint: nessuna parola
 sconosciuta e lunghezza entro gli 82 token. Aderenza visiva da verificare: il modello
 non garantisce il rispetto di ogni attributo.
 
 Usa lo stesso seed per confrontare i primi tre casi. Il secondo cambia soltanto
-la barba; il terzo soltanto la lunghezza dei capelli rispetto al primo.
+la barba; il terzo soltanto la descrizione dei capelli rispetto al primo.
 
 ## 1. Ricci lunghi e barba
 
@@ -29,7 +29,7 @@ Cambia solo la richiesta sulla barba; mantieni seed 42 per confrontarla con la p
 
 ## 3. Stesso avatar con ricci corti
 
-Cambia solo la lunghezza dei capelli rispetto alla prima descrizione. Token: 74/82, inclusi BOS/EOS.
+Cambia solo la descrizione dei capelli rispetto alla prima descrizione. Token: 74/82, inclusi BOS/EOS.
 
 ```sh
 .venv/bin/python -m avatar_diffusion.demo \

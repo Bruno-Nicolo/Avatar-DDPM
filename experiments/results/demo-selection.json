@@ -1,8 +1,8 @@
 {
-  "checkpoint": "checkpoints/conditional-corrected-labels-512-32x32-step32000/checkpoint.pt",
-  "checkpoint_sha256": "433216c32198b7873a3a1b9b6bb7562c0ac8ba34d0c4dcb2161e5796b48098e0",
-  "previous_checkpoint": "checkpoints/conditional-stratified-512-32x32-step32000/checkpoint.pt",
-  "selection_basis": "Explicit user request to use corrected-caption model after discussing partial gains; preserve the failed prospective experiment result.",
+  "checkpoint": "checkpoints/conditional-corrected-labels-1024-32x32-step32000/checkpoint.pt",
+  "checkpoint_sha256": "ed8a594423c32855986d7fe1044604466d2ac02664088c013f25b273b7432d0d",
+  "previous_checkpoint": "checkpoints/conditional-corrected-labels-512-32x32-step32000/checkpoint.pt",
+  "selection_basis": "Explicit user request after completed corrected1024 evaluation; preserve the failed prospective experiment decision.",
   "priorities": [
     "image quality",
     "attribute and prompt conditioning",
@@ -10,10 +10,11 @@
   ],
   "known_limitations": [
     "Short-prompt hair and beard compliance remains weak",
-    "Quality and color point-estimate gains are not established by confidence intervals",
-    "Independent attribute preservation remains incomplete"
+    "Color-edit improvement is inconclusive despite passing non-inferiority",
+    "Original-color confidence and independent visual attribute preservation gates fail",
+    "Reordered prompts remain sensitive to clause order; OOV words map to unknown tokens"
   ],
-  "historical_acceptance_decision": "experiments/results/corrected-labels-decision.json",
+  "historical_acceptance_decision": "experiments/results/corrected-labels-1024-decision.json",
   "historical_acceptance_passed": false,
   "long_test_prompts": "experiments/results/demo-long-prompts.json"
 }

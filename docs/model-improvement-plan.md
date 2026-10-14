@@ -512,3 +512,6 @@ The checkpoint is now selected explicitly; original failed acceptance reports
 remain unchanged. Four complete 18-attribute test prompts and commands are saved
 in `docs/demo-prompts.md`, with exact token/metadata records in
 `experiments/results/demo-long-prompts.json`. Short-prompt limitations remain.
+
+
+The user subsequently explicitly selected corrected1024/32k for the demo after reviewing these results. The checkpoint is now used explicitly; the original failed experimental acceptance decision and all short-prompt/preservation limitations remain unchanged.

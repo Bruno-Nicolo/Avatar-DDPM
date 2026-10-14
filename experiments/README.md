@@ -1314,3 +1314,6 @@ short-request improvement and visual preservation gates fail. All 32 short,32
 preservation and 24 supplementary prompt cases were reviewed. Partial gains do
 not resolve short hair/beard requests; the demo remains corrected512. Full data,
 features, ratings, provenance and decision are archived.
+
+
+The user subsequently explicitly selected corrected1024/32k for the demo after reviewing these results. The checkpoint is now used explicitly; the original failed experimental acceptance decision and all short-prompt/preservation limitations remain unchanged.

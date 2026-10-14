@@ -61,3 +61,6 @@ started. One training seed and prompt-panel uncertainty limit generalization.
 See decision.json, quality-comparison.json, semantic-comparison.json,
 short-review.json, preservation-review.json and prompt-review.json. Training and
 assessment are complete; the monitoring heartbeat is no longer needed.
+
+
+The user subsequently explicitly selected corrected1024/32k for the demo after reviewing these results. The checkpoint is now used explicitly; the original failed experimental acceptance decision and all short-prompt/preservation limitations remain unchanged.
