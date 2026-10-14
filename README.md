@@ -150,6 +150,14 @@ The demo uses the conditional 32×32 checkpoint with **corrected hair/facial-hai
 
 Each run saves a new 32×32 PNG under `data/runs/demo/` and prints its absolute path. The model was trained on structured English descriptions; see `checkpoints/conditional-corrected-labels-1024-32x32-step32000/sample-prompts.json` for saved examples. Independent attribute control remains unreliable; see the [checkpoint evaluation](checkpoints/conditional-corrected-labels-1024-32x32-step32000/README.md). Keep the demo on the best evaluated checkpoint as new experiments are completed; an experiment's recency alone does not establish improvement.
 
+On macOS, `demo.sh` runs the demo and opens the generated PNG in Preview.
+Both the quoted prompt and the seed are required. The script also works
+when invoked by absolute path from another directory:
+
+```sh
+./demo.sh "a cartoon avatar with a round face, no facial hair, short curly hair." 42
+```
+
 Short descriptions can still miss requested hair and facial hair. The [reported prompt regression](experiments/results/demo-prompt-regression/README.md) reproduces the exact seed-42 request and documents the limits of the current evaluation. The quality/color gains above do not establish improved adherence for every prompt.
 
 [Four complete prompts](docs/demo-prompts.md) provide copyable commands and controlled beard/hair comparisons, all checked against the selected checkpoint vocabulary.
