@@ -1,0 +1,12 @@
+{
+  "step": 32000,
+  "examples_seen": 512000,
+  "epochs": 500,
+  "weights_and_losses_finite": true,
+  "source_hashes_verified": true,
+  "baseline_config_difference_only_training_count_and_source": true,
+  "same_final_training_noise_rng": true,
+  "same_validation_ids": true,
+  "retains_baseline512": true,
+  "evaluation_script_sha256": "e9526f92ac78139d9857b273dbc686f919354b50c7a62a7c05f790d6d3e70fa0"
+}
