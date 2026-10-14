@@ -1,0 +1,391 @@
+{
+  "models": {
+    "old": {
+      "checkpoint": "checkpoints/conditional-stratified-512-32x32-step32000/checkpoint.pt",
+      "sha256": "3997d476594b600d645364e67b5e63ce67cb3c4cc403306a8249a5d8293b180e",
+      "steps": 32000,
+      "vocabulary_size": 135,
+      "token_capacity": 82
+    },
+    "new": {
+      "checkpoint": "checkpoints/conditional-corrected-labels-512-32x32-step32000/checkpoint.pt",
+      "sha256": "433216c32198b7873a3a1b9b6bb7562c0ac8ba34d0c4dcb2161e5796b48098e0",
+      "steps": 32000,
+      "vocabulary_size": 129,
+      "token_capacity": 82
+    }
+  },
+  "seeds": [
+    42,
+    7
+  ],
+  "native_resolution": [
+    32,
+    32
+  ],
+  "left_model": "old",
+  "right_model": "new",
+  "cases": [
+    {
+      "id": "B01",
+      "category": "brevi",
+      "title": "Caso segnalato",
+      "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+      "note": "Richiesta originale dell utente, senza riscritture.",
+      "tokenization": {
+        "old": {
+          "tokens": 18,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 18,
+          "capacity": 82,
+          "unknown_words": []
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/B01-seed42-old.png",
+          "new": "images/B01-seed42-new.png"
+        },
+        "7": {
+          "old": "images/B01-seed7-old.png",
+          "new": "images/B01-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "B02",
+      "category": "brevi",
+      "title": "Barba e ricci con parole di training",
+      "prompt": "a cartoon avatar with a round face, a full beard, long tight curls.",
+      "note": "Descrizione breve con espressioni presenti nelle descrizioni corrette.",
+      "tokenization": {
+        "old": {
+          "tokens": 18,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 18,
+          "capacity": 82,
+          "unknown_words": []
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/B02-seed42-old.png",
+          "new": "images/B02-seed42-new.png"
+        },
+        "7": {
+          "old": "images/B02-seed7-old.png",
+          "new": "images/B02-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "B03",
+      "category": "brevi",
+      "title": "Senza barba e capelli lisci",
+      "prompt": "a cartoon avatar with an oval face, no facial hair, long straight hair.",
+      "note": "Tre attributi; gli altri dettagli sono lasciati liberi.",
+      "tokenization": {
+        "old": {
+          "tokens": 18,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 18,
+          "capacity": 82,
+          "unknown_words": []
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/B03-seed42-old.png",
+          "new": "images/B03-seed42-new.png"
+        },
+        "7": {
+          "old": "images/B03-seed7-old.png",
+          "new": "images/B03-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "L01",
+      "category": "lunghi",
+      "title": "Descrizione completa - barba e ricci",
+      "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, a full beard, thin framed glasses, black glasses frames, long tight curls, dark brown hair.",
+      "note": "Tutti i 18 attributi nel loro ordine di training.",
+      "tokenization": {
+        "old": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/L01-seed42-old.png",
+          "new": "images/L01-seed42-new.png"
+        },
+        "7": {
+          "old": "images/L01-seed7-old.png",
+          "new": "images/L01-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "L02",
+      "category": "lunghi",
+      "title": "Descrizione completa - senza barba",
+      "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, no facial hair, thin framed glasses, black glasses frames, long tight curls, dark brown hair.",
+      "note": "Rispetto a L01 cambia soltanto la richiesta sulla barba.",
+      "tokenization": {
+        "old": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/L02-seed42-old.png",
+          "new": "images/L02-seed42-new.png"
+        },
+        "7": {
+          "old": "images/L02-seed7-old.png",
+          "new": "images/L02-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "L03",
+      "category": "lunghi",
+      "title": "Descrizione completa - ricci corti",
+      "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, a full beard, thin framed glasses, black glasses frames, short curly hair, dark brown hair.",
+      "note": "Rispetto a L01 cambia soltanto la descrizione dei capelli.",
+      "tokenization": {
+        "old": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/L03-seed42-old.png",
+          "new": "images/L03-seed42-new.png"
+        },
+        "7": {
+          "old": "images/L03-seed7-old.png",
+          "new": "images/L03-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "category": "riordinati",
+      "title": "Ordine inverso",
+      "prompt": "a cartoon avatar with dark brown hair, long tight curls, black glasses frames, thin framed glasses, a full beard, a round face, fair beige skin, level eye slant, medium eyebrow spacing, blue eyes, medium width eyebrows, thick eyebrows, bold eyebrow strokes, high arched eyebrows, defined eyelids, visible eyelashes, level eyes, a medium length chin.",
+      "note": "Stesse 18 frasi e stesse parole di L01; ordine inverso.",
+      "tokenization": {
+        "old": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/R01-seed42-old.png",
+          "new": "images/R01-seed42-new.png"
+        },
+        "7": {
+          "old": "images/R01-seed7-old.png",
+          "new": "images/R01-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "category": "riordinati",
+      "title": "Ordine mescolato",
+      "prompt": "a cartoon avatar with a medium length chin, visible eyelashes, a full beard, defined eyelids, black glasses frames, level eyes, thick eyebrows, fair beige skin, thin framed glasses, level eye slant, long tight curls, blue eyes, medium eyebrow spacing, medium width eyebrows, a round face, high arched eyebrows, bold eyebrow strokes, dark brown hair.",
+      "note": "Stesse 18 frasi e stesse parole di L01; permutazione fissa.",
+      "tokenization": {
+        "old": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/R02-seed42-old.png",
+          "new": "images/R02-seed42-new.png"
+        },
+        "7": {
+          "old": "images/R02-seed7-old.png",
+          "new": "images/R02-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "category": "riordinati",
+      "title": "Capelli, barba e forma all inizio",
+      "prompt": "a cartoon avatar with long tight curls, a full beard, a round face, a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, level eye slant, fair beige skin, thin framed glasses, black glasses frames, dark brown hair.",
+      "note": "Stesse 18 frasi di L01; capelli, barba e forma precedono gli altri attributi.",
+      "tokenization": {
+        "old": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": []
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/R03-seed42-old.png",
+          "new": "images/R03-seed42-new.png"
+        },
+        "7": {
+          "old": "images/R03-seed7-old.png",
+          "new": "images/R03-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "V01",
+      "category": "fuori_vocab",
+      "title": "Una parola sconosciuta - freckles",
+      "prompt": "a cartoon avatar with a round face, a full beard, long tight curls, freckles.",
+      "note": "Rispetto a B02 aggiunge freckles. La parola viene convertita in <unk>.",
+      "tokenization": {
+        "old": {
+          "tokens": 20,
+          "capacity": 82,
+          "unknown_words": [
+            "freckles"
+          ]
+        },
+        "new": {
+          "tokens": 20,
+          "capacity": 82,
+          "unknown_words": [
+            "freckles"
+          ]
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/V01-seed42-old.png",
+          "new": "images/V01-seed42-new.png"
+        },
+        "7": {
+          "old": "images/V01-seed7-old.png",
+          "new": "images/V01-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "V02",
+      "category": "fuori_vocab",
+      "title": "Colore degli occhi sconosciuto - violet",
+      "prompt": "a cartoon avatar with a medium length chin, level eyes, visible eyelashes, defined eyelids, high arched eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, violet eyes, medium eyebrow spacing, level eye slant, fair beige skin, a round face, a full beard, thin framed glasses, black glasses frames, long tight curls, dark brown hair.",
+      "note": "Rispetto a L01 sostituisce blue con violet; il resto e identico.",
+      "tokenization": {
+        "old": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": [
+            "violet"
+          ]
+        },
+        "new": {
+          "tokens": 74,
+          "capacity": 82,
+          "unknown_words": [
+            "violet"
+          ]
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/V02-seed42-old.png",
+          "new": "images/V02-seed42-new.png"
+        },
+        "7": {
+          "old": "images/V02-seed7-old.png",
+          "new": "images/V02-seed7-new.png"
+        }
+      }
+    },
+    {
+      "id": "V03",
+      "category": "fuori_vocab",
+      "title": "Parole presenti solo nel vecchio vocabolario",
+      "prompt": "a cartoon avatar with an oval face, light beard stubble, loose wavy hair.",
+      "note": "stubble e loose sono riconosciute dal vecchio modello e sconosciute al nuovo.",
+      "tokenization": {
+        "old": {
+          "tokens": 18,
+          "capacity": 82,
+          "unknown_words": []
+        },
+        "new": {
+          "tokens": 18,
+          "capacity": 82,
+          "unknown_words": [
+            "stubble",
+            "loose"
+          ]
+        }
+      },
+      "images": {
+        "42": {
+          "old": "images/V03-seed42-old.png",
+          "new": "images/V03-seed42-new.png"
+        },
+        "7": {
+          "old": "images/V03-seed7-old.png",
+          "new": "images/V03-seed7-new.png"
+        }
+      }
+    }
+  ],
+  "source_sha256": "7fdd5c86326277530bf65b3add8f8554a76f32cf475b1a1f58fd94048c8902fe",
+  "note": "All cases and seeds retained. No inference prompt rewriting. OOV words map to <unk>."
+}
