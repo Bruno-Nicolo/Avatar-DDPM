@@ -1,0 +1,15 @@
+{
+  "selection": "Subsequent explicit user request after completed pilot; not automatic experimental promotion",
+  "checkpoint": "checkpoints/generic-caption-conditioning-pilot/candidate/checkpoint.pt",
+  "checkpoint_sha256": "25d3321a6f539d8d0407fed78cf1e9e8ae22746e227bb0ea19105a016a17bb9b",
+  "previous_checkpoint": "checkpoints/conditional-semantic-5000-32x32/checkpoint.pt",
+  "previous_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+  "smoke_prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+  "seed": 42,
+  "output_png_sha256": "f256e4c2cf821f25e1d43aba77ba14d51d746405e223ce36adcf1ac6f38112cd",
+  "evaluated_reference_png": "checkpoints/generic-caption-conditioning-pilot/diagnosis/exact-user-candidate.png",
+  "evaluated_reference_pixels_reproduced_exactly": true,
+  "loader": "GELU load_model; exact input text",
+  "historical_acceptance_results_unchanged": true,
+  "human_review": "pending"
+}

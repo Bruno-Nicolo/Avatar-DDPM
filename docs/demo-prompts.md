@@ -1,8 +1,13 @@
 # Prompt completi per la demo
 
-La demo usa il candidato GELU con conditioning semantico su 5.000 immagini, scelto dall’utente per privilegiare il controllo degli attributi.
-Checkpoint: `checkpoints/conditional-semantic-5000-32x32/checkpoint.pt`.
-La qualità misurata è inferiore alla demo precedente; le richieste brevi e alcune combinazioni di capelli restano inaffidabili.
+La demo usa il candidato GELU con didascalie generiche su 5.000 immagini,
+scelto esplicitamente dall’utente dopo il confronto completato.
+Checkpoint: `checkpoints/generic-caption-conditioning-pilot/candidate/checkpoint.pt`.
+Rispetto alla precedente demo semantica migliora il KID (0,02563 → 0,02164) e
+il controllo dei capelli lunghi sui nuovi prompt brevi (34,4% → 84,4%). Sulle
+richieste complete perde accuratezza su forma del viso e barba; barba e occhiali
+restano visivamente incerti. La scelta non annulla i fallimenti sperimentali.
+Vedi il [confronto e i limiti](generic-caption-conditioning.md).
 Questi testi contengono tutti i 18 attributi, nel formato usato nel training.
 Ogni prompt è stato verificato nel vocabolario del checkpoint: nessuna parola
 sconosciuta e lunghezza entro gli 82 token. Aderenza visiva da verificare: il modello

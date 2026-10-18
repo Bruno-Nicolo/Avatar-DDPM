@@ -10,7 +10,7 @@ from avatar_diffusion.sample_conditional import load_model, sample_prompt, save_
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-CHECKPOINT = PROJECT_ROOT / "checkpoints/conditional-semantic-5000-32x32/checkpoint.pt"
+CHECKPOINT = PROJECT_ROOT / "checkpoints/generic-caption-conditioning-pilot/candidate/checkpoint.pt"
 OUTPUT_DIR = PROJECT_ROOT / "data/runs/demo"
 
 

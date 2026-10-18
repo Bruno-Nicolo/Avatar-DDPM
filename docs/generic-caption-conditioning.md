@@ -189,3 +189,14 @@ corrente. Il protocollo storico e i suoi hash non vengono riscritti.
 Preflight: 155 test; verifica finale dello snapshot proposto: 156 test, inclusa
 la regressione del report e la ripresa esatta del nuovo curriculum. Le modifiche
 contemporanee locali ai sorgenti forward sono lasciate intatte e fuori dal commit.
+
+## Successiva scelta esplicita della demo
+
+Dopo il confronto completato, l'utente ha richiesto di usare il candidato nella
+demo. Il checkpoint corrente è quindi
+`checkpoints/generic-caption-conditioning-pilot/candidate/checkpoint.pt`, SHA256
+`25d3321a6f539d8d0407fed78cf1e9e8ae22746e227bb0ea19105a016a17bb9b`.
+La scelta accetta le regressioni sulle didascalie complete in cambio del
+miglioramento sui prompt brevi e del KID. Le indicazioni precedenti sulla demo
+invariata descrivono lo stato alla fine dell'esperimento; non sono la scelta
+corrente. Esiti, hash, criteri e revisione umana pendente restano invariati.

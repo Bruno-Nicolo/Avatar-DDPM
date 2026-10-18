@@ -11,8 +11,12 @@ Candidate checkpoint: `candidate/checkpoint.pt`, SHA256
 `25d3321a6f539d8d0407fed78cf1e9e8ae22746e227bb0ea19105a016a17bb9b`.
 Control: `control/checkpoint.pt`, SHA256
 `6bad041bb7c43ba21bdf22acd5bfc9abbbe5ff7035bbf469ba401100ee9ee935`.
-The demo remains explicitly selected at
-`checkpoints/conditional-semantic-5000-32x32/checkpoint.pt`.
+At experiment completion the demo remained on the semantic parent. The user
+subsequently explicitly selected this candidate for the demo, accepting the
+complete-caption tradeoffs below. Current demo:
+`checkpoints/generic-caption-conditioning-pilot/candidate/checkpoint.pt`.
+This subsequent selection does not change the historical acceptance results
+or the `demo.changed_in_this_experiment=false` record in the frozen report.
 
 On24 new four-attribute requests×four seeds, candidate long-hair accuracy
 improves34.38%→84.38%; joint four-attribute accuracy18.75%→44.79%.
@@ -47,7 +51,7 @@ output-only adapter handles it. The production driver fixes native bool casting
 after original-source archival. Preflight155 and final production156 tests pass;
 `production-validation.json` records the final tested source hashes.
 
-To sample the candidate without changing the demo:
+To sample the selected candidate explicitly:
 
 ```sh
 .venv/bin/python -m avatar_diffusion.sample_conditional \

@@ -55,12 +55,13 @@ The original judge is reconstructed by `ReferenceAttributeProbe`; a new judge
 records `activation = "gelu"`. No automatic architecture fallback is used.
 
 The SiLU classes exist only in `reference_model.py` to reconstruct historical
-reference checkpoints. The user-selected demo now uses the GELU semantic
-conditioning checkpoint in `checkpoints/conditional-semantic-5000-32x32`.
-Matched complete-caption conditioning improves at a measured image-quality
-cost; short-prompt control remains incomplete. See the packaged evidence and
-[short-request report](short-practical-conditioning-70.md). Earlier failed
-prospective gates remain unchanged by this explicit user choice.
+reference checkpoints. The user-selected demo now uses the GELU generic-caption
+candidate at `checkpoints/generic-caption-conditioning-pilot/candidate/checkpoint.pt`.
+Against the previous semantic demo, measured short-prompt hair control and KID
+improve, while complete-caption face shape and beard regress. Generic targets
+use grouped Cross Entropy, with no added architecture or activation. See the
+[completed comparison](generic-caption-conditioning.md). Earlier failed
+absolute automatic and visual gates remain unchanged by this explicit user choice.
 
 Frozen experiment hashes still refer to the pre-refactor revision
 `43e6995070623fc1f047941345a479920baae15a`. They are not updated to make a changed

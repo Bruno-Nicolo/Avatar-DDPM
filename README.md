@@ -42,23 +42,24 @@ match when resuming. Existing SiLU weights cannot resume a GELU run.
 ./demo.sh "a cartoon avatar with a round face, no facial hair, short curly hair." 42
 ```
 
-The demo explicitly uses
-`checkpoints/conditional-semantic-5000-32x32/checkpoint.pt`, selected by the user
-for stronger prompt conditioning at the cost of image quality. It is a GELU
-model trained on5,000 selected images, with129 tokens and82-token capacity.
+The demo explicitly uses the user-selected GELU candidate at
+`checkpoints/generic-caption-conditioning-pilot/candidate/checkpoint.pt`.
+It uses 5,000 selected images, 129 tokens and 82-token capacity. Generic
+training captions and grouped Cross Entropy improve short-prompt control;
+inference receives the exact supplied text.
 
-On matched complete descriptions it reaches83.6% face-shape accuracy and79.7%
-hair-length accuracy, versus26.6% and56.3% for the previous demo. All six
-requested attributes exceed70% on that panel. Paired512 full-panel KID worsens
-**0.01074 → 0.02563** (lower is better), within the declared+0.02 tolerance.
-Short requests remain unreliable: joint three-attribute success improves
-10.2%→31.3%, but hair length and several other attributes stay below70%.
-Classifier limitations and pending human review are recorded in the reports.
+On 24 new requests × four seeds, long-hair accuracy improves **34.4% → 84.4%**
+and joint four-attribute accuracy **18.8% → 44.8%** over the previous semantic
+demo. Matched 512-image full-panel KID improves **0.02563 → 0.02164** (lower is
+better). Complete-caption face-shape accuracy falls **83.6% → 71.9%** and
+facial-hair presence **96.9% → 92.2%**. Beard/glasses remain visually uncertain;
+the original absolute automatic and visual acceptance failures are unchanged.
+Human review remains pending. The user explicitly accepted this tradeoff.
 
 Each invocation saves a new PNG under `data/runs/demo/`, without rewriting the
 prompt. See [complete demo prompts](docs/demo-prompts.md), the
-[selected checkpoint evidence](checkpoints/conditional-semantic-5000-32x32/README.md),
-and the [short-request evaluation](docs/short-practical-conditioning-70.md).
+[selected checkpoint evidence](checkpoints/generic-caption-conditioning-pilot/README.md),
+and the [generic-caption evaluation](docs/generic-caption-conditioning.md).
 The original SiLU reference remains available for historical comparisons.
 
 ## Evaluation and historical evidence
@@ -85,4 +86,4 @@ experiments. Their source hashes and acceptance decisions remain unchanged.
 The subsequent [generic-caption pilot](docs/generic-caption-conditioning.md)
 improves short-prompt hair control and matched KID, with complete-caption
 shape/beard tradeoffs. Its [checkpoints and evidence](checkpoints/generic-caption-conditioning-pilot/README.md)
-remain separate from the explicit demo selection.
+include the candidate subsequently selected explicitly by the user for the demo.
