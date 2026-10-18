@@ -1,0 +1,79 @@
+{
+  "scores": {
+    "candidate": {
+      "face_color": {
+        "correct": 16,
+        "total": 16,
+        "accuracy": 1.0
+      },
+      "face_shape": {
+        "correct": 14,
+        "total": 16,
+        "accuracy": 0.875
+      },
+      "hair": {
+        "correct": 14,
+        "total": 16,
+        "accuracy": 0.875
+      },
+      "hair_color": {
+        "correct": 16,
+        "total": 16,
+        "accuracy": 1.0
+      },
+      "facial_hair": {
+        "correct": 14,
+        "total": 16,
+        "accuracy": 0.875
+      },
+      "glasses": {
+        "correct": 13,
+        "total": 16,
+        "accuracy": 0.8125
+      }
+    },
+    "demo": {
+      "face_color": {
+        "correct": 15,
+        "total": 16,
+        "accuracy": 0.9375
+      },
+      "face_shape": {
+        "correct": 6,
+        "total": 16,
+        "accuracy": 0.375
+      },
+      "hair": {
+        "correct": 14,
+        "total": 16,
+        "accuracy": 0.875
+      },
+      "hair_color": {
+        "correct": 16,
+        "total": 16,
+        "accuracy": 1.0
+      },
+      "facial_hair": {
+        "correct": 14,
+        "total": 16,
+        "accuracy": 0.875
+      },
+      "glasses": {
+        "correct": 11,
+        "total": 16,
+        "accuracy": 0.6875
+      }
+    }
+  },
+  "all_six_at_least_70": {
+    "candidate": true,
+    "demo": false
+  },
+  "ratings_sha256": "79d7a3129ee75b02f41d63ce7196d71da08791c936f9ab5bde6de0c8f8aad308",
+  "human_review": "pending",
+  "reviewer": "assistant exploratory",
+  "column_key": {
+    "A": "candidate",
+    "B": "demo"
+  }
+}

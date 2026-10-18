@@ -10,7 +10,7 @@ import torch
 from avatar_diffusion.captions import Vocabulary, caption_from_attributes
 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
 from avatar_diffusion.ddpm import DDPM
-from avatar_diffusion.text_encoder import ConditionalUNet
+from avatar_diffusion.conditional_unet import ConditionalUNet
 from experiments.cfg_ablation import GuidedDDPM, drop_text_batch, null_tokens, source_hash, training_protocol
 
 

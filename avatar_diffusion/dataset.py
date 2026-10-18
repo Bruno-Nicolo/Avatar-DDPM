@@ -36,6 +36,7 @@ class AvatarDataset(Dataset):
             self.names = self.names[:limit]
         if not self.names or len(self.names) != len(set(self.names)):
             raise ValueError(f"Empty or duplicate {split} image list")
+        self._cached_images = None
         self.data_root = data_root
         self.captions = None
         self.encoded = None
@@ -49,8 +50,19 @@ class AvatarDataset(Dataset):
         return len(self.names)
 
     def __getitem__(self, index: int) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        image = torch.from_numpy(load_normalized_image(self.data_root / self.names[index]))
-        return image if self.encoded is None else (image, *self.encoded[index])
+        image = (self._cached_images[index] if self._cached_images is not None else
+                 torch.from_numpy(load_normalized_image(self.data_root / self.names[index])))
+        if self.encoded is None:
+            return image
+        ids, valid = self.encoded[index]
+        return image, ids, valid
+
+    def cache_images(self):
+        """Cache the same normalized pixels in RAM for repeated local training epochs."""
+        if self._cached_images is not None:
+            return
+        self._cached_images = torch.stack([torch.from_numpy(load_normalized_image(self.data_root / name))
+                                           for name in self.names])
 
     def fingerprint(self) -> str:
         """Hash selected source contents without caching decoded images or reading test files."""

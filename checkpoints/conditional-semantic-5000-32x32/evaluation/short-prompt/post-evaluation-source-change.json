@@ -1,0 +1,16 @@
+{
+  "changed_after_completed_evaluation": {
+    "avatar_diffusion/text_encoder.py": {
+      "current_sha256": "a40ecb3dcd44f01ff6137fdec7145cc51040387715cb97a7cc372b0c355ba5c9",
+      "frozen_sha256": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+      "modification_time_local": "2026-10-18T16:28:37.976302",
+      "recovered_from": "data/runs/practical-conditioning-70/frozen-completed-evaluation.zip",
+      "completed_final_decision_time_local": "2026-10-18T16:27:33.301697"
+    }
+  },
+  "root_source_restored": false,
+  "snapshot_directory": "data/runs/short-practical-conditioning-70/frozen-inputs",
+  "all_declared_input_hashes_verified": true,
+  "protocol_sha256": "7410176416694ec1a71fb90917251b4e9710b1c63afec4ede40bdaf074401b77",
+  "explanation": "Final evaluation provenance verification passed before text_encoder.py was subsequently modified. Recover the exact declared source from the prior verified archive; preserve current workspace changes. Further analysis uses saved outputs and the verified frozen input snapshot, not modified executable sources."
+}

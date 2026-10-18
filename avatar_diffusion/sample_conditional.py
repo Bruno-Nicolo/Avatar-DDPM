@@ -8,19 +8,41 @@ from PIL import Image
 
 from avatar_diffusion.captions import Vocabulary
 from avatar_diffusion.ddpm import DDPM
-from avatar_diffusion.text_encoder import ConditionalUNet
+from avatar_diffusion.conditional_unet import ConditionalUNet
+from avatar_diffusion.reference_model import ReferenceConditionalUNet
+
+
+def _load_model(path: Path, denoiser_class, reference: bool):
+    saved = torch.load(path, map_location="cpu", weights_only=True)
+    config = saved["config"]
+    if reference:
+        if "architecture" in config:
+            raise ValueError("Reference loading requires an original SiLU checkpoint")
+    elif config.get("architecture") != "gelu_course":
+        raise ValueError("Expected a GELU course checkpoint; use --reference for original SiLU weights")
+    text = config["text"]
+    vocabulary = Vocabulary(tuple(text["tokens"]), text["max_length"])
+    denoiser = denoiser_class(len(vocabulary.tokens), vocabulary.max_length, config["base_channels"])
+    model = DDPM(denoiser, config["timesteps"])
+    model.load_state_dict(saved["model"])
+    return model.eval(), vocabulary, saved
 
 
 def load_model(path: Path):
-    """Load the trained encoder, U-Net, schedule, and checkpoint vocabulary on CPU."""
-    saved = torch.load(path, map_location="cpu", weights_only=True)
-    config = saved["config"]
-    text = config["text"]
-    vocabulary = Vocabulary(tuple(text["tokens"]), text["max_length"])
-    model = DDPM(ConditionalUNet(len(vocabulary.tokens), vocabulary.max_length,
-                                config["base_channels"]), config["timesteps"])
-    model.load_state_dict(saved["model"])
-    return model.eval(), vocabulary, saved
+    """Load only the GELU architecture recorded by a new training run."""
+    return _load_model(path, ConditionalUNet, reference=False)
+
+
+def load_reference_model(path: Path):
+    """Reconstruct the explicitly selected SiLU demo or a historical checkpoint."""
+    return _load_model(path, ReferenceConditionalUNet, reference=True)
+
+
+def save_image(image: torch.Tensor, path: Path) -> None:
+    """Save a CHW image normalized to [-1, 1] as an RGB PNG."""
+    pixels = ((image + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(pixels).save(path)
 
 
 @torch.no_grad()
@@ -37,13 +59,13 @@ def main():
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output", type=Path, default=Path("data/runs/prompt.png"))
+    parser.add_argument("--reference", action="store_true", help="Explicitly load original SiLU weights")
     args = parser.parse_args()
     torch.set_num_threads(4)
-    model, vocabulary, _ = load_model(args.checkpoint)
+    loader = load_reference_model if args.reference else load_model
+    model, vocabulary, _ = loader(args.checkpoint)
     image = sample_prompt(model, vocabulary, args.prompt, args.seed)
-    pixels = ((image + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(pixels).save(args.output)
+    save_image(image, args.output)
     print(args.output)
 
 

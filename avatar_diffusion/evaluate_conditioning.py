@@ -13,10 +13,10 @@ from pathlib import Path
 import torch
 from PIL import Image, ImageDraw
 
-from avatar_diffusion.attribute_probe import AttributeProbe, accuracy, load_split, split_names
+from avatar_diffusion.attribute_probe import load_probe, accuracy, load_split, split_names
 from avatar_diffusion.captions import caption_from_attributes
 from avatar_diffusion.data import load_normalized_image, read_attributes
-from avatar_diffusion.sample_conditional import load_model, sample_prompt
+from avatar_diffusion.sample_conditional import load_model, load_reference_model, sample_prompt
 from avatar_diffusion.training_metrics import memory_usage
 
 
@@ -109,7 +109,8 @@ def summarize(group_rows):
 
 def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root: Path,
              output: Path, ordinary: int = 32, per_ood_pair: int = 16, selection_seed: int = 42,
-             split: str = "validation", seeds: tuple[int, ...] = tuple(range(8))):
+             split: str = "validation", seeds: tuple[int, ...] = tuple(range(8)),
+             reference: bool = False, reference_probe: bool = False):
     if ordinary < 1 or per_ood_pair < 1:
         raise ValueError("Prompt counts must be positive")
     if len(seeds) < 2 or len(set(seeds)) != len(seeds):
@@ -119,12 +120,12 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
     manifest_bytes = manifest_path.read_bytes()
     manifest_hash = hashlib.sha256(manifest_bytes).hexdigest()
     manifest = json.loads(manifest_bytes)
-    model, vocabulary, saved = load_model(checkpoint)
+    loader = load_reference_model if reference else load_model
+    model, vocabulary, saved = loader(checkpoint)
     probe_snapshot = torch.load(probe_path, map_location="cpu", weights_only=True)
     if saved["config"]["manifest_sha256"] != manifest_hash or probe_snapshot["manifest_sha256"] != manifest_hash:
         raise ValueError("Model, attribute probe, and manifest must use the same split")
-    probe = AttributeProbe().eval()
-    probe.load_state_dict(probe_snapshot["model"])
+    probe = load_probe(probe_path, reference=reference_probe)
     real_accuracy = {}
     for real_split in (("validation",) if split == "validation" else ("test", "compositional_ood")):
         images, labels = load_split(manifest, data_root, real_split)
@@ -237,9 +238,12 @@ def main():
     parser.add_argument("--selection-seed", type=int, default=42)
     parser.add_argument("--split", choices=("validation", "test"), default="validation")
     parser.add_argument("--seeds", type=int, nargs="+", default=list(range(8)))
+    parser.add_argument("--reference", action="store_true", help="Evaluate original SiLU checkpoints explicitly")
+    parser.add_argument("--reference-probe", action="store_true", help="Explicitly use the original SiLU attribute judge")
     args = parser.parse_args()
     evaluate(args.checkpoint, args.probe, args.manifest, args.data_root,
-             args.output, args.ordinary, args.per_ood_pair, args.selection_seed, args.split, tuple(args.seeds))
+             args.output, args.ordinary, args.per_ood_pair, args.selection_seed,
+             args.split, tuple(args.seeds), args.reference, args.reference_probe)
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ import sys
 
 from torch.nn import functional as F
 
-from avatar_diffusion import evaluate_conditioning, sample_conditional, train_unconditional
+from avatar_diffusion import evaluate_conditioning, sample_conditional, train as trainer
 from avatar_diffusion.ddpm import DDPM
 
 
@@ -43,11 +43,11 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     (output / "experiment.json").write_text(json.dumps(protocol, indent=2) + "\n")
     if action == "train":
-        train_unconditional.DDPM = VelocityDDPM
-        args = train_unconditional.build_parser().parse_args(arguments)
+        trainer.DDPM = VelocityDDPM
+        args = trainer.build_parser().parse_args(arguments)
         if not args.conditional or args.resume:
             raise ValueError("The velocity ablation requires conditional training from scratch")
-        train_unconditional.train(args)
+        trainer.train(args)
     else:
         checkpoint = Path(arguments[arguments.index("--checkpoint") + 1])
         training_protocol = json.loads((checkpoint.parent / "experiment.json").read_text())

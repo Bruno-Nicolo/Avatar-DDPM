@@ -13,7 +13,8 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
-from avatar_diffusion.attribute_probe import AttributeProbe, accuracy, load_split
+from avatar_diffusion.reference_model import ReferenceAttributeProbe as AttributeProbe
+from avatar_diffusion.attribute_probe import accuracy, load_split
 from avatar_diffusion.reproducibility import configure, environment
 
 

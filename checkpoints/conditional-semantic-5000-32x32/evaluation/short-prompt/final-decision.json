@@ -1,0 +1,707 @@
+{
+  "experiment": "short-practical-conditioning-70",
+  "decision": "failed",
+  "gates": {
+    "candidate_automatic_each_attribute_at_least_70": false,
+    "candidate_assistant_visual_each_attribute_at_least_70": true
+  },
+  "models": {
+    "demo": {
+      "role": "demo",
+      "metrics": {
+        "face_color": {
+          "correct": 24,
+          "total": 64,
+          "accuracy": 0.375,
+          "prompt_cluster95": [
+            0.1875,
+            0.5625
+          ],
+          "by_target": {
+            "dark brown skin": {
+              "correct": 0,
+              "total": 4
+            },
+            "deep brown skin": {
+              "correct": 1,
+              "total": 8
+            },
+            "fair beige skin": {
+              "correct": 3,
+              "total": 4
+            },
+            "golden tan skin": {
+              "correct": 4,
+              "total": 8
+            },
+            "light beige skin": {
+              "correct": 3,
+              "total": 8
+            },
+            "light tan skin": {
+              "correct": 0,
+              "total": 4
+            },
+            "medium brown skin": {
+              "correct": 7,
+              "total": 8
+            },
+            "pale peach skin": {
+              "correct": 0,
+              "total": 4
+            },
+            "peach skin": {
+              "correct": 4,
+              "total": 8
+            },
+            "very pale skin": {
+              "correct": 0,
+              "total": 4
+            },
+            "warm brown skin": {
+              "correct": 2,
+              "total": 4
+            }
+          },
+          "by_group": {
+            "covered_colors_glasses": 0.375,
+            "mixed_shape_skin_glasses": 0.375
+          }
+        },
+        "face_shape": {
+          "correct": 15,
+          "total": 64,
+          "accuracy": 0.234375,
+          "prompt_cluster95": [
+            0.109375,
+            0.390625
+          ],
+          "by_target": {
+            "a broad face": {
+              "correct": 0,
+              "total": 8
+            },
+            "a narrow face": {
+              "correct": 1,
+              "total": 8
+            },
+            "a pointed face": {
+              "correct": 3,
+              "total": 8
+            },
+            "a round face": {
+              "correct": 4,
+              "total": 16
+            },
+            "a rounded oval face": {
+              "correct": 0,
+              "total": 8
+            },
+            "an angular face": {
+              "correct": 5,
+              "total": 8
+            },
+            "an oval face": {
+              "correct": 2,
+              "total": 8
+            }
+          },
+          "by_group": {
+            "covered_shape_hair_beard": 0.21875,
+            "mixed_shape_skin_glasses": 0.25
+          }
+        },
+        "hair": {
+          "correct": 23,
+          "total": 64,
+          "accuracy": 0.359375,
+          "prompt_cluster95": [
+            0.140625,
+            0.5785156249999979
+          ],
+          "by_target": {
+            "absent": {
+              "correct": 0,
+              "total": 16
+            },
+            "long": {
+              "correct": 1,
+              "total": 24
+            },
+            "short": {
+              "correct": 22,
+              "total": 24
+            }
+          },
+          "by_group": {
+            "covered_shape_hair_beard": 0.25,
+            "mixed_hair_color_beard": 0.46875
+          }
+        },
+        "hair_color": {
+          "correct": 33,
+          "total": 64,
+          "accuracy": 0.515625,
+          "prompt_cluster95": [
+            0.28125,
+            0.734375
+          ],
+          "by_target": {
+            "auburn hair": {
+              "correct": 6,
+              "total": 8
+            },
+            "black hair": {
+              "correct": 0,
+              "total": 8
+            },
+            "chestnut brown hair": {
+              "correct": 4,
+              "total": 4
+            },
+            "copper hair": {
+              "correct": 4,
+              "total": 8
+            },
+            "dark brown hair": {
+              "correct": 7,
+              "total": 8
+            },
+            "golden blond hair": {
+              "correct": 0,
+              "total": 8
+            },
+            "honey blond hair": {
+              "correct": 4,
+              "total": 4
+            },
+            "pale blond hair": {
+              "correct": 5,
+              "total": 8
+            },
+            "silver white hair": {
+              "correct": 3,
+              "total": 4
+            },
+            "slate gray hair": {
+              "correct": 0,
+              "total": 4
+            }
+          },
+          "by_group": {
+            "covered_colors_glasses": 0.5,
+            "mixed_hair_color_beard": 0.53125
+          }
+        },
+        "facial_hair": {
+          "correct": 42,
+          "total": 64,
+          "accuracy": 0.65625,
+          "prompt_cluster95": [
+            0.515625,
+            0.7972656249999979
+          ],
+          "by_target": {
+            "absent": {
+              "correct": 18,
+              "total": 32
+            },
+            "present": {
+              "correct": 24,
+              "total": 32
+            }
+          },
+          "by_group": {
+            "covered_shape_hair_beard": 0.78125,
+            "mixed_hair_color_beard": 0.53125
+          }
+        },
+        "glasses": {
+          "correct": 45,
+          "total": 64,
+          "accuracy": 0.703125,
+          "prompt_cluster95": [
+            0.484375,
+            0.890625
+          ],
+          "by_target": {
+            "absent": {
+              "correct": 15,
+              "total": 32
+            },
+            "present": {
+              "correct": 30,
+              "total": 32
+            }
+          },
+          "by_group": {
+            "covered_colors_glasses": 0.9375,
+            "mixed_shape_skin_glasses": 0.46875
+          }
+        }
+      },
+      "joint_requested_accuracy": 0.1015625,
+      "teacher_agreement": {
+        "face_color": 0.875,
+        "face_shape": 0.609375,
+        "hair": 0.859375,
+        "hair_color": 0.84375,
+        "facial_hair": 0.734375,
+        "glasses": 0.796875
+      },
+      "all_six_at_least_70": false,
+      "protocol_sha256": "7410176416694ec1a71fb90917251b4e9710b1c63afec4ede40bdaf074401b77",
+      "checkpoint_sha256": "ed8a594423c32855986d7fe1044604466d2ac02664088c013f25b273b7432d0d"
+    },
+    "candidate": {
+      "role": "candidate",
+      "metrics": {
+        "face_color": {
+          "correct": 43,
+          "total": 64,
+          "accuracy": 0.671875,
+          "prompt_cluster95": [
+            0.515625,
+            0.828125
+          ],
+          "by_target": {
+            "dark brown skin": {
+              "correct": 0,
+              "total": 4
+            },
+            "deep brown skin": {
+              "correct": 6,
+              "total": 8
+            },
+            "fair beige skin": {
+              "correct": 2,
+              "total": 4
+            },
+            "golden tan skin": {
+              "correct": 7,
+              "total": 8
+            },
+            "light beige skin": {
+              "correct": 7,
+              "total": 8
+            },
+            "light tan skin": {
+              "correct": 2,
+              "total": 4
+            },
+            "medium brown skin": {
+              "correct": 5,
+              "total": 8
+            },
+            "pale peach skin": {
+              "correct": 2,
+              "total": 4
+            },
+            "peach skin": {
+              "correct": 7,
+              "total": 8
+            },
+            "very pale skin": {
+              "correct": 1,
+              "total": 4
+            },
+            "warm brown skin": {
+              "correct": 4,
+              "total": 4
+            }
+          },
+          "by_group": {
+            "covered_colors_glasses": 0.71875,
+            "mixed_shape_skin_glasses": 0.625
+          }
+        },
+        "face_shape": {
+          "correct": 43,
+          "total": 64,
+          "accuracy": 0.671875,
+          "prompt_cluster95": [
+            0.515625,
+            0.8125
+          ],
+          "by_target": {
+            "a broad face": {
+              "correct": 6,
+              "total": 8
+            },
+            "a narrow face": {
+              "correct": 8,
+              "total": 8
+            },
+            "a pointed face": {
+              "correct": 2,
+              "total": 8
+            },
+            "a round face": {
+              "correct": 10,
+              "total": 16
+            },
+            "a rounded oval face": {
+              "correct": 4,
+              "total": 8
+            },
+            "an angular face": {
+              "correct": 7,
+              "total": 8
+            },
+            "an oval face": {
+              "correct": 6,
+              "total": 8
+            }
+          },
+          "by_group": {
+            "covered_shape_hair_beard": 0.65625,
+            "mixed_shape_skin_glasses": 0.6875
+          }
+        },
+        "hair": {
+          "correct": 30,
+          "total": 64,
+          "accuracy": 0.46875,
+          "prompt_cluster95": [
+            0.265625,
+            0.671875
+          ],
+          "by_target": {
+            "absent": {
+              "correct": 0,
+              "total": 16
+            },
+            "long": {
+              "correct": 7,
+              "total": 24
+            },
+            "short": {
+              "correct": 23,
+              "total": 24
+            }
+          },
+          "by_group": {
+            "covered_shape_hair_beard": 0.3125,
+            "mixed_hair_color_beard": 0.625
+          }
+        },
+        "hair_color": {
+          "correct": 42,
+          "total": 64,
+          "accuracy": 0.65625,
+          "prompt_cluster95": [
+            0.453125,
+            0.859375
+          ],
+          "by_target": {
+            "auburn hair": {
+              "correct": 8,
+              "total": 8
+            },
+            "black hair": {
+              "correct": 0,
+              "total": 8
+            },
+            "chestnut brown hair": {
+              "correct": 4,
+              "total": 4
+            },
+            "copper hair": {
+              "correct": 8,
+              "total": 8
+            },
+            "dark brown hair": {
+              "correct": 3,
+              "total": 8
+            },
+            "golden blond hair": {
+              "correct": 1,
+              "total": 8
+            },
+            "honey blond hair": {
+              "correct": 4,
+              "total": 4
+            },
+            "pale blond hair": {
+              "correct": 8,
+              "total": 8
+            },
+            "silver white hair": {
+              "correct": 3,
+              "total": 4
+            },
+            "slate gray hair": {
+              "correct": 3,
+              "total": 4
+            }
+          },
+          "by_group": {
+            "covered_colors_glasses": 0.625,
+            "mixed_hair_color_beard": 0.6875
+          }
+        },
+        "facial_hair": {
+          "correct": 62,
+          "total": 64,
+          "accuracy": 0.96875,
+          "prompt_cluster95": [
+            0.921875,
+            1.0
+          ],
+          "by_target": {
+            "absent": {
+              "correct": 30,
+              "total": 32
+            },
+            "present": {
+              "correct": 32,
+              "total": 32
+            }
+          },
+          "by_group": {
+            "covered_shape_hair_beard": 0.96875,
+            "mixed_hair_color_beard": 0.96875
+          }
+        },
+        "glasses": {
+          "correct": 51,
+          "total": 64,
+          "accuracy": 0.796875,
+          "prompt_cluster95": [
+            0.65625,
+            0.921875
+          ],
+          "by_target": {
+            "absent": {
+              "correct": 29,
+              "total": 32
+            },
+            "present": {
+              "correct": 22,
+              "total": 32
+            }
+          },
+          "by_group": {
+            "covered_colors_glasses": 0.78125,
+            "mixed_shape_skin_glasses": 0.8125
+          }
+        }
+      },
+      "joint_requested_accuracy": 0.3125,
+      "teacher_agreement": {
+        "face_color": 0.859375,
+        "face_shape": 0.703125,
+        "hair": 0.734375,
+        "hair_color": 0.890625,
+        "facial_hair": 0.96875,
+        "glasses": 0.875
+      },
+      "all_six_at_least_70": false,
+      "protocol_sha256": "7410176416694ec1a71fb90917251b4e9710b1c63afec4ede40bdaf074401b77",
+      "checkpoint_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b"
+    }
+  },
+  "paired_target_accuracy": {
+    "face_color": {
+      "delta": 0.296875,
+      "paired_prompt_cluster95": [
+        0.109375,
+        0.46875
+      ]
+    },
+    "face_shape": {
+      "delta": 0.4375,
+      "paired_prompt_cluster95": [
+        0.203125,
+        0.65625
+      ]
+    },
+    "hair": {
+      "delta": 0.109375,
+      "paired_prompt_cluster95": [
+        0.015625,
+        0.203125
+      ]
+    },
+    "hair_color": {
+      "delta": 0.140625,
+      "paired_prompt_cluster95": [
+        -0.0625,
+        0.34375
+      ]
+    },
+    "facial_hair": {
+      "delta": 0.3125,
+      "paired_prompt_cluster95": [
+        0.15625,
+        0.46875
+      ]
+    },
+    "glasses": {
+      "delta": 0.09375,
+      "paired_prompt_cluster95": [
+        -0.15625,
+        0.359375
+      ]
+    }
+  },
+  "visual": {
+    "scores": {
+      "demo": {
+        "face_color": {
+          "correct": 9,
+          "total": 16,
+          "accuracy": 0.5625
+        },
+        "face_shape": {
+          "correct": 2,
+          "total": 16,
+          "accuracy": 0.125
+        },
+        "hair": {
+          "correct": 7,
+          "total": 16,
+          "accuracy": 0.4375
+        },
+        "hair_color": {
+          "correct": 15,
+          "total": 16,
+          "accuracy": 0.9375
+        },
+        "facial_hair": {
+          "correct": 7,
+          "total": 16,
+          "accuracy": 0.4375
+        },
+        "glasses": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5
+        }
+      },
+      "candidate": {
+        "face_color": {
+          "correct": 14,
+          "total": 16,
+          "accuracy": 0.875
+        },
+        "face_shape": {
+          "correct": 14,
+          "total": 16,
+          "accuracy": 0.875
+        },
+        "hair": {
+          "correct": 12,
+          "total": 16,
+          "accuracy": 0.75
+        },
+        "hair_color": {
+          "correct": 12,
+          "total": 16,
+          "accuracy": 0.75
+        },
+        "facial_hair": {
+          "correct": 12,
+          "total": 16,
+          "accuracy": 0.75
+        },
+        "glasses": {
+          "correct": 12,
+          "total": 16,
+          "accuracy": 0.75
+        }
+      }
+    },
+    "all_six_at_least_70": {
+      "demo": false,
+      "candidate": true
+    },
+    "ratings_sha256": "77a8c2a0b0f6a110058b2425e651cee778ced7689c5937ecf86501a90d638d5e",
+    "human_review": "pending",
+    "column_key": {
+      "A": "demo",
+      "B": "candidate"
+    }
+  },
+  "protocol_sha256": "7410176416694ec1a71fb90917251b4e9710b1c63afec4ede40bdaf074401b77",
+  "source_and_checkpoint_checks_passed": true,
+  "demo_changed": false,
+  "promotion": false,
+  "training_performed": false,
+  "human_review": "pending",
+  "short_prompt_problem_resolved": false,
+  "previous_quality_reference": "data/runs/practical-conditioning-70/quality-comparison.json; complete-caption distribution only, not new short-prompt KID",
+  "limitations": [
+    "Manually designed from prior diagnostics and course vocabulary, not an independent random sample of arbitrary natural English.",
+    "Different training sets, architecture and budgets in the two models; practical selection evaluation, not causal effect of the loss.",
+    "Some related phrases and model appearances already inspected; cannot guarantee identity blinding or broad unseen-prompt generalization.",
+    "The exact original curly user prompt is retained unchanged in prior diagnostic results; new declared phrases here do not replace or rewrite it.",
+    "No new KID or new training; previous quality comparison applies to its complete-caption distribution, not this short-prompt distribution.",
+    "No automatic checkpoint promotion or demo change; previous failed prospective decisions preserved.",
+    "Single preselected visual seed per prompt; exploratory assistant scores, not independent human validation.",
+    "Some prompt-cluster intervals include70 percent despite lower point estimates. Failure of the declared point criterion does not prove no short prompt can be controlled.",
+    "Bald real-validation class only3/7 correctly recognized. Frozen hair proxy can underestimate true bald success; do not interpret0/16 as visually zero.",
+    "Visible-hair candidate30/48=62.5 percent remains below target; long7/24 versus short23/24 isolates the main measured weakness."
+  ],
+  "metric_reliability_audit": {
+    "discovered_during_post_result_disagreement_audit": true,
+    "scoring_rule_changed": false,
+    "original_decision_changed": false,
+    "real_validation_hair_by_target": {
+      "absent": {
+        "correct": 3,
+        "total": 7
+      },
+      "long": {
+        "correct": 189,
+        "total": 191
+      },
+      "other": {
+        "correct": 404,
+        "total": 410
+      },
+      "short": {
+        "correct": 347,
+        "total": 361
+      }
+    },
+    "candidate_short_test_hair_by_target": {
+      "absent": {
+        "correct": 0,
+        "total": 16
+      },
+      "long": {
+        "correct": 7,
+        "total": 24
+      },
+      "short": {
+        "correct": 23,
+        "total": 24
+      }
+    },
+    "candidate_visible_hair_length_accuracy": 0.625,
+    "candidate_visible_hair_length_correct": 30,
+    "candidate_visible_hair_length_total": 48,
+    "limitation": "Only3/7 real bald validation images correctly recognized. Do not interpret generated bald0/16 as zero true visual success. Small real-class count limits reliability. Long189/191 and short347/361 real recall are much higher; visible-hair candidate30/48 still below70 percent.",
+    "frozen_snapshot_hashes_verified": true,
+    "source_sha256": "80457289be7d0e8bccef4c6f41ae0532cc4c34998d859cdc2fe918612de7277c",
+    "protocol_sha256": "7410176416694ec1a71fb90917251b4e9710b1c63afec4ede40bdaf074401b77"
+  },
+  "post_evaluation_source_change": {
+    "changed_after_completed_evaluation": {
+      "avatar_diffusion/text_encoder.py": {
+        "current_sha256": "a40ecb3dcd44f01ff6137fdec7145cc51040387715cb97a7cc372b0c355ba5c9",
+        "frozen_sha256": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+        "modification_time_local": "2026-10-18T16:28:37.976302",
+        "recovered_from": "data/runs/practical-conditioning-70/frozen-completed-evaluation.zip",
+        "completed_final_decision_time_local": "2026-10-18T16:27:33.301697"
+      }
+    },
+    "root_source_restored": false,
+    "snapshot_directory": "data/runs/short-practical-conditioning-70/frozen-inputs",
+    "all_declared_input_hashes_verified": true,
+    "protocol_sha256": "7410176416694ec1a71fb90917251b4e9710b1c63afec4ede40bdaf074401b77",
+    "explanation": "Final evaluation provenance verification passed before text_encoder.py was subsequently modified. Recover the exact declared source from the prior verified archive; preserve current workspace changes. Further analysis uses saved outputs and the verified frozen input snapshot, not modified executable sources."
+  },
+  "source_verification_scope": "Original sources passed verification at completion; later workspace modification preserved, original hashes reverified against complete frozen input snapshot."
+}

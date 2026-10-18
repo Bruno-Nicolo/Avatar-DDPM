@@ -12,7 +12,7 @@ import torch
 
 from avatar_diffusion.captions import caption_from_attributes
 from avatar_diffusion.data import load_normalized_image, read_attributes
-from avatar_diffusion.sample_conditional import load_model, sample_prompt
+from avatar_diffusion.sample_conditional import load_model, load_reference_model, sample_prompt
 
 
 def select_names(manifest, count, seed):
@@ -29,7 +29,7 @@ def quantize(images):
 
 
 @torch.no_grad()
-def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512):
+def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512, reference=False):
     from torch_fidelity.feature_extractor_inceptionv3 import FeatureExtractorInceptionV3
     from torch_fidelity.metric_kid import kid_features_to_metric
 
@@ -45,7 +45,8 @@ def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512):
     manifest_bytes = manifest_path.read_bytes()
     manifest_hash = hashlib.sha256(manifest_bytes).hexdigest()
     names = select_names(json.loads(manifest_bytes), count, 31415)
-    model, vocabulary, saved = load_model(checkpoint)
+    loader = load_reference_model if reference else load_model
+    model, vocabulary, saved = loader(checkpoint)
     if saved["config"]["manifest_sha256"] != manifest_hash:
         raise ValueError("Checkpoint and quality panel must use the same manifest")
     output.mkdir(parents=True)
@@ -99,8 +100,9 @@ def main():
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--count", type=int, default=512)
+    parser.add_argument("--reference", action="store_true", help="Evaluate original SiLU checkpoints explicitly")
     args = parser.parse_args()
-    evaluate(args.checkpoint, args.inception_weights, args.manifest, args.data_root, args.output, args.count)
+    evaluate(args.checkpoint, args.inception_weights, args.manifest, args.data_root, args.output, args.count, args.reference)
 
 
 if __name__ == "__main__":

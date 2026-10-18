@@ -1,5 +1,7 @@
 # Unconditional DDPM and small-set overfit check
 
+New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
+
 The first model stage predicts Gaussian noise from a noisy 32×32 RGB avatar and its diffusion timestep. It does not read captions or attributes. The U-Net uses residual blocks with learned sinusoidal time embeddings at 32×32, 16×16, and 8×8 resolution. Two fixed x/y coordinate maps tell the convolutional network where pixels are located. Images enter in `[-1, 1]`; the output has three unconstrained noise channels. The model and the reverse loop are implemented in `avatar_diffusion/ddpm.py` with PyTorch layers.
 
 The forward process is `x_t = sqrt(alpha_bar_t) x_0 + sqrt(1 - alpha_bar_t) epsilon`, where `epsilon` is standard Gaussian noise. A linear schedule scales its endpoints by `1000 / timesteps`: at the default 100 steps, beta runs from `0.001` to `0.2` and the final distribution is near pure noise. Training minimizes mean squared error between `epsilon` and the U-Net prediction at a uniformly sampled timestep. Sampling starts from Gaussian noise and applies the DDPM posterior mean and variance at every step, without skipping steps. Each step clips its predicted clean image to `[-1, 1]` before forming the posterior mean.

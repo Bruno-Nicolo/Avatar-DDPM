@@ -1,0 +1,16 @@
+{
+  "checkpoint_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+  "selection": "Explicit user request; prioritize measured prompt conditioning over image quality.",
+  "previous_checkpoint": "checkpoints/conditional-corrected-labels-1024-32x32-step32000/checkpoint.pt",
+  "historical_resampling_decision": "failed; unchanged",
+  "complete_caption_practical_decision": "passes separate70%/quality-tolerance criteria",
+  "short_prompt_practical_decision": "failed; unchanged",
+  "human_review": "pending",
+  "architecture": "gelu_course",
+  "training_images": 5000,
+  "final_phase_updates": 5008,
+  "final_phase_presentations": 80000,
+  "lineage_presentations": 910000,
+  "sampling": "Final phase uses replacement;182 equivalent dataset passes are not182 complete epochs.",
+  "source_checkpoint": "data/runs/resampled-semantic-conditioning/candidate/checkpoint.pt"
+}

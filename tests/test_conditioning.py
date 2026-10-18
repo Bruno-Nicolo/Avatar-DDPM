@@ -7,7 +7,8 @@ import torch
 from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
 from avatar_diffusion.captions import Vocabulary, caption_from_attributes, tokenize
 from avatar_diffusion.ddpm import DDPM
-from avatar_diffusion.text_encoder import ConditionalUNet, TextEncoder
+from avatar_diffusion.conditional_unet import ConditionalUNet
+from avatar_diffusion.text_encoder import TextEncoder
 
 
 class ConditioningTests(unittest.TestCase):

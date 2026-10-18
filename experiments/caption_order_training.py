@@ -8,9 +8,9 @@ from unittest.mock import patch
 
 import torch
 
-from avatar_diffusion import train_unconditional
+from avatar_diffusion import train as trainer
 from avatar_diffusion.captions import Vocabulary
-from avatar_diffusion.sample_conditional import load_model, sample_prompt
+from avatar_diffusion.sample_conditional import load_reference_model as load_model, sample_prompt
 from avatar_diffusion.training_metrics import prepare_batch
 from experiments.caption_order import digest, paired_interval, reorder_caption
 
@@ -37,7 +37,7 @@ def train(style, arguments):
     for name, expected in protocol['source_sha256'].items():
         if digest(Path(name)) != expected:
             raise ValueError(f'Frozen training source differs: {name}')
-    args = train_unconditional.build_parser().parse_args(arguments)
+    args = trainer.build_parser().parse_args(arguments)
     if not args.conditional or not args.resume or args.steps != 18000:
         raise ValueError('Use conditional continuation from 16k to 18k')
     if digest(args.resume) != protocol['initial_checkpoint_sha256']:
@@ -47,7 +47,7 @@ def train(style, arguments):
     args.output.mkdir(parents=True)
     (args.output/'experiment.json').write_text(json.dumps({**protocol,'style':style,'arguments':arguments},indent=2)+'\n')
     if style == 'canonical':
-        return train_unconditional.train(args)
+        return trainer.train(args)
     vocabulary = Vocabulary.load(args.vocab)
     step = 16000
     def prepare_shuffled(model,batch,device):
@@ -55,8 +55,8 @@ def train(style, arguments):
         changed = shuffle_batch(batch,vocabulary,args.seed,step)
         step += 1
         return prepare_batch(model,changed,device)
-    with patch.object(train_unconditional,'prepare_batch',prepare_shuffled):
-        return train_unconditional.train(args)
+    with patch.object(trainer,'prepare_batch',prepare_shuffled):
+        return trainer.train(args)
 
 
 @torch.no_grad()

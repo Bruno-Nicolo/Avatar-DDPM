@@ -1,5 +1,7 @@
 # Validation image quality
 
+New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
+
 `avatar_diffusion.evaluate_quality` computes polynomial KID through the installed
 `torch-fidelity` implementation. It evaluates the standard noise-prediction
 model; experimental architectures and objectives require their own matching

@@ -10,8 +10,8 @@ import random
 import torch
 from PIL import Image, ImageDraw
 
-from avatar_diffusion.attribute_probe import AttributeProbe
-from avatar_diffusion.sample_conditional import load_model, sample_prompt
+from avatar_diffusion.reference_model import ReferenceAttributeProbe as AttributeProbe
+from avatar_diffusion.sample_conditional import load_reference_model as load_model, sample_prompt
 
 PREFIX = 'a cartoon avatar with '
 

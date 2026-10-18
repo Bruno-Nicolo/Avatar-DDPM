@@ -5,3 +5,5 @@ data/raw/
 data/prepared/
 data/runs/
 data/cache/
+
+.DS_Store

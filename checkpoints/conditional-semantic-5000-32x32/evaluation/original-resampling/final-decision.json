@@ -1,0 +1,58 @@
+{
+  "decision": "failed",
+  "problem_resolved": false,
+  "automatic_gates": {
+    "short_texture_gain_10pp": false,
+    "short_beard_length_within_5pp": true,
+    "exact_candidate_both_classifiers": false
+  },
+  "visual_gates": {
+    "mean_gain_10pp": false,
+    "each_attribute_within_5pp": true,
+    "exact_case3_all_clear": false
+  },
+  "full_validation": "not run: prospectively blocked by failed primary automatic and visual gates",
+  "human_review": "pending",
+  "demo_changed": false,
+  "protocol_sha256": "d9bc1c3b5278389ed2a0022de31e7519d82156f5a4aaa0d97d958e4d98c486f7",
+  "protocol_source_checks_passed": true,
+  "checkpoints": {
+    "control": "bc5851001bdd4e5f950fc2fa8b8ccbf7897547bf4337d6b32f0670e89012e16f",
+    "candidate": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b"
+  },
+  "final_validation_mse": {
+    "control": 0.010839371193549921,
+    "candidate": 0.011796963482231783
+  },
+  "automatic_scores": {
+    "candidate": {
+      "facial_hair": 1.0,
+      "hair_length": 0.625,
+      "hair_texture": 0.40625
+    },
+    "control": {
+      "facial_hair": 1.0,
+      "hair_length": 0.4375,
+      "hair_texture": 0.375
+    }
+  },
+  "visual_scores": {
+    "candidate": {
+      "facial_hair": 0.65625,
+      "hair_length": 0.84375,
+      "hair_texture": 0.0625
+    },
+    "control": {
+      "facial_hair": 0.65625,
+      "hair_length": 0.84375,
+      "hair_texture": 0.0625
+    }
+  },
+  "limitations": [
+    "Classifier labels do not establish visible curls or beard.",
+    "Exploratory assistant review; prior related appearances may compromise identity blinding; human review pending.",
+    "No full KID, complete six-attribute preservation or diversity comparison executed.",
+    "Sampling changes balancing, replacement and image-to-noise assignments together; cannot isolate cell-frequency causality.",
+    "This fixed-budget failure does not prove every possible sampling policy fails."
+  ]
+}

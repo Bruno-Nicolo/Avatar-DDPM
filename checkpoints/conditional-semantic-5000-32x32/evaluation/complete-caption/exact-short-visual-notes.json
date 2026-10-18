@@ -1,0 +1,14 @@
+{
+  "reviewer": "assistant exploratory, unblinded, not human validation",
+  "viewed": "exact-short-comparison.png",
+  "candidate_observations": [
+    "Round face broadly recognizable across seeds.",
+    "Hair lengths remain difficult to separate from bob/medium silhouettes; long hair clearest at seed42.",
+    "Generic facial-hair phrase does not produce clear full beards; seed1 and7 appear clean or ambiguous, seed0 and42 have ambiguous jaw shading. Classifier100 percent presence is not visually established."
+  ],
+  "demo_observations": [
+    "Shorter side-swept hairstyles and sunglasses recur despite the prompt not specifying sunglasses.",
+    "Beard presence is difficult to certify consistently."
+  ],
+  "limitation": "Four already-known short-prompt seeds only, outside the separately frozen complete-caption acceptance; no numerical visual rate assigned to this unblinded diagnostic."
+}

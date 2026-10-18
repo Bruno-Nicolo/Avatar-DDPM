@@ -1,6 +1,8 @@
 # Prompt completi per la demo
 
-La demo usa il modello con descrizioni corrette: 1.024 immagini, 32.000 aggiornamenti (500 epoche).
+La demo usa il candidato GELU con conditioning semantico su 5.000 immagini, scelto dall’utente per privilegiare il controllo degli attributi.
+Checkpoint: `checkpoints/conditional-semantic-5000-32x32/checkpoint.pt`.
+La qualità misurata è inferiore alla demo precedente; le richieste brevi e alcune combinazioni di capelli restano inaffidabili.
 Questi testi contengono tutti i 18 attributi, nel formato usato nel training.
 Ogni prompt è stato verificato nel vocabolario del checkpoint: nessuna parola
 sconosciuta e lunghezza entro gli 82 token. Aderenza visiva da verificare: il modello

@@ -13,10 +13,10 @@ from unittest.mock import patch
 
 import torch
 
-from avatar_diffusion import evaluate_conditioning, evaluate_quality, train_unconditional
+from avatar_diffusion import evaluate_conditioning, evaluate_quality, train as trainer
 from avatar_diffusion.captions import Vocabulary
 from avatar_diffusion.ddpm import DDPM
-from avatar_diffusion.sample_conditional import load_model
+from avatar_diffusion.sample_conditional import load_reference_model as load_model
 from avatar_diffusion.training_metrics import prepare_batch
 
 
@@ -96,7 +96,7 @@ def main():
     protocol = {"action": action, "source_sha256": source_hash(), "arguments": arguments,
                 "null_probability": .1, "null_text": "BOS EOS", "guidance": guidance}
     if action == "train":
-        args = train_unconditional.build_parser().parse_args(arguments)
+        args = trainer.build_parser().parse_args(arguments)
         if not args.conditional:
             raise ValueError("CFG requires conditional training")
         step = 0
@@ -115,8 +115,8 @@ def main():
         protocol["validation"] = "full captions, unguided"
         output.mkdir(parents=True)
         (output / "experiment.json").write_text(json.dumps(protocol, indent=2) + "\n")
-        with patch.object(train_unconditional, "prepare_batch", prepare_cfg):
-            train_unconditional.train(args)
+        with patch.object(trainer, "prepare_batch", prepare_cfg):
+            trainer.train(args)
     else:
         if guidance not in (1., 2., 3.):
             raise ValueError("The frozen evaluation uses guidance 1, 2 or 3")

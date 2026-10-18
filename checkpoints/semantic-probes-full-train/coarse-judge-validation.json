@@ -1,0 +1,195 @@
+{
+  "metrics": {
+    "face_color": {
+      "accuracy": 0.9948400412796697,
+      "macro_recall": 0.9952595713465279,
+      "per_class": {
+        "dark brown skin": {
+          "correct": 82,
+          "total": 82
+        },
+        "deep brown skin": {
+          "correct": 73,
+          "total": 73
+        },
+        "fair beige skin": {
+          "correct": 105,
+          "total": 105
+        },
+        "golden tan skin": {
+          "correct": 74,
+          "total": 74
+        },
+        "light beige skin": {
+          "correct": 90,
+          "total": 91
+        },
+        "light tan skin": {
+          "correct": 89,
+          "total": 92
+        },
+        "medium brown skin": {
+          "correct": 89,
+          "total": 89
+        },
+        "pale peach skin": {
+          "correct": 70,
+          "total": 70
+        },
+        "peach skin": {
+          "correct": 87,
+          "total": 87
+        },
+        "very pale skin": {
+          "correct": 116,
+          "total": 117
+        },
+        "warm brown skin": {
+          "correct": 89,
+          "total": 89
+        }
+      },
+      "images": 969
+    },
+    "face_shape": {
+      "accuracy": 0.8710010319917441,
+      "macro_recall": 0.8716897813304991,
+      "per_class": {
+        "a broad face": {
+          "correct": 123,
+          "total": 140
+        },
+        "a narrow face": {
+          "correct": 128,
+          "total": 139
+        },
+        "a pointed face": {
+          "correct": 123,
+          "total": 134
+        },
+        "a round face": {
+          "correct": 115,
+          "total": 141
+        },
+        "a rounded oval face": {
+          "correct": 127,
+          "total": 151
+        },
+        "an angular face": {
+          "correct": 113,
+          "total": 129
+        },
+        "an oval face": {
+          "correct": 115,
+          "total": 135
+        }
+      },
+      "images": 969
+    },
+    "hair": {
+      "accuracy": 0.9731682146542827,
+      "macro_recall": 0.8411712286516451,
+      "per_class": {
+        "absent": {
+          "correct": 3,
+          "total": 7
+        },
+        "long": {
+          "correct": 189,
+          "total": 191
+        },
+        "other": {
+          "correct": 404,
+          "total": 410
+        },
+        "short": {
+          "correct": 347,
+          "total": 361
+        }
+      },
+      "images": 969
+    },
+    "hair_color": {
+      "accuracy": 0.9844074844074844,
+      "macro_recall": 0.9840307790201577,
+      "per_class": {
+        "auburn hair": {
+          "correct": 81,
+          "total": 86
+        },
+        "black hair": {
+          "correct": 96,
+          "total": 97
+        },
+        "chestnut brown hair": {
+          "correct": 96,
+          "total": 98
+        },
+        "copper hair": {
+          "correct": 105,
+          "total": 106
+        },
+        "dark brown hair": {
+          "correct": 90,
+          "total": 90
+        },
+        "golden blond hair": {
+          "correct": 93,
+          "total": 95
+        },
+        "honey blond hair": {
+          "correct": 96,
+          "total": 98
+        },
+        "pale blond hair": {
+          "correct": 104,
+          "total": 105
+        },
+        "silver white hair": {
+          "correct": 95,
+          "total": 96
+        },
+        "slate gray hair": {
+          "correct": 91,
+          "total": 91
+        }
+      },
+      "images": 962
+    },
+    "facial_hair": {
+      "accuracy": 0.9803921568627451,
+      "macro_recall": 0.980342535787321,
+      "per_class": {
+        "absent": {
+          "correct": 482,
+          "total": 489
+        },
+        "present": {
+          "correct": 468,
+          "total": 480
+        }
+      },
+      "images": 969
+    },
+    "glasses": {
+      "accuracy": 0.978328173374613,
+      "macro_recall": 0.9786234817813766,
+      "per_class": {
+        "absent": {
+          "correct": 472,
+          "total": 475
+        },
+        "present": {
+          "correct": 476,
+          "total": 494
+        }
+      },
+      "images": 969
+    }
+  },
+  "judge_sha256": "3ee5649d476e0361832833fd8ea1bb91f9c5666b4e60c274ef08a95a1b93cb25",
+  "protocol_sha256": "9ae1df435bd12e2a8b799c4843a975bf973cf81c86b5975140847bc05d48562f",
+  "source_sha256": "c130b6ae2fa4a9a493a3f08ce018d95d1a10c8985fc49e5e10f08d2831001b26",
+  "fitted": false,
+  "limitation": "Same existing validation split, not independent test or calibration fit. Real-image accuracy is not generated-image accuracy."
+}

@@ -1,0 +1,130 @@
+{
+  "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+  "models": {
+    "demo": {
+      "rows": [
+        {
+          "seed": 0,
+          "predicted": {
+            "face_shape": "an angular face",
+            "hair": "short",
+            "facial_hair": "present"
+          },
+          "correct": {
+            "face_shape": false,
+            "hair": false,
+            "facial_hair": true
+          }
+        },
+        {
+          "seed": 1,
+          "predicted": {
+            "face_shape": "a broad face",
+            "hair": "other",
+            "facial_hair": "absent"
+          },
+          "correct": {
+            "face_shape": false,
+            "hair": false,
+            "facial_hair": false
+          }
+        },
+        {
+          "seed": 7,
+          "predicted": {
+            "face_shape": "an angular face",
+            "hair": "other",
+            "facial_hair": "absent"
+          },
+          "correct": {
+            "face_shape": false,
+            "hair": false,
+            "facial_hair": false
+          }
+        },
+        {
+          "seed": 42,
+          "predicted": {
+            "face_shape": "a pointed face",
+            "hair": "other",
+            "facial_hair": "present"
+          },
+          "correct": {
+            "face_shape": false,
+            "hair": false,
+            "facial_hair": true
+          }
+        }
+      ],
+      "accuracy": {
+        "face_shape": 0.0,
+        "hair": 0.0,
+        "facial_hair": 0.5
+      },
+      "checkpoint_sha256": "ed8a594423c32855986d7fe1044604466d2ac02664088c013f25b273b7432d0d"
+    },
+    "candidate": {
+      "rows": [
+        {
+          "seed": 0,
+          "predicted": {
+            "face_shape": "a round face",
+            "hair": "other",
+            "facial_hair": "present"
+          },
+          "correct": {
+            "face_shape": true,
+            "hair": false,
+            "facial_hair": true
+          }
+        },
+        {
+          "seed": 1,
+          "predicted": {
+            "face_shape": "a round face",
+            "hair": "other",
+            "facial_hair": "present"
+          },
+          "correct": {
+            "face_shape": true,
+            "hair": false,
+            "facial_hair": true
+          }
+        },
+        {
+          "seed": 7,
+          "predicted": {
+            "face_shape": "a round face",
+            "hair": "long",
+            "facial_hair": "present"
+          },
+          "correct": {
+            "face_shape": true,
+            "hair": true,
+            "facial_hair": true
+          }
+        },
+        {
+          "seed": 42,
+          "predicted": {
+            "face_shape": "a round face",
+            "hair": "long",
+            "facial_hair": "present"
+          },
+          "correct": {
+            "face_shape": true,
+            "hair": true,
+            "facial_hair": true
+          }
+        }
+      ],
+      "accuracy": {
+        "face_shape": 1.0,
+        "hair": 0.5,
+        "facial_hair": 1.0
+      },
+      "checkpoint_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b"
+    }
+  },
+  "limitation": "Only4 seeds of one already-known prompt, no general accuracy estimate; classifier labels do not certify visible attributes. Main comparison uses complete captions."
+}

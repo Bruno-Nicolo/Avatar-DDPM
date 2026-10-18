@@ -1,0 +1,89 @@
+# Course-style model
+
+The refactor follows the explicit PyTorch steps used in the supplied CNN,
+U-Net and Transformer lessons. It does not import their pretrained models or
+change the exam requirement to train the generator and text encoder from scratch.
+
+## Architecture
+
+For base width 32, the U-Net receives `(B, 3, 32, 32)` noisy RGB pixels. Two fixed
+coordinate channels produce `(B, 5, 32, 32)`. The encoder produces 32 channels at
+32×32 and 64 channels at 16×16. The bottleneck has 64 channels at 8×8. Its 64
+spatial queries attend to the valid caption tokens. The decoder upsamples to
+16×16 and 32×32, concatenating the corresponding encoder features before each
+residual block. The output convolution predicts three noise channels.
+
+The timestep has a sinusoidal embedding followed by an MLP; each residual block
+adds a projected time bias. Sine/cosine are positional encodings, not learned
+activation choices. The text encoder uses 64-dimensional token and position
+embeddings, two Transformer layers, four attention heads and padding masks.
+
+| Use | Course function | Notes section |
+| --- | --- | --- |
+| U-Net, time MLP and attribute judge | GELU | 4.10 |
+| Transformer feed-forward layers | GELU | 4.10 |
+| Attention normalization | Softmax | 4.11 |
+| Predicted Gaussian noise against injected noise | MSE | 5.1 |
+| Judge's color and shape classification | Cross Entropy | 5.5 |
+
+Gaussian noise has positive and negative values, so the final prediction has no
+activation. Sampling clips the estimated clean image to `[-1, 1]`; this numerical
+constraint is not a replacement for a network activation. KID and pixel RMSE are
+evaluation metrics, not additional training losses.
+
+## Readability changes
+
+`train.py` replaces `train_unconditional.py`; the same entry point supports the
+unconditional baseline and conditional model. `conditional_unet.py` owns the
+conditioning path, while `text_encoder.py` owns the Transformer. The U-Net forward
+pass exposes bottleneck conditioning, upsampling and skip concatenations as
+separate operations. Image export is shared by sampling and the demo. The README
+contains current commands; the original narrative is in `development-history.md`.
+
+The epoch sampler, RNG snapshots, data fingerprints and strict resume checks
+remain in place. Replacing them with an ordinary shuffled loader would lose exact
+continuation within an epoch. AdamW, normalization, coordinate channels, caption
+rules, tokenizer, schedule and reverse diffusion equations are unchanged.
+
+## Evaluated reference
+
+The original checkpoint has SiLU activations. The parameter-free activation
+change cannot be detected by `load_state_dict` alone. New checkpoints therefore
+record `config.architecture = "gelu_course"`; the course loader rejects weights
+without that declaration. The explicit reference loader rejects course weights.
+The original judge is reconstructed by `ReferenceAttributeProbe`; a new judge
+records `activation = "gelu"`. No automatic architecture fallback is used.
+
+The SiLU classes exist only in `reference_model.py` to reconstruct historical
+reference checkpoints. The user-selected demo now uses the GELU semantic
+conditioning checkpoint in `checkpoints/conditional-semantic-5000-32x32`.
+Matched complete-caption conditioning improves at a measured image-quality
+cost; short-prompt control remains incomplete. See the packaged evidence and
+[short-request report](short-practical-conditioning-70.md). Earlier failed
+prospective gates remain unchanged by this explicit user choice.
+
+Frozen experiment hashes still refer to the pre-refactor revision
+`43e6995070623fc1f047941345a479920baae15a`. They are not updated to make a changed
+experiment appear identical. Reproduce those experiments at that revision.
+
+## Current GELU run
+
+The frozen protocol is `experiments/results/course-gelu-training-protocol.json`.
+It uses exactly the reference's 1,024 train IDs, 128 validation IDs, source-image
+fingerprints, seed 42, batch size 16 and 32,000 updates. The vocabulary was rebuilt
+from 7,757 training captions and matches the reference's 129 tokens / 82-token
+capacity. All selected training images are finite; all training and validation
+captions encode without unknown tokens.
+
+The independent GELU judge completed 10 epochs. Its selected validation accuracy
+is 95.87% for face color and 63.26% for face shape; shape-based conclusions remain
+limited by this judge. Both generators will be reevaluated with this same judge.
+These scores cannot be substituted into historical reports that used another judge.
+
+`experiments/run_course_gelu.py` runs training, matched reference/course KID and
+conditioning evaluations, and the paired quality comparison sequentially. It
+checks frozen input hashes and stops if a stage fails. It never changes the demo.
+The local run writes `data/runs/course-gelu-1024-32000/status.json` and `run.log`.
+Numeric completion still requires the saved 32-case short-prompt protocol and
+visual preservation review before considering promotion. No 48k continuation is
+scheduled.

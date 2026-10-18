@@ -1,0 +1,255 @@
+{
+  "intervention": "Replace SiLU with course-listed GELU. Same seed, data, corrected full captions, parameter count, optimizer and 32000-update budget; train from scratch.",
+  "output": "data/runs/course-gelu-1024-32000",
+  "reference_commit": "43e6995070623fc1f047941345a479920baae15a",
+  "commands": [
+    {
+      "stage": "training_32000",
+      "arguments": [
+        "avatar_diffusion.train",
+        "--conditional",
+        "--vocab",
+        "data/runs/course-gelu-1024-32000/vocab.json",
+        "--training-selection",
+        "experiments/results/stratified-1024-selection.json",
+        "--validation-images",
+        "128",
+        "--batch-size",
+        "16",
+        "--steps",
+        "32000",
+        "--eval-every",
+        "2000",
+        "--checkpoint-every",
+        "2000",
+        "--log-every",
+        "500",
+        "--samples",
+        "4",
+        "--device",
+        "cpu",
+        "--output",
+        "data/runs/course-gelu-1024-32000/model"
+      ]
+    },
+    {
+      "stage": "quality_reference",
+      "arguments": [
+        "avatar_diffusion.evaluate_quality",
+        "--checkpoint",
+        "checkpoints/conditional-corrected-labels-1024-32x32-step32000/checkpoint.pt",
+        "--inception-weights",
+        "data/cache/metrics/weights-inception-2015-12-05-6726825d.pth",
+        "--output",
+        "data/runs/course-gelu-1024-32000/quality-reference",
+        "--reference"
+      ]
+    },
+    {
+      "stage": "conditioning_reference",
+      "arguments": [
+        "avatar_diffusion.evaluate_conditioning",
+        "--checkpoint",
+        "checkpoints/conditional-corrected-labels-1024-32x32-step32000/checkpoint.pt",
+        "--probe",
+        "data/runs/course-gelu-probe-20261016/probe.pt",
+        "--ordinary",
+        "16",
+        "--split",
+        "validation",
+        "--output",
+        "data/runs/course-gelu-1024-32000/conditioning-reference",
+        "--reference"
+      ]
+    },
+    {
+      "stage": "quality_course",
+      "arguments": [
+        "avatar_diffusion.evaluate_quality",
+        "--checkpoint",
+        "data/runs/course-gelu-1024-32000/model/checkpoint.pt",
+        "--inception-weights",
+        "data/cache/metrics/weights-inception-2015-12-05-6726825d.pth",
+        "--output",
+        "data/runs/course-gelu-1024-32000/quality-course"
+      ]
+    },
+    {
+      "stage": "conditioning_course",
+      "arguments": [
+        "avatar_diffusion.evaluate_conditioning",
+        "--checkpoint",
+        "data/runs/course-gelu-1024-32000/model/checkpoint.pt",
+        "--probe",
+        "data/runs/course-gelu-probe-20261016/probe.pt",
+        "--ordinary",
+        "16",
+        "--split",
+        "validation",
+        "--output",
+        "data/runs/course-gelu-1024-32000/conditioning-course"
+      ]
+    },
+    {
+      "stage": "quality_comparison",
+      "arguments": [
+        "experiments.compare_quality",
+        "data/runs/course-gelu-1024-32000/quality-reference/metrics.json",
+        "data/runs/course-gelu-1024-32000/quality-course/metrics.json",
+        "--output",
+        "data/runs/course-gelu-1024-32000/quality-comparison.json"
+      ]
+    }
+  ],
+  "sha256": {
+    "avatar_diffusion/evaluate_conditioning.py": "b70e7ef8b6d0308cdee55f091ab69f8fa5abde9b6729024ea089233a596459f0",
+    "avatar_diffusion/evaluate_overfit.py": "2378f5c1c47c43e9b7e3bc489f3d6e18bb96df41642e3fbf6ac3c0a305776752",
+    "avatar_diffusion/conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+    "avatar_diffusion/prepare_data.py": "e9d1de81ade3b80fc1d48d0ad8148a180f81444e47fcf4f973e515c1e8687cbe",
+    "avatar_diffusion/training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19",
+    "avatar_diffusion/reference_model.py": "be9e4c2406365b7a14efacd990d78e54744157b673b5346511a950256f53b496",
+    "avatar_diffusion/reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+    "avatar_diffusion/sample_conditional.py": "d8cb83c54c4550c7bcf23e071246f08fc6e2735d483e3ecc17ff707f9fa75ea7",
+    "avatar_diffusion/__init__.py": "a016205663a6e7b87777fd82854cf4863bf2b18dbc345969092a8b77af15a3f3",
+    "avatar_diffusion/dataset.py": "715f94466d9c0c851b0731ea585042ae7dfa88911a833cea66979d3069d7f9ed",
+    "avatar_diffusion/text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+    "avatar_diffusion/attribute_probe.py": "5eb5694d5e8766e783d5b4462718f6878f441660ee5451e1bd2e2266cc6dbfd9",
+    "avatar_diffusion/train.py": "2ea2ce7f13412c72f1462b321a2fc3299e0db0206d64b023417288a47df8cdcf",
+    "avatar_diffusion/captions.py": "e8a37bf5fe3c7d5fb02e6fcb90973a8be67728a41c8139c849fc133adc76f619",
+    "avatar_diffusion/demo.py": "e889c0e48b1ff2a213704c33c802e0319fc4bde12909123d5b40d1522d8909c5",
+    "avatar_diffusion/evaluate_quality.py": "85d6d23e1ba5d71e2a5cdf2351a82e19e2d968c1c321ed83036ec9785756f2e0",
+    "avatar_diffusion/evaluate_conditional.py": "ef7b1dbae9bdde38a0b117b86cd75ba7cc52678415a3c5601ec113806f625731",
+    "avatar_diffusion/ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+    "avatar_diffusion/data.py": "41377221292d637fdc293dea633957832ca67202de340a5062fa4d0ab18e4735",
+    "avatar_diffusion/attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+    "experiments/run_course_gelu.py": "521037d52bf1edf294a73af8b0824a857262f7278c4f04d186973b9c14ee1701",
+    "experiments/compare_quality.py": "6c75647b83953c43c19f9ffa2bc6c627f33b4d07163e09113595fde3ffffee91",
+    "data/prepared/manifest.json": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+    "experiments/results/stratified-1024-selection.json": "7b2427f1b15faec95f2622151119b2f7d7f5473ec6abef41bd4c2bcf469d5859",
+    "data/runs/course-gelu-1024-32000/vocab.json": "a6a26ea81106b28599745deff488a2f31a84d25071c58c6d04fc848f2d645c00",
+    "checkpoints/conditional-corrected-labels-1024-32x32-step32000/checkpoint.pt": "ed8a594423c32855986d7fe1044604466d2ac02664088c013f25b273b7432d0d",
+    "data/runs/course-gelu-probe-20261016/probe.pt": "0c23fd5a73b6f1e00395e9a8b3f17b77fb18bf3f6a84c97f253a849cc7f14245"
+  },
+  "preflight": {
+    "train_count": 1024,
+    "validation_count": 128,
+    "vocabulary_captions": 7757,
+    "vocabulary_size": 129,
+    "max_length": 82,
+    "same_train_validation_ids_and_source_fingerprints_as_reference": true,
+    "all_training_images_finite": true,
+    "train_validation_captions_without_unknown_tokens": true
+  },
+  "short_panel": {
+    "requests": [
+      {
+        "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, with facial hair, short curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, short curly hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "straight"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, long straight hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "long",
+          "hair_texture": "straight"
+        }
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      7,
+      42
+    ],
+    "cases": 32,
+    "review": "Assistant exploratory visual review with randomized two-model columns; record ratings before opening model key. Not human validation.",
+    "scoring": "For each image, score facial-hair presence, hair length, hair texture as correct/incorrect/uncertain. Uncertain counts as failure. Round-face and unrequested changes noted qualitatively.",
+    "gate": "Mean three-attribute success gains at least 10 percentage points over current32k, each attribute delta >= -5 points, exact original user prompt seed42 clearly satisfies beard presence, long hair and curly texture. Uncertain counts as failure.",
+    "reported_case_index": 3
+  },
+  "quality_panel": {
+    "split": "validation",
+    "count": 512,
+    "selection_seed": 31415,
+    "generation_seeds": "42000..42511",
+    "gate": "Paired95 KID delta upper bound <= +0.01 versus reevaluated current32k on identical actual prompt strings",
+    "historical_scores": "Reevaluate current corrected1024 SiLU reference; do not reuse historical scores."
+  },
+  "semantic_panel": {
+    "split": "validation",
+    "ordinary_prompts": 16,
+    "selection_seed": 42,
+    "generation_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "probe": "data/runs/course-gelu-probe-20261016/probe.pt",
+    "edit_reference": "Both generators use the same 1024 training IDs, actual prompts, edit targets, seeds and newly trained GELU judge. Historical judge scores are not directly comparable.",
+    "gate": "Color-edit success and original-color accuracy paired prompt-bootstrap 95% lower deltas >= -0.05; report shape/preservation, and reject any clear systematic visual alteration of unrequested features."
+  },
+  "judge_validation": {
+    "count": 969,
+    "face_color_accuracy": 0.9587203302373581,
+    "face_shape_accuracy": 0.6326109391124871
+  },
+  "promotion": "No automatic demo update. Numeric comparisons alone cannot pass the inherited short-prompt, confidence and visual preservation gates. Short-case and preservation visual review remains required.",
+  "budget": "Final 32000-update checkpoint only; no automatic continuation."
+}

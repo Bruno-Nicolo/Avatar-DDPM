@@ -12,9 +12,9 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from avatar_diffusion import evaluate_quality, sample_conditional, train_unconditional
+from avatar_diffusion import evaluate_quality, sample_conditional, train as trainer
 from avatar_diffusion.ddpm import DDPM, timestep_embedding
-from avatar_diffusion.text_encoder import ConditionalUNet
+from avatar_diffusion.reference_model import ReferenceConditionalUNet as ConditionalUNet
 from experiments import caption_order_training, compare_selection
 
 PROTOCOL = Path('experiments/results/decoder-attention-protocol.json')
@@ -99,7 +99,7 @@ def protocol():
 
 def train(arguments):
     declared = protocol()
-    args = train_unconditional.build_parser().parse_args(arguments)
+    args = trainer.build_parser().parse_args(arguments)
     if (not args.conditional or not args.resume or args.steps != declared['final_step']
             or digest(args.resume) != declared['initial_checkpoint_sha256']):
         raise ValueError('Use the frozen conditional 16k source and 18k final update count')
@@ -114,8 +114,8 @@ def train(arguments):
         **declared, 'architecture': ARCHITECTURE, 'arguments': arguments,
         'prepared_start_sha256': digest(start)}, indent=2)+'\n')
     args.resume = start
-    with patch.object(train_unconditional, 'ConditionalUNet', DecoderAttentionUNet):
-        return train_unconditional.train(args)
+    with patch.object(trainer, 'ConditionalUNet', DecoderAttentionUNet):
+        return trainer.train(args)
 
 
 def evaluate(action, arguments):
@@ -139,7 +139,7 @@ def evaluate(action, arguments):
         raise ValueError('Checkpoint architecture or source differs from the declared experiment')
     if args.output.exists():
         raise ValueError('Use a new evaluation directory')
-    with patch.object(sample_conditional, 'ConditionalUNet', DecoderAttentionUNet):
+    with patch.object(sample_conditional, 'ReferenceConditionalUNet', DecoderAttentionUNet):
         if action == 'conditioning':
             if digest(args.control) != declared['edit_reference_sha256'] or digest(args.probe) != declared['probe_sha256']:
                 raise ValueError('Use the frozen edit reference and probe')

@@ -14,7 +14,7 @@ from avatar_diffusion.captions import caption_from_attributes
 from avatar_diffusion.data import read_attributes
 from avatar_diffusion.evaluate_conditioning import alternate, choose_prompts
 from avatar_diffusion.evaluate_quality import select_names
-from avatar_diffusion.sample_conditional import load_model, sample_prompt
+from avatar_diffusion.sample_conditional import load_reference_model as load_model, sample_prompt
 from experiments.compare_selection import validate_configs, config_hash
 
 ROOT = Path(__file__).resolve().parents[1]

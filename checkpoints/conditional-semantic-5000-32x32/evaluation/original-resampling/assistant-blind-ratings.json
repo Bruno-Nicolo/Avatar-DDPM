@@ -1,0 +1,403 @@
+{
+  "reviewer": "assistant exploratory, not human validation",
+  "key_not_opened_before_ratings": true,
+  "uncertain_is_failure": true,
+  "rows": {
+    "A": [
+      {
+        "case": 0,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 1,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 2,
+        "facial_hair": "uncertain",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 3,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 4,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 5,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 6,
+        "facial_hair": "correct",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 7,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 8,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 9,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 10,
+        "facial_hair": "correct",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 11,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 12,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 13,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 14,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 15,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 16,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 17,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 18,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 19,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 20,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 21,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 22,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 23,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 24,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 25,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "correct"
+      },
+      {
+        "case": 26,
+        "facial_hair": "correct",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 27,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 28,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 29,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "correct"
+      },
+      {
+        "case": 30,
+        "facial_hair": "correct",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 31,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      }
+    ],
+    "B": [
+      {
+        "case": 0,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 1,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 2,
+        "facial_hair": "uncertain",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 3,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 4,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 5,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 6,
+        "facial_hair": "correct",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 7,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 8,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 9,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 10,
+        "facial_hair": "correct",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 11,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 12,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 13,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 14,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 15,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 16,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 17,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 18,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 19,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 20,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 21,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 22,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 23,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 24,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 25,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "correct"
+      },
+      {
+        "case": 26,
+        "facial_hair": "correct",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 27,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 28,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 29,
+        "facial_hair": "correct",
+        "hair_length": "correct",
+        "hair_texture": "correct"
+      },
+      {
+        "case": 30,
+        "facial_hair": "correct",
+        "hair_length": "uncertain",
+        "hair_texture": "uncertain"
+      },
+      {
+        "case": 31,
+        "facial_hair": "uncertain",
+        "hair_length": "correct",
+        "hair_texture": "uncertain"
+      }
+    ]
+  },
+  "notes": [
+    "No clear curly coils in either column, including exact case3. Wavy ends do not establish curls.",
+    "Generic facial-hair presence is ambiguous on the long-hair panels; full beards are clearer.",
+    "Long hair in seed7 is ambiguous; remaining long/short silhouettes are distinguishable.",
+    "Straight strands are clearest in seed1 of the long-straight requests; other texture cases remain uncertain.",
+    "Fresh key concealed until ratings. Familiarity with prior related panels may compromise identity blinding. Human review remains pending.",
+    "These conservative visible-attribute ratings differ from classifier labels; no inference of 100 percent visible beard compliance."
+  ]
+}

@@ -52,6 +52,15 @@ class AvatarRecord:
         return Path(self.image).stem
 
 
+def load_split(data_root: Path) -> tuple[list[AvatarRecord], list[tuple[int, int]], dict[str, str]]:
+    """Rebuild the saved split definition from the same source dataset."""
+
+    records = discover_records(data_root)
+    heldout = choose_heldout_combinations(records, MIN_OOD_EXAMPLES)
+    assignments = assign_splits(records, heldout, SPLIT_SEED)
+    return records, heldout, assignments
+
+
 def read_attributes(csv_path: Path) -> dict[str, int]:
     """Validate one metadata CSV against the documented Cartoon Set schema."""
 
@@ -67,8 +76,8 @@ def read_attributes(csv_path: Path) -> dict[str, int]:
             if variants != ATTRIBUTE_VARIANTS[name] or not 0 <= value < variants:
                 raise ValueError(f"Invalid value or variant count for {name} in {csv_path}")
             attributes[name] = value
-    if attributes.keys() != ATTRIBUTE_VARIANTS.keys():
-        missing = ATTRIBUTE_VARIANTS.keys() - attributes.keys()
+    missing = ATTRIBUTE_VARIANTS.keys() - attributes.keys()
+    if missing:
         raise ValueError(f"Missing attributes in {csv_path}: {sorted(missing)}")
     return attributes
 
@@ -84,7 +93,7 @@ def discover_records(data_root: Path) -> list[AvatarRecord]:
         record = AvatarRecord(image_path.name, read_attributes(csv_path))
         records.append(record)
     if not records:
-        raise ValueError(f"No metadata CSVs found in {data_root}")
+        raise ValueError(f"No CSVs found in {data_root}")
     if len(records) != len(list(data_root.glob("*.png"))):
         raise ValueError("PNG and CSV counts differ")
     return records
@@ -107,9 +116,9 @@ def choose_heldout_combinations(
         (pair for pair, count in counts.items() if count >= min_examples),
         key=lambda pair: (-counts[pair], pair),
     )
-    full_values = _values_present(records)
     for index, first in enumerate(candidates):
         for second in candidates[index + 1 :]:
+            # Held-out pairs must differ in both attributes.
             if first[0] == second[0] or first[1] == second[1]:
                 continue
             heldout = {first, second}
@@ -117,7 +126,8 @@ def choose_heldout_combinations(
                 record for record in records
                 if (record.attributes["face_color"], record.attributes["face_shape"]) not in heldout
             ]
-            if _values_present(remaining) == full_values:
+            # Keep every observed attribute value in the remaining records.
+            if _values_present(remaining) ==  _values_present(records):
                 return [first, second]
     raise ValueError("No two populated, distinct held-out pairs preserve all attribute values")
 
@@ -149,15 +159,6 @@ def assign_splits(
     if _values_present(train_records) != _values_present(records):
         raise ValueError("Training split does not contain every observed individual attribute value")
     return assignments
-
-
-def load_split(data_root: Path) -> tuple[list[AvatarRecord], list[tuple[int, int]], dict[str, str]]:
-    """Rebuild the saved split definition from the same source dataset."""
-
-    records = discover_records(data_root)
-    heldout = choose_heldout_combinations(records, MIN_OOD_EXAMPLES)
-    assignments = assign_splits(records, heldout, SPLIT_SEED)
-    return records, heldout, assignments
 
 
 def load_image(image_path: Path, size: int = IMAGE_SIZE) -> Image.Image:

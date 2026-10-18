@@ -13,9 +13,9 @@ import sys
 import torch
 from torch.nn import functional as F
 
-from avatar_diffusion import evaluate_conditioning, sample_conditional, train_unconditional
+from avatar_diffusion import evaluate_conditioning, sample_conditional, train as trainer
 from avatar_diffusion.ddpm import timestep_embedding
-from avatar_diffusion.text_encoder import ConditionalUNet
+from avatar_diffusion.reference_model import ReferenceConditionalUNet as ConditionalUNet
 
 
 class SharedAttentionUNet(ConditionalUNet):
@@ -44,7 +44,7 @@ def main():
     if (output / "experiment.json").exists():
         raise ValueError("Use a new experiment output directory")
     if action == "train":
-        args = train_unconditional.build_parser().parse_args(arguments)
+        args = trainer.build_parser().parse_args(arguments)
         if not args.conditional or args.resume:
             raise ValueError("The shared-attention ablation requires conditional training from scratch")
     else:
@@ -55,10 +55,10 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     (output / "experiment.json").write_text(json.dumps(protocol, indent=2) + "\n")
     if action == "train":
-        train_unconditional.ConditionalUNet = SharedAttentionUNet
-        train_unconditional.train(args)
+        trainer.ConditionalUNet = SharedAttentionUNet
+        trainer.train(args)
     else:
-        sample_conditional.ConditionalUNet = SharedAttentionUNet
+        sample_conditional.ReferenceConditionalUNet = SharedAttentionUNet
         sys.argv = [sys.argv[0], *arguments]
         evaluate_conditioning.main()
 

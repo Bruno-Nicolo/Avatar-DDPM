@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import torch
 
-from avatar_diffusion.text_encoder import ConditionalUNet
+from avatar_diffusion.reference_model import ReferenceConditionalUNet as ConditionalUNet
 from experiments.shared_attention_ablation import SharedAttentionUNet
 
 

@@ -1,0 +1,1367 @@
+{
+  "reviewer": "assistant exploratory, not human validation",
+  "key_not_opened_before_ratings": true,
+  "uncertainty_counts_as_failure": true,
+  "rows": {
+    "A": [
+      {
+        "field": "face_color",
+        "case": 0,
+        "seed": 0,
+        "target": "deep brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 2,
+        "seed": 1,
+        "target": "medium brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 4,
+        "seed": 7,
+        "target": "golden tan skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 6,
+        "seed": 42,
+        "target": "peach skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 8,
+        "seed": 0,
+        "target": "light beige skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 10,
+        "seed": 1,
+        "target": "dark brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 12,
+        "seed": 7,
+        "target": "dark brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 14,
+        "seed": 42,
+        "target": "golden tan skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 16,
+        "seed": 0,
+        "target": "light tan skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 18,
+        "seed": 1,
+        "target": "fair beige skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 20,
+        "seed": 7,
+        "target": "pale peach skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 22,
+        "seed": 42,
+        "target": "deep brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 24,
+        "seed": 0,
+        "target": "medium brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 26,
+        "seed": 1,
+        "target": "golden tan skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 28,
+        "seed": 7,
+        "target": "peach skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 30,
+        "seed": 42,
+        "target": "light beige skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 0,
+        "seed": 0,
+        "target": "a pointed face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 2,
+        "seed": 1,
+        "target": "a narrow face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 4,
+        "seed": 7,
+        "target": "an angular face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 6,
+        "seed": 42,
+        "target": "a broad face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 8,
+        "seed": 0,
+        "target": "an oval face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 10,
+        "seed": 1,
+        "target": "a rounded oval face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 12,
+        "seed": 7,
+        "target": "a broad face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 14,
+        "seed": 42,
+        "target": "a pointed face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 16,
+        "seed": 0,
+        "target": "a narrow face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 18,
+        "seed": 1,
+        "target": "an angular face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 20,
+        "seed": 7,
+        "target": "an oval face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 22,
+        "seed": 42,
+        "target": "an oval face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 24,
+        "seed": 0,
+        "target": "a rounded oval face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 26,
+        "seed": 1,
+        "target": "a broad face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 28,
+        "seed": 7,
+        "target": "a pointed face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 30,
+        "seed": 42,
+        "target": "a narrow face",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 0,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 2,
+        "seed": 1,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 4,
+        "seed": 7,
+        "target": "short",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 6,
+        "seed": 42,
+        "target": "absent",
+        "rating": "uncertain"
+      },
+      {
+        "field": "hair",
+        "case": 8,
+        "seed": 0,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 10,
+        "seed": 1,
+        "target": "short",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 12,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 14,
+        "seed": 42,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 16,
+        "seed": 0,
+        "target": "short",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 18,
+        "seed": 1,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 20,
+        "seed": 7,
+        "target": "long",
+        "rating": "uncertain"
+      },
+      {
+        "field": "hair",
+        "case": 22,
+        "seed": 42,
+        "target": "short",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 24,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 26,
+        "seed": 1,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 28,
+        "seed": 7,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 30,
+        "seed": 42,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 0,
+        "seed": 0,
+        "target": "pale blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 2,
+        "seed": 1,
+        "target": "copper hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 4,
+        "seed": 7,
+        "target": "honey blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 6,
+        "seed": 42,
+        "target": "dark brown hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 8,
+        "seed": 0,
+        "target": "silver white hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 10,
+        "seed": 1,
+        "target": "pale blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 12,
+        "seed": 7,
+        "target": "copper hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 14,
+        "seed": 42,
+        "target": "honey blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 16,
+        "seed": 0,
+        "target": "dark brown hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 18,
+        "seed": 1,
+        "target": "slate gray hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 20,
+        "seed": 7,
+        "target": "golden blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 22,
+        "seed": 42,
+        "target": "copper hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 24,
+        "seed": 0,
+        "target": "honey blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 26,
+        "seed": 1,
+        "target": "dark brown hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 28,
+        "seed": 7,
+        "target": "slate gray hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 30,
+        "seed": 42,
+        "target": "pale blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 0,
+        "seed": 0,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 2,
+        "seed": 1,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 4,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 6,
+        "seed": 42,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 8,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 10,
+        "seed": 1,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 12,
+        "seed": 7,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 14,
+        "seed": 42,
+        "target": "absent",
+        "rating": "uncertain"
+      },
+      {
+        "field": "facial_hair",
+        "case": 16,
+        "seed": 0,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 18,
+        "seed": 1,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 20,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 22,
+        "seed": 42,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 24,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 26,
+        "seed": 1,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 28,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 30,
+        "seed": 42,
+        "target": "absent",
+        "rating": "uncertain"
+      },
+      {
+        "field": "glasses",
+        "case": 0,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 2,
+        "seed": 1,
+        "target": "present",
+        "rating": "uncertain"
+      },
+      {
+        "field": "glasses",
+        "case": 4,
+        "seed": 7,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 6,
+        "seed": 42,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 8,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 10,
+        "seed": 1,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 12,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 14,
+        "seed": 42,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 16,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 18,
+        "seed": 1,
+        "target": "present",
+        "rating": "uncertain"
+      },
+      {
+        "field": "glasses",
+        "case": 20,
+        "seed": 7,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 22,
+        "seed": 42,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 24,
+        "seed": 0,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 26,
+        "seed": 1,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 28,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 30,
+        "seed": 42,
+        "target": "absent",
+        "rating": "uncertain"
+      }
+    ],
+    "B": [
+      {
+        "field": "face_color",
+        "case": 0,
+        "seed": 0,
+        "target": "deep brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 2,
+        "seed": 1,
+        "target": "medium brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 4,
+        "seed": 7,
+        "target": "golden tan skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 6,
+        "seed": 42,
+        "target": "peach skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 8,
+        "seed": 0,
+        "target": "light beige skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 10,
+        "seed": 1,
+        "target": "dark brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 12,
+        "seed": 7,
+        "target": "dark brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 14,
+        "seed": 42,
+        "target": "golden tan skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 16,
+        "seed": 0,
+        "target": "light tan skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 18,
+        "seed": 1,
+        "target": "fair beige skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 20,
+        "seed": 7,
+        "target": "pale peach skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 22,
+        "seed": 42,
+        "target": "deep brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 24,
+        "seed": 0,
+        "target": "medium brown skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 26,
+        "seed": 1,
+        "target": "golden tan skin",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_color",
+        "case": 28,
+        "seed": 7,
+        "target": "peach skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_color",
+        "case": 30,
+        "seed": 42,
+        "target": "light beige skin",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 0,
+        "seed": 0,
+        "target": "a pointed face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 2,
+        "seed": 1,
+        "target": "a narrow face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 4,
+        "seed": 7,
+        "target": "an angular face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 6,
+        "seed": 42,
+        "target": "a broad face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 8,
+        "seed": 0,
+        "target": "an oval face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 10,
+        "seed": 1,
+        "target": "a rounded oval face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 12,
+        "seed": 7,
+        "target": "a broad face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 14,
+        "seed": 42,
+        "target": "a pointed face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 16,
+        "seed": 0,
+        "target": "a narrow face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 18,
+        "seed": 1,
+        "target": "an angular face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 20,
+        "seed": 7,
+        "target": "an oval face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 22,
+        "seed": 42,
+        "target": "an oval face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 24,
+        "seed": 0,
+        "target": "a rounded oval face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 26,
+        "seed": 1,
+        "target": "a broad face",
+        "rating": "uncertain"
+      },
+      {
+        "field": "face_shape",
+        "case": 28,
+        "seed": 7,
+        "target": "a pointed face",
+        "rating": "correct"
+      },
+      {
+        "field": "face_shape",
+        "case": 30,
+        "seed": 42,
+        "target": "a narrow face",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 0,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 2,
+        "seed": 1,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 4,
+        "seed": 7,
+        "target": "short",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 6,
+        "seed": 42,
+        "target": "absent",
+        "rating": "uncertain"
+      },
+      {
+        "field": "hair",
+        "case": 8,
+        "seed": 0,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 10,
+        "seed": 1,
+        "target": "short",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 12,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 14,
+        "seed": 42,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 16,
+        "seed": 0,
+        "target": "short",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 18,
+        "seed": 1,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 20,
+        "seed": 7,
+        "target": "long",
+        "rating": "uncertain"
+      },
+      {
+        "field": "hair",
+        "case": 22,
+        "seed": 42,
+        "target": "short",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 24,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 26,
+        "seed": 1,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 28,
+        "seed": 7,
+        "target": "long",
+        "rating": "correct"
+      },
+      {
+        "field": "hair",
+        "case": 30,
+        "seed": 42,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 0,
+        "seed": 0,
+        "target": "pale blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 2,
+        "seed": 1,
+        "target": "copper hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 4,
+        "seed": 7,
+        "target": "honey blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 6,
+        "seed": 42,
+        "target": "dark brown hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 8,
+        "seed": 0,
+        "target": "silver white hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 10,
+        "seed": 1,
+        "target": "pale blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 12,
+        "seed": 7,
+        "target": "copper hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 14,
+        "seed": 42,
+        "target": "honey blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 16,
+        "seed": 0,
+        "target": "dark brown hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 18,
+        "seed": 1,
+        "target": "slate gray hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 20,
+        "seed": 7,
+        "target": "golden blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 22,
+        "seed": 42,
+        "target": "copper hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 24,
+        "seed": 0,
+        "target": "honey blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 26,
+        "seed": 1,
+        "target": "dark brown hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 28,
+        "seed": 7,
+        "target": "slate gray hair",
+        "rating": "correct"
+      },
+      {
+        "field": "hair_color",
+        "case": 30,
+        "seed": 42,
+        "target": "pale blond hair",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 0,
+        "seed": 0,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 2,
+        "seed": 1,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 4,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 6,
+        "seed": 42,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 8,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 10,
+        "seed": 1,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 12,
+        "seed": 7,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 14,
+        "seed": 42,
+        "target": "absent",
+        "rating": "uncertain"
+      },
+      {
+        "field": "facial_hair",
+        "case": 16,
+        "seed": 0,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 18,
+        "seed": 1,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 20,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 22,
+        "seed": 42,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 24,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 26,
+        "seed": 1,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 28,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "facial_hair",
+        "case": 30,
+        "seed": 42,
+        "target": "absent",
+        "rating": "uncertain"
+      },
+      {
+        "field": "glasses",
+        "case": 0,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 2,
+        "seed": 1,
+        "target": "present",
+        "rating": "uncertain"
+      },
+      {
+        "field": "glasses",
+        "case": 4,
+        "seed": 7,
+        "target": "present",
+        "rating": "uncertain"
+      },
+      {
+        "field": "glasses",
+        "case": 6,
+        "seed": 42,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 8,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 10,
+        "seed": 1,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 12,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 14,
+        "seed": 42,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 16,
+        "seed": 0,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 18,
+        "seed": 1,
+        "target": "present",
+        "rating": "uncertain"
+      },
+      {
+        "field": "glasses",
+        "case": 20,
+        "seed": 7,
+        "target": "present",
+        "rating": "uncertain"
+      },
+      {
+        "field": "glasses",
+        "case": 22,
+        "seed": 42,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 24,
+        "seed": 0,
+        "target": "present",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 26,
+        "seed": 1,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 28,
+        "seed": 7,
+        "target": "absent",
+        "rating": "correct"
+      },
+      {
+        "field": "glasses",
+        "case": 30,
+        "seed": 42,
+        "target": "absent",
+        "rating": "uncertain"
+      }
+    ]
+  },
+  "notes": [
+    "Ratings recorded before reading the freshly concealed column key. Prior familiarity and apparent sharpness differences can compromise identity blinding.",
+    "Real train-only references used to compare named face shapes and color palettes. Fine shape judgments remain harder than broad presence/length.",
+    "ColumnA shape cases18 and26 uncertain. ColumnB shape largely unchanged in many edits; only clear requested contours counted.",
+    "Hair absent case6 leaves ambiguous reddish scalp texture; long-hair case20 remains ambiguous in both columns.",
+    "Fine hair-color changes match the supplied real references; hair shape can also drift, especially case2 and columnB case20.",
+    "Beard absence cases14 and30 remain ambiguous from jaw shading in both columns.",
+    "Thin glasses are ambiguous in cases2,18,30 in both, additionally cases4,20 in columnB.",
+    "Skin golden-tan case26 columnB remains too pale/ambiguous; other requested shades have visible matching palette shifts.",
+    "Quality and preservation: several face/hair/eye details change with the requested attribute; no all-attribute preservation guarantee. Images mostly recognizable, some blur/blockiness. This visual sample is insufficient for a KID conclusion.",
+    "No curly-texture requirement applied; generic short prompts not tested by this complete-caption comparison. Human review pending."
+  ]
+}

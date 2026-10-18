@@ -9,7 +9,7 @@ from pathlib import Path
 import torch
 from PIL import Image, ImageDraw
 
-from avatar_diffusion.attribute_probe import AttributeProbe
+from avatar_diffusion.reference_model import ReferenceAttributeProbe as AttributeProbe
 from experiments.shape_probe_ablation import gamma_transform
 
 

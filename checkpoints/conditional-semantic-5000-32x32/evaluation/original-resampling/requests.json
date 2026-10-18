@@ -1,0 +1,296 @@
+{
+  "cases": [
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 0
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 1
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 7
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 42
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 0
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 1
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 7
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 42
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 0
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 1
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 7
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "curly"
+      },
+      "seed": 42
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 0
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 1
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 7
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 42
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, short curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 0
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, short curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 1
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, short curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 7
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, short curly hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 42
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, short curly hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 0
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, short curly hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 1
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, short curly hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 7
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, short curly hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "short",
+        "hair_texture": "curly"
+      },
+      "seed": 42
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "straight"
+      },
+      "seed": 0
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "straight"
+      },
+      "seed": 1
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "straight"
+      },
+      "seed": 7
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+      "requested": {
+        "facial_hair": "present",
+        "hair_length": "long",
+        "hair_texture": "straight"
+      },
+      "seed": 42
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, long straight hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "long",
+        "hair_texture": "straight"
+      },
+      "seed": 0
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, long straight hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "long",
+        "hair_texture": "straight"
+      },
+      "seed": 1
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, long straight hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "long",
+        "hair_texture": "straight"
+      },
+      "seed": 7
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, no facial hair, long straight hair.",
+      "requested": {
+        "facial_hair": "absent",
+        "hair_length": "long",
+        "hair_texture": "straight"
+      },
+      "seed": 42
+    }
+  ],
+  "randomization": "Fresh SystemRandom column shuffle, independent of historical deterministic order; record ratings before opening key",
+  "reviewer": "assistant exploratory, not human validation",
+  "source_samples_sha256": "e6943c4cad812f1bed05668582f2c8b5f2aa49c05437ccb4983b932f183bf3a0",
+  "driver_sha256": "18bea56f98d1afd8c1eb31fe365d4fab8b8ee4ea38576912255faca585acfbfc"
+}

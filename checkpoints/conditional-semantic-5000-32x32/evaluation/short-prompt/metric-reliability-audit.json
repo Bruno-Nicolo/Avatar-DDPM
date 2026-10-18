@@ -1,0 +1,44 @@
+{
+  "discovered_during_post_result_disagreement_audit": true,
+  "scoring_rule_changed": false,
+  "original_decision_changed": false,
+  "real_validation_hair_by_target": {
+    "absent": {
+      "correct": 3,
+      "total": 7
+    },
+    "long": {
+      "correct": 189,
+      "total": 191
+    },
+    "other": {
+      "correct": 404,
+      "total": 410
+    },
+    "short": {
+      "correct": 347,
+      "total": 361
+    }
+  },
+  "candidate_short_test_hair_by_target": {
+    "absent": {
+      "correct": 0,
+      "total": 16
+    },
+    "long": {
+      "correct": 7,
+      "total": 24
+    },
+    "short": {
+      "correct": 23,
+      "total": 24
+    }
+  },
+  "candidate_visible_hair_length_accuracy": 0.625,
+  "candidate_visible_hair_length_correct": 30,
+  "candidate_visible_hair_length_total": 48,
+  "limitation": "Only3/7 real bald validation images correctly recognized. Do not interpret generated bald0/16 as zero true visual success. Small real-class count limits reliability. Long189/191 and short347/361 real recall are much higher; visible-hair candidate30/48 still below70 percent.",
+  "frozen_snapshot_hashes_verified": true,
+  "source_sha256": "80457289be7d0e8bccef4c6f41ae0532cc4c34998d859cdc2fe918612de7277c",
+  "protocol_sha256": "7410176416694ec1a71fb90917251b4e9710b1c63afec4ede40bdaf074401b77"
+}

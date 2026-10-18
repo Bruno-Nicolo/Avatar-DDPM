@@ -1,7 +1,7 @@
 """Compare full captions with visible major attributes, without changing the model.
 
 Run as a module with either `train STYLE` or `evaluate STYLE`, followed by the
-arguments of train_unconditional or evaluate_conditioning. Experimental weights
+arguments of train or evaluate_conditioning. Experimental weights
 must be sampled with the same caption style; they are not demo replacements.
 """
 
@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import sys
 
-from avatar_diffusion import dataset, evaluate_conditioning, train_unconditional
+from avatar_diffusion import dataset, evaluate_conditioning, train as trainer
 from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
 from avatar_diffusion.captions import caption_from_attributes
 
@@ -45,10 +45,10 @@ def main():
         raise ValueError("Use a new experiment output directory")
     protocol_path.write_text(json.dumps(protocol, indent=2) + "\n")
     if action == "train":
-        args = train_unconditional.build_parser().parse_args(arguments)
+        args = trainer.build_parser().parse_args(arguments)
         if not args.conditional or args.resume:
             raise ValueError("Caption ablations require conditional training from scratch")
-        train_unconditional.train(args)
+        trainer.train(args)
     else:
         checkpoint = Path(arguments[arguments.index("--checkpoint") + 1])
         training_protocol = json.loads((checkpoint.parent / "experiment.json").read_text())

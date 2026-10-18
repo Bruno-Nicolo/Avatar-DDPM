@@ -1,5 +1,7 @@
 # Conditional control on ordinary and compositional prompts
 
+New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
+
 This evaluation follows the [conditional training run](conditional.md). It measures whether changing text changes generated 32×32 pixels and the two attributes that define the held-out split. A lower DDPM noise MSE alone is insufficient evidence of prompt control.
 
 ## Independent attribute judge

@@ -14,9 +14,9 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from avatar_diffusion import evaluate_conditioning, sample_conditional, train_unconditional
+from avatar_diffusion import evaluate_conditioning, sample_conditional, train as trainer
 from avatar_diffusion.ddpm import timestep_embedding
-from avatar_diffusion.text_encoder import ConditionalUNet
+from avatar_diffusion.reference_model import ReferenceConditionalUNet as ConditionalUNet
 
 
 class TimeConditionedUNet(ConditionalUNet):
@@ -54,17 +54,17 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     (output / "experiment.json").write_text(json.dumps(protocol, indent=2) + "\n")
     if action == "train":
-        train_unconditional.ConditionalUNet = TimeConditionedUNet
-        args = train_unconditional.build_parser().parse_args(arguments)
+        trainer.ConditionalUNet = TimeConditionedUNet
+        args = trainer.build_parser().parse_args(arguments)
         if not args.conditional or args.resume:
             raise ValueError("The conditioning ablation requires conditional training from scratch")
-        train_unconditional.train(args)
+        trainer.train(args)
     else:
         checkpoint = Path(arguments[arguments.index("--checkpoint") + 1])
         training_protocol = json.loads((checkpoint.parent / "experiment.json").read_text())
         if training_protocol["source_sha256"] != protocol["source_sha256"]:
             raise ValueError("Training and evaluation must use the same conditioning experiment")
-        sample_conditional.ConditionalUNet = TimeConditionedUNet
+        sample_conditional.ReferenceConditionalUNet = TimeConditionedUNet
         sys.argv = [sys.argv[0], *arguments]
         evaluate_conditioning.main()
 

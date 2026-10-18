@@ -1,5 +1,7 @@
 # Text-conditioned DDPM
 
+New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
+
 ## Architecture and assignment scope
 
 The conditional model trains every weight from scratch: the existing 32×32 pixel-space U-Net, a two-layer Transformer text encoder, and cross-attention. It uses no pretrained encoder, diffusion model, VAE, or Diffusers pipeline.
@@ -15,7 +17,7 @@ The experiment uses Cartoon Set 10k, which the assignment permits, and the saved
 Run from the repository root:
 
 ```sh
-.venv/bin/python -m avatar_diffusion.train_unconditional \
+.venv/bin/python -m avatar_diffusion.train \
   --conditional --images 4 --validation-images 4 --batch-size 4 \
   --steps 8000 --device cpu --threads 4 \
   --eval-every 1000 --checkpoint-every 1000 --log-every 250 --samples 4 \
@@ -26,7 +28,7 @@ Run from the repository root:
   --output data/runs/conditional-coverage --count 16
 ```
 
-`train_unconditional` is the shared training entry point; `--conditional` enables the encoder and cross-attention. Omit the image limits for full-split training. Periodic grids use validation captions listed in `sample-prompts.json`; they are separate from the training-target reconstruction check.
+`train` is the shared training entry point; `--conditional` enables the encoder and cross-attention. Omit the image limits for full-split training. Periodic grids use validation captions listed in `sample-prompts.json`; they are separate from the training-target reconstruction check.
 
 The reconstruction check uses the four training captions and the same 16 seeds for each prompt, including identical reverse-process noise across prompts. It reports a requested-target confusion matrix, nearest-target accuracy, and acceptance within half the closest target-to-target foreground distance. The latter matches the unconditional tiny-set diagnostic. It also compares noise MSE with correct and cyclically shuffled captions on identical corruptions, and reports mean pairwise RGB RMSE across seeds for each prompt. Pixel distances are measured in [0,1]; they are not perceptual metrics.
 

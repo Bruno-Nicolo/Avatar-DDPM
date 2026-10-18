@@ -1,3 +1,9 @@
+> Historical experiment record. Commands and frozen hashes below refer to the
+> SiLU implementation at commit `43e6995070623fc1f047941345a479920baae15a`.
+> Reproduce those runs at that revision. New course-model training uses GELU;
+> see [the course model notes](../docs/course-model.md). Original decisions and
+> source hashes have not been updated to accept the refactored implementation.
+
 # Focused caption experiment
 
 This directory contains development experiments, separate from the demo and
@@ -1317,3 +1323,44 @@ features, ratings, provenance and decision are archived.
 
 
 The user subsequently explicitly selected corrected1024/32k for the demo after reviewing these results. The checkpoint is now used explicitly; the original failed experimental acceptance decision and all short-prompt/preservation limitations remain unchanged.
+
+### Conditioning locale, didascalie brevi
+
+I confronti con teacher/giudice qualificati, didascalie parziali e pesi maggiori
+su capelli/colore sono completati. I miglioramenti parziali non risolvono il
+prompt breve seed42; i risultati falliti restano conservati. Vedere
+`docs/local-attribute-conditioning-full-teachers.md`,
+`docs/partial-semantic-conditioning.md` e
+`docs/reweighted-semantic-conditioning.md`.
+
+La prova successiva dichiara una CrossEntropy ausiliaria sul testo, solo in
+training, contro un controllo identico con coefficiente zero. Il protocollo
+è `results/text-semantic-conditioning-protocol.json`, il coordinatore
+`text_semantic_conditioning.py` e il documento
+`docs/text-semantic-conditioning.md`. Nessuna promozione automatica della demo.
+
+La prova testuale è ora conclusa e fallita; il prototipo eseguibile è archiviato.
+Il confronto successivo `noise_semantic_conditioning.py` modifica soltanto il
+peso minimo della CE semantica ai livelli di rumore alti. Protocollo e criteri
+sono in `results/noise-semantic-conditioning-protocol.json` e
+`docs/noise-semantic-conditioning.md`.
+
+La prova sul rumore alto è conclusa e fallita sul caso originale, con guadagni
+parziali sugli score automatici. `balanced_semantic_conditioning.py` confronta
+ora la CE dei capelli con e senza pesi inversi alle frequenze dei5.000 esempi
+train, a parità di tutti gli altri fattori. Vedere
+`docs/balanced-semantic-conditioning.md` e il protocollo omonimo in `results/`.
+
+La CE dei capelli bilanciata non supera il controllo ed è archiviata. La prova
+`covered_semantic_conditioning.py` confronta ora una copertura deterministica
+delle didascalie brevi e dei sinonimi, qualificata prima del training sui soli
+5.000 esempi train. Vedere `docs/covered-semantic-conditioning.md` e il protocollo
+omonimo in `results/`. Nessun testo di inferenza viene riscritto.
+
+La politica coperta passa l'audit dei testi ma non il controllo generativo.
+La diagnosi train-only con etichette dirette nei bias temporali non sostiene
+l'adozione di quella struttura al budget testato. `resampled_semantic_conditioning.py`
+confronta ora il campionamento uniforme delle290 celle forma/capelli/presenza
+di barba con il passaggio mescolato sui medesimi5.000 file; loss e modello sono
+identici. Vedere `docs/resampled-semantic-conditioning.md`. I cicli con
+ripetizione sono riportati come presentazioni, non come epoche complete.

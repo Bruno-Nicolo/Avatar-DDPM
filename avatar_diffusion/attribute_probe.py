@@ -18,22 +18,38 @@ from avatar_diffusion.reproducibility import configure, environment
 class AttributeProbe(nn.Module):
     """Predict the two held-out attributes from 32×32 pixels, without pretrained weights."""
 
-    def __init__(self):
+    def __init__(self, activation=nn.GELU):
         super().__init__()
         layers = []
         channels = 3
         for width in (32, 64, 128):
             layers.extend((nn.Conv2d(channels, width, 3, padding=1), nn.BatchNorm2d(width),
-                           nn.SiLU(), nn.AvgPool2d(2)))
+                           activation(), nn.AvgPool2d(2)))
             channels = width
         self.features = nn.Sequential(*layers)
-        self.hidden = nn.Sequential(nn.Flatten(), nn.Linear(128 * 4 * 4, 128), nn.SiLU())
+        self.hidden = nn.Sequential(nn.Flatten(), nn.Linear(128 * 4 * 4, 128), activation())
         self.color = nn.Linear(128, 11)
         self.shape = nn.Linear(128, 7)
 
     def forward(self, images):
         hidden = self.hidden(self.features(images))
         return self.color(hidden), self.shape(hidden)
+
+
+def load_probe(path: Path, *, reference: bool = False):
+    """Load a judge with an explicitly matched activation architecture."""
+    saved = torch.load(path, map_location="cpu", weights_only=True)
+    if reference:
+        from avatar_diffusion.reference_model import ReferenceAttributeProbe
+        if "activation" in saved:
+            raise ValueError("Expected an original SiLU reference judge")
+        model = ReferenceAttributeProbe()
+    else:
+        if saved.get("activation") != "gelu":
+            raise ValueError("Expected a retrained GELU judge; use --reference for historical evaluations")
+        model = AttributeProbe()
+    model.load_state_dict(saved["model"])
+    return model.eval()
 
 
 def split_names(manifest: dict, split: str) -> list[str]:
@@ -101,7 +117,7 @@ def train_probe(manifest_path: Path, data_root: Path, output: Path, epochs: int 
             best_score = score
             torch.save({"model": model.state_dict(), "selected_epoch": epoch + 1,
                         "validation": row["validation"], "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
-                        "train_count": len(train_images), "environment": environment()}, output / "probe.pt")
+                        "train_count": len(train_images), "activation": "gelu", "environment": environment()}, output / "probe.pt")
     (output / "history.json").write_text(json.dumps(history, indent=2) + "\n")
     selected = torch.load(output / "probe.pt", map_location="cpu", weights_only=True)
     model.load_state_dict(selected["model"])

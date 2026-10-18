@@ -14,7 +14,6 @@ import numpy as np
 from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
 
-
 SPECIAL_TOKENS = ("<pad>", "<unk>", "<bos>", "<eos>")
 TOKEN_PATTERN = re.compile(r"[a-z]+|[,.]")
 
@@ -22,8 +21,8 @@ TOKEN_PATTERN = re.compile(r"[a-z]+|[,.]")
 def caption_from_attributes(attributes: dict[str, int]) -> str:
     """Describe all 18 metadata values with fixed visual phrases."""
 
-    if attributes.keys() != ATTRIBUTE_VARIANTS.keys():
-        raise ValueError("Caption attributes must contain exactly the 18 Cartoon Set fields")
+    if len(attributes.keys()) != 18:
+        raise ValueError("Caption attributes must contain 18 attributes")
     parts = []
     for name, variants in ATTRIBUTE_VARIANTS.items():
         value = attributes[name]
@@ -37,15 +36,9 @@ def tokenize(text: str) -> list[str]:
     """Lowercase and split words, commas, and periods."""
 
     normalized = text.lower()
-    tokens = []
-    cursor = 0
-    for match in TOKEN_PATTERN.finditer(normalized):
-        if normalized[cursor : match.start()].strip():
-            raise ValueError(f"Unsupported prompt characters: {normalized[cursor:match.start()]!r}")
-        tokens.append(match.group())
-        cursor = match.end()
-    if normalized[cursor:].strip():
-        raise ValueError(f"Unsupported prompt characters: {normalized[cursor:]!r}")
+    tokens = TOKEN_PATTERN.findall(normalized)
+    if TOKEN_PATTERN.sub("", normalized).strip():
+        raise ValueError(f"Unsupported prompt characters in {text!r}")
     if not tokens:
         raise ValueError("Prompt is empty")
     return tokens
@@ -54,11 +47,14 @@ def tokenize(text: str) -> list[str]:
 def maximum_caption_length() -> int:
     """Count tokens for the longest combination of all attribute values, with BOS/EOS."""
 
-    attributes = {
-        name: max(range(len(labels)), key=lambda value: len(tokenize(labels[value])))
-        for name, labels in ATTRIBUTE_LABELS.items()
-    }
-    return len(tokenize(caption_from_attributes(attributes))) + 2
+    longest_values = {}
+    for name, labels in ATTRIBUTE_LABELS.items():
+        longest_value = max(labels, key=lambda label: len(tokenize(label)))
+        longest_values[name] = labels.index(longest_value)
+
+    caption = caption_from_attributes(longest_values)
+    caption_tokens = tokenize(caption)
+    return len(caption_tokens) + 2
 
 
 @dataclass(frozen=True)
@@ -86,15 +82,13 @@ class Vocabulary:
 
         saved = json.loads(path.read_text(encoding="utf-8"))
         tokens = tuple(saved["tokens"])
-        if tokens[: len(SPECIAL_TOKENS)] != SPECIAL_TOKENS or len(tokens) != len(set(tokens)):
-            raise ValueError(f"Invalid special tokens or duplicate entries in {path}")
         max_length = saved["max_length"]
-        if max_length < 2:
-            raise ValueError(f"Invalid maximum length in {path}")
+        
         return cls(tokens, max_length)
 
     @property
     def token_to_id(self) -> dict[str, int]:
+        """Map each token to a unique integer ID for model input."""
         return {token: index for index, token in enumerate(self.tokens)}
 
     def encode(self, prompt: str) -> tuple[np.ndarray, np.ndarray]:

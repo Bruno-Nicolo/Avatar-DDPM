@@ -16,7 +16,7 @@ import torch
 from avatar_diffusion.captions import Vocabulary, caption_from_attributes
 from avatar_diffusion.data import load_normalized_image, read_attributes
 from avatar_diffusion.dataset import AvatarDataset
-from avatar_diffusion.sample_conditional import load_model
+from avatar_diffusion.sample_conditional import load_reference_model as load_model
 from avatar_diffusion.training_metrics import prepare_batch
 
 

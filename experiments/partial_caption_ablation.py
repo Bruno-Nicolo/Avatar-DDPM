@@ -12,7 +12,7 @@ import sys
 
 import torch
 
-from avatar_diffusion import evaluate_conditioning, train_unconditional
+from avatar_diffusion import evaluate_conditioning, train as trainer
 from avatar_diffusion.attribute_labels import ATTRIBUTE_LABELS
 from avatar_diffusion.captions import Vocabulary, caption_from_attributes
 from avatar_diffusion.training_metrics import prepare_batch
@@ -67,7 +67,7 @@ def main():
     if action == "train":
         if style != "partial":
             raise ValueError("The full-caption control uses the unchanged standard trainer")
-        args = train_unconditional.build_parser().parse_args(arguments)
+        args = trainer.build_parser().parse_args(arguments)
         if not args.conditional:
             raise ValueError("Partial captions require conditional training")
         step = 0
@@ -85,14 +85,14 @@ def main():
             return prepare_batch(model, batch, device)
 
         # Only the trainer's batch preparation changes; validation retains full text.
-        train_unconditional.prepare_batch = prepare_partial
+        trainer.prepare_batch = prepare_partial
         protocol["policy"] = {"full_probability": .5, "partial_clause_count": "uniform 1..17",
                               "subset": "uniform without replacement, original order",
                               "augmentation_seed": "training seed + 100000 + completed steps",
                               "validation_captions": "full"}
         output.mkdir(parents=True, exist_ok=True)
         (output / "experiment.json").write_text(json.dumps(protocol, indent=2) + "\n")
-        train_unconditional.train(args)
+        trainer.train(args)
     else:
         if style not in ("full", "face"):
             raise ValueError("Evaluation style must be full or face")

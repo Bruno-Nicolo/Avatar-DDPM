@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw
 
 from avatar_diffusion.data import load_normalized_image
 from avatar_diffusion.ddpm import DDPM, UNet
+from avatar_diffusion.reference_model import ReferenceUNet
 
 
 def compare_targets(samples: torch.Tensor, targets: torch.Tensor) -> dict:
@@ -86,7 +87,15 @@ def evaluate(args: argparse.Namespace) -> dict:
     torch.use_deterministic_algorithms(True)
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     config = checkpoint["config"]
-    model = DDPM(UNet(config["base_channels"]), config["timesteps"])
+    if args.reference:
+        if "architecture" in config:
+            raise ValueError("Expected an original SiLU checkpoint")
+        denoiser = ReferenceUNet(config["base_channels"])
+    else:
+        if config.get("architecture") != "gelu_course":
+            raise ValueError("Expected a GELU checkpoint; use --reference for original SiLU weights")
+        denoiser = UNet(config["base_channels"])
+    model = DDPM(denoiser, config["timesteps"])
     model.load_state_dict(checkpoint["model"])
     model.eval()
     names = checkpoint["training_images"]

@@ -4,7 +4,7 @@ import unittest
 
 import torch
 
-from avatar_diffusion.text_encoder import ConditionalUNet
+from avatar_diffusion.reference_model import ReferenceConditionalUNet as ConditionalUNet
 from experiments.time_conditioning_ablation import TimeConditionedUNet
 
 

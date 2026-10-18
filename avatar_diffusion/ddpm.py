@@ -24,37 +24,58 @@ def timestep_embedding(timesteps: torch.Tensor, width: int) -> torch.Tensor:
 class ResidualBlock(nn.Module):
     """Apply two convolutions and add a learned diffusion-time bias."""
 
-    def __init__(self, in_channels: int, out_channels: int, time_channels: int):
+    def __init__(self, in_channels: int, out_channels: int, time_channels: int, activation=nn.GELU):
         super().__init__()
-        self.first = nn.Sequential(nn.GroupNorm(8, in_channels), nn.SiLU(), nn.Conv2d(in_channels, out_channels, 3, padding=1))
+        self.first = nn.Sequential(
+            nn.GroupNorm(8, in_channels),
+            activation(),
+            nn.Conv2d(in_channels, out_channels, 3, padding=1),
+        )
         self.time = nn.Linear(time_channels, out_channels)
-        self.second = nn.Sequential(nn.GroupNorm(8, out_channels), nn.SiLU(), nn.Conv2d(out_channels, out_channels, 3, padding=1))
+        self.time_activation = activation()
+        self.second = nn.Sequential(
+            nn.GroupNorm(8, out_channels),
+            activation(),
+            nn.Conv2d(out_channels, out_channels, 3, padding=1),
+        )
         self.skip = nn.Conv2d(in_channels, out_channels, 1) if in_channels != out_channels else nn.Identity()
 
     def forward(self, image: torch.Tensor, time: torch.Tensor) -> torch.Tensor:
-        hidden = self.first(image) + self.time(F.silu(time))[:, :, None, None]
+        time_bias = self.time(self.time_activation(time))[:, :, None, None]
+        hidden = self.first(image) + time_bias
         return self.skip(image) + self.second(hidden)
 
 
 class UNet(nn.Module):
-    """Predict noise at 32×32 using 32×32, 16×16, and 8×8 features."""
+    """Predict noise using GELU and 32×32, 16×16, and 8×8 features.
 
-    def __init__(self, base_channels: int = 32):
+    The activation argument is reserved for the explicitly frozen reference model.
+    The final convolution has no activation because Gaussian noise is unbounded."""
+
+    def __init__(self, base_channels: int = 32, activation=nn.GELU):
         super().__init__()
         if base_channels < 8 or base_channels % 8:
             raise ValueError("base_channels must be a multiple of 8 and at least 8")
         c = base_channels
-        self.time = nn.Sequential(nn.Linear(c, c * 4), nn.SiLU(), nn.Linear(c * 4, c * 4))
+        self.time = nn.Sequential(
+            nn.Linear(c, c * 4),
+            activation(),
+            nn.Linear(c * 4, c * 4),
+        )
         self.input = nn.Conv2d(5, c, 3, padding=1)
         coordinates = torch.linspace(-1, 1, 32)
         y, x = torch.meshgrid(coordinates, coordinates, indexing="ij")
         self.register_buffer("coordinates", torch.stack((x, y))[None], persistent=False)
-        self.down32 = ResidualBlock(c, c, c * 4)
-        self.down16 = ResidualBlock(c, c * 2, c * 4)
-        self.middle = ResidualBlock(c * 2, c * 2, c * 4)
-        self.up16 = ResidualBlock(c * 4, c, c * 4)
-        self.up32 = ResidualBlock(c * 2, c, c * 4)
-        self.output = nn.Sequential(nn.GroupNorm(8, c), nn.SiLU(), nn.Conv2d(c, 3, 3, padding=1))
+        self.down32 = ResidualBlock(c, c, c * 4, activation)
+        self.down16 = ResidualBlock(c, c * 2, c * 4, activation)
+        self.middle = ResidualBlock(c * 2, c * 2, c * 4, activation)
+        self.up16 = ResidualBlock(c * 4, c, c * 4, activation)
+        self.up32 = ResidualBlock(c * 2, c, c * 4, activation)
+        self.output = nn.Sequential(
+            nn.GroupNorm(8, c),
+            activation(),
+            nn.Conv2d(c, 3, 3, padding=1),
+        )
         self.downsample = nn.AvgPool2d(2)
 
     def forward(self, image: torch.Tensor, timesteps: torch.Tensor, context=None) -> torch.Tensor:
@@ -64,9 +85,12 @@ class UNet(nn.Module):
         positioned = torch.cat((image, self.coordinates.expand(image.shape[0], -1, -1, -1)), dim=1)
         high = self.down32(self.input(positioned), time)
         low = self.down16(self.downsample(high), time)
-        middle = self.condition(self.middle(self.downsample(low), time), context)
-        low = self.up16(torch.cat((F.interpolate(middle, scale_factor=2, mode="nearest"), low), dim=1), time)
-        high = self.up32(torch.cat((F.interpolate(low, scale_factor=2, mode="nearest"), high), dim=1), time)
+        middle = self.middle(self.downsample(low), time)
+        middle = self.condition(middle, context)
+        upsampled = F.interpolate(middle, scale_factor=2, mode="nearest")
+        low = self.up16(torch.cat((upsampled, low), dim=1), time)
+        upsampled = F.interpolate(low, scale_factor=2, mode="nearest")
+        high = self.up32(torch.cat((upsampled, high), dim=1), time)
         return self.output(high)
 
     def condition(self, features, context):
@@ -110,7 +134,9 @@ class DDPM(nn.Module):
     def loss(self, clean: torch.Tensor, timesteps: torch.Tensor, noise: torch.Tensor, context=None) -> torch.Tensor:
         """Mean squared error between injected and predicted Gaussian noise."""
 
-        return F.mse_loss(self.predict(self.noisy_image(clean, timesteps, noise), timesteps, context), noise)
+        noisy = self.noisy_image(clean, timesteps, noise)
+        predicted_noise = self.predict(noisy, timesteps, context)
+        return F.mse_loss(predicted_noise, noise)
 
     def predict(self, image, timesteps, context=None):
         """Predict noise with optional encoded text and its validity mask."""

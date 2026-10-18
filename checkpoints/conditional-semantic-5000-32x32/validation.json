@@ -1,0 +1,8 @@
+{
+  "tests": 146,
+  "passed": true,
+  "smoke_prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+  "seed": 42,
+  "exact_evaluated_candidate_pixels_reproduced": true,
+  "checkpoint_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b"
+}

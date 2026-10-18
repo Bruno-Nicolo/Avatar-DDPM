@@ -3,16 +3,17 @@
 import torch
 from torch import nn
 
-from avatar_diffusion.ddpm import UNet
-
 
 class TextEncoder(nn.Module):
     """Encode valid tokens with learned positions and two Transformer layers."""
 
     def __init__(self, vocabulary_size: int, max_length: int, width: int = 64):
         super().__init__()
+        # Embeddings map token IDs to trainable vectors; ID 0 is reserved for padding.
         self.tokens = nn.Embedding(vocabulary_size, width, padding_idx=0)
+        # Position vectors let the Transformer distinguish token order.
         self.positions = nn.Embedding(max_length, width)
+        # Self-attention lets each token representation use context from other tokens.
         self.layers = nn.ModuleList([
             nn.TransformerEncoderLayer(width, 4, width * 4, dropout=0.0,
                                        activation="gelu", batch_first=True, norm_first=True)
@@ -25,31 +26,11 @@ class TextEncoder(nn.Module):
             raise ValueError("Expected token IDs and a matching Boolean validity mask")
         if not valid.any(dim=1).all():
             raise ValueError("Each caption must contain at least one valid token")
-        hidden = self.tokens(ids) + self.positions(torch.arange(ids.shape[1], device=ids.device))[None]
+        positions = torch.arange(ids.shape[1], device=ids.device)
+        # Sum token meaning and position so the model receives both.
+        hidden = self.tokens(ids) + self.positions(positions)[None]
         for layer in self.layers:
+            # The mask prevents padded positions from acting as keys in attention.
             hidden = layer(hidden, src_key_padding_mask=~valid)
+        # Normalize the representations and keep padding out of downstream computation.
         return self.norm(hidden).masked_fill(~valid[..., None], 0)
-
-
-class ConditionalUNet(UNet):
-    """Attend from the 8×8 image features to text tokens encoded from scratch."""
-
-    def __init__(self, vocabulary_size: int, max_length: int, base_channels: int = 32):
-        super().__init__(base_channels)
-        self.text_encoder = TextEncoder(vocabulary_size, max_length)
-        width = base_channels * 2
-        self.query_norm = nn.LayerNorm(width)
-        self.cross_attention = nn.MultiheadAttention(width, 4, kdim=64, vdim=64, batch_first=True)
-
-    def encode_text(self, ids, valid):
-        """Return token features and mask; cache this pair during reverse sampling."""
-        return self.text_encoder(ids, valid), valid
-
-    def condition(self, features, context):
-        if context is None:
-            raise ValueError("ConditionalUNet requires encoded text")
-        tokens, valid = context
-        queries = features.flatten(2).transpose(1, 2)
-        attended, _ = self.cross_attention(self.query_norm(queries), tokens, tokens,
-                                           key_padding_mask=~valid, need_weights=False)
-        return (queries + attended).transpose(1, 2).reshape_as(features)

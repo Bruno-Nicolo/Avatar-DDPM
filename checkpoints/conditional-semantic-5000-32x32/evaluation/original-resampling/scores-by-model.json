@@ -1,0 +1,30 @@
+{
+  "scores": {
+    "candidate": {
+      "facial_hair": 0.65625,
+      "hair_length": 0.84375,
+      "hair_texture": 0.0625
+    },
+    "control": {
+      "facial_hair": 0.65625,
+      "hair_length": 0.84375,
+      "hair_texture": 0.0625
+    }
+  },
+  "delta": {
+    "facial_hair": 0.0,
+    "hair_length": 0.0,
+    "hair_texture": 0.0
+  },
+  "gates": {
+    "mean_gain_10pp": false,
+    "each_attribute_within_5pp": true,
+    "exact_case3_all_clear": false
+  },
+  "human_review": "pending",
+  "column_key": {
+    "A": "candidate",
+    "B": "control"
+  },
+  "ratings_sha256": "95d04fbe7aca4417125ae22266f8086653aa3700941ea568de8cf1011011ee42"
+}

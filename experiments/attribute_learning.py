@@ -12,12 +12,12 @@ from unittest.mock import patch
 import torch
 from PIL import Image, ImageDraw
 
-from avatar_diffusion import train_unconditional
-from avatar_diffusion.attribute_probe import AttributeProbe
+from avatar_diffusion import train as trainer
+from avatar_diffusion.reference_model import ReferenceAttributeProbe as AttributeProbe
 from avatar_diffusion.captions import Vocabulary, caption_from_attributes
 from avatar_diffusion.data import load_normalized_image, read_attributes
 from avatar_diffusion.evaluate_overfit import compare_targets
-from avatar_diffusion.sample_conditional import load_model, sample_prompt
+from avatar_diffusion.sample_conditional import load_reference_model as load_model, sample_prompt
 from avatar_diffusion.training_metrics import prepare_batch
 from experiments.caption_order import digest, reorder_caption
 from experiments.caption_order_training import shuffle_batch
@@ -63,7 +63,7 @@ def train(style,arguments):
     for name,expected in protocol['source_sha256'].items():
         if digest(Path(name))!=expected:
             raise ValueError(f'Frozen source changed: {name}')
-    args = train_unconditional.build_parser().parse_args(arguments)
+    args = trainer.build_parser().parse_args(arguments)
     if (not args.conditional or args.resume or args.steps!=8000 or args.batch_size!=8
             or not args.training_selection or digest(args.training_selection)!=protocol['selection_sha256']):
         raise ValueError('Use the frozen eight-image selection, batch eight, 8k updates from scratch')
@@ -89,8 +89,8 @@ def train(style,arguments):
         changed = shuffle_batch(batch,vocabulary,args.seed,step) if style=='mixed' else batch
         step += 1
         return prepare_batch(model,changed,device)
-    with patch.object(train_unconditional,'prepare_batch',prepare_mixed):
-        return train_unconditional.train(args)
+    with patch.object(trainer,'prepare_batch',prepare_mixed):
+        return trainer.train(args)
 
 
 @torch.no_grad()

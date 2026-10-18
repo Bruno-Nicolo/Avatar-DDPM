@@ -1,0 +1,567 @@
+{
+  "experiment": "Fixed32 short English requests with practical coarse conditioning targets",
+  "created_before_generating_comparison_images": true,
+  "requests": [
+    {
+      "index": 0,
+      "group": "covered_shape_hair_beard",
+      "prompt": "a cartoon avatar with a round face, with facial hair, long hair.",
+      "targets": {
+        "face_shape": "a round face",
+        "facial_hair": "present",
+        "hair": "long"
+      }
+    },
+    {
+      "index": 1,
+      "group": "covered_shape_hair_beard",
+      "prompt": "a cartoon avatar with short hair, no facial hair, an oval face.",
+      "targets": {
+        "hair": "short",
+        "facial_hair": "absent",
+        "face_shape": "an oval face"
+      }
+    },
+    {
+      "index": 2,
+      "group": "covered_shape_hair_beard",
+      "prompt": "a cartoon avatar with a narrow face, a full beard, a bald head.",
+      "targets": {
+        "face_shape": "a narrow face",
+        "facial_hair": "present",
+        "hair": "absent"
+      }
+    },
+    {
+      "index": 3,
+      "group": "covered_shape_hair_beard",
+      "prompt": "a cartoon avatar with a bald head, no facial hair, a pointed face.",
+      "targets": {
+        "hair": "absent",
+        "facial_hair": "absent",
+        "face_shape": "a pointed face"
+      }
+    },
+    {
+      "index": 4,
+      "group": "covered_shape_hair_beard",
+      "prompt": "a cartoon avatar with a broad face, with facial hair, long straight hair.",
+      "targets": {
+        "face_shape": "a broad face",
+        "facial_hair": "present",
+        "hair": "long"
+      }
+    },
+    {
+      "index": 5,
+      "group": "covered_shape_hair_beard",
+      "prompt": "a cartoon avatar with short side swept hair, no facial hair, an angular face.",
+      "targets": {
+        "hair": "short",
+        "facial_hair": "absent",
+        "face_shape": "an angular face"
+      }
+    },
+    {
+      "index": 6,
+      "group": "covered_shape_hair_beard",
+      "prompt": "a cartoon avatar with a rounded oval face, a full beard, a bald head.",
+      "targets": {
+        "face_shape": "a rounded oval face",
+        "facial_hair": "present",
+        "hair": "absent"
+      }
+    },
+    {
+      "index": 7,
+      "group": "covered_shape_hair_beard",
+      "prompt": "a cartoon avatar with a bald head, no facial hair, a round face.",
+      "targets": {
+        "hair": "absent",
+        "facial_hair": "absent",
+        "face_shape": "a round face"
+      }
+    },
+    {
+      "index": 8,
+      "group": "covered_colors_glasses",
+      "prompt": "a cartoon avatar with deep brown skin, pale blond hair, with glasses.",
+      "targets": {
+        "face_color": "deep brown skin",
+        "hair_color": "pale blond hair",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 9,
+      "group": "covered_colors_glasses",
+      "prompt": "a cartoon avatar with no glasses, golden blond hair, dark brown skin.",
+      "targets": {
+        "glasses": "absent",
+        "hair_color": "golden blond hair",
+        "face_color": "dark brown skin"
+      }
+    },
+    {
+      "index": 10,
+      "group": "covered_colors_glasses",
+      "prompt": "a cartoon avatar with medium brown skin, copper hair, thin framed glasses.",
+      "targets": {
+        "face_color": "medium brown skin",
+        "hair_color": "copper hair",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 11,
+      "group": "covered_colors_glasses",
+      "prompt": "a cartoon avatar with no glasses, auburn hair, warm brown skin.",
+      "targets": {
+        "glasses": "absent",
+        "hair_color": "auburn hair",
+        "face_color": "warm brown skin"
+      }
+    },
+    {
+      "index": 12,
+      "group": "covered_colors_glasses",
+      "prompt": "a cartoon avatar with golden tan skin, honey blond hair, with glasses.",
+      "targets": {
+        "face_color": "golden tan skin",
+        "hair_color": "honey blond hair",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 13,
+      "group": "covered_colors_glasses",
+      "prompt": "a cartoon avatar with no glasses, chestnut brown hair, light tan skin.",
+      "targets": {
+        "glasses": "absent",
+        "hair_color": "chestnut brown hair",
+        "face_color": "light tan skin"
+      }
+    },
+    {
+      "index": 14,
+      "group": "covered_colors_glasses",
+      "prompt": "a cartoon avatar with peach skin, dark brown hair, thin framed glasses.",
+      "targets": {
+        "face_color": "peach skin",
+        "hair_color": "dark brown hair",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 15,
+      "group": "covered_colors_glasses",
+      "prompt": "a cartoon avatar with no glasses, black hair, fair beige skin.",
+      "targets": {
+        "glasses": "absent",
+        "hair_color": "black hair",
+        "face_color": "fair beige skin"
+      }
+    },
+    {
+      "index": 16,
+      "group": "mixed_shape_skin_glasses",
+      "prompt": "a cartoon avatar with a round face, light beige skin, no glasses.",
+      "targets": {
+        "face_shape": "a round face",
+        "face_color": "light beige skin",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 17,
+      "group": "mixed_shape_skin_glasses",
+      "prompt": "a cartoon avatar with pale peach skin, with glasses, an oval face.",
+      "targets": {
+        "face_color": "pale peach skin",
+        "glasses": "present",
+        "face_shape": "an oval face"
+      }
+    },
+    {
+      "index": 18,
+      "group": "mixed_shape_skin_glasses",
+      "prompt": "a cartoon avatar with a narrow face, very pale skin, no glasses.",
+      "targets": {
+        "face_shape": "a narrow face",
+        "face_color": "very pale skin",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 19,
+      "group": "mixed_shape_skin_glasses",
+      "prompt": "a cartoon avatar with deep brown skin, thin framed glasses, a pointed face.",
+      "targets": {
+        "face_color": "deep brown skin",
+        "glasses": "present",
+        "face_shape": "a pointed face"
+      }
+    },
+    {
+      "index": 20,
+      "group": "mixed_shape_skin_glasses",
+      "prompt": "a cartoon avatar with a broad face, medium brown skin, no glasses.",
+      "targets": {
+        "face_shape": "a broad face",
+        "face_color": "medium brown skin",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 21,
+      "group": "mixed_shape_skin_glasses",
+      "prompt": "a cartoon avatar with golden tan skin, with glasses, an angular face.",
+      "targets": {
+        "face_color": "golden tan skin",
+        "glasses": "present",
+        "face_shape": "an angular face"
+      }
+    },
+    {
+      "index": 22,
+      "group": "mixed_shape_skin_glasses",
+      "prompt": "a cartoon avatar with a rounded oval face, peach skin, no glasses.",
+      "targets": {
+        "face_shape": "a rounded oval face",
+        "face_color": "peach skin",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 23,
+      "group": "mixed_shape_skin_glasses",
+      "prompt": "a cartoon avatar with light beige skin, thin framed glasses, a round face.",
+      "targets": {
+        "face_color": "light beige skin",
+        "glasses": "present",
+        "face_shape": "a round face"
+      }
+    },
+    {
+      "index": 24,
+      "group": "mixed_hair_color_beard",
+      "prompt": "a cartoon avatar with long hair, slate gray hair, no facial hair.",
+      "targets": {
+        "hair": "long",
+        "hair_color": "slate gray hair",
+        "facial_hair": "absent"
+      }
+    },
+    {
+      "index": 25,
+      "group": "mixed_hair_color_beard",
+      "prompt": "a cartoon avatar with silver white hair, with facial hair, short hair.",
+      "targets": {
+        "hair_color": "silver white hair",
+        "facial_hair": "present",
+        "hair": "short"
+      }
+    },
+    {
+      "index": 26,
+      "group": "mixed_hair_color_beard",
+      "prompt": "a cartoon avatar with long wavy hair, pale blond hair, no facial hair.",
+      "targets": {
+        "hair": "long",
+        "hair_color": "pale blond hair",
+        "facial_hair": "absent"
+      }
+    },
+    {
+      "index": 27,
+      "group": "mixed_hair_color_beard",
+      "prompt": "a cartoon avatar with golden blond hair, a full beard, a close buzz cut.",
+      "targets": {
+        "hair_color": "golden blond hair",
+        "facial_hair": "present",
+        "hair": "short"
+      }
+    },
+    {
+      "index": 28,
+      "group": "mixed_hair_color_beard",
+      "prompt": "a cartoon avatar with long straight hair, copper hair, no facial hair.",
+      "targets": {
+        "hair": "long",
+        "hair_color": "copper hair",
+        "facial_hair": "absent"
+      }
+    },
+    {
+      "index": 29,
+      "group": "mixed_hair_color_beard",
+      "prompt": "a cartoon avatar with auburn hair, with facial hair, short side swept hair.",
+      "targets": {
+        "hair_color": "auburn hair",
+        "facial_hair": "present",
+        "hair": "short"
+      }
+    },
+    {
+      "index": 30,
+      "group": "mixed_hair_color_beard",
+      "prompt": "a cartoon avatar with long wavy hair, dark brown hair, no facial hair.",
+      "targets": {
+        "hair": "long",
+        "hair_color": "dark brown hair",
+        "facial_hair": "absent"
+      }
+    },
+    {
+      "index": 31,
+      "group": "mixed_hair_color_beard",
+      "prompt": "a cartoon avatar with black hair, a full beard, a close buzz cut.",
+      "targets": {
+        "hair_color": "black hair",
+        "facial_hair": "present",
+        "hair": "short"
+      }
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    7,
+    42
+  ],
+  "visual_seed_indices": [
+    3,
+    2,
+    3,
+    0,
+    2,
+    0,
+    0,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    3,
+    2,
+    2,
+    0,
+    1,
+    1,
+    0,
+    3,
+    0,
+    2,
+    0,
+    1,
+    1,
+    3,
+    2,
+    3,
+    3,
+    2,
+    0
+  ],
+  "checkpoints": {
+    "demo": "checkpoints/conditional-corrected-labels-1024-32x32-step32000/checkpoint.pt",
+    "candidate": "data/runs/resampled-semantic-conditioning/candidate/checkpoint.pt"
+  },
+  "judge": "data/runs/local-attribute-conditioning-full-teachers/judge/probe.pt",
+  "teacher": "data/runs/local-attribute-conditioning-full-teachers/teacher/probe.pt",
+  "targets_per_field": {
+    "face_color": {
+      "deep brown skin": 2,
+      "dark brown skin": 1,
+      "medium brown skin": 2,
+      "warm brown skin": 1,
+      "golden tan skin": 2,
+      "light tan skin": 1,
+      "peach skin": 2,
+      "fair beige skin": 1,
+      "light beige skin": 2,
+      "pale peach skin": 1,
+      "very pale skin": 1
+    },
+    "face_shape": {
+      "a round face": 4,
+      "an oval face": 2,
+      "a narrow face": 2,
+      "a pointed face": 2,
+      "a broad face": 2,
+      "an angular face": 2,
+      "a rounded oval face": 2
+    },
+    "hair": {
+      "long": 6,
+      "short": 6,
+      "absent": 4
+    },
+    "hair_color": {
+      "pale blond hair": 2,
+      "golden blond hair": 2,
+      "copper hair": 2,
+      "auburn hair": 2,
+      "honey blond hair": 1,
+      "chestnut brown hair": 1,
+      "dark brown hair": 2,
+      "black hair": 2,
+      "slate gray hair": 1,
+      "silver white hair": 1
+    },
+    "facial_hair": {
+      "present": 8,
+      "absent": 8
+    },
+    "glasses": {
+      "present": 8,
+      "absent": 8
+    }
+  },
+  "mapping": {
+    "face_color": {
+      "deep brown skin": "deep brown skin",
+      "dark brown skin": "dark brown skin",
+      "medium brown skin": "medium brown skin",
+      "warm brown skin": "warm brown skin",
+      "golden tan skin": "golden tan skin",
+      "light tan skin": "light tan skin",
+      "peach skin": "peach skin",
+      "fair beige skin": "fair beige skin",
+      "light beige skin": "light beige skin",
+      "pale peach skin": "pale peach skin",
+      "very pale skin": "very pale skin"
+    },
+    "face_shape": {
+      "a pointed face": "a pointed face",
+      "an oval face": "an oval face",
+      "a narrow face": "a narrow face",
+      "a rounded oval face": "a rounded oval face",
+      "an angular face": "an angular face",
+      "a round face": "a round face",
+      "a broad face": "a broad face"
+    },
+    "hair": {
+      "a bald head": "absent",
+      "a receding hairline": "short",
+      "curly pigtails": "other",
+      "wavy pigtails": "other",
+      "a rounded afro": "other",
+      "long tight curls": "long",
+      "medium length curly hair": "other",
+      "a spiky afro": "other",
+      "a wavy bob": "other",
+      "short curly hair": "short",
+      "a close buzz cut": "short",
+      "long wavy hair": "long",
+      "a high ponytail": "other",
+      "short wavy hair": "short",
+      "long straight hair": "long",
+      "short spiky hair": "short",
+      "short side swept hair": "short",
+      "hair in a high bun": "other",
+      "a straight bob": "other",
+      "a side ponytail": "other",
+      "straight pigtails": "other"
+    },
+    "hair_color": {
+      "pale blond hair": "pale blond hair",
+      "golden blond hair": "golden blond hair",
+      "copper hair": "copper hair",
+      "auburn hair": "auburn hair",
+      "honey blond hair": "honey blond hair",
+      "chestnut brown hair": "chestnut brown hair",
+      "dark brown hair": "dark brown hair",
+      "black hair": "black hair",
+      "slate gray hair": "slate gray hair",
+      "silver white hair": "silver white hair"
+    },
+    "facial_hair": {
+      "a short beard": "present",
+      "a thin mustache": "present",
+      "a full beard": "present",
+      "a chin beard": "present",
+      "a pointed goatee": "present",
+      "a thick mustache": "present",
+      "a mustache and goatee": "present",
+      "a chinstrap beard": "present",
+      "a rounded beard": "present",
+      "a faint mustache": "present",
+      "no facial hair": "absent"
+    },
+    "glasses": {
+      "round tinted glasses": "present",
+      "oval sunglasses": "present",
+      "thin framed glasses": "present",
+      "square glasses": "present",
+      "oval glasses": "present",
+      "round wire glasses": "present",
+      "oversized glasses": "present",
+      "round colored glasses": "present",
+      "dark sunglasses": "present",
+      "colored sunglasses": "present",
+      "heart shaped sunglasses": "present",
+      "no glasses": "absent"
+    }
+  },
+  "automatic_criterion": "Independent frozen judge point accuracy>=0.70 for each of six requested attributes;64 cases per attribute,16 distinct prompts/head x4 seeds. Teacher agreement diagnostic only. Report prompt-cluster95 and joint3-attribute accuracy separately.",
+  "visual_criterion": "One preselected seed per each of32 prompts,16 requested cases per field; at least70 percent clearly correct in each field (12/16), uncertainty counts as failure. Fresh concealed columns; record all96 attribute ratings per column before key. Assistant exploratory, independent human review pending.",
+  "omitted_attributes": "Not scored as failures or successes; no preservation requirement on unspecified attributes.",
+  "scope": "Known-vocabulary short clauses, balanced binary requests and coarse hair length. Half use previously covered triplets, half different triplets; selected order variations included, not a matched causal order experiment.",
+  "limitations": [
+    "Manually designed from prior diagnostics and course vocabulary, not an independent random sample of arbitrary natural English.",
+    "Different training sets, architecture and budgets in the two models; practical selection evaluation, not causal effect of the loss.",
+    "Some related phrases and model appearances already inspected; cannot guarantee identity blinding or broad unseen-prompt generalization.",
+    "The exact original curly user prompt is retained unchanged in prior diagnostic results; new declared phrases here do not replace or rewrite it.",
+    "No new KID or new training; previous quality comparison applies to its complete-caption distribution, not this short-prompt distribution.",
+    "No automatic checkpoint promotion or demo change; previous failed prospective decisions preserved."
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "torch": "2.14.0",
+    "numpy": "2.5.3",
+    "pillow": "12.3.0",
+    "threads": 4,
+    "interop_threads": 8,
+    "deterministic_algorithms": false,
+    "cublas_workspace_config": null
+  },
+  "sha256": {
+    "avatar_diffusion/__init__.py": "a016205663a6e7b87777fd82854cf4863bf2b18dbc345969092a8b77af15a3f3",
+    "avatar_diffusion/attribute_conditioning.py": "28a94996aa214dd82341fcae31f31cfb49098bfcd4362167101a0bd843258a4a",
+    "avatar_diffusion/attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+    "avatar_diffusion/attribute_probe.py": "5eb5694d5e8766e783d5b4462718f6878f441660ee5451e1bd2e2266cc6dbfd9",
+    "avatar_diffusion/captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+    "avatar_diffusion/color_conditioning.py": "18c45154a5d5d0991caaeb057af8db820a9d21d41e668f5b2b1c63f6ec81dd5a",
+    "avatar_diffusion/conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+    "avatar_diffusion/data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+    "avatar_diffusion/dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+    "avatar_diffusion/ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+    "avatar_diffusion/demo.py": "e889c0e48b1ff2a213704c33c802e0319fc4bde12909123d5b40d1522d8909c5",
+    "avatar_diffusion/evaluate_conditional.py": "ef7b1dbae9bdde38a0b117b86cd75ba7cc52678415a3c5601ec113806f625731",
+    "avatar_diffusion/evaluate_conditioning.py": "b70e7ef8b6d0308cdee55f091ab69f8fa5abde9b6729024ea089233a596459f0",
+    "avatar_diffusion/evaluate_overfit.py": "2378f5c1c47c43e9b7e3bc489f3d6e18bb96df41642e3fbf6ac3c0a305776752",
+    "avatar_diffusion/evaluate_quality.py": "85d6d23e1ba5d71e2a5cdf2351a82e19e2d968c1c321ed83036ec9785756f2e0",
+    "avatar_diffusion/initialization.py": "7998bb79baaa06b186c9186cd0558ab06291744dfae79070176fee5ffa65a5d4",
+    "avatar_diffusion/prepare_data.py": "e9d1de81ade3b80fc1d48d0ad8148a180f81444e47fcf4f973e515c1e8687cbe",
+    "avatar_diffusion/reference_model.py": "be9e4c2406365b7a14efacd990d78e54744157b673b5346511a950256f53b496",
+    "avatar_diffusion/reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+    "avatar_diffusion/sample_conditional.py": "d8cb83c54c4550c7bcf23e071246f08fc6e2735d483e3ecc17ff707f9fa75ea7",
+    "avatar_diffusion/text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+    "avatar_diffusion/train.py": "be6607b403b50dfebab088c5e0aaaea0eba797071dca079f2eca900301a59de9",
+    "avatar_diffusion/training_captions.py": "771fdb112975ebb022d1eafc32fc43d37efe7b4d6df7c3b8fa3ddab8ab911e13",
+    "avatar_diffusion/training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19",
+    "avatar_diffusion/training_sampling.py": "555b8635455798e181a5b23dd283cd6c16d9bc8e2e4967d9802cf5f88bee3709",
+    "checkpoints/conditional-corrected-labels-1024-32x32-step32000/checkpoint.pt": "ed8a594423c32855986d7fe1044604466d2ac02664088c013f25b273b7432d0d",
+    "data/runs/local-attribute-conditioning-full-teachers/judge/probe.pt": "3ee5649d476e0361832833fd8ea1bb91f9c5666b4e60c274ef08a95a1b93cb25",
+    "data/runs/local-attribute-conditioning-full-teachers/teacher/probe.pt": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+    "data/runs/practical-conditioning-70/coarse-judge-real-validation.json": "37dbc6920c0b9f5381586f1278a612f289b099d7c0d4dfadd771cc68850a373d",
+    "data/runs/practical-conditioning-70/quality-comparison.json": "418b74f31b5274a89b1db02ea4bf99c73f723b5df0e61bf7fbe1fe8e94fc0bfe",
+    "data/runs/resampled-semantic-conditioning/candidate/checkpoint.pt": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+    "data/runs/short-practical-conditioning-70/analysis-scripts/declare_protocol.py": "7a1c00511ce252a37d55c86763f06a3f7745507f8aa84f64cdb91e8abe4cd0db",
+    "experiments/evaluate_practical_conditioning.py": "bc652a4533b9c6abbc95d45ea853b535582b2b8c7fdaa19241b3289bb3971ab9",
+    "experiments/evaluate_short_practical_conditioning.py": "615098b9d35d5834205c717567c1b47f53158695317d342231469f8bf57fbf6f",
+    "tests/test_short_practical_conditioning.py": "fcd6f3c98ba80456a13ee294b82c351758b3f7b843f0630394d79ac0e0ec836a"
+  }
+}

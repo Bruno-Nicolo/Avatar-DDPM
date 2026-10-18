@@ -12,7 +12,7 @@ from PIL import Image
 import torch
 
 from avatar_diffusion.captions import tokenize
-from avatar_diffusion.sample_conditional import load_model, sample_prompt
+from avatar_diffusion.sample_conditional import load_reference_model as load_model, sample_prompt
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = {

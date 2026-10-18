@@ -7,7 +7,8 @@ from pathlib import Path
 
 import torch
 
-from avatar_diffusion.attribute_probe import AttributeProbe, load_split
+from avatar_diffusion.reference_model import ReferenceAttributeProbe as AttributeProbe
+from avatar_diffusion.attribute_probe import load_split
 
 
 @torch.no_grad()

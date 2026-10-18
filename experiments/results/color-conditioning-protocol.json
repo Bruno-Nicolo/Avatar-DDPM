@@ -1,0 +1,488 @@
+{
+  "experiment": "Matched from-scratch GELU 5000/100 epochs: MSE control versus MSE + 0.01 alpha-weighted color CE",
+  "selection": "experiments/results/stratified-5000-selection.json",
+  "manifest": "inputs/manifest.json",
+  "vocabulary": "inputs/vocab.json",
+  "data_root": "data/raw/cartoonset10k",
+  "training": {
+    "count": 5000,
+    "epochs": 100,
+    "batch_size": 16,
+    "batches_per_epoch": 313,
+    "steps": 31300,
+    "examples_seen": 500000,
+    "last_batch_size": 8,
+    "seed": 42,
+    "base_channels": 32,
+    "timesteps": 100,
+    "learning_rate": 0.0002,
+    "optimizer": "AdamW",
+    "precision": "float32, no AMP, TF32 disabled",
+    "checkpoint_every": 313,
+    "eval_every": 3130,
+    "validation_images": 128,
+    "warm_start": false,
+    "checkpoint_selection": "final31300 only; no automatic continuation"
+  },
+  "sha256": {
+    "avatar_diffusion/evaluate_conditioning.py": "b70e7ef8b6d0308cdee55f091ab69f8fa5abde9b6729024ea089233a596459f0",
+    "avatar_diffusion/evaluate_overfit.py": "2378f5c1c47c43e9b7e3bc489f3d6e18bb96df41642e3fbf6ac3c0a305776752",
+    "avatar_diffusion/conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+    "avatar_diffusion/prepare_data.py": "e9d1de81ade3b80fc1d48d0ad8148a180f81444e47fcf4f973e515c1e8687cbe",
+    "avatar_diffusion/training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19",
+    "avatar_diffusion/reference_model.py": "be9e4c2406365b7a14efacd990d78e54744157b673b5346511a950256f53b496",
+    "avatar_diffusion/reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+    "avatar_diffusion/sample_conditional.py": "d8cb83c54c4550c7bcf23e071246f08fc6e2735d483e3ecc17ff707f9fa75ea7",
+    "avatar_diffusion/__init__.py": "a016205663a6e7b87777fd82854cf4863bf2b18dbc345969092a8b77af15a3f3",
+    "avatar_diffusion/dataset.py": "715f94466d9c0c851b0731ea585042ae7dfa88911a833cea66979d3069d7f9ed",
+    "avatar_diffusion/text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+    "avatar_diffusion/attribute_probe.py": "5eb5694d5e8766e783d5b4462718f6878f441660ee5451e1bd2e2266cc6dbfd9",
+    "avatar_diffusion/train.py": "1a0bb427d7c60f10fa44f864ebc31dda10d4b430aed796251f80ae4d292076d4",
+    "avatar_diffusion/captions.py": "e8a37bf5fe3c7d5fb02e6fcb90973a8be67728a41c8139c849fc133adc76f619",
+    "avatar_diffusion/demo.py": "e889c0e48b1ff2a213704c33c802e0319fc4bde12909123d5b40d1522d8909c5",
+    "avatar_diffusion/evaluate_quality.py": "85d6d23e1ba5d71e2a5cdf2351a82e19e2d968c1c321ed83036ec9785756f2e0",
+    "avatar_diffusion/evaluate_conditional.py": "ef7b1dbae9bdde38a0b117b86cd75ba7cc52678415a3c5601ec113806f625731",
+    "avatar_diffusion/ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+    "avatar_diffusion/data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+    "avatar_diffusion/attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+    "experiments/train_colab_5000.py": "e2106605028ad29a3c95a2f37af0da1df8ae6062ca3375368122c34c53dd252f",
+    "experiments/stratified_selection.py": "daafed4d9625a27c42585428184d68e5c89065cdc08bd32b778ec97848c033ce",
+    "experiments/compare_quality.py": "6c75647b83953c43c19f9ffa2bc6c627f33b4d07163e09113595fde3ffffee91",
+    "experiments/compare_ablation.py": "b546f1fa2ce96ce79a1ae5e62781c07e63008376915eeb8772b16c45c549c01f",
+    "experiments/results/stratified-5000-selection.json": "27e78a6acb8801e64b6d9ce2ef57748c227f2a97e4213ffd475aabd1082f445d",
+    "inputs/manifest.json": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+    "inputs/vocab.json": "a6a26ea81106b28599745deff488a2f31a84d25071c58c6d04fc848f2d645c00",
+    "inputs/reference-gelu1024.pt": "d749a352a29c6caa822a6d3ef37f2e1c0def055bbb98d1b226d1d3df2b7cac35",
+    "inputs/probe-gelu.pt": "0c23fd5a73b6f1e00395e9a8b3f17b77fb18bf3f6a84c97f253a849cc7f14245",
+    "inputs/inception.pth": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "avatar_diffusion/color_conditioning.py": "18c45154a5d5d0991caaeb057af8db820a9d21d41e668f5b2b1c63f6ec81dd5a",
+    "experiments/color_conditioning.py": "472a4e45a6a988b457fa908f611f9d41d823d64a860d60d06a97dfad7cbbdce7"
+  },
+  "train_fingerprint": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+  "validation_fingerprint": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+  "preflight": {
+    "train_population": 7757,
+    "selection_count": 5000,
+    "train_validation_disjoint": true,
+    "retains_gelu1024_train_ids": true,
+    "vocab_train_only_captions": 7757,
+    "vocabulary_size": 129,
+    "max_length": 82,
+    "same_vocabulary_as_gelu1024": true,
+    "all_train_images_finite": true,
+    "selected_train_and_validation_without_unknown_tokens": true,
+    "missing_train_attribute_values": {
+      "chin_length": [],
+      "eye_angle": [],
+      "eye_lashes": [],
+      "eye_lid": [],
+      "eyebrow_shape": [],
+      "eyebrow_weight": [],
+      "eyebrow_thickness": [],
+      "eyebrow_width": [],
+      "eye_color": [],
+      "eye_eyebrow_distance": [],
+      "eye_slant": [],
+      "face_color": [],
+      "face_shape": [],
+      "facial_hair": [],
+      "glasses": [],
+      "glasses_color": [],
+      "hair": [],
+      "hair_color": []
+    },
+    "attribute_counts": {
+      "chin_length": {
+        "0": 1612,
+        "1": 1684,
+        "2": 1704
+      },
+      "eye_angle": {
+        "0": 1649,
+        "1": 1691,
+        "2": 1660
+      },
+      "eye_lashes": {
+        "0": 2517,
+        "1": 2483
+      },
+      "eye_lid": {
+        "0": 2526,
+        "1": 2474
+      },
+      "eyebrow_shape": {
+        "0": 384,
+        "1": 353,
+        "2": 367,
+        "3": 346,
+        "4": 347,
+        "5": 324,
+        "6": 338,
+        "7": 376,
+        "8": 355,
+        "9": 341,
+        "10": 373,
+        "11": 397,
+        "12": 364,
+        "13": 335
+      },
+      "eyebrow_weight": {
+        "0": 2502,
+        "1": 2498
+      },
+      "eyebrow_thickness": {
+        "0": 1249,
+        "1": 1301,
+        "2": 1204,
+        "3": 1246
+      },
+      "eyebrow_width": {
+        "0": 1679,
+        "1": 1626,
+        "2": 1695
+      },
+      "eye_color": {
+        "0": 975,
+        "1": 1014,
+        "2": 977,
+        "3": 1012,
+        "4": 1022
+      },
+      "eye_eyebrow_distance": {
+        "0": 1707,
+        "1": 1664,
+        "2": 1629
+      },
+      "eye_slant": {
+        "0": 1675,
+        "1": 1696,
+        "2": 1629
+      },
+      "face_color": {
+        "0": 402,
+        "1": 466,
+        "2": 466,
+        "3": 466,
+        "4": 402,
+        "5": 466,
+        "6": 466,
+        "7": 467,
+        "8": 467,
+        "9": 466,
+        "10": 466
+      },
+      "face_shape": {
+        "0": 732,
+        "1": 732,
+        "2": 732,
+        "3": 732,
+        "4": 670,
+        "5": 732,
+        "6": 670
+      },
+      "facial_hair": {
+        "0": 183,
+        "1": 182,
+        "2": 176,
+        "3": 179,
+        "4": 183,
+        "5": 165,
+        "6": 183,
+        "7": 168,
+        "8": 195,
+        "9": 158,
+        "10": 164,
+        "11": 179,
+        "12": 179,
+        "13": 169,
+        "14": 2537
+      },
+      "glasses": {
+        "0": 222,
+        "1": 228,
+        "2": 215,
+        "3": 245,
+        "4": 238,
+        "5": 215,
+        "6": 237,
+        "7": 213,
+        "8": 220,
+        "9": 237,
+        "10": 245,
+        "11": 2485
+      },
+      "glasses_color": {
+        "0": 679,
+        "1": 720,
+        "2": 727,
+        "3": 741,
+        "4": 707,
+        "5": 720,
+        "6": 706
+      },
+      "hair": {
+        "0": 52,
+        "1": 40,
+        "2": 36,
+        "3": 50,
+        "4": 48,
+        "5": 34,
+        "6": 45,
+        "7": 50,
+        "8": 39,
+        "9": 47,
+        "10": 51,
+        "11": 42,
+        "12": 35,
+        "13": 40,
+        "14": 49,
+        "15": 43,
+        "16": 60,
+        "17": 53,
+        "18": 48,
+        "19": 39,
+        "20": 43,
+        "21": 42,
+        "22": 52,
+        "23": 39,
+        "24": 49,
+        "25": 50,
+        "26": 52,
+        "27": 47,
+        "28": 45,
+        "29": 33,
+        "30": 46,
+        "31": 41,
+        "32": 35,
+        "33": 35,
+        "34": 31,
+        "35": 45,
+        "36": 50,
+        "37": 41,
+        "38": 43,
+        "39": 56,
+        "40": 50,
+        "41": 58,
+        "42": 44,
+        "43": 47,
+        "44": 47,
+        "45": 45,
+        "46": 39,
+        "47": 53,
+        "48": 33,
+        "49": 49,
+        "50": 44,
+        "51": 53,
+        "52": 45,
+        "53": 52,
+        "54": 38,
+        "55": 50,
+        "56": 45,
+        "57": 40,
+        "58": 53,
+        "59": 49,
+        "60": 36,
+        "61": 53,
+        "62": 39,
+        "63": 53,
+        "64": 43,
+        "65": 46,
+        "66": 44,
+        "67": 43,
+        "68": 44,
+        "69": 37,
+        "70": 39,
+        "71": 44,
+        "72": 53,
+        "73": 48,
+        "74": 45,
+        "75": 45,
+        "76": 47,
+        "77": 48,
+        "78": 36,
+        "79": 44,
+        "80": 54,
+        "81": 46,
+        "82": 35,
+        "83": 40,
+        "84": 30,
+        "85": 49,
+        "86": 41,
+        "87": 50,
+        "88": 39,
+        "89": 41,
+        "90": 54,
+        "91": 55,
+        "92": 54,
+        "93": 50,
+        "94": 39,
+        "95": 41,
+        "96": 46,
+        "97": 33,
+        "98": 44,
+        "99": 53,
+        "100": 41,
+        "101": 60,
+        "102": 49,
+        "103": 47,
+        "104": 39,
+        "105": 47,
+        "106": 36,
+        "107": 52,
+        "108": 50,
+        "109": 51,
+        "110": 37
+      },
+      "hair_color": {
+        "0": 497,
+        "1": 520,
+        "2": 523,
+        "3": 484,
+        "4": 485,
+        "5": 492,
+        "6": 498,
+        "7": 523,
+        "8": 494,
+        "9": 484
+      }
+    }
+  },
+  "reference_checkpoint": "inputs/reference-gelu1024.pt",
+  "quality_panel": {
+    "split": "validation",
+    "count": 512,
+    "selection_seed": 31415,
+    "generation_seeds": "42000..42511",
+    "gate": "Paired95 KID delta upper bound <= +0.01 versus reevaluated current32k on identical actual prompt strings",
+    "historical_scores": "Reevaluate current corrected1024 SiLU reference; do not reuse historical scores."
+  },
+  "semantic_panel": {
+    "split": "validation",
+    "ordinary_prompts": 16,
+    "selection_seed": 42,
+    "generation_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "probe": "inputs/probe-gelu.pt",
+    "edit_reference": "Same matched validation requests, actual prompt strings and seeds. Both selections cover all 75 training color/shape pairs; verify exact edited targets before comparison.",
+    "gate": "Color-edit success and original-color accuracy paired prompt-bootstrap 95% lower deltas >= -0.05; report shape/preservation, and reject any clear systematic visual alteration of unrequested features."
+  },
+  "short_panel": {
+    "requests": [
+      {
+        "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, long curly hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, long curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, short curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, with facial hair, short curly hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, short curly hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "short",
+          "hair_texture": "curly"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, a full beard, long straight hair.",
+        "requested": {
+          "facial_hair": "present",
+          "hair_length": "long",
+          "hair_texture": "straight"
+        }
+      },
+      {
+        "prompt": "a cartoon avatar with a round face, no facial hair, long straight hair.",
+        "requested": {
+          "facial_hair": "absent",
+          "hair_length": "long",
+          "hair_texture": "straight"
+        }
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      7,
+      42
+    ],
+    "cases": 32,
+    "review": "Assistant exploratory visual review with randomized two-model columns; record ratings before opening model key. Not human validation.",
+    "scoring": "For each image, score facial-hair presence, hair length, hair texture as correct/incorrect/uncertain. Uncertain counts as failure. Round-face and unrequested changes noted qualitatively.",
+    "gate": "Mean three-attribute success gains at least 10 percentage points over current32k, each attribute delta >= -5 points, exact original user prompt seed42 clearly satisfies beard presence, long hair and curly texture. Uncertain counts as failure.",
+    "reported_case_index": 3
+  },
+  "promotion": "No automatic demo replacement. Require quality/color confidence, short-prompt and visual preservation evidence; preserve historical failed results.",
+  "limitations": [
+    "One generator training seed; not across-run uncertainty.",
+    "Teacher and judge have separate weights, seeds, and training objectives; both use real train images and the same CNN family. This does not eliminate classifier exploitation.",
+    "Alpha weighting and lambda0.01 are predeclared hypotheses; no validation tuning in this run.",
+    "Teacher predicts face_color only; no direct hair/beard improvement expected.",
+    "Evaluation judge shape accuracy63.26%; visual review required."
+  ],
+  "conditioning_loss": {
+    "weight": 0.01,
+    "teacher_seed": 314159,
+    "teacher_epochs": 10,
+    "teacher_training_images": 5000,
+    "teacher_epoch_selection": "fixed final10; no tuning",
+    "teacher_gate": "validation color accuracy >=90%; otherwise stop",
+    "teacher_optimizer": "AdamW lr1e-3 wd1e-4 batch128; CPU deterministic",
+    "objective": "mean(alpha_bar_t * CE(frozen_teacher(clamp(x0_hat,-1,1)), face_color))",
+    "teacher_parameters": "frozen; eval BatchNorm; gradients propagate to reconstructed pixels",
+    "evaluation_judge": "inputs/probe-gelu.pt; not used in the training loss",
+    "control": "fresh same-source and same-environment run, not historical weights",
+    "training_budget_per_arm": "31300 updates / 100 epochs / 500000 presentations",
+    "checkpoint_selection": "final only; no tuning lambda on validation"
+  },
+  "acceptance": {
+    "color_edit_success": "point gain >=5pp and paired prompt-bootstrap 95% lower delta >0",
+    "original_color_accuracy": "paired95 lower delta >=-5pp",
+    "unedited_attribute_preservation": "paired95 lower delta >=-5pp for both existing proxy metrics; visual review mandatory",
+    "seed_diversity": "mean seed RMSE >=80% control",
+    "quality": "paired95 KID upper delta <=+0.01",
+    "short_prompts": "unchanged32case panel; review hair/beard and exact userprompt seed42; required before any promotion",
+    "promotion": false
+  }
+}
