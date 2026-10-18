@@ -1,0 +1,16 @@
+{
+  "prompt": "a cartoon avatar with a broad face, with facial hair, long straight hair.",
+  "seed": 7,
+  "targets": {
+    "hair": "long"
+  },
+  "predicted": {
+    "hair": "long"
+  },
+  "correct": {
+    "hair": true
+  },
+  "checkpoint_sha256": "25d3321a6f539d8d0407fed78cf1e9e8ae22746e227bb0ea19105a016a17bb9b",
+  "judge_sha256": "3ee5649d476e0361832833fd8ea1bb91f9c5666b4e60c274ef08a95a1b93cb25",
+  "limitation": "Automatic reproduction only; visual review and classifier class reliability remain necessary."
+}

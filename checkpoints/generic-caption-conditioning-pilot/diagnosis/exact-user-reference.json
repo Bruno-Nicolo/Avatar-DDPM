@@ -1,0 +1,22 @@
+{
+  "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+  "seed": 42,
+  "targets": {
+    "hair": "long",
+    "facial_hair": "present",
+    "face_shape": "a round face"
+  },
+  "predicted": {
+    "hair": "long",
+    "facial_hair": "present",
+    "face_shape": "a round face"
+  },
+  "correct": {
+    "hair": true,
+    "facial_hair": true,
+    "face_shape": true
+  },
+  "checkpoint_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+  "judge_sha256": "3ee5649d476e0361832833fd8ea1bb91f9c5666b4e60c274ef08a95a1b93cb25",
+  "limitation": "Automatic reproduction only; visual review and classifier class reliability remain necessary."
+}

@@ -1,0 +1,2224 @@
+{
+  "experiment": "Matched generic-caption and coarse-supervision pilot; fixed12 cycles",
+  "parent": "checkpoints/conditional-semantic-5000-32x32/checkpoint.pt",
+  "parent_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+  "seed": 20261018,
+  "cycles": 12,
+  "steps": 3756,
+  "presentations_per_arm": 60000,
+  "lineage_presentations": 970000,
+  "learning_rate": 0.0001,
+  "batch_size": 16,
+  "threads": 4,
+  "device": "cpu",
+  "sampling": {
+    "policy": "uniform_observed_shape_hair_beard_presence_cells",
+    "fields": [
+      "face_shape",
+      "hair",
+      "facial_hair_presence"
+    ],
+    "replacement": true,
+    "draws_per_cycle": 5000,
+    "cell_counts": [
+      [
+        0,
+        0,
+        0,
+        8
+      ],
+      [
+        0,
+        1,
+        0,
+        19
+      ],
+      [
+        0,
+        1,
+        1,
+        17
+      ],
+      [
+        0,
+        2,
+        0,
+        5
+      ],
+      [
+        0,
+        2,
+        1,
+        7
+      ],
+      [
+        0,
+        3,
+        0,
+        7
+      ],
+      [
+        0,
+        3,
+        1,
+        5
+      ],
+      [
+        0,
+        4,
+        0,
+        7
+      ],
+      [
+        0,
+        4,
+        1,
+        7
+      ],
+      [
+        0,
+        5,
+        0,
+        5
+      ],
+      [
+        0,
+        5,
+        1,
+        7
+      ],
+      [
+        0,
+        6,
+        0,
+        4
+      ],
+      [
+        0,
+        6,
+        1,
+        5
+      ],
+      [
+        0,
+        7,
+        0,
+        1
+      ],
+      [
+        0,
+        7,
+        1,
+        3
+      ],
+      [
+        0,
+        8,
+        0,
+        34
+      ],
+      [
+        0,
+        8,
+        1,
+        37
+      ],
+      [
+        0,
+        9,
+        0,
+        19
+      ],
+      [
+        0,
+        9,
+        1,
+        26
+      ],
+      [
+        0,
+        10,
+        0,
+        10
+      ],
+      [
+        0,
+        10,
+        1,
+        13
+      ],
+      [
+        0,
+        11,
+        0,
+        26
+      ],
+      [
+        0,
+        11,
+        1,
+        34
+      ],
+      [
+        0,
+        12,
+        0,
+        21
+      ],
+      [
+        0,
+        12,
+        1,
+        28
+      ],
+      [
+        0,
+        13,
+        0,
+        29
+      ],
+      [
+        0,
+        13,
+        1,
+        32
+      ],
+      [
+        0,
+        14,
+        0,
+        46
+      ],
+      [
+        0,
+        14,
+        1,
+        29
+      ],
+      [
+        0,
+        15,
+        0,
+        7
+      ],
+      [
+        0,
+        15,
+        1,
+        4
+      ],
+      [
+        0,
+        16,
+        0,
+        55
+      ],
+      [
+        0,
+        16,
+        1,
+        52
+      ],
+      [
+        0,
+        17,
+        0,
+        14
+      ],
+      [
+        0,
+        17,
+        1,
+        11
+      ],
+      [
+        0,
+        18,
+        0,
+        43
+      ],
+      [
+        0,
+        18,
+        1,
+        38
+      ],
+      [
+        0,
+        19,
+        0,
+        7
+      ],
+      [
+        0,
+        19,
+        1,
+        6
+      ],
+      [
+        0,
+        20,
+        1,
+        4
+      ],
+      [
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        1,
+        4
+      ],
+      [
+        1,
+        1,
+        0,
+        19
+      ],
+      [
+        1,
+        1,
+        1,
+        20
+      ],
+      [
+        1,
+        2,
+        0,
+        10
+      ],
+      [
+        1,
+        2,
+        1,
+        6
+      ],
+      [
+        1,
+        3,
+        0,
+        3
+      ],
+      [
+        1,
+        3,
+        1,
+        5
+      ],
+      [
+        1,
+        4,
+        0,
+        5
+      ],
+      [
+        1,
+        4,
+        1,
+        6
+      ],
+      [
+        1,
+        5,
+        0,
+        6
+      ],
+      [
+        1,
+        5,
+        1,
+        6
+      ],
+      [
+        1,
+        6,
+        0,
+        2
+      ],
+      [
+        1,
+        6,
+        1,
+        8
+      ],
+      [
+        1,
+        7,
+        0,
+        4
+      ],
+      [
+        1,
+        7,
+        1,
+        2
+      ],
+      [
+        1,
+        8,
+        0,
+        36
+      ],
+      [
+        1,
+        8,
+        1,
+        42
+      ],
+      [
+        1,
+        9,
+        0,
+        21
+      ],
+      [
+        1,
+        9,
+        1,
+        19
+      ],
+      [
+        1,
+        10,
+        0,
+        22
+      ],
+      [
+        1,
+        10,
+        1,
+        18
+      ],
+      [
+        1,
+        11,
+        0,
+        34
+      ],
+      [
+        1,
+        11,
+        1,
+        35
+      ],
+      [
+        1,
+        12,
+        0,
+        20
+      ],
+      [
+        1,
+        12,
+        1,
+        18
+      ],
+      [
+        1,
+        13,
+        0,
+        22
+      ],
+      [
+        1,
+        13,
+        1,
+        25
+      ],
+      [
+        1,
+        14,
+        0,
+        41
+      ],
+      [
+        1,
+        14,
+        1,
+        25
+      ],
+      [
+        1,
+        15,
+        0,
+        9
+      ],
+      [
+        1,
+        15,
+        1,
+        6
+      ],
+      [
+        1,
+        16,
+        0,
+        47
+      ],
+      [
+        1,
+        16,
+        1,
+        54
+      ],
+      [
+        1,
+        17,
+        0,
+        17
+      ],
+      [
+        1,
+        17,
+        1,
+        17
+      ],
+      [
+        1,
+        18,
+        0,
+        39
+      ],
+      [
+        1,
+        18,
+        1,
+        41
+      ],
+      [
+        1,
+        19,
+        0,
+        4
+      ],
+      [
+        1,
+        19,
+        1,
+        7
+      ],
+      [
+        1,
+        20,
+        0,
+        3
+      ],
+      [
+        1,
+        20,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        7
+      ],
+      [
+        2,
+        1,
+        0,
+        14
+      ],
+      [
+        2,
+        1,
+        1,
+        15
+      ],
+      [
+        2,
+        2,
+        0,
+        6
+      ],
+      [
+        2,
+        2,
+        1,
+        3
+      ],
+      [
+        2,
+        3,
+        0,
+        7
+      ],
+      [
+        2,
+        3,
+        1,
+        8
+      ],
+      [
+        2,
+        4,
+        0,
+        2
+      ],
+      [
+        2,
+        4,
+        1,
+        7
+      ],
+      [
+        2,
+        5,
+        0,
+        3
+      ],
+      [
+        2,
+        5,
+        1,
+        6
+      ],
+      [
+        2,
+        6,
+        0,
+        5
+      ],
+      [
+        2,
+        6,
+        1,
+        3
+      ],
+      [
+        2,
+        7,
+        0,
+        3
+      ],
+      [
+        2,
+        7,
+        1,
+        2
+      ],
+      [
+        2,
+        8,
+        0,
+        35
+      ],
+      [
+        2,
+        8,
+        1,
+        33
+      ],
+      [
+        2,
+        9,
+        0,
+        25
+      ],
+      [
+        2,
+        9,
+        1,
+        20
+      ],
+      [
+        2,
+        10,
+        0,
+        15
+      ],
+      [
+        2,
+        10,
+        1,
+        28
+      ],
+      [
+        2,
+        11,
+        0,
+        27
+      ],
+      [
+        2,
+        11,
+        1,
+        28
+      ],
+      [
+        2,
+        12,
+        0,
+        17
+      ],
+      [
+        2,
+        12,
+        1,
+        20
+      ],
+      [
+        2,
+        13,
+        0,
+        20
+      ],
+      [
+        2,
+        13,
+        1,
+        25
+      ],
+      [
+        2,
+        14,
+        0,
+        35
+      ],
+      [
+        2,
+        14,
+        1,
+        32
+      ],
+      [
+        2,
+        15,
+        0,
+        3
+      ],
+      [
+        2,
+        15,
+        1,
+        9
+      ],
+      [
+        2,
+        16,
+        0,
+        62
+      ],
+      [
+        2,
+        16,
+        1,
+        64
+      ],
+      [
+        2,
+        17,
+        0,
+        13
+      ],
+      [
+        2,
+        17,
+        1,
+        12
+      ],
+      [
+        2,
+        18,
+        0,
+        58
+      ],
+      [
+        2,
+        18,
+        1,
+        36
+      ],
+      [
+        2,
+        19,
+        0,
+        10
+      ],
+      [
+        2,
+        19,
+        1,
+        5
+      ],
+      [
+        2,
+        20,
+        0,
+        6
+      ],
+      [
+        2,
+        20,
+        1,
+        3
+      ],
+      [
+        3,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        0,
+        1,
+        4
+      ],
+      [
+        3,
+        1,
+        0,
+        12
+      ],
+      [
+        3,
+        1,
+        1,
+        17
+      ],
+      [
+        3,
+        2,
+        0,
+        6
+      ],
+      [
+        3,
+        2,
+        1,
+        4
+      ],
+      [
+        3,
+        3,
+        0,
+        5
+      ],
+      [
+        3,
+        3,
+        1,
+        8
+      ],
+      [
+        3,
+        4,
+        0,
+        4
+      ],
+      [
+        3,
+        4,
+        1,
+        5
+      ],
+      [
+        3,
+        5,
+        0,
+        6
+      ],
+      [
+        3,
+        5,
+        1,
+        13
+      ],
+      [
+        3,
+        6,
+        0,
+        2
+      ],
+      [
+        3,
+        6,
+        1,
+        1
+      ],
+      [
+        3,
+        7,
+        0,
+        2
+      ],
+      [
+        3,
+        7,
+        1,
+        3
+      ],
+      [
+        3,
+        8,
+        0,
+        43
+      ],
+      [
+        3,
+        8,
+        1,
+        31
+      ],
+      [
+        3,
+        9,
+        0,
+        24
+      ],
+      [
+        3,
+        9,
+        1,
+        20
+      ],
+      [
+        3,
+        10,
+        0,
+        17
+      ],
+      [
+        3,
+        10,
+        1,
+        18
+      ],
+      [
+        3,
+        11,
+        0,
+        33
+      ],
+      [
+        3,
+        11,
+        1,
+        36
+      ],
+      [
+        3,
+        12,
+        0,
+        17
+      ],
+      [
+        3,
+        12,
+        1,
+        20
+      ],
+      [
+        3,
+        13,
+        0,
+        27
+      ],
+      [
+        3,
+        13,
+        1,
+        29
+      ],
+      [
+        3,
+        14,
+        0,
+        40
+      ],
+      [
+        3,
+        14,
+        1,
+        35
+      ],
+      [
+        3,
+        15,
+        0,
+        8
+      ],
+      [
+        3,
+        15,
+        1,
+        6
+      ],
+      [
+        3,
+        16,
+        0,
+        56
+      ],
+      [
+        3,
+        16,
+        1,
+        64
+      ],
+      [
+        3,
+        17,
+        0,
+        18
+      ],
+      [
+        3,
+        17,
+        1,
+        12
+      ],
+      [
+        3,
+        18,
+        0,
+        36
+      ],
+      [
+        3,
+        18,
+        1,
+        28
+      ],
+      [
+        3,
+        19,
+        0,
+        5
+      ],
+      [
+        3,
+        19,
+        1,
+        7
+      ],
+      [
+        3,
+        20,
+        0,
+        4
+      ],
+      [
+        3,
+        20,
+        1,
+        3
+      ],
+      [
+        4,
+        0,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        1,
+        6
+      ],
+      [
+        4,
+        1,
+        0,
+        13
+      ],
+      [
+        4,
+        1,
+        1,
+        15
+      ],
+      [
+        4,
+        2,
+        0,
+        4
+      ],
+      [
+        4,
+        2,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        0,
+        9
+      ],
+      [
+        4,
+        3,
+        1,
+        8
+      ],
+      [
+        4,
+        4,
+        0,
+        4
+      ],
+      [
+        4,
+        4,
+        1,
+        6
+      ],
+      [
+        4,
+        5,
+        0,
+        3
+      ],
+      [
+        4,
+        5,
+        1,
+        4
+      ],
+      [
+        4,
+        6,
+        0,
+        2
+      ],
+      [
+        4,
+        6,
+        1,
+        3
+      ],
+      [
+        4,
+        7,
+        0,
+        3
+      ],
+      [
+        4,
+        7,
+        1,
+        5
+      ],
+      [
+        4,
+        8,
+        0,
+        37
+      ],
+      [
+        4,
+        8,
+        1,
+        37
+      ],
+      [
+        4,
+        9,
+        0,
+        15
+      ],
+      [
+        4,
+        9,
+        1,
+        15
+      ],
+      [
+        4,
+        10,
+        0,
+        16
+      ],
+      [
+        4,
+        10,
+        1,
+        16
+      ],
+      [
+        4,
+        11,
+        0,
+        33
+      ],
+      [
+        4,
+        11,
+        1,
+        32
+      ],
+      [
+        4,
+        12,
+        0,
+        15
+      ],
+      [
+        4,
+        12,
+        1,
+        19
+      ],
+      [
+        4,
+        13,
+        0,
+        23
+      ],
+      [
+        4,
+        13,
+        1,
+        21
+      ],
+      [
+        4,
+        14,
+        0,
+        35
+      ],
+      [
+        4,
+        14,
+        1,
+        31
+      ],
+      [
+        4,
+        15,
+        0,
+        3
+      ],
+      [
+        4,
+        15,
+        1,
+        2
+      ],
+      [
+        4,
+        16,
+        0,
+        54
+      ],
+      [
+        4,
+        16,
+        1,
+        55
+      ],
+      [
+        4,
+        17,
+        0,
+        7
+      ],
+      [
+        4,
+        17,
+        1,
+        8
+      ],
+      [
+        4,
+        18,
+        0,
+        48
+      ],
+      [
+        4,
+        18,
+        1,
+        35
+      ],
+      [
+        4,
+        19,
+        0,
+        10
+      ],
+      [
+        4,
+        19,
+        1,
+        6
+      ],
+      [
+        4,
+        20,
+        0,
+        5
+      ],
+      [
+        4,
+        20,
+        1,
+        2
+      ],
+      [
+        5,
+        0,
+        0,
+        5
+      ],
+      [
+        5,
+        0,
+        1,
+        1
+      ],
+      [
+        5,
+        1,
+        0,
+        9
+      ],
+      [
+        5,
+        1,
+        1,
+        20
+      ],
+      [
+        5,
+        2,
+        0,
+        7
+      ],
+      [
+        5,
+        2,
+        1,
+        7
+      ],
+      [
+        5,
+        3,
+        0,
+        5
+      ],
+      [
+        5,
+        3,
+        1,
+        9
+      ],
+      [
+        5,
+        4,
+        0,
+        8
+      ],
+      [
+        5,
+        4,
+        1,
+        4
+      ],
+      [
+        5,
+        5,
+        0,
+        10
+      ],
+      [
+        5,
+        5,
+        1,
+        3
+      ],
+      [
+        5,
+        6,
+        0,
+        4
+      ],
+      [
+        5,
+        6,
+        1,
+        2
+      ],
+      [
+        5,
+        7,
+        0,
+        4
+      ],
+      [
+        5,
+        7,
+        1,
+        2
+      ],
+      [
+        5,
+        8,
+        0,
+        62
+      ],
+      [
+        5,
+        8,
+        1,
+        43
+      ],
+      [
+        5,
+        9,
+        0,
+        17
+      ],
+      [
+        5,
+        9,
+        1,
+        17
+      ],
+      [
+        5,
+        10,
+        0,
+        11
+      ],
+      [
+        5,
+        10,
+        1,
+        11
+      ],
+      [
+        5,
+        11,
+        0,
+        22
+      ],
+      [
+        5,
+        11,
+        1,
+        31
+      ],
+      [
+        5,
+        12,
+        0,
+        23
+      ],
+      [
+        5,
+        12,
+        1,
+        29
+      ],
+      [
+        5,
+        13,
+        0,
+        28
+      ],
+      [
+        5,
+        13,
+        1,
+        18
+      ],
+      [
+        5,
+        14,
+        0,
+        38
+      ],
+      [
+        5,
+        14,
+        1,
+        38
+      ],
+      [
+        5,
+        15,
+        0,
+        6
+      ],
+      [
+        5,
+        15,
+        1,
+        9
+      ],
+      [
+        5,
+        16,
+        0,
+        45
+      ],
+      [
+        5,
+        16,
+        1,
+        47
+      ],
+      [
+        5,
+        17,
+        0,
+        17
+      ],
+      [
+        5,
+        17,
+        1,
+        9
+      ],
+      [
+        5,
+        18,
+        0,
+        45
+      ],
+      [
+        5,
+        18,
+        1,
+        38
+      ],
+      [
+        5,
+        19,
+        0,
+        12
+      ],
+      [
+        5,
+        19,
+        1,
+        6
+      ],
+      [
+        5,
+        20,
+        0,
+        4
+      ],
+      [
+        5,
+        20,
+        1,
+        6
+      ],
+      [
+        6,
+        0,
+        0,
+        4
+      ],
+      [
+        6,
+        0,
+        1,
+        6
+      ],
+      [
+        6,
+        1,
+        0,
+        10
+      ],
+      [
+        6,
+        1,
+        1,
+        14
+      ],
+      [
+        6,
+        2,
+        0,
+        7
+      ],
+      [
+        6,
+        2,
+        1,
+        7
+      ],
+      [
+        6,
+        3,
+        0,
+        9
+      ],
+      [
+        6,
+        3,
+        1,
+        5
+      ],
+      [
+        6,
+        4,
+        0,
+        7
+      ],
+      [
+        6,
+        4,
+        1,
+        5
+      ],
+      [
+        6,
+        5,
+        0,
+        6
+      ],
+      [
+        6,
+        5,
+        1,
+        7
+      ],
+      [
+        6,
+        6,
+        0,
+        4
+      ],
+      [
+        6,
+        6,
+        1,
+        5
+      ],
+      [
+        6,
+        7,
+        0,
+        4
+      ],
+      [
+        6,
+        7,
+        1,
+        1
+      ],
+      [
+        6,
+        8,
+        0,
+        31
+      ],
+      [
+        6,
+        8,
+        1,
+        33
+      ],
+      [
+        6,
+        9,
+        0,
+        25
+      ],
+      [
+        6,
+        9,
+        1,
+        15
+      ],
+      [
+        6,
+        10,
+        0,
+        14
+      ],
+      [
+        6,
+        10,
+        1,
+        15
+      ],
+      [
+        6,
+        11,
+        0,
+        25
+      ],
+      [
+        6,
+        11,
+        1,
+        26
+      ],
+      [
+        6,
+        12,
+        0,
+        23
+      ],
+      [
+        6,
+        12,
+        1,
+        15
+      ],
+      [
+        6,
+        13,
+        0,
+        20
+      ],
+      [
+        6,
+        13,
+        1,
+        34
+      ],
+      [
+        6,
+        14,
+        0,
+        40
+      ],
+      [
+        6,
+        14,
+        1,
+        47
+      ],
+      [
+        6,
+        15,
+        0,
+        7
+      ],
+      [
+        6,
+        15,
+        1,
+        8
+      ],
+      [
+        6,
+        16,
+        0,
+        44
+      ],
+      [
+        6,
+        16,
+        1,
+        50
+      ],
+      [
+        6,
+        17,
+        0,
+        7
+      ],
+      [
+        6,
+        17,
+        1,
+        7
+      ],
+      [
+        6,
+        18,
+        0,
+        46
+      ],
+      [
+        6,
+        18,
+        1,
+        18
+      ],
+      [
+        6,
+        19,
+        0,
+        7
+      ],
+      [
+        6,
+        19,
+        1,
+        7
+      ],
+      [
+        6,
+        20,
+        1,
+        5
+      ]
+    ],
+    "weights_sha256": "fbbb96154c0b0d77425dba05b7cfd3b2a3d6503b60e28c943a863959d4d4b275"
+  },
+  "losses": {
+    "face_color": 0.02,
+    "face_shape": 0.01,
+    "hair": 0.03,
+    "hair_color": 0.01,
+    "facial_hair": 0.01,
+    "glasses": 0.01
+  },
+  "alpha_floor": 0.001,
+  "policies": {
+    "control": "covered",
+    "candidate": "practical"
+  },
+  "teacher": "checkpoints/semantic-probes-full-train/teacher.pt",
+  "judge": "checkpoints/semantic-probes-full-train/judge.pt",
+  "vocabulary": "data/runs/generic-caption-conditioning/vocab.json",
+  "requests": [
+    {
+      "index": 0,
+      "group": 0,
+      "prompt": "a cartoon avatar with long hair, auburn hair, with facial hair, with glasses.",
+      "targets": {
+        "hair": "long",
+        "hair_color": "auburn hair",
+        "facial_hair": "present",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 1,
+      "group": 0,
+      "prompt": "a cartoon avatar with facial hair, short hair, with glasses, honey blond hair.",
+      "targets": {
+        "hair": "short",
+        "hair_color": "honey blond hair",
+        "facial_hair": "present",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 2,
+      "group": 0,
+      "prompt": "a cartoon avatar with chestnut brown hair, no facial hair, long hair, no glasses.",
+      "targets": {
+        "hair": "long",
+        "hair_color": "chestnut brown hair",
+        "facial_hair": "absent",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 3,
+      "group": 0,
+      "prompt": "a cartoon avatar with no facial hair, no glasses, dark brown hair, short hair.",
+      "targets": {
+        "hair": "short",
+        "hair_color": "dark brown hair",
+        "facial_hair": "absent",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 4,
+      "group": 1,
+      "prompt": "a cartoon avatar with facial hair, black hair, no glasses, light tan skin.",
+      "targets": {
+        "face_color": "light tan skin",
+        "hair_color": "black hair",
+        "facial_hair": "present",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 5,
+      "group": 1,
+      "prompt": "a cartoon avatar with slate gray hair, no glasses, with facial hair, peach skin.",
+      "targets": {
+        "face_color": "peach skin",
+        "hair_color": "slate gray hair",
+        "facial_hair": "present",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 6,
+      "group": 1,
+      "prompt": "a cartoon avatar with glasses, no facial hair, fair beige skin, silver white hair.",
+      "targets": {
+        "face_color": "fair beige skin",
+        "hair_color": "silver white hair",
+        "facial_hair": "absent",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 7,
+      "group": 1,
+      "prompt": "a cartoon avatar with pale blond hair, no facial hair, with glasses, light beige skin.",
+      "targets": {
+        "face_color": "light beige skin",
+        "hair_color": "pale blond hair",
+        "facial_hair": "absent",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 8,
+      "group": 2,
+      "prompt": "a cartoon avatar with pale peach skin, with glasses, a narrow face, with facial hair.",
+      "targets": {
+        "face_color": "pale peach skin",
+        "face_shape": "a narrow face",
+        "facial_hair": "present",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 9,
+      "group": 2,
+      "prompt": "a cartoon avatar with glasses, a rounded oval face, very pale skin, with facial hair.",
+      "targets": {
+        "face_color": "very pale skin",
+        "face_shape": "a rounded oval face",
+        "facial_hair": "present",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 10,
+      "group": 2,
+      "prompt": "a cartoon avatar with no facial hair, no glasses, an angular face, dark brown skin.",
+      "targets": {
+        "face_color": "dark brown skin",
+        "face_shape": "an angular face",
+        "facial_hair": "absent",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 11,
+      "group": 2,
+      "prompt": "a cartoon avatar with a round face, no glasses, no facial hair, dark brown skin.",
+      "targets": {
+        "face_color": "dark brown skin",
+        "face_shape": "a round face",
+        "facial_hair": "absent",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 12,
+      "group": 3,
+      "prompt": "a cartoon avatar with long hair, medium brown skin, no glasses, a broad face.",
+      "targets": {
+        "face_color": "medium brown skin",
+        "face_shape": "a broad face",
+        "hair": "long",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 13,
+      "group": 3,
+      "prompt": "a cartoon avatar with short hair, warm brown skin, a pointed face, no glasses.",
+      "targets": {
+        "face_color": "warm brown skin",
+        "face_shape": "a pointed face",
+        "hair": "short",
+        "glasses": "absent"
+      }
+    },
+    {
+      "index": 14,
+      "group": 3,
+      "prompt": "a cartoon avatar with an oval face, golden tan skin, with glasses, long hair.",
+      "targets": {
+        "face_color": "golden tan skin",
+        "face_shape": "an oval face",
+        "hair": "long",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 15,
+      "group": 3,
+      "prompt": "a cartoon avatar with short hair, a narrow face, with glasses, light tan skin.",
+      "targets": {
+        "face_color": "light tan skin",
+        "face_shape": "a narrow face",
+        "hair": "short",
+        "glasses": "present"
+      }
+    },
+    {
+      "index": 16,
+      "group": 4,
+      "prompt": "a cartoon avatar with a rounded oval face, long hair, golden blond hair, peach skin.",
+      "targets": {
+        "face_color": "peach skin",
+        "face_shape": "a rounded oval face",
+        "hair": "long",
+        "hair_color": "golden blond hair"
+      }
+    },
+    {
+      "index": 17,
+      "group": 4,
+      "prompt": "a cartoon avatar with an angular face, fair beige skin, short hair, copper hair.",
+      "targets": {
+        "face_color": "fair beige skin",
+        "face_shape": "an angular face",
+        "hair": "short",
+        "hair_color": "copper hair"
+      }
+    },
+    {
+      "index": 18,
+      "group": 4,
+      "prompt": "a cartoon avatar with auburn hair, a round face, long hair, light beige skin.",
+      "targets": {
+        "face_color": "light beige skin",
+        "face_shape": "a round face",
+        "hair": "long",
+        "hair_color": "auburn hair"
+      }
+    },
+    {
+      "index": 19,
+      "group": 4,
+      "prompt": "a cartoon avatar with a broad face, pale peach skin, short hair, honey blond hair.",
+      "targets": {
+        "face_color": "pale peach skin",
+        "face_shape": "a broad face",
+        "hair": "short",
+        "hair_color": "honey blond hair"
+      }
+    },
+    {
+      "index": 20,
+      "group": 5,
+      "prompt": "a cartoon avatar with a pointed face, chestnut brown hair, with facial hair, long hair.",
+      "targets": {
+        "face_shape": "a pointed face",
+        "hair": "long",
+        "hair_color": "chestnut brown hair",
+        "facial_hair": "present"
+      }
+    },
+    {
+      "index": 21,
+      "group": 5,
+      "prompt": "a cartoon avatar with facial hair, an oval face, dark brown hair, short hair.",
+      "targets": {
+        "face_shape": "an oval face",
+        "hair": "short",
+        "hair_color": "dark brown hair",
+        "facial_hair": "present"
+      }
+    },
+    {
+      "index": 22,
+      "group": 5,
+      "prompt": "a cartoon avatar with a narrow face, no facial hair, long hair, black hair.",
+      "targets": {
+        "face_shape": "a narrow face",
+        "hair": "long",
+        "hair_color": "black hair",
+        "facial_hair": "absent"
+      }
+    },
+    {
+      "index": 23,
+      "group": 5,
+      "prompt": "a cartoon avatar with a rounded oval face, slate gray hair, short hair, no facial hair.",
+      "targets": {
+        "face_shape": "a rounded oval face",
+        "hair": "short",
+        "hair_color": "slate gray hair",
+        "facial_hair": "absent"
+      }
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    7,
+    42
+  ],
+  "visual_seed_indices": [
+    1,
+    2,
+    0,
+    0,
+    0,
+    1,
+    3,
+    1,
+    1,
+    3,
+    1,
+    3,
+    0,
+    2,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    0,
+    2,
+    0,
+    1
+  ],
+  "absolute_goal": "Point accuracy>=70% for each six attributes AND long-hair requests separately; assistant visual>=70%/field, uncertainty failure. No confidence-lower-bound requirement.",
+  "relative_pilot": "Compare candidate and matched control; report all deltas. An arm merits quality assessment if long-hair point accuracy improves>=10pp over the selected demo, other-five mean delta>=-5pp, beard/glasses each>=-5pp and joint4-attribute success does not decrease. This relative criterion is separate from the absolute70% goal.",
+  "quality": "For any relatively promising arm, compare matched512 actual-text KID against the already evaluated selected demo; paired95 upper delta<=+0.02 tolerance. Absolute-goal failure alone does not block this relative selection assessment.",
+  "scope": "New24 four-attribute requests,16 prompts64 seeds/head; visible hair only,8 long/8 short. Four-clause partial training withheld. All words known; masks/orders changed only in training. Old32 short requests remain diagnostic, not new confirmation.",
+  "limitations": [
+    "Intervention changes caption curriculum and faithful label granularity together, not an isolated text/order effect.",
+    "Teacher and judge unchanged; real bald recall3/7, so absent-hair automatic success is not a primary gate. Bald training labels remain unchanged.",
+    "Fresh optimizer/sampler/RNG for both arms, new shared seed avoids replaying the parent seed42 sequence.",
+    "Synthetic confirmation texts manually designed; shared-family judge and assistant visual review are exploratory. Human review pending.",
+    "No automatic demo replacement; user-selected checkpoint remains fixed even if another experimental arm improves."
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "torch": "2.14.0",
+    "numpy": "2.5.3",
+    "pillow": "12.3.0",
+    "threads": 4,
+    "interop_threads": 8,
+    "deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8"
+  },
+  "sha256": {
+    "checkpoints/conditional-semantic-5000-32x32/checkpoint.pt": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+    "checkpoints/conditional-semantic-5000-32x32/training-sources.zip": "169a2807be831b0e56a10432ff276f587785d400896276d1636ef6f82dbf10be",
+    "checkpoints/semantic-probes-full-train/judge.pt": "3ee5649d476e0361832833fd8ea1bb91f9c5666b4e60c274ef08a95a1b93cb25",
+    "checkpoints/semantic-probes-full-train/teacher.pt": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+    "data/prepared/manifest.json": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/__init__.py": "a016205663a6e7b87777fd82854cf4863bf2b18dbc345969092a8b77af15a3f3",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/attribute_conditioning.py": "6bde7f12d25cac9f03db5fecd0b7abf7bea77f7e9a247f5da342800f0b925c39",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/attribute_probe.py": "5eb5694d5e8766e783d5b4462718f6878f441660ee5451e1bd2e2266cc6dbfd9",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/color_conditioning.py": "18c45154a5d5d0991caaeb057af8db820a9d21d41e668f5b2b1c63f6ec81dd5a",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/demo.py": "6c8a53d643b20f8257bf85bcff853d83bcbd38670fa5b060f267b050d6ff9f2f",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/evaluate_conditional.py": "ef7b1dbae9bdde38a0b117b86cd75ba7cc52678415a3c5601ec113806f625731",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/evaluate_conditioning.py": "b70e7ef8b6d0308cdee55f091ab69f8fa5abde9b6729024ea089233a596459f0",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/evaluate_overfit.py": "2378f5c1c47c43e9b7e3bc489f3d6e18bb96df41642e3fbf6ac3c0a305776752",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/evaluate_quality.py": "85d6d23e1ba5d71e2a5cdf2351a82e19e2d968c1c321ed83036ec9785756f2e0",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/initialization.py": "7998bb79baaa06b186c9186cd0558ab06291744dfae79070176fee5ffa65a5d4",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/prepare_data.py": "e9d1de81ade3b80fc1d48d0ad8148a180f81444e47fcf4f973e515c1e8687cbe",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/reference_model.py": "be9e4c2406365b7a14efacd990d78e54744157b673b5346511a950256f53b496",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/sample_conditional.py": "d8cb83c54c4550c7bcf23e071246f08fc6e2735d483e3ecc17ff707f9fa75ea7",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/train.py": "51c7c540411d0530fe4b41c70239363b96069c0afea5810d51a8650c6e391a10",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/training_captions.py": "33d475a65d7ccbb3df6365816fe1d7fb9ffd0a25b52b601cdf3cc01487bcaf2e",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19",
+    "data/runs/generic-caption-conditioning/runtime/avatar_diffusion/training_sampling.py": "555b8635455798e181a5b23dd283cd6c16d9bc8e2e4967d9802cf5f88bee3709",
+    "data/runs/generic-caption-conditioning/runtime/experiments/attribute_learning.py": "d9942d94627225fc7e79851bcef223f6eda73bcf34fc8439912852f7885c238d",
+    "data/runs/generic-caption-conditioning/runtime/experiments/attribute_pairs.py": "c9194099af479dac98d9d0ed1433541c336f6c0a75d997b423bda4d37880817b",
+    "data/runs/generic-caption-conditioning/runtime/experiments/audit_model_logic.py": "3f43883513fd16ed32e40b61399f2b1aea2a73af00ff8445bc67730e20d3435f",
+    "data/runs/generic-caption-conditioning/runtime/experiments/audit_semantic_probes.py": "fae70317f829160d07bd0f0d4b492be8aa5978f83a1b1f956e8687cb01914465",
+    "data/runs/generic-caption-conditioning/runtime/experiments/audit_shape_probe.py": "4ab8bb5808c241b60b8bfb7d7c9d3bc236667504a31c096a57d341080949cb04",
+    "data/runs/generic-caption-conditioning/runtime/experiments/caption_ablation.py": "43827b52d659616318fc3f198e4dbc758d072dc22b261a65c076845e1716e37f",
+    "data/runs/generic-caption-conditioning/runtime/experiments/caption_order.py": "6babd43fbd84ac86318aea4d8db1fdadb739fdbcaec3bfbd2b5b73d3a9584aa8",
+    "data/runs/generic-caption-conditioning/runtime/experiments/caption_order_training.py": "4219a13fe29cded8a781e6d506fd101c3023bb29069541bbf63116210a315f27",
+    "data/runs/generic-caption-conditioning/runtime/experiments/cfg_ablation.py": "ff651e7d3ae86aee7e193c745898b950371f859b5e159ffad3c23552e914e705",
+    "data/runs/generic-caption-conditioning/runtime/experiments/check_coarse_prompt.py": "fc4ffa599990e33ca6afc940c2a27aae8610911bbcada0bd0cf1f3e36dd2fc91",
+    "data/runs/generic-caption-conditioning/runtime/experiments/check_short_conditioning.py": "f173b3ff64b01cf71df808aad81d43432a37072b510a23779856d3eac2c66538",
+    "data/runs/generic-caption-conditioning/runtime/experiments/color_conditioning.py": "472a4e45a6a988b457fa908f611f9d41d823d64a860d60d06a97dfad7cbbdce7",
+    "data/runs/generic-caption-conditioning/runtime/experiments/compare_ablation.py": "b546f1fa2ce96ce79a1ae5e62781c07e63008376915eeb8772b16c45c549c01f",
+    "data/runs/generic-caption-conditioning/runtime/experiments/compare_caption_order.py": "4b6dff7f4b368bd8b41326e52553d632834ad6c95866168b553ed136dd98de49",
+    "data/runs/generic-caption-conditioning/runtime/experiments/compare_demo_prompts.py": "40e27c55f9bc48b1e4afc39c1f33199ff2363d016402921da12b533ec63810c4",
+    "data/runs/generic-caption-conditioning/runtime/experiments/compare_quality.py": "6c75647b83953c43c19f9ffa2bc6c627f33b4d07163e09113595fde3ffffee91",
+    "data/runs/generic-caption-conditioning/runtime/experiments/compare_selection.py": "a02f7c2b40c6c51ce372dac521598cbc292f55085edf2c42dbcbed6aaefb2029",
+    "data/runs/generic-caption-conditioning/runtime/experiments/compare_training_quality.py": "868c11010c93d61fe0cdf0f8b2ff9d8148430319d0b8c75d5a01dd26584edca5",
+    "data/runs/generic-caption-conditioning/runtime/experiments/covered_semantic_conditioning.py": "7680e13037f7ff71c9754d0bd85ecc8b23b58de8cd2ac480a584e6878190f439",
+    "data/runs/generic-caption-conditioning/runtime/experiments/decoder_attention.py": "5dc9ebdfa78d4558214cd0567bcfa128e64db126d23e4d861cb21f53e583ff11",
+    "data/runs/generic-caption-conditioning/runtime/experiments/diagnose_prompt_dependence.py": "01494fd08d7a8a9d9010c0adc86bf1cd3aa372840cca6335621cd1dfa7d9e8d2",
+    "data/runs/generic-caption-conditioning/runtime/experiments/diagnose_semantic_generalization.py": "9b81e6bcf6360195a444763e521c16594f99361ccfeb06644c46758b6c11271f",
+    "data/runs/generic-caption-conditioning/runtime/experiments/diagnose_semantic_learning.py": "2480e355a666b26d1a913218e903c3b7932e81cdbe0f999a9e3303e5f4f82fef",
+    "data/runs/generic-caption-conditioning/runtime/experiments/evaluate_corrected_1024.py": "86174edae3a40ee870e47d13b97259a9ca5cd207f3491d29800744e6631c3f67",
+    "data/runs/generic-caption-conditioning/runtime/experiments/evaluate_practical_conditioning.py": "bc652a4533b9c6abbc95d45ea853b535582b2b8c7fdaa19241b3289bb3971ab9",
+    "data/runs/generic-caption-conditioning/runtime/experiments/evaluate_short_practical_conditioning.py": "615098b9d35d5834205c717567c1b47f53158695317d342231469f8bf57fbf6f",
+    "data/runs/generic-caption-conditioning/runtime/experiments/generic_caption_conditioning.py": "a0bab6f04aeeda85831d45238dc21a8aaa7c13b32d9875acf050c39539485417",
+    "data/runs/generic-caption-conditioning/runtime/experiments/local_attribute_conditioning.py": "05f963c897b3cc6f24c7bd4356c9c4c617283c775108081985577bda46b74bd6",
+    "data/runs/generic-caption-conditioning/runtime/experiments/noise_semantic_conditioning.py": "56ab54a038777a5fac90ce66fbb4db86dba2c7748e1c23d8b8de0e2cacffb34d",
+    "data/runs/generic-caption-conditioning/runtime/experiments/partial_caption_ablation.py": "7d01a91f75deb90ee93cda694225e28113099062007357f01c3364a335d07924",
+    "data/runs/generic-caption-conditioning/runtime/experiments/partial_semantic_conditioning.py": "e4ecf5e7a87c4c645422a6f0566c2f65517cfa307a99dabb0aa6ddc2e2735b7a",
+    "data/runs/generic-caption-conditioning/runtime/experiments/render_attribute_comparison.py": "dce92b30181427aea2966e662bd61cb9b5150eec7d529b5104f4ee0892a24880",
+    "data/runs/generic-caption-conditioning/runtime/experiments/resampled_semantic_conditioning.py": "2f580f0be3ea607e6c79b9e8463a02966c7514a9efd5af028ad179c22f208c12",
+    "data/runs/generic-caption-conditioning/runtime/experiments/review_shape_edits.py": "b32558d9676cd93e09022d06da5cc4649bb749530158672fc0926119d0a25bec",
+    "data/runs/generic-caption-conditioning/runtime/experiments/reweighted_semantic_conditioning.py": "b33d33a963ed7fc33caf875d88583c1a046894d4037ca6294c2f54a5def9c91b",
+    "data/runs/generic-caption-conditioning/runtime/experiments/run_course_gelu.py": "521037d52bf1edf294a73af8b0824a857262f7278c4f04d186973b9c14ee1701",
+    "data/runs/generic-caption-conditioning/runtime/experiments/shape_probe_ablation.py": "791c4a6a58df8747249051af397a98915d5a76bad93e0291396aca4356974a14",
+    "data/runs/generic-caption-conditioning/runtime/experiments/shared_attention_ablation.py": "b0c1fc369d904da1b4471c0795fa5f666e553b5b48b465c3eeaadd1ad1e20a28",
+    "data/runs/generic-caption-conditioning/runtime/experiments/stratified_selection.py": "daafed4d9625a27c42585428184d68e5c89065cdc08bd32b778ec97848c033ce",
+    "data/runs/generic-caption-conditioning/runtime/experiments/summarize_shape_review.py": "bd9cfb40af5dfde4624698636703438988eb2fc7977d3e75c3afeb081249839c",
+    "data/runs/generic-caption-conditioning/runtime/experiments/time_conditioning_ablation.py": "8640bdf20eb4b5aa5232191e375389e8a85d8da47765ed62371eef32306abc12",
+    "data/runs/generic-caption-conditioning/runtime/experiments/train_colab_5000.py": "e2106605028ad29a3c95a2f37af0da1df8ae6062ca3375368122c34c53dd252f",
+    "data/runs/generic-caption-conditioning/runtime/experiments/velocity_ablation.py": "2d0937f6be40a60adb8e16e613e097feabcf13ea9f0bf870d96cb59eb71ad04e",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_ablation_comparison.py": "5c4927d531dcdd6556c9186fb39c8460bff86dec79d55dedf40e17c6a6da832e",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_attribute_conditioning.py": "0e11cc9eccfdcc6d0f620b80a950ec1e1790227ac7bafb70a7befb56f11bf10f",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_attribute_learning.py": "433c8fb5a7c879b840c7e9e0d90e98a8c74bc50018125e1f6f5f075977e5c0ba",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_attribute_pairs.py": "a6e600508c99b050245cd27278641db4bfe866a2feea587e148572878db15aea",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_caption_ablation.py": "0af3e7f9af01b9afe6a736933562ec1a10b77a14b95ebe10fd5ea934387da48e",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_caption_order.py": "dc221d8f9f321fed801678d8fc3ee24eb5498e95ee9323fa61ef62bf637fc770",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_caption_order_decision.py": "1b30faacf8594fa814e63993039ff02333d16f54c472278feda70105cff1a9ca",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_caption_order_training.py": "03427dd2704a1d67b589eee6fd946f4104e6a035789f2a01e7830a7e89a0349b",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_captions.py": "66f2b1e8c244d19423b128ea2d3823134381d113d1151ab84945b3acea1c0033",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_cfg_ablation.py": "0b1d68d6f432aefc053aace4b71104260743292cc08c56724afd303530b03602",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_color_conditioning.py": "f0a1b43f23b61cf27413e659e0cda7f0af38250b31a441062ec1a1c3c8c54744",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_conditioning.py": "d4ce23c2ac9b44e4f208ad758954a813a2f452c7a9a0b38dbfdb64efcdfbfaa6",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_conditioning_evaluation.py": "b0851ac803468c8531a0a49f2d5965d14794f6f3285b6c74a5768a67b1b9f02f",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_conditioning_sampling.py": "d9e6be40945ca1ebf10edfbbfd23b49a836d96f7f4657dbad0d083e1c0a8298e",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_course_architecture.py": "abd0125718ab2c21ff5788d7a0c5a9282ed4053ca819ece5f5abe8280689843e",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_data.py": "6ea979616609fb7c5d1dd1b09a7a50ba42fad3f005d773abe9be9e3069451076",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_ddpm.py": "7d5badd6ec65e0a04f09b111adaadbdb02766ff7cfa35dc6d1e03dc33a4de2e5",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_decoder_attention.py": "6a1b39e90d2ad1d265ae16379804cfeacf74e2d719bdadbf063ab2c8a9709f1f",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_diffusion_math.py": "a63e61526621116e4900802f138a8b5aee9c610367e72d5cd4b4149088f59d70",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_generic_conditioning.py": "7a5a8f5b63512f200bad51ab292aa9f1021b8a7498e1dfca6b4e8698e4607038",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_model_logic_audit.py": "459c5b698dfb7690237133eff1f9cf0a6189bf20ffb4976b70cead97668c917f",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_partial_caption_ablation.py": "d13e2bde7747dcec6fa4e28368acb6f846e6e36e89a67b39f2ef503e6a2fa1a4",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_practical_conditioning.py": "c84945e8c84b5895aef152427023a773dcf605ae2fb9f1180906a769703be36f",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_quality_comparison.py": "9658c987039b122f3af10eaa00aba4cca3a49a83392b5746c31e35fb8f69c1a4",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_quality_evaluation.py": "f5bbe5df1150ea84aefb6acdbe8a156c722d9980b9b0c7eb5f63a66866a57c0b",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_reproducibility.py": "67cb68327ccadc89887ad6439a11fffc75e5fd0f06ec009bd4e902868bc65dbd",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_semantic_classifier_training.py": "e8b056193890b0ac512de49b1dd41a8a2e87a9bc1c8e84f6f483fdcfd04e60e0",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_semantic_report_paths.py": "c337bdb7b841ea68678e5f512b411264aa8fda50ded5438e1898eee2def1cdb2",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_shape_edit_review.py": "05ad904883fa9461e40fd9e88f98a0a498555673386cd22606be7fc0c3268266",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_shape_probe_ablation.py": "1eacc9e3d1b469953f8026c802fa0ece44e4d7efa01d18493a123ed055817277",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_shared_attention_ablation.py": "441ea54279b043c69e6899c8931ec365cedf192cbaac0459fd9a33989f8e29f7",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_short_practical_conditioning.py": "fcd6f3c98ba80456a13ee294b82c351758b3f7b843f0630394d79ac0e0ec836a",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_stratified_selection.py": "95a5209e4176d77e1c049215f30528f6b379f3a68bc8c5eb7a4f111fac6a6917",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_time_conditioning_ablation.py": "95c8c10ceca123175d27b8ebd445065dfe8f4f79bb193fc3ebe8983ece50e6fa",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_training.py": "fa542e0353656c9c7eae9499afc54f2ed0f2173fdb577baf24183a73fb3ac789",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_training_captions.py": "7335c66fc2b5947d071b8812fad197e438c281826a0cdba2becd62e7977cfbf5",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_training_quality_comparison.py": "3bc0e8b3ac442f06b50d33192bfc5986d8fabc87f2cce303972e34b2ece9318a",
+    "data/runs/generic-caption-conditioning/runtime/tests/test_velocity_ablation.py": "d66edb8a30a4e7e39f5985acccfb9ac86b8613754bd9deb766b842cffcf486af",
+    "data/runs/generic-caption-conditioning/tests.log": "3ec64650aa4ebc89fca125abc6513c1fb9f4e6b77e17efd03c61507bfb1293ba",
+    "data/runs/generic-caption-conditioning/training-qualification.json": "ad37b3b1f57cdb01015dd7f3377a5a8ede5c3166d758866cbc837f83dbf21b53",
+    "data/runs/generic-caption-conditioning/vocab.json": "a6a26ea81106b28599745deff488a2f31a84d25071c58c6d04fc848f2d645c00",
+    "data/runs/local-attribute-conditioning/inception.pth": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "data/runs/practical-conditioning-70/quality-candidate/features.pt": "e06ce2ea7223a0617b538128467b1f4ce23598b578e4d3181a4e5db14793df08",
+    "data/runs/practical-conditioning-70/quality-candidate/metrics.json": "87b180987c05aacc72f1c02198a32cdcf2bb160ecaff0996dc59a685fbfef9a2",
+    "experiments/generic_caption_conditioning.py": "a0bab6f04aeeda85831d45238dc21a8aaa7c13b32d9875acf050c39539485417",
+    "experiments/results/stratified-5000-selection.json": "27e78a6acb8801e64b6d9ce2ef57748c227f2a97e4213ffd475aabd1082f445d"
+  }
+}

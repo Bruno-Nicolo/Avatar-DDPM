@@ -1,0 +1,88 @@
+complete retention candidate 1 /32
+complete retention candidate 2 /32
+complete retention candidate 3 /32
+complete retention candidate 4 /32
+complete retention candidate 5 /32
+complete retention candidate 6 /32
+complete retention candidate 7 /32
+complete retention candidate 8 /32
+complete retention candidate 9 /32
+complete retention candidate 10 /32
+complete retention candidate 11 /32
+complete retention candidate 12 /32
+complete retention candidate 13 /32
+complete retention candidate 14 /32
+complete retention candidate 15 /32
+complete retention candidate 16 /32
+complete retention candidate 17 /32
+complete retention candidate 18 /32
+complete retention candidate 19 /32
+complete retention candidate 20 /32
+complete retention candidate 21 /32
+complete retention candidate 22 /32
+complete retention candidate 23 /32
+complete retention candidate 24 /32
+complete retention candidate 25 /32
+complete retention candidate 26 /32
+complete retention candidate 27 /32
+complete retention candidate 28 /32
+complete retention candidate 29 /32
+complete retention candidate 30 /32
+complete retention candidate 31 /32
+complete retention candidate 32 /32
+quality samples 64/512
+quality samples 128/512
+quality samples 192/512
+quality samples 256/512
+quality samples 320/512
+quality samples 384/512
+quality samples 448/512
+quality samples 512/512
+extracted 512 real features
+extracted 512 generated features
+{
+  "checkpoint_sha256": "25d3321a6f539d8d0407fed78cf1e9e8ae22746e227bb0ea19105a016a17bb9b",
+  "evaluator_sha256": "85d6d23e1ba5d71e2a5cdf2351a82e19e2d968c1c321ed83036ec9785756f2e0",
+  "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+  "training_steps": 3756,
+  "training_examples_seen": 60000,
+  "split": "validation",
+  "count_real": 512,
+  "count_generated": 512,
+  "selection_seed": 31415,
+  "metric": "unbiased polynomial KID",
+  "torch_fidelity_version": "0.4.0",
+  "inception_weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "feature_layer": "2048",
+  "preprocessing": "32x32 normalized RGB -> rounded uint8 -> torch-fidelity TF-compatible 299x299 bilinear resize",
+  "kernel": {
+    "degree": 3,
+    "gamma": "1/2048",
+    "coef0": 1
+  },
+  "kid_subsets": 100,
+  "kid_subset_size": 128,
+  "kid_seed": 42,
+  "uncertainty": "Standard deviation across overlapping random subsets, not a confidence interval",
+  "sampling_seconds": 211.99258954200195,
+  "seconds_per_sample": 0.41404802644922256,
+  "model_parameters": 413443,
+  "kernel_inception_distance_mean": 0.022165329456329347,
+  "kernel_inception_distance_std": 0.0032243586179732165
+}
+{
+  "full_panel_kid_control": 0.025630298907918014,
+  "full_panel_kid_candidate": 0.02163902566650089,
+  "difference": -0.003991273241417126,
+  "paired_95_interval": [
+    -0.005699945838996923,
+    -0.0023427341667159986
+  ],
+  "bootstrap_unit": "validation prompt with real/control/candidate triple; 1000 draws, seed 42",
+  "prompts": 512,
+  "kernel_precision": "float64",
+  "limitation": "Empirical prompt-panel uncertainty, not uncertainty across independent training runs",
+  "control_checkpoint_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+  "candidate_checkpoint_sha256": "25d3321a6f539d8d0407fed78cf1e9e8ae22746e227bb0ea19105a016a17bb9b",
+  "comparator_sha256": "6c75647b83953c43c19f9ffa2bc6c627f33b4d07163e09113595fde3ffffee91"
+}

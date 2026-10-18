@@ -81,3 +81,8 @@ experiments. Their source hashes and acceptance decisions remain unchanged.
 ```sh
 .venv/bin/python -m unittest discover -s tests
 ```
+
+The subsequent [generic-caption pilot](docs/generic-caption-conditioning.md)
+improves short-prompt hair control and matched KID, with complete-caption
+shape/beard tradeoffs. Its [checkpoints and evidence](checkpoints/generic-caption-conditioning-pilot/README.md)
+remain separate from the explicit demo selection.

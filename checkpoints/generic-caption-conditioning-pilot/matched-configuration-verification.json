@@ -1,0 +1,34 @@
+{
+  "configurations_equal_except_declared_caption_policy": true,
+  "policies": [
+    {
+      "policy": "half_complete_complementary_triplets_independent_alias_cycle",
+      "batches_per_epoch": 313,
+      "source_sha256": "33d475a65d7ccbb3df6365816fe1d7fb9ffd0a25b52b601cdf3cc01487bcaf2e"
+    },
+    {
+      "policy": "half_complete_variable_subset_generic_constraints_random_order",
+      "batches_per_epoch": 313,
+      "source_sha256": "33d475a65d7ccbb3df6365816fe1d7fb9ffd0a25b52b601cdf3cc01487bcaf2e"
+    }
+  ],
+  "initial_model_sha256": "6793f364ab01500465fb34d29d44f477216ade02977879518a654d517d6f5e39",
+  "parent_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+  "image_sampling_and_corruption_seeds_equal": true,
+  "seed": 20261018,
+  "teacher_sha256": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+  "source_sha256": {
+    "train.py": "51c7c540411d0530fe4b41c70239363b96069c0afea5810d51a8650c6e391a10",
+    "ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+    "conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+    "text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+    "dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+    "data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+    "captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+    "attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+    "reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+    "training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19",
+    "training_sampling.py": "555b8635455798e181a5b23dd283cd6c16d9bc8e2e4967d9802cf5f88bee3709"
+  },
+  "explanation": "Same initialization, image sampler, optimizer, noise seeds, teacher, source implementations, losses and coefficient values. Only caption policy and the faithful fine/coarse targets it produces differ."
+}

@@ -136,7 +136,7 @@ def train(args: argparse.Namespace) -> dict:
         restore_rng(rng_before_teacher, device, torch.Generator().manual_seed(args.seed))
     semantic_teacher = None
     if args.attribute_teacher:
-        from avatar_diffusion.attribute_conditioning import load_teacher as load_semantic_teacher, semantic_targets
+        from avatar_diffusion.attribute_conditioning import load_teacher as load_semantic_teacher, semantic_targets, COARSE_LABELS
         from avatar_diffusion.data import read_attributes
         rng_before_teacher = capture_rng(device, torch.Generator().manual_seed(args.seed))
         semantic_teacher, teacher_saved = load_semantic_teacher(args.attribute_teacher, device, attribute_weights)
@@ -149,7 +149,8 @@ def train(args: argparse.Namespace) -> dict:
         config["attribute_conditioning"] = {
             "teacher_sha256": hashlib.sha256(args.attribute_teacher.read_bytes()).hexdigest(),
             "weights": attribute_weights, "alpha_floor": args.attribute_alpha_floor,
-            "objective": "sum(lambda_a * mean(max(alpha_bar_t, floor) * CE_a)); absent targets ignored",
+            "objective": "sum(lambda_a * mean(max(alpha_bar_t, floor) * CE_a)); fine or coarse visible constraints; omitted targets ignored",
+            "coarse_labels": {field: list(labels) for field, labels in COARSE_LABELS.items()},
             "teacher_training_policy": "complete manifest train split; validation and test excluded",
             "teacher_training_images": len(teacher_data), "teacher_train_source_sha256": teacher_fingerprint,
             "source_sha256": hashlib.sha256((Path(__file__).parent / "attribute_conditioning.py").read_bytes()).hexdigest(),
@@ -267,18 +268,18 @@ def train(args: argparse.Namespace) -> dict:
         data_seconds = time.perf_counter() - started
         started = time.perf_counter()
         targets = None
-        presence = None
+        coarse = None
         if teacher is not None:
             targets = torch.tensor([color_targets[tuple(ids.tolist())] for ids in clean[1]], device=device)
         if semantic_teacher is not None:
             targets = torch.tensor([attribute_targets[tuple(ids.tolist())] for ids in clean[1]], device=device)
             if args.training_captions != "complete":
                 from avatar_diffusion.training_captions import augment_batch
-                clean, targets, presence = augment_batch(clean, vocabulary, attributes_by_ids, args.seed, step,
-                    covered=args.training_captions == 'covered',
+                clean, targets, coarse = augment_batch(clean, vocabulary, attributes_by_ids, args.seed, step,
+                    policy=args.training_captions,
                     batches_per_epoch=config['training_captions']['batches_per_epoch'])
                 targets = targets.to(device)
-                presence = {field: values.to(device) for field, values in presence.items()}
+                coarse = {field: values.to(device) for field, values in coarse.items()}
         clean, context = prepare_batch(model, clean, device)
         timesteps = torch.randint(args.timesteps, (len(clean),), generator=training_generator).to(device)
         noise = torch.randn(clean.shape, generator=training_generator).to(device)
@@ -286,7 +287,7 @@ def train(args: argparse.Namespace) -> dict:
         if semantic_teacher is not None:
             from avatar_diffusion.attribute_conditioning import conditioning_loss as semantic_loss
             mse, components = semantic_loss(model, semantic_teacher, clean, timesteps, noise, context, targets,
-                                            attribute_weights, presence, args.attribute_alpha_floor)
+                                            attribute_weights, coarse, args.attribute_alpha_floor)
             color_loss = mse.new_zeros(())
         elif teacher is None:
             mse = model.loss(clean, timesteps, noise, context)
@@ -361,7 +362,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--attribute-alpha-floor", type=float, default=0., help="Minimum timestep weight for semantic image CE")
     parser.add_argument('--balance-conditioning-sampling', action='store_true',
                         help='Draw equally from observed shape/hair/beard-presence cells, with replacement')
-    parser.add_argument("--training-captions", choices=("complete", "partial", "covered"), default="complete")
+    parser.add_argument("--training-captions", choices=("complete", "partial", "covered", "practical"), default="complete")
     parser.add_argument("--initialize-from", type=Path, help="New phase from verified weights; fresh optimizer and cursors")
     parser.add_argument("--initialize-sha256", help="Required expected SHA256 of the initialization parent")
     parser.add_argument("--cache-images", action="store_true", help="Cache normalized 32x32 pixels in RAM")

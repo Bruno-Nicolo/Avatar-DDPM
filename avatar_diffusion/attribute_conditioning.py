@@ -14,6 +14,22 @@ ARCHITECTURE = "spatial8_batchnorm_independent_heads_gelu_dropout"
 FIELDS = ("face_color", "face_shape", "hair", "hair_color", "facial_hair", "glasses")
 LABELS = {field: tuple(dict.fromkeys(ATTRIBUTE_LABELS[field])) for field in FIELDS}
 CLASS_IDS = {field: tuple(LABELS[field].index(label) for label in ATTRIBUTE_LABELS[field]) for field in FIELDS}
+COARSE_LABELS = {"hair": ("absent", "short", "long", "other"),
+                 "facial_hair": ("absent", "present"), "glasses": ("absent", "present")}
+
+
+def _coarse_id(field, label):
+    if field == "hair":
+        category = ("absent" if label == "a bald head" else "long" if label.startswith("long ")
+                    else "short" if label.startswith("short ") or label in ("a close buzz cut", "a receding hairline")
+                    else "other")
+    else:
+        absent = "no facial hair" if field == "facial_hair" else "no glasses"
+        category = "absent" if label == absent else "present"
+    return COARSE_LABELS[field].index(category)
+
+
+COARSE_CLASS_IDS = {field: tuple(_coarse_id(field, label) for label in LABELS[field]) for field in COARSE_LABELS}
 
 
 def semantic_targets(attributes):
@@ -55,22 +71,21 @@ def load_teacher(path: Path, device, weights: dict):
     return model.eval().requires_grad_(False), saved
 
 
-def semantic_cross_entropy(logits, targets, field, presence=None):
-    """Ignore omitted labels; a generic beard phrase constrains presence, not its style."""
+def semantic_cross_entropy(logits, targets, field, coarse=None):
+    """Use fine labels for specific requests and grouped CE for generic visible constraints."""
     actual = targets[:, FIELDS.index(field)]
     ce = F.cross_entropy(logits, actual, ignore_index=-1, reduction="none")
-    if presence is not None and field in presence:
-        coarse = presence[field]
-        if field != "facial_hair" or ((coarse >= 0) & (actual >= 0)).any():
-            raise ValueError("Presence supervision requires an omitted fine facial-hair label")
-        absent = LABELS[field].index("no facial hair")
-        positive = [i for i in range(len(LABELS[field])) if i != absent]
-        binary = torch.stack((logits[:, absent], torch.logsumexp(logits[:, positive], dim=1)), dim=1)
-        ce = ce + F.cross_entropy(binary, coarse, ignore_index=-1, reduction="none")
+    if coarse is not None and field in coarse:
+        if field not in COARSE_LABELS or ((coarse[field] >= 0) & (actual >= 0)).any():
+            raise ValueError("A coarse constraint requires an omitted fine label in the same row")
+        mapping = COARSE_CLASS_IDS[field]
+        grouped = torch.stack([torch.logsumexp(logits[:, [i for i, value in enumerate(mapping) if value == category]], dim=1)
+                               for category in range(len(COARSE_LABELS[field]))], dim=1)
+        ce = ce + F.cross_entropy(grouped, coarse[field], ignore_index=-1, reduction="none")
     return ce
 
 
-def conditioning_loss(model, teacher, clean, timesteps, noise, context, targets, weights, presence=None, alpha_floor=0.):
+def conditioning_loss(model, teacher, clean, timesteps, noise, context, targets, weights, coarse=None, alpha_floor=0.):
     """Return noise MSE and CE weighted by max(alpha_bar_t, the declared floor)."""
     noisy = model.noisy_image(clean, timesteps, noise)
     prediction = model.predict(noisy, timesteps, context)
@@ -79,7 +94,7 @@ def conditioning_loss(model, teacher, clean, timesteps, noise, context, targets,
     logits = teacher(reconstructed.clamp(-1, 1))
     components = {}
     for field in weights:
-        ce = semantic_cross_entropy(logits[field], targets, field, presence)
+        ce = semantic_cross_entropy(logits[field], targets, field, coarse)
         # Keep the full batch denominator: absent attributes provide no supervision.
         components[field] = (alpha.flatten().clamp_min(alpha_floor) * ce).mean()
     return F.mse_loss(prediction, noise), components

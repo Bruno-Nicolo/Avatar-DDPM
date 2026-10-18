@@ -1,0 +1,137 @@
+{
+  "comparisons": {
+    "candidate_vs_reference": {
+      "face_color": {
+        "delta_pp": 28.125,
+        "paired_prompt_bootstrap95_pp": [
+          1.5625,
+          54.6875
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "face_shape": {
+        "delta_pp": 3.125,
+        "paired_prompt_bootstrap95_pp": [
+          -18.75,
+          26.5625
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "hair": {
+        "delta_pp": 26.5625,
+        "paired_prompt_bootstrap95_pp": [
+          12.5,
+          42.1875
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "hair_color": {
+        "delta_pp": 3.125,
+        "paired_prompt_bootstrap95_pp": [
+          -7.8125,
+          15.625
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "facial_hair": {
+        "delta_pp": -3.125,
+        "paired_prompt_bootstrap95_pp": [
+          -14.0625,
+          10.9375
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "glasses": {
+        "delta_pp": 12.5,
+        "paired_prompt_bootstrap95_pp": [
+          1.5625,
+          23.4375
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "long": {
+        "delta_pp": 50.0,
+        "paired_prompt_bootstrap95_pp": [
+          31.25,
+          65.625
+        ],
+        "independent_prompt_clusters": 8
+      },
+      "joint": {
+        "delta_pp": 26.041666666666668,
+        "paired_prompt_bootstrap95_pp": [
+          13.541666666666666,
+          39.58333333333333
+        ],
+        "independent_prompt_clusters": 24
+      }
+    },
+    "candidate_vs_control": {
+      "face_color": {
+        "delta_pp": 31.25,
+        "paired_prompt_bootstrap95_pp": [
+          14.0625,
+          50.0
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "face_shape": {
+        "delta_pp": 9.375,
+        "paired_prompt_bootstrap95_pp": [
+          -9.375,
+          29.6875
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "hair": {
+        "delta_pp": 23.4375,
+        "paired_prompt_bootstrap95_pp": [
+          12.5,
+          34.375
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "hair_color": {
+        "delta_pp": 10.9375,
+        "paired_prompt_bootstrap95_pp": [
+          -1.5625,
+          26.5625
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "facial_hair": {
+        "delta_pp": 3.125,
+        "paired_prompt_bootstrap95_pp": [
+          -6.25,
+          12.5
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "glasses": {
+        "delta_pp": 9.375,
+        "paired_prompt_bootstrap95_pp": [
+          -1.5625,
+          21.875
+        ],
+        "independent_prompt_clusters": 16
+      },
+      "long": {
+        "delta_pp": 37.5,
+        "paired_prompt_bootstrap95_pp": [
+          21.875,
+          53.125
+        ],
+        "independent_prompt_clusters": 8
+      },
+      "joint": {
+        "delta_pp": 27.083333333333332,
+        "paired_prompt_bootstrap95_pp": [
+          15.625,
+          39.58333333333333
+        ],
+        "independent_prompt_clusters": 24
+      }
+    }
+  },
+  "method": "Exploratory post-training paired bootstrap over prompt clusters, retaining all four seeds within each prompt. 10,000 resamples, seed20261022. Descriptive intervals; frozen point-estimate acceptance rules unchanged."
+}

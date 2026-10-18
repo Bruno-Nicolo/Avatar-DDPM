@@ -40,7 +40,7 @@ class TrainingCaptionTests(unittest.TestCase):
         outputs, complete, partial_counts = set(), 0, dict.fromkeys(FIELDS, 0)
         for epoch in range(16):
             new, targets, presence = augment_batch(batch, self.vocab, lookup, 42, epoch,
-                                                  covered=True, batches_per_epoch=1)
+                                                  policy="covered", batches_per_epoch=1)
             self.assertIs(new[0], pixels)
             if torch.equal(new[1][0], ids):
                 complete += 1
@@ -64,7 +64,7 @@ class TrainingCaptionTests(unittest.TestCase):
         ids, mask = [torch.from_numpy(x) for x in vocab.encode(caption_from_attributes(attrs))]
         for epoch in range(16):
             _, targets, _ = augment_batch((None, ids[None], mask[None]), vocab,
-                {tuple(ids.tolist()):attrs}, 42, epoch, covered=True, batches_per_epoch=1)
+                {tuple(ids.tolist()):attrs}, 42, epoch, policy="covered", batches_per_epoch=1)
             self.assertEqual(int(targets[0, FIELDS.index('hair_color')]), -1)
 
     def test_batch_augmentation_is_step_local_and_preserves_pixels(self):

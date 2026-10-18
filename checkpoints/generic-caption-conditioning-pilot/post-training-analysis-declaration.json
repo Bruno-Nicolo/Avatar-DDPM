@@ -1,0 +1,13 @@
+{
+  "declared_before_final_training_results": true,
+  "protocol_sha256": "2ac592137446990f57c1482b7c5e468b4dba81bb51a2ab4db7ab6e6d4ae4560f",
+  "driver_sha256": "db53aa336e16de79d40199585527e8a5f32e30ca8c2b5103fa3122e4e4a5e526",
+  "purpose": "For arms meeting either the frozen relative pilot rule or the absolute70% goal, describe complete-caption retention and run paired512 quality. Absolute failure alone does not block relative assessment; no primary gate changed or additional retention gate introduced.",
+  "quality_criterion": "paired95 upper KID delta<=+0.02 against selected demo",
+  "inputs_sha256": {
+    "experiments/results/practical-conditioning-70-protocol.json": "9ae1df435bd12e2a8b799c4843a975bf973cf81c86b5975140847bc05d48562f",
+    "data/runs/practical-conditioning-70/candidate/metrics.json": "8881eb484d99c5f3f1837839a59721659bf1f29f55583f7af41f529df81a1f5a"
+  },
+  "serialization_adapter_sha256": "8e5071ec004a00e7f6d93a33203833132ecd31dbb9f4761584bacd015337ba26",
+  "serialization_adapter_scope": "Predeclared output-only NumPy scalar conversion; frozen evaluation/model mathematics and all acceptance rules unchanged. Regression found before final model results."
+}

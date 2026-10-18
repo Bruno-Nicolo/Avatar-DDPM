@@ -1,0 +1,727 @@
+{
+  "rows": [
+    {
+      "case": 0,
+      "column": "A",
+      "ratings": {
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 0,
+      "column": "B",
+      "ratings": {
+        "hair": "incorrect",
+        "hair_color": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 0,
+      "column": "C",
+      "ratings": {
+        "hair": "incorrect",
+        "hair_color": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 1,
+      "column": "A",
+      "ratings": {
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 1,
+      "column": "B",
+      "ratings": {
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 1,
+      "column": "C",
+      "ratings": {
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 2,
+      "column": "A",
+      "ratings": {
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 2,
+      "column": "B",
+      "ratings": {
+        "hair": "incorrect",
+        "hair_color": "uncertain",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 2,
+      "column": "C",
+      "ratings": {
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 3,
+      "column": "A",
+      "ratings": {
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 3,
+      "column": "B",
+      "ratings": {
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 3,
+      "column": "C",
+      "ratings": {
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 4,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 4,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "incorrect",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 4,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "incorrect",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 5,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "uncertain",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 5,
+      "column": "B",
+      "ratings": {
+        "face_color": "incorrect",
+        "hair_color": "incorrect",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 5,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "uncertain",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 6,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 6,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 6,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 7,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 7,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "incorrect",
+        "facial_hair": "correct",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 7,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "hair_color": "incorrect",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 8,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "uncertain",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 8,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "uncertain",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 8,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "uncertain",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 9,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 9,
+      "column": "B",
+      "ratings": {
+        "face_color": "incorrect",
+        "face_shape": "incorrect",
+        "facial_hair": "correct",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 9,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 10,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "uncertain",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 10,
+      "column": "B",
+      "ratings": {
+        "face_color": "incorrect",
+        "face_shape": "uncertain",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 10,
+      "column": "C",
+      "ratings": {
+        "face_color": "incorrect",
+        "face_shape": "uncertain",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 11,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "facial_hair": "uncertain",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 11,
+      "column": "B",
+      "ratings": {
+        "face_color": "incorrect",
+        "face_shape": "incorrect",
+        "facial_hair": "incorrect",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 11,
+      "column": "C",
+      "ratings": {
+        "face_color": "incorrect",
+        "face_shape": "correct",
+        "facial_hair": "incorrect",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 12,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 12,
+      "column": "B",
+      "ratings": {
+        "face_color": "incorrect",
+        "face_shape": "incorrect",
+        "hair": "incorrect",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 12,
+      "column": "C",
+      "ratings": {
+        "face_color": "incorrect",
+        "face_shape": "uncertain",
+        "hair": "incorrect",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 13,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 13,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 13,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "glasses": "correct"
+      }
+    },
+    {
+      "case": 14,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "glasses": "uncertain"
+      }
+    },
+    {
+      "case": 14,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "incorrect",
+        "hair": "incorrect",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 14,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "incorrect",
+        "hair": "incorrect",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 15,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "glasses": "uncertain"
+      }
+    },
+    {
+      "case": 15,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "incorrect",
+        "hair": "correct",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 15,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "incorrect",
+        "hair": "correct",
+        "glasses": "incorrect"
+      }
+    },
+    {
+      "case": 16,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 16,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 16,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 17,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "uncertain",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 17,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "uncertain",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 17,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "uncertain",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 18,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 18,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 18,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 19,
+      "column": "A",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 19,
+      "column": "B",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 19,
+      "column": "C",
+      "ratings": {
+        "face_color": "correct",
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct"
+      }
+    },
+    {
+      "case": 20,
+      "column": "A",
+      "ratings": {
+        "face_shape": "uncertain",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct"
+      }
+    },
+    {
+      "case": 20,
+      "column": "B",
+      "ratings": {
+        "face_shape": "uncertain",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct"
+      }
+    },
+    {
+      "case": 20,
+      "column": "C",
+      "ratings": {
+        "face_shape": "uncertain",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct"
+      }
+    },
+    {
+      "case": 21,
+      "column": "A",
+      "ratings": {
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct"
+      }
+    },
+    {
+      "case": 21,
+      "column": "B",
+      "ratings": {
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct"
+      }
+    },
+    {
+      "case": 21,
+      "column": "C",
+      "ratings": {
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct"
+      }
+    },
+    {
+      "case": 22,
+      "column": "A",
+      "ratings": {
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain"
+      }
+    },
+    {
+      "case": 22,
+      "column": "B",
+      "ratings": {
+        "face_shape": "uncertain",
+        "hair": "correct",
+        "hair_color": "uncertain",
+        "facial_hair": "uncertain"
+      }
+    },
+    {
+      "case": 22,
+      "column": "C",
+      "ratings": {
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain"
+      }
+    },
+    {
+      "case": 23,
+      "column": "A",
+      "ratings": {
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain"
+      }
+    },
+    {
+      "case": 23,
+      "column": "B",
+      "ratings": {
+        "face_shape": "incorrect",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "correct"
+      }
+    },
+    {
+      "case": 23,
+      "column": "C",
+      "ratings": {
+        "face_shape": "correct",
+        "hair": "correct",
+        "hair_color": "correct",
+        "facial_hair": "uncertain"
+      }
+    }
+  ],
+  "identities_opened": false,
+  "uncertain_is_failure": true,
+  "limitation": "Exploratory assistant visual assessment, not independent human review. Previous model familiarity may compromise masking. Closely spaced palette/shape categories and weak facial-hair borders are marked uncertain."
+}

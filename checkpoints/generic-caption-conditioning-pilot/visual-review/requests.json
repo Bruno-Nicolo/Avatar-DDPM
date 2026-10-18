@@ -1,0 +1,271 @@
+{
+  "cases": [
+    {
+      "case": 0,
+      "seed": 1,
+      "prompt": "a cartoon avatar with long hair, auburn hair, with facial hair, with glasses.",
+      "targets": {
+        "hair": "long",
+        "hair_color": "auburn hair",
+        "facial_hair": "present",
+        "glasses": "present"
+      }
+    },
+    {
+      "case": 1,
+      "seed": 7,
+      "prompt": "a cartoon avatar with facial hair, short hair, with glasses, honey blond hair.",
+      "targets": {
+        "hair": "short",
+        "hair_color": "honey blond hair",
+        "facial_hair": "present",
+        "glasses": "present"
+      }
+    },
+    {
+      "case": 2,
+      "seed": 0,
+      "prompt": "a cartoon avatar with chestnut brown hair, no facial hair, long hair, no glasses.",
+      "targets": {
+        "hair": "long",
+        "hair_color": "chestnut brown hair",
+        "facial_hair": "absent",
+        "glasses": "absent"
+      }
+    },
+    {
+      "case": 3,
+      "seed": 0,
+      "prompt": "a cartoon avatar with no facial hair, no glasses, dark brown hair, short hair.",
+      "targets": {
+        "hair": "short",
+        "hair_color": "dark brown hair",
+        "facial_hair": "absent",
+        "glasses": "absent"
+      }
+    },
+    {
+      "case": 4,
+      "seed": 0,
+      "prompt": "a cartoon avatar with facial hair, black hair, no glasses, light tan skin.",
+      "targets": {
+        "face_color": "light tan skin",
+        "hair_color": "black hair",
+        "facial_hair": "present",
+        "glasses": "absent"
+      }
+    },
+    {
+      "case": 5,
+      "seed": 1,
+      "prompt": "a cartoon avatar with slate gray hair, no glasses, with facial hair, peach skin.",
+      "targets": {
+        "face_color": "peach skin",
+        "hair_color": "slate gray hair",
+        "facial_hair": "present",
+        "glasses": "absent"
+      }
+    },
+    {
+      "case": 6,
+      "seed": 42,
+      "prompt": "a cartoon avatar with glasses, no facial hair, fair beige skin, silver white hair.",
+      "targets": {
+        "face_color": "fair beige skin",
+        "hair_color": "silver white hair",
+        "facial_hair": "absent",
+        "glasses": "present"
+      }
+    },
+    {
+      "case": 7,
+      "seed": 1,
+      "prompt": "a cartoon avatar with pale blond hair, no facial hair, with glasses, light beige skin.",
+      "targets": {
+        "face_color": "light beige skin",
+        "hair_color": "pale blond hair",
+        "facial_hair": "absent",
+        "glasses": "present"
+      }
+    },
+    {
+      "case": 8,
+      "seed": 1,
+      "prompt": "a cartoon avatar with pale peach skin, with glasses, a narrow face, with facial hair.",
+      "targets": {
+        "face_color": "pale peach skin",
+        "face_shape": "a narrow face",
+        "facial_hair": "present",
+        "glasses": "present"
+      }
+    },
+    {
+      "case": 9,
+      "seed": 42,
+      "prompt": "a cartoon avatar with glasses, a rounded oval face, very pale skin, with facial hair.",
+      "targets": {
+        "face_color": "very pale skin",
+        "face_shape": "a rounded oval face",
+        "facial_hair": "present",
+        "glasses": "present"
+      }
+    },
+    {
+      "case": 10,
+      "seed": 1,
+      "prompt": "a cartoon avatar with no facial hair, no glasses, an angular face, dark brown skin.",
+      "targets": {
+        "face_color": "dark brown skin",
+        "face_shape": "an angular face",
+        "facial_hair": "absent",
+        "glasses": "absent"
+      }
+    },
+    {
+      "case": 11,
+      "seed": 42,
+      "prompt": "a cartoon avatar with a round face, no glasses, no facial hair, dark brown skin.",
+      "targets": {
+        "face_color": "dark brown skin",
+        "face_shape": "a round face",
+        "facial_hair": "absent",
+        "glasses": "absent"
+      }
+    },
+    {
+      "case": 12,
+      "seed": 0,
+      "prompt": "a cartoon avatar with long hair, medium brown skin, no glasses, a broad face.",
+      "targets": {
+        "face_color": "medium brown skin",
+        "face_shape": "a broad face",
+        "hair": "long",
+        "glasses": "absent"
+      }
+    },
+    {
+      "case": 13,
+      "seed": 7,
+      "prompt": "a cartoon avatar with short hair, warm brown skin, a pointed face, no glasses.",
+      "targets": {
+        "face_color": "warm brown skin",
+        "face_shape": "a pointed face",
+        "hair": "short",
+        "glasses": "absent"
+      }
+    },
+    {
+      "case": 14,
+      "seed": 7,
+      "prompt": "a cartoon avatar with an oval face, golden tan skin, with glasses, long hair.",
+      "targets": {
+        "face_color": "golden tan skin",
+        "face_shape": "an oval face",
+        "hair": "long",
+        "glasses": "present"
+      }
+    },
+    {
+      "case": 15,
+      "seed": 42,
+      "prompt": "a cartoon avatar with short hair, a narrow face, with glasses, light tan skin.",
+      "targets": {
+        "face_color": "light tan skin",
+        "face_shape": "a narrow face",
+        "hair": "short",
+        "glasses": "present"
+      }
+    },
+    {
+      "case": 16,
+      "seed": 42,
+      "prompt": "a cartoon avatar with a rounded oval face, long hair, golden blond hair, peach skin.",
+      "targets": {
+        "face_color": "peach skin",
+        "face_shape": "a rounded oval face",
+        "hair": "long",
+        "hair_color": "golden blond hair"
+      }
+    },
+    {
+      "case": 17,
+      "seed": 7,
+      "prompt": "a cartoon avatar with an angular face, fair beige skin, short hair, copper hair.",
+      "targets": {
+        "face_color": "fair beige skin",
+        "face_shape": "an angular face",
+        "hair": "short",
+        "hair_color": "copper hair"
+      }
+    },
+    {
+      "case": 18,
+      "seed": 42,
+      "prompt": "a cartoon avatar with auburn hair, a round face, long hair, light beige skin.",
+      "targets": {
+        "face_color": "light beige skin",
+        "face_shape": "a round face",
+        "hair": "long",
+        "hair_color": "auburn hair"
+      }
+    },
+    {
+      "case": 19,
+      "seed": 7,
+      "prompt": "a cartoon avatar with a broad face, pale peach skin, short hair, honey blond hair.",
+      "targets": {
+        "face_color": "pale peach skin",
+        "face_shape": "a broad face",
+        "hair": "short",
+        "hair_color": "honey blond hair"
+      }
+    },
+    {
+      "case": 20,
+      "seed": 0,
+      "prompt": "a cartoon avatar with a pointed face, chestnut brown hair, with facial hair, long hair.",
+      "targets": {
+        "face_shape": "a pointed face",
+        "hair": "long",
+        "hair_color": "chestnut brown hair",
+        "facial_hair": "present"
+      }
+    },
+    {
+      "case": 21,
+      "seed": 7,
+      "prompt": "a cartoon avatar with facial hair, an oval face, dark brown hair, short hair.",
+      "targets": {
+        "face_shape": "an oval face",
+        "hair": "short",
+        "hair_color": "dark brown hair",
+        "facial_hair": "present"
+      }
+    },
+    {
+      "case": 22,
+      "seed": 0,
+      "prompt": "a cartoon avatar with a narrow face, no facial hair, long hair, black hair.",
+      "targets": {
+        "face_shape": "a narrow face",
+        "hair": "long",
+        "hair_color": "black hair",
+        "facial_hair": "absent"
+      }
+    },
+    {
+      "case": 23,
+      "seed": 1,
+      "prompt": "a cartoon avatar with a rounded oval face, slate gray hair, short hair, no facial hair.",
+      "targets": {
+        "face_shape": "a rounded oval face",
+        "hair": "short",
+        "hair_color": "slate gray hair",
+        "facial_hair": "absent"
+      }
+    }
+  ],
+  "uncertain_is_failure": true,
+  "threshold": 0.7,
+  "human_review": "pending"
+}

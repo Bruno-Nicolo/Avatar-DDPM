@@ -1364,3 +1364,14 @@ confronta ora il campionamento uniforme delle290 celle forma/capelli/presenza
 di barba con il passaggio mescolato sui medesimi5.000 file; loss e modello sono
 identici. Vedere `docs/resampled-semantic-conditioning.md`. I cicli con
 ripetizione sono riportati come presentazioni, non come epoche complete.
+
+## Generic short captions and faithful coarse targets
+
+The [completed local pilot](../docs/generic-caption-conditioning.md) compares
+covered versus generic variable-subset training at the same budget and seeds.
+Long-hair confirmation improves34.38%→84.38% against the selected demo, and
+paired512 KID improves0.025630→0.021639. Complete-caption shape/beard regress
+and the absolute automatic/visual criteria fail; keep these outcomes separate
+from the positive relative decision. Both weights, original frozen sources and
+actual-text panels are [archived](../checkpoints/generic-caption-conditioning-pilot/README.md).
+The demo remains on the user's explicit selection.

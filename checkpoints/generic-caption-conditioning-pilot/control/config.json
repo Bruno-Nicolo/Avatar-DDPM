@@ -1,0 +1,5437 @@
+{
+  "config": {
+    "architecture": "gelu_course",
+    "base_channels": 32,
+    "timesteps": 100,
+    "schedule": "linear_1000_scaled",
+    "image_size": 32,
+    "coordinate_channels": true,
+    "batch_size": 16,
+    "seed": 20261018,
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01
+    },
+    "device": "cpu",
+    "environment": {
+      "python": "3.13.5",
+      "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+      "torch": "2.14.0",
+      "numpy": "2.5.3",
+      "pillow": "12.3.0",
+      "threads": 4,
+      "interop_threads": 8,
+      "deterministic_algorithms": true,
+      "cublas_workspace_config": ":4096:8"
+    },
+    "source_sha256": {
+      "train.py": "51c7c540411d0530fe4b41c70239363b96069c0afea5810d51a8650c6e391a10",
+      "ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+      "conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+      "text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+      "dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+      "data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+      "captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+      "attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+      "reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+      "training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19",
+      "training_sampling.py": "555b8635455798e181a5b23dd283cd6c16d9bc8e2e4967d9802cf5f88bee3709"
+    },
+    "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+    "train_source_sha256": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+    "validation_source_sha256": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+    "preprocessing": {
+      "image_size": 32,
+      "color_mode": "RGB",
+      "transparent_background": "white",
+      "resize": "Pillow LANCZOS",
+      "normalization": "float32 CHW; pixel / 127.5 - 1"
+    },
+    "train_count": 5000,
+    "validation_count": 128,
+    "validation_seed": 20271018,
+    "sample_seeds": [
+      20281018,
+      20281019,
+      20281020,
+      20281021
+    ],
+    "loader": {
+      "workers": 0,
+      "shuffle": "conditioning_cells_with_replacement_seed_plus_cycle",
+      "drop_last": false,
+      "cache_images": true
+    },
+    "training_captions": {
+      "policy": "half_complete_complementary_triplets_independent_alias_cycle",
+      "batches_per_epoch": 313,
+      "source_sha256": "33d475a65d7ccbb3df6365816fe1d7fb9ffd0a25b52b601cdf3cc01487bcaf2e"
+    },
+    "text": {
+      "tokens": [
+        "<pad>",
+        "<unk>",
+        "<bos>",
+        "<eos>",
+        ",",
+        "a",
+        "eyebrows",
+        "eyes",
+        "hair",
+        "eyebrow",
+        "glasses",
+        "no",
+        "medium",
+        "chin",
+        ".",
+        "avatar",
+        "cartoon",
+        "eyelashes",
+        "eyelids",
+        "face",
+        "frames",
+        "skin",
+        "spacing",
+        "strokes",
+        "visible",
+        "with",
+        "brown",
+        "short",
+        "angled",
+        "light",
+        "level",
+        "wide",
+        "slanting",
+        "very",
+        "thick",
+        "thin",
+        "long",
+        "facial",
+        "subtle",
+        "bold",
+        "defined",
+        "narrow",
+        "black",
+        "gray",
+        "oval",
+        "close",
+        "blue",
+        "length",
+        "eye",
+        "slant",
+        "outward",
+        "rounded",
+        "upward",
+        "downward",
+        "inward",
+        "width",
+        "blond",
+        "straight",
+        "pale",
+        "arched",
+        "round",
+        "an",
+        "beard",
+        "wavy",
+        "dark",
+        "curved",
+        "bob",
+        "broad",
+        "green",
+        "peach",
+        "beige",
+        "golden",
+        "sunglasses",
+        "mustache",
+        "pointed",
+        "tan",
+        "side",
+        "high",
+        "swept",
+        "navy",
+        "red",
+        "yellow",
+        "pink",
+        "cream",
+        "angular",
+        "goatee",
+        "slate",
+        "silver",
+        "white",
+        "copper",
+        "auburn",
+        "chestnut",
+        "honey",
+        "fair",
+        "warm",
+        "colored",
+        "curly",
+        "deep",
+        "flat",
+        "ponytail",
+        "low",
+        "softly",
+        "gently",
+        "chinstrap",
+        "full",
+        "and",
+        "sparse",
+        "feathered",
+        "tinted",
+        "oversized",
+        "buzz",
+        "cut",
+        "square",
+        "heart",
+        "shaped",
+        "wire",
+        "pigtails",
+        "framed",
+        "hairline",
+        "receding",
+        "bun",
+        "in",
+        "faint",
+        "spiky",
+        "afro",
+        "curls",
+        "tight",
+        "bald",
+        "head"
+      ],
+      "max_length": 82,
+      "width": 64,
+      "layers": 2,
+      "heads": 4,
+      "conditioning": "cross_attention_8x8"
+    },
+    "initialization": {
+      "policy": "model weights only; fresh optimizer, sampler and RNG",
+      "parent_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+      "parent_step": 5008,
+      "parent_examples_seen": 80000,
+      "parent_config": {
+        "architecture": "gelu_course",
+        "base_channels": 32,
+        "timesteps": 100,
+        "schedule": "linear_1000_scaled",
+        "image_size": 32,
+        "coordinate_channels": true,
+        "batch_size": 16,
+        "seed": 42,
+        "optimizer": {
+          "name": "AdamW",
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.01
+        },
+        "device": "cpu",
+        "environment": {
+          "python": "3.13.5",
+          "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+          "torch": "2.14.0",
+          "numpy": "2.5.3",
+          "pillow": "12.3.0",
+          "threads": 4,
+          "interop_threads": 8,
+          "deterministic_algorithms": true,
+          "cublas_workspace_config": ":4096:8"
+        },
+        "source_sha256": {
+          "train.py": "be6607b403b50dfebab088c5e0aaaea0eba797071dca079f2eca900301a59de9",
+          "ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+          "conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+          "text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+          "dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+          "data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+          "captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+          "attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+          "reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+          "training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19",
+          "training_sampling.py": "555b8635455798e181a5b23dd283cd6c16d9bc8e2e4967d9802cf5f88bee3709"
+        },
+        "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+        "train_source_sha256": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+        "validation_source_sha256": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+        "preprocessing": {
+          "image_size": 32,
+          "color_mode": "RGB",
+          "transparent_background": "white",
+          "resize": "Pillow LANCZOS",
+          "normalization": "float32 CHW; pixel / 127.5 - 1"
+        },
+        "train_count": 5000,
+        "validation_count": 128,
+        "validation_seed": 10042,
+        "sample_seeds": [
+          20042,
+          20043,
+          20044,
+          20045
+        ],
+        "loader": {
+          "workers": 0,
+          "shuffle": "conditioning_cells_with_replacement_seed_plus_cycle",
+          "drop_last": false,
+          "cache_images": true
+        },
+        "training_captions": {
+          "policy": "half_complete_complementary_triplets_independent_alias_cycle",
+          "batches_per_epoch": 313,
+          "source_sha256": "771fdb112975ebb022d1eafc32fc43d37efe7b4d6df7c3b8fa3ddab8ab911e13"
+        },
+        "text": {
+          "tokens": [
+            "<pad>",
+            "<unk>",
+            "<bos>",
+            "<eos>",
+            ",",
+            "a",
+            "eyebrows",
+            "eyes",
+            "hair",
+            "eyebrow",
+            "glasses",
+            "no",
+            "medium",
+            "chin",
+            ".",
+            "avatar",
+            "cartoon",
+            "eyelashes",
+            "eyelids",
+            "face",
+            "frames",
+            "skin",
+            "spacing",
+            "strokes",
+            "visible",
+            "with",
+            "brown",
+            "short",
+            "angled",
+            "light",
+            "level",
+            "wide",
+            "slanting",
+            "very",
+            "thick",
+            "thin",
+            "long",
+            "facial",
+            "subtle",
+            "bold",
+            "defined",
+            "narrow",
+            "black",
+            "gray",
+            "oval",
+            "close",
+            "blue",
+            "length",
+            "eye",
+            "slant",
+            "outward",
+            "rounded",
+            "upward",
+            "downward",
+            "inward",
+            "width",
+            "blond",
+            "straight",
+            "pale",
+            "arched",
+            "round",
+            "an",
+            "beard",
+            "wavy",
+            "dark",
+            "curved",
+            "bob",
+            "broad",
+            "green",
+            "peach",
+            "beige",
+            "golden",
+            "sunglasses",
+            "mustache",
+            "pointed",
+            "tan",
+            "side",
+            "high",
+            "swept",
+            "navy",
+            "red",
+            "yellow",
+            "pink",
+            "cream",
+            "angular",
+            "goatee",
+            "slate",
+            "silver",
+            "white",
+            "copper",
+            "auburn",
+            "chestnut",
+            "honey",
+            "fair",
+            "warm",
+            "colored",
+            "curly",
+            "deep",
+            "flat",
+            "ponytail",
+            "low",
+            "softly",
+            "gently",
+            "chinstrap",
+            "full",
+            "and",
+            "sparse",
+            "feathered",
+            "tinted",
+            "oversized",
+            "buzz",
+            "cut",
+            "square",
+            "heart",
+            "shaped",
+            "wire",
+            "pigtails",
+            "framed",
+            "hairline",
+            "receding",
+            "bun",
+            "in",
+            "faint",
+            "spiky",
+            "afro",
+            "curls",
+            "tight",
+            "bald",
+            "head"
+          ],
+          "max_length": 82,
+          "width": 64,
+          "layers": 2,
+          "heads": 4,
+          "conditioning": "cross_attention_8x8"
+        },
+        "initialization": {
+          "policy": "model weights only; fresh optimizer, sampler and RNG",
+          "parent_sha256": "2b6ecff0a5cd520054758e53a0524304c06eba3c8a2776bcc0e50711f8f8f7a5",
+          "parent_step": 5008,
+          "parent_examples_seen": 80000,
+          "parent_config": {
+            "architecture": "gelu_course",
+            "base_channels": 32,
+            "timesteps": 100,
+            "schedule": "linear_1000_scaled",
+            "image_size": 32,
+            "coordinate_channels": true,
+            "batch_size": 16,
+            "seed": 42,
+            "optimizer": {
+              "name": "AdamW",
+              "lr": 0.0001,
+              "betas": [
+                0.9,
+                0.999
+              ],
+              "eps": 1e-08,
+              "weight_decay": 0.01
+            },
+            "device": "cpu",
+            "environment": {
+              "python": "3.13.5",
+              "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+              "torch": "2.14.0",
+              "numpy": "2.5.3",
+              "pillow": "12.3.0",
+              "threads": 4,
+              "interop_threads": 8,
+              "deterministic_algorithms": true,
+              "cublas_workspace_config": ":4096:8"
+            },
+            "source_sha256": {
+              "train.py": "2742a44e58ecc3f043b8e610949b3cdaf6154c06ca7f2aeeda31330839cff334",
+              "ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+              "conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+              "text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+              "dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+              "data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+              "captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+              "attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+              "reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+              "training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19"
+            },
+            "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+            "train_source_sha256": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+            "validation_source_sha256": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+            "preprocessing": {
+              "image_size": 32,
+              "color_mode": "RGB",
+              "transparent_background": "white",
+              "resize": "Pillow LANCZOS",
+              "normalization": "float32 CHW; pixel / 127.5 - 1"
+            },
+            "train_count": 5000,
+            "validation_count": 128,
+            "validation_seed": 10042,
+            "sample_seeds": [
+              20042,
+              20043,
+              20044,
+              20045
+            ],
+            "loader": {
+              "workers": 0,
+              "shuffle": "seed_plus_epoch",
+              "drop_last": false,
+              "cache_images": true
+            },
+            "training_captions": {
+              "policy": "half_complete_complementary_triplets_independent_alias_cycle",
+              "batches_per_epoch": 313,
+              "source_sha256": "771fdb112975ebb022d1eafc32fc43d37efe7b4d6df7c3b8fa3ddab8ab911e13"
+            },
+            "text": {
+              "tokens": [
+                "<pad>",
+                "<unk>",
+                "<bos>",
+                "<eos>",
+                ",",
+                "a",
+                "eyebrows",
+                "eyes",
+                "hair",
+                "eyebrow",
+                "glasses",
+                "no",
+                "medium",
+                "chin",
+                ".",
+                "avatar",
+                "cartoon",
+                "eyelashes",
+                "eyelids",
+                "face",
+                "frames",
+                "skin",
+                "spacing",
+                "strokes",
+                "visible",
+                "with",
+                "brown",
+                "short",
+                "angled",
+                "light",
+                "level",
+                "wide",
+                "slanting",
+                "very",
+                "thick",
+                "thin",
+                "long",
+                "facial",
+                "subtle",
+                "bold",
+                "defined",
+                "narrow",
+                "black",
+                "gray",
+                "oval",
+                "close",
+                "blue",
+                "length",
+                "eye",
+                "slant",
+                "outward",
+                "rounded",
+                "upward",
+                "downward",
+                "inward",
+                "width",
+                "blond",
+                "straight",
+                "pale",
+                "arched",
+                "round",
+                "an",
+                "beard",
+                "wavy",
+                "dark",
+                "curved",
+                "bob",
+                "broad",
+                "green",
+                "peach",
+                "beige",
+                "golden",
+                "sunglasses",
+                "mustache",
+                "pointed",
+                "tan",
+                "side",
+                "high",
+                "swept",
+                "navy",
+                "red",
+                "yellow",
+                "pink",
+                "cream",
+                "angular",
+                "goatee",
+                "slate",
+                "silver",
+                "white",
+                "copper",
+                "auburn",
+                "chestnut",
+                "honey",
+                "fair",
+                "warm",
+                "colored",
+                "curly",
+                "deep",
+                "flat",
+                "ponytail",
+                "low",
+                "softly",
+                "gently",
+                "chinstrap",
+                "full",
+                "and",
+                "sparse",
+                "feathered",
+                "tinted",
+                "oversized",
+                "buzz",
+                "cut",
+                "square",
+                "heart",
+                "shaped",
+                "wire",
+                "pigtails",
+                "framed",
+                "hairline",
+                "receding",
+                "bun",
+                "in",
+                "faint",
+                "spiky",
+                "afro",
+                "curls",
+                "tight",
+                "bald",
+                "head"
+              ],
+              "max_length": 82,
+              "width": 64,
+              "layers": 2,
+              "heads": 4,
+              "conditioning": "cross_attention_8x8"
+            },
+            "initialization": {
+              "policy": "model weights only; fresh optimizer, sampler and RNG",
+              "parent_sha256": "c5a61dfb590fbb632d7a55c64268db375a22f53f9ba62898a80f2b75bef8154a",
+              "parent_step": 3130,
+              "parent_examples_seen": 50000,
+              "parent_config": {
+                "architecture": "gelu_course",
+                "base_channels": 32,
+                "timesteps": 100,
+                "schedule": "linear_1000_scaled",
+                "image_size": 32,
+                "coordinate_channels": true,
+                "batch_size": 16,
+                "seed": 42,
+                "optimizer": {
+                  "name": "AdamW",
+                  "lr": 0.0001,
+                  "betas": [
+                    0.9,
+                    0.999
+                  ],
+                  "eps": 1e-08,
+                  "weight_decay": 0.01
+                },
+                "device": "cpu",
+                "environment": {
+                  "python": "3.13.5",
+                  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+                  "torch": "2.14.0",
+                  "numpy": "2.5.3",
+                  "pillow": "12.3.0",
+                  "threads": 4,
+                  "interop_threads": 8,
+                  "deterministic_algorithms": true,
+                  "cublas_workspace_config": ":4096:8"
+                },
+                "source_sha256": {
+                  "train.py": "50af28c5a9bfdba7252207a74277d5a4c2e63c4ff30e2cae66a98a5804576a0a",
+                  "ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+                  "conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+                  "text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+                  "dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+                  "data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+                  "captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+                  "attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+                  "reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+                  "training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19"
+                },
+                "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+                "train_source_sha256": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+                "validation_source_sha256": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+                "preprocessing": {
+                  "image_size": 32,
+                  "color_mode": "RGB",
+                  "transparent_background": "white",
+                  "resize": "Pillow LANCZOS",
+                  "normalization": "float32 CHW; pixel / 127.5 - 1"
+                },
+                "train_count": 5000,
+                "validation_count": 128,
+                "validation_seed": 10042,
+                "sample_seeds": [
+                  20042,
+                  20043,
+                  20044,
+                  20045
+                ],
+                "loader": {
+                  "workers": 0,
+                  "shuffle": "seed_plus_epoch",
+                  "drop_last": false,
+                  "cache_images": true
+                },
+                "training_captions": {
+                  "policy": "half_complete_half_partial_semantic_aliases",
+                  "source_sha256": "2f7f3d3d11afc2a6cfc74b4110932499b69f2859e83c482c2363d0323ca20839"
+                },
+                "text": {
+                  "tokens": [
+                    "<pad>",
+                    "<unk>",
+                    "<bos>",
+                    "<eos>",
+                    ",",
+                    "a",
+                    "eyebrows",
+                    "eyes",
+                    "hair",
+                    "eyebrow",
+                    "glasses",
+                    "no",
+                    "medium",
+                    "chin",
+                    ".",
+                    "avatar",
+                    "cartoon",
+                    "eyelashes",
+                    "eyelids",
+                    "face",
+                    "frames",
+                    "skin",
+                    "spacing",
+                    "strokes",
+                    "visible",
+                    "with",
+                    "brown",
+                    "short",
+                    "angled",
+                    "light",
+                    "level",
+                    "wide",
+                    "slanting",
+                    "very",
+                    "thick",
+                    "thin",
+                    "long",
+                    "facial",
+                    "subtle",
+                    "bold",
+                    "defined",
+                    "narrow",
+                    "black",
+                    "gray",
+                    "oval",
+                    "close",
+                    "blue",
+                    "length",
+                    "eye",
+                    "slant",
+                    "outward",
+                    "rounded",
+                    "upward",
+                    "downward",
+                    "inward",
+                    "width",
+                    "blond",
+                    "straight",
+                    "pale",
+                    "arched",
+                    "round",
+                    "an",
+                    "beard",
+                    "wavy",
+                    "dark",
+                    "curved",
+                    "bob",
+                    "broad",
+                    "green",
+                    "peach",
+                    "beige",
+                    "golden",
+                    "sunglasses",
+                    "mustache",
+                    "pointed",
+                    "tan",
+                    "side",
+                    "high",
+                    "swept",
+                    "navy",
+                    "red",
+                    "yellow",
+                    "pink",
+                    "cream",
+                    "angular",
+                    "goatee",
+                    "slate",
+                    "silver",
+                    "white",
+                    "copper",
+                    "auburn",
+                    "chestnut",
+                    "honey",
+                    "fair",
+                    "warm",
+                    "colored",
+                    "curly",
+                    "deep",
+                    "flat",
+                    "ponytail",
+                    "low",
+                    "softly",
+                    "gently",
+                    "chinstrap",
+                    "full",
+                    "and",
+                    "sparse",
+                    "feathered",
+                    "tinted",
+                    "oversized",
+                    "buzz",
+                    "cut",
+                    "square",
+                    "heart",
+                    "shaped",
+                    "wire",
+                    "pigtails",
+                    "framed",
+                    "hairline",
+                    "receding",
+                    "bun",
+                    "in",
+                    "faint",
+                    "spiky",
+                    "afro",
+                    "curls",
+                    "tight",
+                    "bald",
+                    "head"
+                  ],
+                  "max_length": 82,
+                  "width": 64,
+                  "layers": 2,
+                  "heads": 4,
+                  "conditioning": "cross_attention_8x8"
+                },
+                "initialization": {
+                  "policy": "model weights only; fresh optimizer, sampler and RNG",
+                  "parent_sha256": "b730374a48ec581d1884651d44e0085b8adc8f6dd1fa7353ad5a2a7a2085576b",
+                  "parent_step": 3130,
+                  "parent_examples_seen": 50000,
+                  "parent_config": {
+                    "architecture": "gelu_course",
+                    "base_channels": 32,
+                    "timesteps": 100,
+                    "schedule": "linear_1000_scaled",
+                    "image_size": 32,
+                    "coordinate_channels": true,
+                    "batch_size": 16,
+                    "seed": 42,
+                    "optimizer": {
+                      "name": "AdamW",
+                      "lr": 0.0001,
+                      "betas": [
+                        0.9,
+                        0.999
+                      ],
+                      "eps": 1e-08,
+                      "weight_decay": 0.01
+                    },
+                    "device": "cpu",
+                    "environment": {
+                      "python": "3.13.5",
+                      "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+                      "torch": "2.14.0",
+                      "numpy": "2.5.3",
+                      "pillow": "12.3.0",
+                      "threads": 4,
+                      "interop_threads": 8,
+                      "deterministic_algorithms": true,
+                      "cublas_workspace_config": ":4096:8"
+                    },
+                    "source_sha256": {
+                      "train.py": "688a06febed75a17a280c947a57ceb1b1bd5cbb217bb93d711feb61873cc3a00",
+                      "ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+                      "conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+                      "text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+                      "dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+                      "data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+                      "captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+                      "attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+                      "reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+                      "training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19"
+                    },
+                    "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+                    "train_source_sha256": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+                    "validation_source_sha256": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+                    "preprocessing": {
+                      "image_size": 32,
+                      "color_mode": "RGB",
+                      "transparent_background": "white",
+                      "resize": "Pillow LANCZOS",
+                      "normalization": "float32 CHW; pixel / 127.5 - 1"
+                    },
+                    "train_count": 5000,
+                    "validation_count": 128,
+                    "validation_seed": 10042,
+                    "sample_seeds": [
+                      20042,
+                      20043,
+                      20044,
+                      20045
+                    ],
+                    "loader": {
+                      "workers": 0,
+                      "shuffle": "seed_plus_epoch",
+                      "drop_last": false,
+                      "cache_images": true
+                    },
+                    "training_captions": {
+                      "policy": "half_complete_half_partial_semantic_aliases",
+                      "source_sha256": "2f7f3d3d11afc2a6cfc74b4110932499b69f2859e83c482c2363d0323ca20839"
+                    },
+                    "text": {
+                      "tokens": [
+                        "<pad>",
+                        "<unk>",
+                        "<bos>",
+                        "<eos>",
+                        ",",
+                        "a",
+                        "eyebrows",
+                        "eyes",
+                        "hair",
+                        "eyebrow",
+                        "glasses",
+                        "no",
+                        "medium",
+                        "chin",
+                        ".",
+                        "avatar",
+                        "cartoon",
+                        "eyelashes",
+                        "eyelids",
+                        "face",
+                        "frames",
+                        "skin",
+                        "spacing",
+                        "strokes",
+                        "visible",
+                        "with",
+                        "brown",
+                        "short",
+                        "angled",
+                        "light",
+                        "level",
+                        "wide",
+                        "slanting",
+                        "very",
+                        "thick",
+                        "thin",
+                        "long",
+                        "facial",
+                        "subtle",
+                        "bold",
+                        "defined",
+                        "narrow",
+                        "black",
+                        "gray",
+                        "oval",
+                        "close",
+                        "blue",
+                        "length",
+                        "eye",
+                        "slant",
+                        "outward",
+                        "rounded",
+                        "upward",
+                        "downward",
+                        "inward",
+                        "width",
+                        "blond",
+                        "straight",
+                        "pale",
+                        "arched",
+                        "round",
+                        "an",
+                        "beard",
+                        "wavy",
+                        "dark",
+                        "curved",
+                        "bob",
+                        "broad",
+                        "green",
+                        "peach",
+                        "beige",
+                        "golden",
+                        "sunglasses",
+                        "mustache",
+                        "pointed",
+                        "tan",
+                        "side",
+                        "high",
+                        "swept",
+                        "navy",
+                        "red",
+                        "yellow",
+                        "pink",
+                        "cream",
+                        "angular",
+                        "goatee",
+                        "slate",
+                        "silver",
+                        "white",
+                        "copper",
+                        "auburn",
+                        "chestnut",
+                        "honey",
+                        "fair",
+                        "warm",
+                        "colored",
+                        "curly",
+                        "deep",
+                        "flat",
+                        "ponytail",
+                        "low",
+                        "softly",
+                        "gently",
+                        "chinstrap",
+                        "full",
+                        "and",
+                        "sparse",
+                        "feathered",
+                        "tinted",
+                        "oversized",
+                        "buzz",
+                        "cut",
+                        "square",
+                        "heart",
+                        "shaped",
+                        "wire",
+                        "pigtails",
+                        "framed",
+                        "hairline",
+                        "receding",
+                        "bun",
+                        "in",
+                        "faint",
+                        "spiky",
+                        "afro",
+                        "curls",
+                        "tight",
+                        "bald",
+                        "head"
+                      ],
+                      "max_length": 82,
+                      "width": 64,
+                      "layers": 2,
+                      "heads": 4,
+                      "conditioning": "cross_attention_8x8"
+                    },
+                    "initialization": {
+                      "policy": "model weights only; fresh optimizer, sampler and RNG",
+                      "parent_sha256": "e23caae3f86eab0bf36613bf4a40685bd13244b667592557530b2dc958ead8c7",
+                      "parent_step": 3130,
+                      "parent_examples_seen": 50000,
+                      "parent_config": {
+                        "architecture": "gelu_course",
+                        "base_channels": 32,
+                        "timesteps": 100,
+                        "schedule": "linear_1000_scaled",
+                        "image_size": 32,
+                        "coordinate_channels": true,
+                        "batch_size": 16,
+                        "seed": 42,
+                        "optimizer": {
+                          "name": "AdamW",
+                          "lr": 0.0001,
+                          "betas": [
+                            0.9,
+                            0.999
+                          ],
+                          "eps": 1e-08,
+                          "weight_decay": 0.01
+                        },
+                        "device": "cpu",
+                        "environment": {
+                          "python": "3.13.5",
+                          "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+                          "torch": "2.14.0",
+                          "numpy": "2.5.3",
+                          "pillow": "12.3.0",
+                          "threads": 4,
+                          "interop_threads": 8,
+                          "deterministic_algorithms": true,
+                          "cublas_workspace_config": ":4096:8"
+                        },
+                        "source_sha256": {
+                          "train.py": "3aa614ba2713517a837b888f864e254e52804c1b4f11e12c74892a82113e417a",
+                          "ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+                          "conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+                          "text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+                          "dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+                          "data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+                          "captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+                          "attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+                          "reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+                          "training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19"
+                        },
+                        "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+                        "train_source_sha256": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+                        "validation_source_sha256": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+                        "preprocessing": {
+                          "image_size": 32,
+                          "color_mode": "RGB",
+                          "transparent_background": "white",
+                          "resize": "Pillow LANCZOS",
+                          "normalization": "float32 CHW; pixel / 127.5 - 1"
+                        },
+                        "train_count": 5000,
+                        "validation_count": 128,
+                        "validation_seed": 10042,
+                        "sample_seeds": [
+                          20042,
+                          20043,
+                          20044,
+                          20045
+                        ],
+                        "loader": {
+                          "workers": 0,
+                          "shuffle": "seed_plus_epoch",
+                          "drop_last": false,
+                          "cache_images": true
+                        },
+                        "training_captions": {
+                          "policy": "half_complete_half_partial_semantic_aliases",
+                          "source_sha256": "2f7f3d3d11afc2a6cfc74b4110932499b69f2859e83c482c2363d0323ca20839"
+                        },
+                        "text": {
+                          "tokens": [
+                            "<pad>",
+                            "<unk>",
+                            "<bos>",
+                            "<eos>",
+                            ",",
+                            "a",
+                            "eyebrows",
+                            "eyes",
+                            "hair",
+                            "eyebrow",
+                            "glasses",
+                            "no",
+                            "medium",
+                            "chin",
+                            ".",
+                            "avatar",
+                            "cartoon",
+                            "eyelashes",
+                            "eyelids",
+                            "face",
+                            "frames",
+                            "skin",
+                            "spacing",
+                            "strokes",
+                            "visible",
+                            "with",
+                            "brown",
+                            "short",
+                            "angled",
+                            "light",
+                            "level",
+                            "wide",
+                            "slanting",
+                            "very",
+                            "thick",
+                            "thin",
+                            "long",
+                            "facial",
+                            "subtle",
+                            "bold",
+                            "defined",
+                            "narrow",
+                            "black",
+                            "gray",
+                            "oval",
+                            "close",
+                            "blue",
+                            "length",
+                            "eye",
+                            "slant",
+                            "outward",
+                            "rounded",
+                            "upward",
+                            "downward",
+                            "inward",
+                            "width",
+                            "blond",
+                            "straight",
+                            "pale",
+                            "arched",
+                            "round",
+                            "an",
+                            "beard",
+                            "wavy",
+                            "dark",
+                            "curved",
+                            "bob",
+                            "broad",
+                            "green",
+                            "peach",
+                            "beige",
+                            "golden",
+                            "sunglasses",
+                            "mustache",
+                            "pointed",
+                            "tan",
+                            "side",
+                            "high",
+                            "swept",
+                            "navy",
+                            "red",
+                            "yellow",
+                            "pink",
+                            "cream",
+                            "angular",
+                            "goatee",
+                            "slate",
+                            "silver",
+                            "white",
+                            "copper",
+                            "auburn",
+                            "chestnut",
+                            "honey",
+                            "fair",
+                            "warm",
+                            "colored",
+                            "curly",
+                            "deep",
+                            "flat",
+                            "ponytail",
+                            "low",
+                            "softly",
+                            "gently",
+                            "chinstrap",
+                            "full",
+                            "and",
+                            "sparse",
+                            "feathered",
+                            "tinted",
+                            "oversized",
+                            "buzz",
+                            "cut",
+                            "square",
+                            "heart",
+                            "shaped",
+                            "wire",
+                            "pigtails",
+                            "framed",
+                            "hairline",
+                            "receding",
+                            "bun",
+                            "in",
+                            "faint",
+                            "spiky",
+                            "afro",
+                            "curls",
+                            "tight",
+                            "bald",
+                            "head"
+                          ],
+                          "max_length": 82,
+                          "width": 64,
+                          "layers": 2,
+                          "heads": 4,
+                          "conditioning": "cross_attention_8x8"
+                        },
+                        "initialization": {
+                          "policy": "model weights only; fresh optimizer, sampler and RNG",
+                          "parent_sha256": "964b8c75b7828fff03d62905496ff1722c9bb3234f9a4f1a6494c0f04638f65b",
+                          "parent_step": 6260,
+                          "parent_examples_seen": 100000,
+                          "parent_config": {
+                            "architecture": "gelu_course",
+                            "base_channels": 32,
+                            "timesteps": 100,
+                            "schedule": "linear_1000_scaled",
+                            "image_size": 32,
+                            "coordinate_channels": true,
+                            "batch_size": 16,
+                            "seed": 42,
+                            "optimizer": {
+                              "name": "AdamW",
+                              "lr": 0.0001,
+                              "betas": [
+                                0.9,
+                                0.999
+                              ],
+                              "eps": 1e-08,
+                              "weight_decay": 0.01
+                            },
+                            "device": "cpu",
+                            "environment": {
+                              "python": "3.13.5",
+                              "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+                              "torch": "2.14.0",
+                              "numpy": "2.5.3",
+                              "pillow": "12.3.0",
+                              "threads": 4,
+                              "interop_threads": 8,
+                              "deterministic_algorithms": true,
+                              "cublas_workspace_config": ":4096:8"
+                            },
+                            "source_sha256": {
+                              "train.py": "3aa614ba2713517a837b888f864e254e52804c1b4f11e12c74892a82113e417a",
+                              "ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+                              "conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+                              "text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+                              "dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+                              "data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+                              "captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+                              "attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+                              "reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+                              "training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19"
+                            },
+                            "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+                            "train_source_sha256": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+                            "validation_source_sha256": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+                            "preprocessing": {
+                              "image_size": 32,
+                              "color_mode": "RGB",
+                              "transparent_background": "white",
+                              "resize": "Pillow LANCZOS",
+                              "normalization": "float32 CHW; pixel / 127.5 - 1"
+                            },
+                            "train_count": 5000,
+                            "validation_count": 128,
+                            "validation_seed": 10042,
+                            "sample_seeds": [
+                              20042,
+                              20043,
+                              20044,
+                              20045
+                            ],
+                            "loader": {
+                              "workers": 0,
+                              "shuffle": "seed_plus_epoch",
+                              "drop_last": false,
+                              "cache_images": true
+                            },
+                            "training_captions": {
+                              "policy": "half_complete_half_partial_semantic_aliases",
+                              "source_sha256": "2f7f3d3d11afc2a6cfc74b4110932499b69f2859e83c482c2363d0323ca20839"
+                            },
+                            "text": {
+                              "tokens": [
+                                "<pad>",
+                                "<unk>",
+                                "<bos>",
+                                "<eos>",
+                                ",",
+                                "a",
+                                "eyebrows",
+                                "eyes",
+                                "hair",
+                                "eyebrow",
+                                "glasses",
+                                "no",
+                                "medium",
+                                "chin",
+                                ".",
+                                "avatar",
+                                "cartoon",
+                                "eyelashes",
+                                "eyelids",
+                                "face",
+                                "frames",
+                                "skin",
+                                "spacing",
+                                "strokes",
+                                "visible",
+                                "with",
+                                "brown",
+                                "short",
+                                "angled",
+                                "light",
+                                "level",
+                                "wide",
+                                "slanting",
+                                "very",
+                                "thick",
+                                "thin",
+                                "long",
+                                "facial",
+                                "subtle",
+                                "bold",
+                                "defined",
+                                "narrow",
+                                "black",
+                                "gray",
+                                "oval",
+                                "close",
+                                "blue",
+                                "length",
+                                "eye",
+                                "slant",
+                                "outward",
+                                "rounded",
+                                "upward",
+                                "downward",
+                                "inward",
+                                "width",
+                                "blond",
+                                "straight",
+                                "pale",
+                                "arched",
+                                "round",
+                                "an",
+                                "beard",
+                                "wavy",
+                                "dark",
+                                "curved",
+                                "bob",
+                                "broad",
+                                "green",
+                                "peach",
+                                "beige",
+                                "golden",
+                                "sunglasses",
+                                "mustache",
+                                "pointed",
+                                "tan",
+                                "side",
+                                "high",
+                                "swept",
+                                "navy",
+                                "red",
+                                "yellow",
+                                "pink",
+                                "cream",
+                                "angular",
+                                "goatee",
+                                "slate",
+                                "silver",
+                                "white",
+                                "copper",
+                                "auburn",
+                                "chestnut",
+                                "honey",
+                                "fair",
+                                "warm",
+                                "colored",
+                                "curly",
+                                "deep",
+                                "flat",
+                                "ponytail",
+                                "low",
+                                "softly",
+                                "gently",
+                                "chinstrap",
+                                "full",
+                                "and",
+                                "sparse",
+                                "feathered",
+                                "tinted",
+                                "oversized",
+                                "buzz",
+                                "cut",
+                                "square",
+                                "heart",
+                                "shaped",
+                                "wire",
+                                "pigtails",
+                                "framed",
+                                "hairline",
+                                "receding",
+                                "bun",
+                                "in",
+                                "faint",
+                                "spiky",
+                                "afro",
+                                "curls",
+                                "tight",
+                                "bald",
+                                "head"
+                              ],
+                              "max_length": 82,
+                              "width": 64,
+                              "layers": 2,
+                              "heads": 4,
+                              "conditioning": "cross_attention_8x8"
+                            },
+                            "initialization": {
+                              "policy": "model weights only; fresh optimizer, sampler and RNG",
+                              "parent_sha256": "e7022883a656e7b9cd441697cdc14da36cbf3ca936a935a1838ee02bad738af0",
+                              "parent_step": 31300,
+                              "parent_examples_seen": 500000,
+                              "parent_config": {
+                                "architecture": "gelu_course",
+                                "base_channels": 32,
+                                "timesteps": 100,
+                                "schedule": "linear_1000_scaled",
+                                "image_size": 32,
+                                "coordinate_channels": true,
+                                "batch_size": 16,
+                                "seed": 42,
+                                "optimizer": {
+                                  "name": "AdamW",
+                                  "lr": 0.0002,
+                                  "betas": [
+                                    0.9,
+                                    0.999
+                                  ],
+                                  "eps": 1e-08,
+                                  "weight_decay": 0.01
+                                },
+                                "device": "cpu",
+                                "environment": {
+                                  "python": "3.13.5",
+                                  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+                                  "torch": "2.14.0",
+                                  "numpy": "2.5.3",
+                                  "pillow": "12.3.0",
+                                  "threads": 4,
+                                  "interop_threads": 8,
+                                  "deterministic_algorithms": true,
+                                  "cublas_workspace_config": ":4096:8"
+                                },
+                                "source_sha256": {
+                                  "train.py": "6e293db75cde040ffa92a315e1fabdd2f6b2baaf097b9de5f0acc4ea58ab3e80",
+                                  "ddpm.py": "60672e90f7ea93bb052ba6f5f3a248b0921a802ae677044de7c35d97b8d60f1c",
+                                  "conditional_unet.py": "d548e641fc1c82c6f7cc0574e48ed7d1a3bcdf44aaa10937df791ac5bcc935c4",
+                                  "text_encoder.py": "bfe6d0202750d7174ebb9580c975cd9ee7464d06a46e1bfe9c467f9534aa9893",
+                                  "dataset.py": "437e31252dd3a7c2dcd8f9240f7a2209977527cc19b552250cd4bf3ca9c48967",
+                                  "data.py": "490eaa0dc1aa9a2f60e7b725b65a43c06d84c842111fb1d53c06d0a041d4c583",
+                                  "captions.py": "b8ea4a4f87270e8c25ef5c2513efbca8df7f861b84e0ac74ab225cdc0f7056f2",
+                                  "attribute_labels.py": "8dc40617b46d7f6556a7bfa538ca1c74df56ea5e11a99c21f9a9f2cd1db0f8ce",
+                                  "reproducibility.py": "7bc309b1c3e2bc49fb60540a50a704c2c976295463c258f0731b21a596734bb5",
+                                  "training_metrics.py": "1f218450044eebad037e6d1b4b66c49b5b1e5c30560352e6b04f54b5d59f5b19"
+                                },
+                                "manifest_sha256": "133a213f057336f43a4df5ac73f13cbae719e61c85bcaf5fe5cac3cb36373d01",
+                                "train_source_sha256": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+                                "validation_source_sha256": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+                                "preprocessing": {
+                                  "image_size": 32,
+                                  "color_mode": "RGB",
+                                  "transparent_background": "white",
+                                  "resize": "Pillow LANCZOS",
+                                  "normalization": "float32 CHW; pixel / 127.5 - 1"
+                                },
+                                "train_count": 5000,
+                                "validation_count": 128,
+                                "validation_seed": 10042,
+                                "sample_seeds": [
+                                  20042,
+                                  20043,
+                                  20044,
+                                  20045
+                                ],
+                                "loader": {
+                                  "workers": 0,
+                                  "shuffle": "seed_plus_epoch",
+                                  "drop_last": false,
+                                  "cache_images": true
+                                },
+                                "text": {
+                                  "tokens": [
+                                    "<pad>",
+                                    "<unk>",
+                                    "<bos>",
+                                    "<eos>",
+                                    ",",
+                                    "a",
+                                    "eyebrows",
+                                    "eyes",
+                                    "hair",
+                                    "eyebrow",
+                                    "glasses",
+                                    "no",
+                                    "medium",
+                                    "chin",
+                                    ".",
+                                    "avatar",
+                                    "cartoon",
+                                    "eyelashes",
+                                    "eyelids",
+                                    "face",
+                                    "frames",
+                                    "skin",
+                                    "spacing",
+                                    "strokes",
+                                    "visible",
+                                    "with",
+                                    "brown",
+                                    "short",
+                                    "angled",
+                                    "light",
+                                    "level",
+                                    "wide",
+                                    "slanting",
+                                    "very",
+                                    "thick",
+                                    "thin",
+                                    "long",
+                                    "facial",
+                                    "subtle",
+                                    "bold",
+                                    "defined",
+                                    "narrow",
+                                    "black",
+                                    "gray",
+                                    "oval",
+                                    "close",
+                                    "blue",
+                                    "length",
+                                    "eye",
+                                    "slant",
+                                    "outward",
+                                    "rounded",
+                                    "upward",
+                                    "downward",
+                                    "inward",
+                                    "width",
+                                    "blond",
+                                    "straight",
+                                    "pale",
+                                    "arched",
+                                    "round",
+                                    "an",
+                                    "beard",
+                                    "wavy",
+                                    "dark",
+                                    "curved",
+                                    "bob",
+                                    "broad",
+                                    "green",
+                                    "peach",
+                                    "beige",
+                                    "golden",
+                                    "sunglasses",
+                                    "mustache",
+                                    "pointed",
+                                    "tan",
+                                    "side",
+                                    "high",
+                                    "swept",
+                                    "navy",
+                                    "red",
+                                    "yellow",
+                                    "pink",
+                                    "cream",
+                                    "angular",
+                                    "goatee",
+                                    "slate",
+                                    "silver",
+                                    "white",
+                                    "copper",
+                                    "auburn",
+                                    "chestnut",
+                                    "honey",
+                                    "fair",
+                                    "warm",
+                                    "colored",
+                                    "curly",
+                                    "deep",
+                                    "flat",
+                                    "ponytail",
+                                    "low",
+                                    "softly",
+                                    "gently",
+                                    "chinstrap",
+                                    "full",
+                                    "and",
+                                    "sparse",
+                                    "feathered",
+                                    "tinted",
+                                    "oversized",
+                                    "buzz",
+                                    "cut",
+                                    "square",
+                                    "heart",
+                                    "shaped",
+                                    "wire",
+                                    "pigtails",
+                                    "framed",
+                                    "hairline",
+                                    "receding",
+                                    "bun",
+                                    "in",
+                                    "faint",
+                                    "spiky",
+                                    "afro",
+                                    "curls",
+                                    "tight",
+                                    "bald",
+                                    "head"
+                                  ],
+                                  "max_length": 82,
+                                  "width": 64,
+                                  "layers": 2,
+                                  "heads": 4,
+                                  "conditioning": "cross_attention_8x8"
+                                },
+                                "initial_model_sha256": "ef8833f910b8f9d952b397453fbdd8ef9fb906a1647c3f823f3afd32844b439d",
+                                "attribute_conditioning": {
+                                  "teacher_sha256": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+                                  "weights": {
+                                    "face_color": 0.01,
+                                    "face_shape": 0.01,
+                                    "hair": 0.01,
+                                    "hair_color": 0.01,
+                                    "facial_hair": 0.01,
+                                    "glasses": 0.01
+                                  },
+                                  "objective": "sum(lambda_a * mean(alpha_bar_t * CE_a)); absent targets ignored",
+                                  "teacher_training_policy": "complete manifest train split; validation and test excluded",
+                                  "teacher_training_images": 7757,
+                                  "teacher_train_source_sha256": "3cead205c093d6d88823001cd712ffc52a4114e690f9869b146ce25eea97e2e3",
+                                  "source_sha256": "c5a51d6c3fe4d86638b0e9870102c56821c607d8be140b0a40c8169596adca64"
+                                }
+                              },
+                              "source_sha256": "7998bb79baaa06b186c9186cd0558ab06291744dfae79070176fee5ffa65a5d4"
+                            },
+                            "initial_model_sha256": "392026d6d67e3fb4eaa7bbf0fba2173a18f3a6aa27f012d86b1c6624a9683918",
+                            "attribute_conditioning": {
+                              "teacher_sha256": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+                              "weights": {
+                                "face_color": 0.01,
+                                "face_shape": 0.01,
+                                "hair": 0.01,
+                                "hair_color": 0.01,
+                                "facial_hair": 0.01,
+                                "glasses": 0.01
+                              },
+                              "objective": "sum(lambda_a * mean(alpha_bar_t * CE_a)); absent targets ignored",
+                              "teacher_training_policy": "complete manifest train split; validation and test excluded",
+                              "teacher_training_images": 7757,
+                              "teacher_train_source_sha256": "3cead205c093d6d88823001cd712ffc52a4114e690f9869b146ce25eea97e2e3",
+                              "source_sha256": "4de02fc34e532e9a313141512bb80c0ac8e5a544ae3665e9222806fe22a274f7"
+                            }
+                          },
+                          "source_sha256": "7998bb79baaa06b186c9186cd0558ab06291744dfae79070176fee5ffa65a5d4"
+                        },
+                        "initial_model_sha256": "1f09f1fe09ae41b90929d56dac888c32c49e2b1b0169704068874a8fbe6915d5",
+                        "attribute_conditioning": {
+                          "teacher_sha256": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+                          "weights": {
+                            "face_color": 0.02,
+                            "face_shape": 0.01,
+                            "hair": 0.03,
+                            "hair_color": 0.01,
+                            "facial_hair": 0.01,
+                            "glasses": 0.01
+                          },
+                          "objective": "sum(lambda_a * mean(alpha_bar_t * CE_a)); absent targets ignored",
+                          "teacher_training_policy": "complete manifest train split; validation and test excluded",
+                          "teacher_training_images": 7757,
+                          "teacher_train_source_sha256": "3cead205c093d6d88823001cd712ffc52a4114e690f9869b146ce25eea97e2e3",
+                          "source_sha256": "4de02fc34e532e9a313141512bb80c0ac8e5a544ae3665e9222806fe22a274f7"
+                        }
+                      },
+                      "source_sha256": "7998bb79baaa06b186c9186cd0558ab06291744dfae79070176fee5ffa65a5d4"
+                    },
+                    "initial_model_sha256": "108a73e6ce91c6b43384078a5547b9d5b22cabcbe0d8d843811ae96e54e2d500",
+                    "attribute_conditioning": {
+                      "teacher_sha256": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+                      "weights": {
+                        "face_color": 0.02,
+                        "face_shape": 0.01,
+                        "hair": 0.03,
+                        "hair_color": 0.01,
+                        "facial_hair": 0.01,
+                        "glasses": 0.01
+                      },
+                      "alpha_floor": 0.001,
+                      "objective": "sum(lambda_a * mean(max(alpha_bar_t, floor) * CE_a)); absent targets ignored",
+                      "teacher_training_policy": "complete manifest train split; validation and test excluded",
+                      "teacher_training_images": 7757,
+                      "teacher_train_source_sha256": "3cead205c093d6d88823001cd712ffc52a4114e690f9869b146ce25eea97e2e3",
+                      "source_sha256": "28a94996aa214dd82341fcae31f31cfb49098bfcd4362167101a0bd843258a4a"
+                    }
+                  },
+                  "source_sha256": "7998bb79baaa06b186c9186cd0558ab06291744dfae79070176fee5ffa65a5d4"
+                },
+                "initial_model_sha256": "91f5be23cccdf2faadf25ac4b432f4cf621d37216fa65fac70c9fcc5b8cb0a63",
+                "attribute_conditioning": {
+                  "teacher_sha256": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+                  "weights": {
+                    "face_color": 0.02,
+                    "face_shape": 0.01,
+                    "hair": 0.03,
+                    "hair_color": 0.01,
+                    "facial_hair": 0.01,
+                    "glasses": 0.01
+                  },
+                  "alpha_floor": 0.001,
+                  "objective": "sum(lambda_a * mean(max(alpha_bar_t, floor) * CE_a)); absent targets ignored",
+                  "teacher_training_policy": "complete manifest train split; validation and test excluded",
+                  "teacher_training_images": 7757,
+                  "teacher_train_source_sha256": "3cead205c093d6d88823001cd712ffc52a4114e690f9869b146ce25eea97e2e3",
+                  "source_sha256": "b4b8b82df1951dda8201812c3ec89630e39771ce839aae64a932de5343c6c40d",
+                  "hair_class_weights": null
+                }
+              },
+              "source_sha256": "7998bb79baaa06b186c9186cd0558ab06291744dfae79070176fee5ffa65a5d4"
+            },
+            "initial_model_sha256": "1db045c649b29321b27317917a3b70e860a5ab91986346368a472ca5b9cc87a7",
+            "attribute_conditioning": {
+              "teacher_sha256": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+              "weights": {
+                "face_color": 0.02,
+                "face_shape": 0.01,
+                "hair": 0.03,
+                "hair_color": 0.01,
+                "facial_hair": 0.01,
+                "glasses": 0.01
+              },
+              "alpha_floor": 0.001,
+              "objective": "sum(lambda_a * mean(max(alpha_bar_t, floor) * CE_a)); absent targets ignored",
+              "teacher_training_policy": "complete manifest train split; validation and test excluded",
+              "teacher_training_images": 7757,
+              "teacher_train_source_sha256": "3cead205c093d6d88823001cd712ffc52a4114e690f9869b146ce25eea97e2e3",
+              "source_sha256": "28a94996aa214dd82341fcae31f31cfb49098bfcd4362167101a0bd843258a4a"
+            }
+          },
+          "source_sha256": "7998bb79baaa06b186c9186cd0558ab06291744dfae79070176fee5ffa65a5d4"
+        },
+        "initial_model_sha256": "3c5b3205b27b94da1b4408527be2b53cc0ba7118096a1d2aaef11be93de0263b",
+        "attribute_conditioning": {
+          "teacher_sha256": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+          "weights": {
+            "face_color": 0.02,
+            "face_shape": 0.01,
+            "hair": 0.03,
+            "hair_color": 0.01,
+            "facial_hair": 0.01,
+            "glasses": 0.01
+          },
+          "alpha_floor": 0.001,
+          "objective": "sum(lambda_a * mean(max(alpha_bar_t, floor) * CE_a)); absent targets ignored",
+          "teacher_training_policy": "complete manifest train split; validation and test excluded",
+          "teacher_training_images": 7757,
+          "teacher_train_source_sha256": "3cead205c093d6d88823001cd712ffc52a4114e690f9869b146ce25eea97e2e3",
+          "source_sha256": "28a94996aa214dd82341fcae31f31cfb49098bfcd4362167101a0bd843258a4a"
+        },
+        "conditioning_sampling": {
+          "policy": "uniform_observed_shape_hair_beard_presence_cells",
+          "fields": [
+            "face_shape",
+            "hair",
+            "facial_hair_presence"
+          ],
+          "replacement": true,
+          "draws_per_cycle": 5000,
+          "cell_counts": [
+            [
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              1,
+              0,
+              19
+            ],
+            [
+              0,
+              1,
+              1,
+              17
+            ],
+            [
+              0,
+              2,
+              0,
+              5
+            ],
+            [
+              0,
+              2,
+              1,
+              7
+            ],
+            [
+              0,
+              3,
+              0,
+              7
+            ],
+            [
+              0,
+              3,
+              1,
+              5
+            ],
+            [
+              0,
+              4,
+              0,
+              7
+            ],
+            [
+              0,
+              4,
+              1,
+              7
+            ],
+            [
+              0,
+              5,
+              0,
+              5
+            ],
+            [
+              0,
+              5,
+              1,
+              7
+            ],
+            [
+              0,
+              6,
+              0,
+              4
+            ],
+            [
+              0,
+              6,
+              1,
+              5
+            ],
+            [
+              0,
+              7,
+              0,
+              1
+            ],
+            [
+              0,
+              7,
+              1,
+              3
+            ],
+            [
+              0,
+              8,
+              0,
+              34
+            ],
+            [
+              0,
+              8,
+              1,
+              37
+            ],
+            [
+              0,
+              9,
+              0,
+              19
+            ],
+            [
+              0,
+              9,
+              1,
+              26
+            ],
+            [
+              0,
+              10,
+              0,
+              10
+            ],
+            [
+              0,
+              10,
+              1,
+              13
+            ],
+            [
+              0,
+              11,
+              0,
+              26
+            ],
+            [
+              0,
+              11,
+              1,
+              34
+            ],
+            [
+              0,
+              12,
+              0,
+              21
+            ],
+            [
+              0,
+              12,
+              1,
+              28
+            ],
+            [
+              0,
+              13,
+              0,
+              29
+            ],
+            [
+              0,
+              13,
+              1,
+              32
+            ],
+            [
+              0,
+              14,
+              0,
+              46
+            ],
+            [
+              0,
+              14,
+              1,
+              29
+            ],
+            [
+              0,
+              15,
+              0,
+              7
+            ],
+            [
+              0,
+              15,
+              1,
+              4
+            ],
+            [
+              0,
+              16,
+              0,
+              55
+            ],
+            [
+              0,
+              16,
+              1,
+              52
+            ],
+            [
+              0,
+              17,
+              0,
+              14
+            ],
+            [
+              0,
+              17,
+              1,
+              11
+            ],
+            [
+              0,
+              18,
+              0,
+              43
+            ],
+            [
+              0,
+              18,
+              1,
+              38
+            ],
+            [
+              0,
+              19,
+              0,
+              7
+            ],
+            [
+              0,
+              19,
+              1,
+              6
+            ],
+            [
+              0,
+              20,
+              1,
+              4
+            ],
+            [
+              1,
+              0,
+              0,
+              3
+            ],
+            [
+              1,
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              1,
+              0,
+              19
+            ],
+            [
+              1,
+              1,
+              1,
+              20
+            ],
+            [
+              1,
+              2,
+              0,
+              10
+            ],
+            [
+              1,
+              2,
+              1,
+              6
+            ],
+            [
+              1,
+              3,
+              0,
+              3
+            ],
+            [
+              1,
+              3,
+              1,
+              5
+            ],
+            [
+              1,
+              4,
+              0,
+              5
+            ],
+            [
+              1,
+              4,
+              1,
+              6
+            ],
+            [
+              1,
+              5,
+              0,
+              6
+            ],
+            [
+              1,
+              5,
+              1,
+              6
+            ],
+            [
+              1,
+              6,
+              0,
+              2
+            ],
+            [
+              1,
+              6,
+              1,
+              8
+            ],
+            [
+              1,
+              7,
+              0,
+              4
+            ],
+            [
+              1,
+              7,
+              1,
+              2
+            ],
+            [
+              1,
+              8,
+              0,
+              36
+            ],
+            [
+              1,
+              8,
+              1,
+              42
+            ],
+            [
+              1,
+              9,
+              0,
+              21
+            ],
+            [
+              1,
+              9,
+              1,
+              19
+            ],
+            [
+              1,
+              10,
+              0,
+              22
+            ],
+            [
+              1,
+              10,
+              1,
+              18
+            ],
+            [
+              1,
+              11,
+              0,
+              34
+            ],
+            [
+              1,
+              11,
+              1,
+              35
+            ],
+            [
+              1,
+              12,
+              0,
+              20
+            ],
+            [
+              1,
+              12,
+              1,
+              18
+            ],
+            [
+              1,
+              13,
+              0,
+              22
+            ],
+            [
+              1,
+              13,
+              1,
+              25
+            ],
+            [
+              1,
+              14,
+              0,
+              41
+            ],
+            [
+              1,
+              14,
+              1,
+              25
+            ],
+            [
+              1,
+              15,
+              0,
+              9
+            ],
+            [
+              1,
+              15,
+              1,
+              6
+            ],
+            [
+              1,
+              16,
+              0,
+              47
+            ],
+            [
+              1,
+              16,
+              1,
+              54
+            ],
+            [
+              1,
+              17,
+              0,
+              17
+            ],
+            [
+              1,
+              17,
+              1,
+              17
+            ],
+            [
+              1,
+              18,
+              0,
+              39
+            ],
+            [
+              1,
+              18,
+              1,
+              41
+            ],
+            [
+              1,
+              19,
+              0,
+              4
+            ],
+            [
+              1,
+              19,
+              1,
+              7
+            ],
+            [
+              1,
+              20,
+              0,
+              3
+            ],
+            [
+              1,
+              20,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              7
+            ],
+            [
+              2,
+              1,
+              0,
+              14
+            ],
+            [
+              2,
+              1,
+              1,
+              15
+            ],
+            [
+              2,
+              2,
+              0,
+              6
+            ],
+            [
+              2,
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              3,
+              0,
+              7
+            ],
+            [
+              2,
+              3,
+              1,
+              8
+            ],
+            [
+              2,
+              4,
+              0,
+              2
+            ],
+            [
+              2,
+              4,
+              1,
+              7
+            ],
+            [
+              2,
+              5,
+              0,
+              3
+            ],
+            [
+              2,
+              5,
+              1,
+              6
+            ],
+            [
+              2,
+              6,
+              0,
+              5
+            ],
+            [
+              2,
+              6,
+              1,
+              3
+            ],
+            [
+              2,
+              7,
+              0,
+              3
+            ],
+            [
+              2,
+              7,
+              1,
+              2
+            ],
+            [
+              2,
+              8,
+              0,
+              35
+            ],
+            [
+              2,
+              8,
+              1,
+              33
+            ],
+            [
+              2,
+              9,
+              0,
+              25
+            ],
+            [
+              2,
+              9,
+              1,
+              20
+            ],
+            [
+              2,
+              10,
+              0,
+              15
+            ],
+            [
+              2,
+              10,
+              1,
+              28
+            ],
+            [
+              2,
+              11,
+              0,
+              27
+            ],
+            [
+              2,
+              11,
+              1,
+              28
+            ],
+            [
+              2,
+              12,
+              0,
+              17
+            ],
+            [
+              2,
+              12,
+              1,
+              20
+            ],
+            [
+              2,
+              13,
+              0,
+              20
+            ],
+            [
+              2,
+              13,
+              1,
+              25
+            ],
+            [
+              2,
+              14,
+              0,
+              35
+            ],
+            [
+              2,
+              14,
+              1,
+              32
+            ],
+            [
+              2,
+              15,
+              0,
+              3
+            ],
+            [
+              2,
+              15,
+              1,
+              9
+            ],
+            [
+              2,
+              16,
+              0,
+              62
+            ],
+            [
+              2,
+              16,
+              1,
+              64
+            ],
+            [
+              2,
+              17,
+              0,
+              13
+            ],
+            [
+              2,
+              17,
+              1,
+              12
+            ],
+            [
+              2,
+              18,
+              0,
+              58
+            ],
+            [
+              2,
+              18,
+              1,
+              36
+            ],
+            [
+              2,
+              19,
+              0,
+              10
+            ],
+            [
+              2,
+              19,
+              1,
+              5
+            ],
+            [
+              2,
+              20,
+              0,
+              6
+            ],
+            [
+              2,
+              20,
+              1,
+              3
+            ],
+            [
+              3,
+              0,
+              0,
+              3
+            ],
+            [
+              3,
+              0,
+              1,
+              4
+            ],
+            [
+              3,
+              1,
+              0,
+              12
+            ],
+            [
+              3,
+              1,
+              1,
+              17
+            ],
+            [
+              3,
+              2,
+              0,
+              6
+            ],
+            [
+              3,
+              2,
+              1,
+              4
+            ],
+            [
+              3,
+              3,
+              0,
+              5
+            ],
+            [
+              3,
+              3,
+              1,
+              8
+            ],
+            [
+              3,
+              4,
+              0,
+              4
+            ],
+            [
+              3,
+              4,
+              1,
+              5
+            ],
+            [
+              3,
+              5,
+              0,
+              6
+            ],
+            [
+              3,
+              5,
+              1,
+              13
+            ],
+            [
+              3,
+              6,
+              0,
+              2
+            ],
+            [
+              3,
+              6,
+              1,
+              1
+            ],
+            [
+              3,
+              7,
+              0,
+              2
+            ],
+            [
+              3,
+              7,
+              1,
+              3
+            ],
+            [
+              3,
+              8,
+              0,
+              43
+            ],
+            [
+              3,
+              8,
+              1,
+              31
+            ],
+            [
+              3,
+              9,
+              0,
+              24
+            ],
+            [
+              3,
+              9,
+              1,
+              20
+            ],
+            [
+              3,
+              10,
+              0,
+              17
+            ],
+            [
+              3,
+              10,
+              1,
+              18
+            ],
+            [
+              3,
+              11,
+              0,
+              33
+            ],
+            [
+              3,
+              11,
+              1,
+              36
+            ],
+            [
+              3,
+              12,
+              0,
+              17
+            ],
+            [
+              3,
+              12,
+              1,
+              20
+            ],
+            [
+              3,
+              13,
+              0,
+              27
+            ],
+            [
+              3,
+              13,
+              1,
+              29
+            ],
+            [
+              3,
+              14,
+              0,
+              40
+            ],
+            [
+              3,
+              14,
+              1,
+              35
+            ],
+            [
+              3,
+              15,
+              0,
+              8
+            ],
+            [
+              3,
+              15,
+              1,
+              6
+            ],
+            [
+              3,
+              16,
+              0,
+              56
+            ],
+            [
+              3,
+              16,
+              1,
+              64
+            ],
+            [
+              3,
+              17,
+              0,
+              18
+            ],
+            [
+              3,
+              17,
+              1,
+              12
+            ],
+            [
+              3,
+              18,
+              0,
+              36
+            ],
+            [
+              3,
+              18,
+              1,
+              28
+            ],
+            [
+              3,
+              19,
+              0,
+              5
+            ],
+            [
+              3,
+              19,
+              1,
+              7
+            ],
+            [
+              3,
+              20,
+              0,
+              4
+            ],
+            [
+              3,
+              20,
+              1,
+              3
+            ],
+            [
+              4,
+              0,
+              0,
+              1
+            ],
+            [
+              4,
+              0,
+              1,
+              6
+            ],
+            [
+              4,
+              1,
+              0,
+              13
+            ],
+            [
+              4,
+              1,
+              1,
+              15
+            ],
+            [
+              4,
+              2,
+              0,
+              4
+            ],
+            [
+              4,
+              2,
+              1,
+              4
+            ],
+            [
+              4,
+              3,
+              0,
+              9
+            ],
+            [
+              4,
+              3,
+              1,
+              8
+            ],
+            [
+              4,
+              4,
+              0,
+              4
+            ],
+            [
+              4,
+              4,
+              1,
+              6
+            ],
+            [
+              4,
+              5,
+              0,
+              3
+            ],
+            [
+              4,
+              5,
+              1,
+              4
+            ],
+            [
+              4,
+              6,
+              0,
+              2
+            ],
+            [
+              4,
+              6,
+              1,
+              3
+            ],
+            [
+              4,
+              7,
+              0,
+              3
+            ],
+            [
+              4,
+              7,
+              1,
+              5
+            ],
+            [
+              4,
+              8,
+              0,
+              37
+            ],
+            [
+              4,
+              8,
+              1,
+              37
+            ],
+            [
+              4,
+              9,
+              0,
+              15
+            ],
+            [
+              4,
+              9,
+              1,
+              15
+            ],
+            [
+              4,
+              10,
+              0,
+              16
+            ],
+            [
+              4,
+              10,
+              1,
+              16
+            ],
+            [
+              4,
+              11,
+              0,
+              33
+            ],
+            [
+              4,
+              11,
+              1,
+              32
+            ],
+            [
+              4,
+              12,
+              0,
+              15
+            ],
+            [
+              4,
+              12,
+              1,
+              19
+            ],
+            [
+              4,
+              13,
+              0,
+              23
+            ],
+            [
+              4,
+              13,
+              1,
+              21
+            ],
+            [
+              4,
+              14,
+              0,
+              35
+            ],
+            [
+              4,
+              14,
+              1,
+              31
+            ],
+            [
+              4,
+              15,
+              0,
+              3
+            ],
+            [
+              4,
+              15,
+              1,
+              2
+            ],
+            [
+              4,
+              16,
+              0,
+              54
+            ],
+            [
+              4,
+              16,
+              1,
+              55
+            ],
+            [
+              4,
+              17,
+              0,
+              7
+            ],
+            [
+              4,
+              17,
+              1,
+              8
+            ],
+            [
+              4,
+              18,
+              0,
+              48
+            ],
+            [
+              4,
+              18,
+              1,
+              35
+            ],
+            [
+              4,
+              19,
+              0,
+              10
+            ],
+            [
+              4,
+              19,
+              1,
+              6
+            ],
+            [
+              4,
+              20,
+              0,
+              5
+            ],
+            [
+              4,
+              20,
+              1,
+              2
+            ],
+            [
+              5,
+              0,
+              0,
+              5
+            ],
+            [
+              5,
+              0,
+              1,
+              1
+            ],
+            [
+              5,
+              1,
+              0,
+              9
+            ],
+            [
+              5,
+              1,
+              1,
+              20
+            ],
+            [
+              5,
+              2,
+              0,
+              7
+            ],
+            [
+              5,
+              2,
+              1,
+              7
+            ],
+            [
+              5,
+              3,
+              0,
+              5
+            ],
+            [
+              5,
+              3,
+              1,
+              9
+            ],
+            [
+              5,
+              4,
+              0,
+              8
+            ],
+            [
+              5,
+              4,
+              1,
+              4
+            ],
+            [
+              5,
+              5,
+              0,
+              10
+            ],
+            [
+              5,
+              5,
+              1,
+              3
+            ],
+            [
+              5,
+              6,
+              0,
+              4
+            ],
+            [
+              5,
+              6,
+              1,
+              2
+            ],
+            [
+              5,
+              7,
+              0,
+              4
+            ],
+            [
+              5,
+              7,
+              1,
+              2
+            ],
+            [
+              5,
+              8,
+              0,
+              62
+            ],
+            [
+              5,
+              8,
+              1,
+              43
+            ],
+            [
+              5,
+              9,
+              0,
+              17
+            ],
+            [
+              5,
+              9,
+              1,
+              17
+            ],
+            [
+              5,
+              10,
+              0,
+              11
+            ],
+            [
+              5,
+              10,
+              1,
+              11
+            ],
+            [
+              5,
+              11,
+              0,
+              22
+            ],
+            [
+              5,
+              11,
+              1,
+              31
+            ],
+            [
+              5,
+              12,
+              0,
+              23
+            ],
+            [
+              5,
+              12,
+              1,
+              29
+            ],
+            [
+              5,
+              13,
+              0,
+              28
+            ],
+            [
+              5,
+              13,
+              1,
+              18
+            ],
+            [
+              5,
+              14,
+              0,
+              38
+            ],
+            [
+              5,
+              14,
+              1,
+              38
+            ],
+            [
+              5,
+              15,
+              0,
+              6
+            ],
+            [
+              5,
+              15,
+              1,
+              9
+            ],
+            [
+              5,
+              16,
+              0,
+              45
+            ],
+            [
+              5,
+              16,
+              1,
+              47
+            ],
+            [
+              5,
+              17,
+              0,
+              17
+            ],
+            [
+              5,
+              17,
+              1,
+              9
+            ],
+            [
+              5,
+              18,
+              0,
+              45
+            ],
+            [
+              5,
+              18,
+              1,
+              38
+            ],
+            [
+              5,
+              19,
+              0,
+              12
+            ],
+            [
+              5,
+              19,
+              1,
+              6
+            ],
+            [
+              5,
+              20,
+              0,
+              4
+            ],
+            [
+              5,
+              20,
+              1,
+              6
+            ],
+            [
+              6,
+              0,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              1,
+              6
+            ],
+            [
+              6,
+              1,
+              0,
+              10
+            ],
+            [
+              6,
+              1,
+              1,
+              14
+            ],
+            [
+              6,
+              2,
+              0,
+              7
+            ],
+            [
+              6,
+              2,
+              1,
+              7
+            ],
+            [
+              6,
+              3,
+              0,
+              9
+            ],
+            [
+              6,
+              3,
+              1,
+              5
+            ],
+            [
+              6,
+              4,
+              0,
+              7
+            ],
+            [
+              6,
+              4,
+              1,
+              5
+            ],
+            [
+              6,
+              5,
+              0,
+              6
+            ],
+            [
+              6,
+              5,
+              1,
+              7
+            ],
+            [
+              6,
+              6,
+              0,
+              4
+            ],
+            [
+              6,
+              6,
+              1,
+              5
+            ],
+            [
+              6,
+              7,
+              0,
+              4
+            ],
+            [
+              6,
+              7,
+              1,
+              1
+            ],
+            [
+              6,
+              8,
+              0,
+              31
+            ],
+            [
+              6,
+              8,
+              1,
+              33
+            ],
+            [
+              6,
+              9,
+              0,
+              25
+            ],
+            [
+              6,
+              9,
+              1,
+              15
+            ],
+            [
+              6,
+              10,
+              0,
+              14
+            ],
+            [
+              6,
+              10,
+              1,
+              15
+            ],
+            [
+              6,
+              11,
+              0,
+              25
+            ],
+            [
+              6,
+              11,
+              1,
+              26
+            ],
+            [
+              6,
+              12,
+              0,
+              23
+            ],
+            [
+              6,
+              12,
+              1,
+              15
+            ],
+            [
+              6,
+              13,
+              0,
+              20
+            ],
+            [
+              6,
+              13,
+              1,
+              34
+            ],
+            [
+              6,
+              14,
+              0,
+              40
+            ],
+            [
+              6,
+              14,
+              1,
+              47
+            ],
+            [
+              6,
+              15,
+              0,
+              7
+            ],
+            [
+              6,
+              15,
+              1,
+              8
+            ],
+            [
+              6,
+              16,
+              0,
+              44
+            ],
+            [
+              6,
+              16,
+              1,
+              50
+            ],
+            [
+              6,
+              17,
+              0,
+              7
+            ],
+            [
+              6,
+              17,
+              1,
+              7
+            ],
+            [
+              6,
+              18,
+              0,
+              46
+            ],
+            [
+              6,
+              18,
+              1,
+              18
+            ],
+            [
+              6,
+              19,
+              0,
+              7
+            ],
+            [
+              6,
+              19,
+              1,
+              7
+            ],
+            [
+              6,
+              20,
+              1,
+              5
+            ]
+          ],
+          "weights_sha256": "fbbb96154c0b0d77425dba05b7cfd3b2a3d6503b60e28c943a863959d4d4b275"
+        }
+      },
+      "source_sha256": "7998bb79baaa06b186c9186cd0558ab06291744dfae79070176fee5ffa65a5d4"
+    },
+    "initial_model_sha256": "6793f364ab01500465fb34d29d44f477216ade02977879518a654d517d6f5e39",
+    "attribute_conditioning": {
+      "teacher_sha256": "7f9d0b88b48ecea1a59e50eb809dadcbbd29402e532462861091b285a9a6f807",
+      "weights": {
+        "face_color": 0.02,
+        "face_shape": 0.01,
+        "hair": 0.03,
+        "hair_color": 0.01,
+        "facial_hair": 0.01,
+        "glasses": 0.01
+      },
+      "alpha_floor": 0.001,
+      "objective": "sum(lambda_a * mean(max(alpha_bar_t, floor) * CE_a)); fine or coarse visible constraints; omitted targets ignored",
+      "coarse_labels": {
+        "hair": [
+          "absent",
+          "short",
+          "long",
+          "other"
+        ],
+        "facial_hair": [
+          "absent",
+          "present"
+        ],
+        "glasses": [
+          "absent",
+          "present"
+        ]
+      },
+      "teacher_training_policy": "complete manifest train split; validation and test excluded",
+      "teacher_training_images": 7757,
+      "teacher_train_source_sha256": "3cead205c093d6d88823001cd712ffc52a4114e690f9869b146ce25eea97e2e3",
+      "source_sha256": "6bde7f12d25cac9f03db5fecd0b7abf7bea77f7e9a247f5da342800f0b925c39"
+    },
+    "conditioning_sampling": {
+      "policy": "uniform_observed_shape_hair_beard_presence_cells",
+      "fields": [
+        "face_shape",
+        "hair",
+        "facial_hair_presence"
+      ],
+      "replacement": true,
+      "draws_per_cycle": 5000,
+      "cell_counts": [
+        [
+          0,
+          0,
+          0,
+          8
+        ],
+        [
+          0,
+          1,
+          0,
+          19
+        ],
+        [
+          0,
+          1,
+          1,
+          17
+        ],
+        [
+          0,
+          2,
+          0,
+          5
+        ],
+        [
+          0,
+          2,
+          1,
+          7
+        ],
+        [
+          0,
+          3,
+          0,
+          7
+        ],
+        [
+          0,
+          3,
+          1,
+          5
+        ],
+        [
+          0,
+          4,
+          0,
+          7
+        ],
+        [
+          0,
+          4,
+          1,
+          7
+        ],
+        [
+          0,
+          5,
+          0,
+          5
+        ],
+        [
+          0,
+          5,
+          1,
+          7
+        ],
+        [
+          0,
+          6,
+          0,
+          4
+        ],
+        [
+          0,
+          6,
+          1,
+          5
+        ],
+        [
+          0,
+          7,
+          0,
+          1
+        ],
+        [
+          0,
+          7,
+          1,
+          3
+        ],
+        [
+          0,
+          8,
+          0,
+          34
+        ],
+        [
+          0,
+          8,
+          1,
+          37
+        ],
+        [
+          0,
+          9,
+          0,
+          19
+        ],
+        [
+          0,
+          9,
+          1,
+          26
+        ],
+        [
+          0,
+          10,
+          0,
+          10
+        ],
+        [
+          0,
+          10,
+          1,
+          13
+        ],
+        [
+          0,
+          11,
+          0,
+          26
+        ],
+        [
+          0,
+          11,
+          1,
+          34
+        ],
+        [
+          0,
+          12,
+          0,
+          21
+        ],
+        [
+          0,
+          12,
+          1,
+          28
+        ],
+        [
+          0,
+          13,
+          0,
+          29
+        ],
+        [
+          0,
+          13,
+          1,
+          32
+        ],
+        [
+          0,
+          14,
+          0,
+          46
+        ],
+        [
+          0,
+          14,
+          1,
+          29
+        ],
+        [
+          0,
+          15,
+          0,
+          7
+        ],
+        [
+          0,
+          15,
+          1,
+          4
+        ],
+        [
+          0,
+          16,
+          0,
+          55
+        ],
+        [
+          0,
+          16,
+          1,
+          52
+        ],
+        [
+          0,
+          17,
+          0,
+          14
+        ],
+        [
+          0,
+          17,
+          1,
+          11
+        ],
+        [
+          0,
+          18,
+          0,
+          43
+        ],
+        [
+          0,
+          18,
+          1,
+          38
+        ],
+        [
+          0,
+          19,
+          0,
+          7
+        ],
+        [
+          0,
+          19,
+          1,
+          6
+        ],
+        [
+          0,
+          20,
+          1,
+          4
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          1,
+          0,
+          19
+        ],
+        [
+          1,
+          1,
+          1,
+          20
+        ],
+        [
+          1,
+          2,
+          0,
+          10
+        ],
+        [
+          1,
+          2,
+          1,
+          6
+        ],
+        [
+          1,
+          3,
+          0,
+          3
+        ],
+        [
+          1,
+          3,
+          1,
+          5
+        ],
+        [
+          1,
+          4,
+          0,
+          5
+        ],
+        [
+          1,
+          4,
+          1,
+          6
+        ],
+        [
+          1,
+          5,
+          0,
+          6
+        ],
+        [
+          1,
+          5,
+          1,
+          6
+        ],
+        [
+          1,
+          6,
+          0,
+          2
+        ],
+        [
+          1,
+          6,
+          1,
+          8
+        ],
+        [
+          1,
+          7,
+          0,
+          4
+        ],
+        [
+          1,
+          7,
+          1,
+          2
+        ],
+        [
+          1,
+          8,
+          0,
+          36
+        ],
+        [
+          1,
+          8,
+          1,
+          42
+        ],
+        [
+          1,
+          9,
+          0,
+          21
+        ],
+        [
+          1,
+          9,
+          1,
+          19
+        ],
+        [
+          1,
+          10,
+          0,
+          22
+        ],
+        [
+          1,
+          10,
+          1,
+          18
+        ],
+        [
+          1,
+          11,
+          0,
+          34
+        ],
+        [
+          1,
+          11,
+          1,
+          35
+        ],
+        [
+          1,
+          12,
+          0,
+          20
+        ],
+        [
+          1,
+          12,
+          1,
+          18
+        ],
+        [
+          1,
+          13,
+          0,
+          22
+        ],
+        [
+          1,
+          13,
+          1,
+          25
+        ],
+        [
+          1,
+          14,
+          0,
+          41
+        ],
+        [
+          1,
+          14,
+          1,
+          25
+        ],
+        [
+          1,
+          15,
+          0,
+          9
+        ],
+        [
+          1,
+          15,
+          1,
+          6
+        ],
+        [
+          1,
+          16,
+          0,
+          47
+        ],
+        [
+          1,
+          16,
+          1,
+          54
+        ],
+        [
+          1,
+          17,
+          0,
+          17
+        ],
+        [
+          1,
+          17,
+          1,
+          17
+        ],
+        [
+          1,
+          18,
+          0,
+          39
+        ],
+        [
+          1,
+          18,
+          1,
+          41
+        ],
+        [
+          1,
+          19,
+          0,
+          4
+        ],
+        [
+          1,
+          19,
+          1,
+          7
+        ],
+        [
+          1,
+          20,
+          0,
+          3
+        ],
+        [
+          1,
+          20,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          7
+        ],
+        [
+          2,
+          1,
+          0,
+          14
+        ],
+        [
+          2,
+          1,
+          1,
+          15
+        ],
+        [
+          2,
+          2,
+          0,
+          6
+        ],
+        [
+          2,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          3,
+          0,
+          7
+        ],
+        [
+          2,
+          3,
+          1,
+          8
+        ],
+        [
+          2,
+          4,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          1,
+          7
+        ],
+        [
+          2,
+          5,
+          0,
+          3
+        ],
+        [
+          2,
+          5,
+          1,
+          6
+        ],
+        [
+          2,
+          6,
+          0,
+          5
+        ],
+        [
+          2,
+          6,
+          1,
+          3
+        ],
+        [
+          2,
+          7,
+          0,
+          3
+        ],
+        [
+          2,
+          7,
+          1,
+          2
+        ],
+        [
+          2,
+          8,
+          0,
+          35
+        ],
+        [
+          2,
+          8,
+          1,
+          33
+        ],
+        [
+          2,
+          9,
+          0,
+          25
+        ],
+        [
+          2,
+          9,
+          1,
+          20
+        ],
+        [
+          2,
+          10,
+          0,
+          15
+        ],
+        [
+          2,
+          10,
+          1,
+          28
+        ],
+        [
+          2,
+          11,
+          0,
+          27
+        ],
+        [
+          2,
+          11,
+          1,
+          28
+        ],
+        [
+          2,
+          12,
+          0,
+          17
+        ],
+        [
+          2,
+          12,
+          1,
+          20
+        ],
+        [
+          2,
+          13,
+          0,
+          20
+        ],
+        [
+          2,
+          13,
+          1,
+          25
+        ],
+        [
+          2,
+          14,
+          0,
+          35
+        ],
+        [
+          2,
+          14,
+          1,
+          32
+        ],
+        [
+          2,
+          15,
+          0,
+          3
+        ],
+        [
+          2,
+          15,
+          1,
+          9
+        ],
+        [
+          2,
+          16,
+          0,
+          62
+        ],
+        [
+          2,
+          16,
+          1,
+          64
+        ],
+        [
+          2,
+          17,
+          0,
+          13
+        ],
+        [
+          2,
+          17,
+          1,
+          12
+        ],
+        [
+          2,
+          18,
+          0,
+          58
+        ],
+        [
+          2,
+          18,
+          1,
+          36
+        ],
+        [
+          2,
+          19,
+          0,
+          10
+        ],
+        [
+          2,
+          19,
+          1,
+          5
+        ],
+        [
+          2,
+          20,
+          0,
+          6
+        ],
+        [
+          2,
+          20,
+          1,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          1,
+          4
+        ],
+        [
+          3,
+          1,
+          0,
+          12
+        ],
+        [
+          3,
+          1,
+          1,
+          17
+        ],
+        [
+          3,
+          2,
+          0,
+          6
+        ],
+        [
+          3,
+          2,
+          1,
+          4
+        ],
+        [
+          3,
+          3,
+          0,
+          5
+        ],
+        [
+          3,
+          3,
+          1,
+          8
+        ],
+        [
+          3,
+          4,
+          0,
+          4
+        ],
+        [
+          3,
+          4,
+          1,
+          5
+        ],
+        [
+          3,
+          5,
+          0,
+          6
+        ],
+        [
+          3,
+          5,
+          1,
+          13
+        ],
+        [
+          3,
+          6,
+          0,
+          2
+        ],
+        [
+          3,
+          6,
+          1,
+          1
+        ],
+        [
+          3,
+          7,
+          0,
+          2
+        ],
+        [
+          3,
+          7,
+          1,
+          3
+        ],
+        [
+          3,
+          8,
+          0,
+          43
+        ],
+        [
+          3,
+          8,
+          1,
+          31
+        ],
+        [
+          3,
+          9,
+          0,
+          24
+        ],
+        [
+          3,
+          9,
+          1,
+          20
+        ],
+        [
+          3,
+          10,
+          0,
+          17
+        ],
+        [
+          3,
+          10,
+          1,
+          18
+        ],
+        [
+          3,
+          11,
+          0,
+          33
+        ],
+        [
+          3,
+          11,
+          1,
+          36
+        ],
+        [
+          3,
+          12,
+          0,
+          17
+        ],
+        [
+          3,
+          12,
+          1,
+          20
+        ],
+        [
+          3,
+          13,
+          0,
+          27
+        ],
+        [
+          3,
+          13,
+          1,
+          29
+        ],
+        [
+          3,
+          14,
+          0,
+          40
+        ],
+        [
+          3,
+          14,
+          1,
+          35
+        ],
+        [
+          3,
+          15,
+          0,
+          8
+        ],
+        [
+          3,
+          15,
+          1,
+          6
+        ],
+        [
+          3,
+          16,
+          0,
+          56
+        ],
+        [
+          3,
+          16,
+          1,
+          64
+        ],
+        [
+          3,
+          17,
+          0,
+          18
+        ],
+        [
+          3,
+          17,
+          1,
+          12
+        ],
+        [
+          3,
+          18,
+          0,
+          36
+        ],
+        [
+          3,
+          18,
+          1,
+          28
+        ],
+        [
+          3,
+          19,
+          0,
+          5
+        ],
+        [
+          3,
+          19,
+          1,
+          7
+        ],
+        [
+          3,
+          20,
+          0,
+          4
+        ],
+        [
+          3,
+          20,
+          1,
+          3
+        ],
+        [
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          4,
+          0,
+          1,
+          6
+        ],
+        [
+          4,
+          1,
+          0,
+          13
+        ],
+        [
+          4,
+          1,
+          1,
+          15
+        ],
+        [
+          4,
+          2,
+          0,
+          4
+        ],
+        [
+          4,
+          2,
+          1,
+          4
+        ],
+        [
+          4,
+          3,
+          0,
+          9
+        ],
+        [
+          4,
+          3,
+          1,
+          8
+        ],
+        [
+          4,
+          4,
+          0,
+          4
+        ],
+        [
+          4,
+          4,
+          1,
+          6
+        ],
+        [
+          4,
+          5,
+          0,
+          3
+        ],
+        [
+          4,
+          5,
+          1,
+          4
+        ],
+        [
+          4,
+          6,
+          0,
+          2
+        ],
+        [
+          4,
+          6,
+          1,
+          3
+        ],
+        [
+          4,
+          7,
+          0,
+          3
+        ],
+        [
+          4,
+          7,
+          1,
+          5
+        ],
+        [
+          4,
+          8,
+          0,
+          37
+        ],
+        [
+          4,
+          8,
+          1,
+          37
+        ],
+        [
+          4,
+          9,
+          0,
+          15
+        ],
+        [
+          4,
+          9,
+          1,
+          15
+        ],
+        [
+          4,
+          10,
+          0,
+          16
+        ],
+        [
+          4,
+          10,
+          1,
+          16
+        ],
+        [
+          4,
+          11,
+          0,
+          33
+        ],
+        [
+          4,
+          11,
+          1,
+          32
+        ],
+        [
+          4,
+          12,
+          0,
+          15
+        ],
+        [
+          4,
+          12,
+          1,
+          19
+        ],
+        [
+          4,
+          13,
+          0,
+          23
+        ],
+        [
+          4,
+          13,
+          1,
+          21
+        ],
+        [
+          4,
+          14,
+          0,
+          35
+        ],
+        [
+          4,
+          14,
+          1,
+          31
+        ],
+        [
+          4,
+          15,
+          0,
+          3
+        ],
+        [
+          4,
+          15,
+          1,
+          2
+        ],
+        [
+          4,
+          16,
+          0,
+          54
+        ],
+        [
+          4,
+          16,
+          1,
+          55
+        ],
+        [
+          4,
+          17,
+          0,
+          7
+        ],
+        [
+          4,
+          17,
+          1,
+          8
+        ],
+        [
+          4,
+          18,
+          0,
+          48
+        ],
+        [
+          4,
+          18,
+          1,
+          35
+        ],
+        [
+          4,
+          19,
+          0,
+          10
+        ],
+        [
+          4,
+          19,
+          1,
+          6
+        ],
+        [
+          4,
+          20,
+          0,
+          5
+        ],
+        [
+          4,
+          20,
+          1,
+          2
+        ],
+        [
+          5,
+          0,
+          0,
+          5
+        ],
+        [
+          5,
+          0,
+          1,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          9
+        ],
+        [
+          5,
+          1,
+          1,
+          20
+        ],
+        [
+          5,
+          2,
+          0,
+          7
+        ],
+        [
+          5,
+          2,
+          1,
+          7
+        ],
+        [
+          5,
+          3,
+          0,
+          5
+        ],
+        [
+          5,
+          3,
+          1,
+          9
+        ],
+        [
+          5,
+          4,
+          0,
+          8
+        ],
+        [
+          5,
+          4,
+          1,
+          4
+        ],
+        [
+          5,
+          5,
+          0,
+          10
+        ],
+        [
+          5,
+          5,
+          1,
+          3
+        ],
+        [
+          5,
+          6,
+          0,
+          4
+        ],
+        [
+          5,
+          6,
+          1,
+          2
+        ],
+        [
+          5,
+          7,
+          0,
+          4
+        ],
+        [
+          5,
+          7,
+          1,
+          2
+        ],
+        [
+          5,
+          8,
+          0,
+          62
+        ],
+        [
+          5,
+          8,
+          1,
+          43
+        ],
+        [
+          5,
+          9,
+          0,
+          17
+        ],
+        [
+          5,
+          9,
+          1,
+          17
+        ],
+        [
+          5,
+          10,
+          0,
+          11
+        ],
+        [
+          5,
+          10,
+          1,
+          11
+        ],
+        [
+          5,
+          11,
+          0,
+          22
+        ],
+        [
+          5,
+          11,
+          1,
+          31
+        ],
+        [
+          5,
+          12,
+          0,
+          23
+        ],
+        [
+          5,
+          12,
+          1,
+          29
+        ],
+        [
+          5,
+          13,
+          0,
+          28
+        ],
+        [
+          5,
+          13,
+          1,
+          18
+        ],
+        [
+          5,
+          14,
+          0,
+          38
+        ],
+        [
+          5,
+          14,
+          1,
+          38
+        ],
+        [
+          5,
+          15,
+          0,
+          6
+        ],
+        [
+          5,
+          15,
+          1,
+          9
+        ],
+        [
+          5,
+          16,
+          0,
+          45
+        ],
+        [
+          5,
+          16,
+          1,
+          47
+        ],
+        [
+          5,
+          17,
+          0,
+          17
+        ],
+        [
+          5,
+          17,
+          1,
+          9
+        ],
+        [
+          5,
+          18,
+          0,
+          45
+        ],
+        [
+          5,
+          18,
+          1,
+          38
+        ],
+        [
+          5,
+          19,
+          0,
+          12
+        ],
+        [
+          5,
+          19,
+          1,
+          6
+        ],
+        [
+          5,
+          20,
+          0,
+          4
+        ],
+        [
+          5,
+          20,
+          1,
+          6
+        ],
+        [
+          6,
+          0,
+          0,
+          4
+        ],
+        [
+          6,
+          0,
+          1,
+          6
+        ],
+        [
+          6,
+          1,
+          0,
+          10
+        ],
+        [
+          6,
+          1,
+          1,
+          14
+        ],
+        [
+          6,
+          2,
+          0,
+          7
+        ],
+        [
+          6,
+          2,
+          1,
+          7
+        ],
+        [
+          6,
+          3,
+          0,
+          9
+        ],
+        [
+          6,
+          3,
+          1,
+          5
+        ],
+        [
+          6,
+          4,
+          0,
+          7
+        ],
+        [
+          6,
+          4,
+          1,
+          5
+        ],
+        [
+          6,
+          5,
+          0,
+          6
+        ],
+        [
+          6,
+          5,
+          1,
+          7
+        ],
+        [
+          6,
+          6,
+          0,
+          4
+        ],
+        [
+          6,
+          6,
+          1,
+          5
+        ],
+        [
+          6,
+          7,
+          0,
+          4
+        ],
+        [
+          6,
+          7,
+          1,
+          1
+        ],
+        [
+          6,
+          8,
+          0,
+          31
+        ],
+        [
+          6,
+          8,
+          1,
+          33
+        ],
+        [
+          6,
+          9,
+          0,
+          25
+        ],
+        [
+          6,
+          9,
+          1,
+          15
+        ],
+        [
+          6,
+          10,
+          0,
+          14
+        ],
+        [
+          6,
+          10,
+          1,
+          15
+        ],
+        [
+          6,
+          11,
+          0,
+          25
+        ],
+        [
+          6,
+          11,
+          1,
+          26
+        ],
+        [
+          6,
+          12,
+          0,
+          23
+        ],
+        [
+          6,
+          12,
+          1,
+          15
+        ],
+        [
+          6,
+          13,
+          0,
+          20
+        ],
+        [
+          6,
+          13,
+          1,
+          34
+        ],
+        [
+          6,
+          14,
+          0,
+          40
+        ],
+        [
+          6,
+          14,
+          1,
+          47
+        ],
+        [
+          6,
+          15,
+          0,
+          7
+        ],
+        [
+          6,
+          15,
+          1,
+          8
+        ],
+        [
+          6,
+          16,
+          0,
+          44
+        ],
+        [
+          6,
+          16,
+          1,
+          50
+        ],
+        [
+          6,
+          17,
+          0,
+          7
+        ],
+        [
+          6,
+          17,
+          1,
+          7
+        ],
+        [
+          6,
+          18,
+          0,
+          46
+        ],
+        [
+          6,
+          18,
+          1,
+          18
+        ],
+        [
+          6,
+          19,
+          0,
+          7
+        ],
+        [
+          6,
+          19,
+          1,
+          7
+        ],
+        [
+          6,
+          20,
+          1,
+          5
+        ]
+      ],
+      "weights_sha256": "fbbb96154c0b0d77425dba05b7cfd3b2a3d6503b60e28c943a863959d4d4b275"
+    }
+  },
+  "arguments": {
+    "attribute_teacher": "/Users/nicolobruno/Coding-Projects/DL_project/checkpoints/semantic-probes-full-train/teacher.pt",
+    "attribute_weights": "{\"face_color\": 0.02, \"face_shape\": 0.01, \"hair\": 0.03, \"hair_color\": 0.01, \"facial_hair\": 0.01, \"glasses\": 0.01}",
+    "attribute_alpha_floor": 0.001,
+    "balance_conditioning_sampling": true,
+    "training_captions": "covered",
+    "initialize_from": "/Users/nicolobruno/Coding-Projects/DL_project/checkpoints/conditional-semantic-5000-32x32/checkpoint.pt",
+    "initialize_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+    "cache_images": true,
+    "color_teacher": null,
+    "color_weight": 0.0,
+    "conditional": true,
+    "vocab": "/Users/nicolobruno/Coding-Projects/DL_project/data/runs/generic-caption-conditioning/vocab.json",
+    "manifest": "/Users/nicolobruno/Coding-Projects/DL_project/data/prepared/manifest.json",
+    "data_root": "/Users/nicolobruno/Coding-Projects/DL_project/data/raw/cartoonset10k",
+    "output": "/Users/nicolobruno/Coding-Projects/DL_project/data/runs/generic-caption-conditioning/control",
+    "images": null,
+    "training_selection": "/Users/nicolobruno/Coding-Projects/DL_project/experiments/results/stratified-5000-selection.json",
+    "validation_images": 128,
+    "steps": 3756,
+    "batch_size": 16,
+    "timesteps": 100,
+    "base_channels": 32,
+    "learning_rate": 0.0001,
+    "seed": 20261018,
+    "device": "cpu",
+    "log_every": 313,
+    "resume": null,
+    "threads": 4,
+    "checkpoint_every": 313,
+    "eval_every": 3130,
+    "samples": 4
+  }
+}

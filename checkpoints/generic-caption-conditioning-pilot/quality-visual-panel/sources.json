@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "position": 0,
+      "prompt": "a cartoon avatar with a short chin, level eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, medium width eyebrows, green eyes, wide eyebrow spacing, level eye slant, golden tan skin, an oval face, a rounded beard, round colored glasses, red glasses frames, short wavy hair, dark brown hair.",
+      "image_id": "cs109057168874288515.png",
+      "seed": 42000
+    },
+    {
+      "position": 32,
+      "prompt": "a cartoon avatar with a long chin, outward angled eyes, visible eyelashes, defined eyelids, broad arched eyebrows, light eyebrow strokes, very thin eyebrows, wide eyebrows, blue eyes, medium eyebrow spacing, level eye slant, pale peach skin, an angular face, no facial hair, no glasses, pink glasses frames, a spiky afro, slate gray hair.",
+      "image_id": "cs10044755816554601218.png",
+      "seed": 42032
+    },
+    {
+      "position": 64,
+      "prompt": "a cartoon avatar with a short chin, outward angled eyes, visible eyelashes, subtle eyelids, flat eyebrows, bold eyebrow strokes, very thick eyebrows, wide eyebrows, brown eyes, medium eyebrow spacing, upward slanting eyes, golden tan skin, a narrow face, a faint mustache, heart shaped sunglasses, black glasses frames, long straight hair, dark brown hair.",
+      "image_id": "cs10340193585452254099.png",
+      "seed": 42064
+    },
+    {
+      "position": 96,
+      "prompt": "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, broad arched eyebrows, light eyebrow strokes, thick eyebrows, narrow eyebrows, black eyes, wide eyebrow spacing, upward slanting eyes, medium brown skin, a broad face, no facial hair, no glasses, yellow glasses frames, wavy pigtails, pale blond hair.",
+      "image_id": "cs10711462642711313352.png",
+      "seed": 42096
+    },
+    {
+      "position": 128,
+      "prompt": "a cartoon avatar with a long chin, level eyes, no visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, very thin eyebrows, wide eyebrows, black eyes, close eyebrow spacing, level eye slant, very pale skin, a pointed face, no facial hair, round tinted glasses, red glasses frames, a receding hairline, pale blond hair.",
+      "image_id": "cs11482976871737013687.png",
+      "seed": 42128
+    },
+    {
+      "position": 160,
+      "prompt": "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, subtle eyelids, straight eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, gray eyes, wide eyebrow spacing, level eye slant, dark brown skin, a rounded oval face, no facial hair, no glasses, pink glasses frames, a wavy bob, honey blond hair.",
+      "image_id": "cs1067481675450823589.png",
+      "seed": 42160
+    },
+    {
+      "position": 192,
+      "prompt": "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, feathered eyebrows, bold eyebrow strokes, thin eyebrows, medium width eyebrows, blue eyes, close eyebrow spacing, upward slanting eyes, peach skin, a broad face, a mustache and goatee, thin framed glasses, red glasses frames, a rounded afro, copper hair.",
+      "image_id": "cs11002270234793987327.png",
+      "seed": 42192
+    },
+    {
+      "position": 224,
+      "prompt": "a cartoon avatar with a short chin, inward angled eyes, visible eyelashes, subtle eyelids, thick rounded eyebrows, bold eyebrow strokes, thick eyebrows, narrow eyebrows, blue eyes, wide eyebrow spacing, upward slanting eyes, medium brown skin, a broad face, a chinstrap beard, no glasses, gray glasses frames, long tight curls, auburn hair.",
+      "image_id": "cs10487550640245976972.png",
+      "seed": 42224
+    },
+    {
+      "position": 256,
+      "prompt": "a cartoon avatar with a short chin, outward angled eyes, no visible eyelashes, subtle eyelids, gently curved eyebrows, bold eyebrow strokes, very thin eyebrows, narrow eyebrows, black eyes, wide eyebrow spacing, level eye slant, very pale skin, an oval face, no facial hair, thin framed glasses, red glasses frames, a receding hairline, copper hair.",
+      "image_id": "cs10986578634070485340.png",
+      "seed": 42256
+    },
+    {
+      "position": 288,
+      "prompt": "a cartoon avatar with a medium length chin, level eyes, no visible eyelashes, defined eyelids, gently curved eyebrows, light eyebrow strokes, thick eyebrows, narrow eyebrows, black eyes, medium eyebrow spacing, upward slanting eyes, dark brown skin, a pointed face, a mustache and goatee, oversized glasses, gray glasses frames, a straight bob, auburn hair.",
+      "image_id": "cs1009563697757872630.png",
+      "seed": 42288
+    },
+    {
+      "position": 320,
+      "prompt": "a cartoon avatar with a medium length chin, outward angled eyes, visible eyelashes, defined eyelids, flat eyebrows, bold eyebrow strokes, thick eyebrows, wide eyebrows, gray eyes, close eyebrow spacing, upward slanting eyes, very pale skin, a broad face, a chinstrap beard, thin framed glasses, red glasses frames, short curly hair, pale blond hair.",
+      "image_id": "cs1021920970349308920.png",
+      "seed": 42320
+    },
+    {
+      "position": 352,
+      "prompt": "a cartoon avatar with a medium length chin, inward angled eyes, visible eyelashes, defined eyelids, thick rounded eyebrows, bold eyebrow strokes, very thick eyebrows, wide eyebrows, green eyes, medium eyebrow spacing, downward slanting eyes, warm brown skin, an oval face, a pointed goatee, heart shaped sunglasses, black glasses frames, long straight hair, slate gray hair.",
+      "image_id": "cs10836676425933605984.png",
+      "seed": 42352
+    },
+    {
+      "position": 384,
+      "prompt": "a cartoon avatar with a long chin, outward angled eyes, no visible eyelashes, defined eyelids, gently curved eyebrows, light eyebrow strokes, thick eyebrows, medium width eyebrows, blue eyes, medium eyebrow spacing, upward slanting eyes, peach skin, a rounded oval face, a faint mustache, no glasses, yellow glasses frames, long wavy hair, auburn hair.",
+      "image_id": "cs11202127003472488096.png",
+      "seed": 42384
+    },
+    {
+      "position": 416,
+      "prompt": "a cartoon avatar with a short chin, level eyes, no visible eyelashes, defined eyelids, angled eyebrows, light eyebrow strokes, very thin eyebrows, narrow eyebrows, blue eyes, wide eyebrow spacing, level eye slant, peach skin, a rounded oval face, a pointed goatee, no glasses, navy blue glasses frames, long straight hair, slate gray hair.",
+      "image_id": "cs10871604503726772031.png",
+      "seed": 42416
+    },
+    {
+      "position": 448,
+      "prompt": "a cartoon avatar with a long chin, level eyes, no visible eyelashes, subtle eyelids, thick rounded eyebrows, light eyebrow strokes, very thick eyebrows, wide eyebrows, black eyes, medium eyebrow spacing, upward slanting eyes, light tan skin, a pointed face, no facial hair, colored sunglasses, pink glasses frames, short side swept hair, dark brown hair.",
+      "image_id": "cs10870425290580213708.png",
+      "seed": 42448
+    },
+    {
+      "position": 480,
+      "prompt": "a cartoon avatar with a medium length chin, outward angled eyes, no visible eyelashes, defined eyelids, rounded eyebrows, light eyebrow strokes, very thin eyebrows, medium width eyebrows, green eyes, wide eyebrow spacing, upward slanting eyes, light tan skin, an oval face, no facial hair, round tinted glasses, red glasses frames, a spiky afro, honey blond hair.",
+      "image_id": "cs1125955953934486406.png",
+      "seed": 42480
+    }
+  ],
+  "selection": "Fixed positions0,32,...480, before quality outcomes; descriptive nonblind visual check; actual paired text and seeds verified."
+}

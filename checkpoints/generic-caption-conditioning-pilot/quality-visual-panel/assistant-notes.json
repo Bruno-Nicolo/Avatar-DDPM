@@ -1,0 +1,10 @@
+{
+  "review": "Exploratory nonblind assistant comparison of16 fixed quality-panel positions using actual paired prompts/seeds.",
+  "observations": [
+    "Most pairs retain similar pixel sharpness; KID improvement does not establish a preference on every image.",
+    "Long hair is more visible at positions64,352,384 and416.",
+    "Position192 changes the rounded-afro silhouette substantially; shape and fine-style preservation remain limited.",
+    "Barba/glasses ambiguity remains in several images."
+  ],
+  "human_review": "pending"
+}

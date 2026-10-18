@@ -1,0 +1,7 @@
+{
+  "source_sha256": "8e5071ec004a00e7f6d93a33203833132ecd31dbb9f4761584bacd015337ba26",
+  "protocol_sha256": "2ac592137446990f57c1482b7c5e468b4dba81bb51a2ab4db7ab6e6d4ae4560f",
+  "evaluation_source_sha256": "a0bab6f04aeeda85831d45238dc21a8aaa7c13b32d9875acf050c39539485417",
+  "scope": "JSON serialization only: NumPy scalars become equivalent native bool/int/float. No model, cache predictions, prompts, targets, budgets, gates or metric mathematics changed.",
+  "reason": "All-head success produces a NumPy boolean in the original writer; preflight regression catches JSON TypeError. Preserve frozen training/orchestration source until experiment archival, then fix production scalar casting."
+}

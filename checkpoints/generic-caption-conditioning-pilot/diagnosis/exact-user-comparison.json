@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+      "seed": 42,
+      "targets": {
+        "hair": "long",
+        "facial_hair": "present",
+        "face_shape": "a round face"
+      },
+      "predicted": {
+        "hair": "long",
+        "facial_hair": "present",
+        "face_shape": "a round face"
+      },
+      "correct": {
+        "hair": true,
+        "facial_hair": true,
+        "face_shape": true
+      },
+      "checkpoint_sha256": "ec771286dba1708b2078a56b2002cff19569e0c7809e8e30754d8386a10de56b",
+      "judge_sha256": "3ee5649d476e0361832833fd8ea1bb91f9c5666b4e60c274ef08a95a1b93cb25",
+      "limitation": "Automatic reproduction only; visual review and classifier class reliability remain necessary."
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+      "seed": 42,
+      "targets": {
+        "hair": "long",
+        "facial_hair": "present",
+        "face_shape": "a round face"
+      },
+      "predicted": {
+        "hair": "long",
+        "facial_hair": "present",
+        "face_shape": "an oval face"
+      },
+      "correct": {
+        "hair": true,
+        "facial_hair": true,
+        "face_shape": false
+      },
+      "checkpoint_sha256": "6bad041bb7c43ba21bdf22acd5bfc9abbbe5ff7035bbf469ba401100ee9ee935",
+      "judge_sha256": "3ee5649d476e0361832833fd8ea1bb91f9c5666b4e60c274ef08a95a1b93cb25",
+      "limitation": "Automatic reproduction only; visual review and classifier class reliability remain necessary."
+    },
+    {
+      "prompt": "a cartoon avatar with a round face, with facial hair, long curly hair.",
+      "seed": 42,
+      "targets": {
+        "hair": "long",
+        "facial_hair": "present",
+        "face_shape": "a round face"
+      },
+      "predicted": {
+        "hair": "long",
+        "facial_hair": "present",
+        "face_shape": "an oval face"
+      },
+      "correct": {
+        "hair": true,
+        "facial_hair": true,
+        "face_shape": false
+      },
+      "checkpoint_sha256": "25d3321a6f539d8d0407fed78cf1e9e8ae22746e227bb0ea19105a016a17bb9b",
+      "judge_sha256": "3ee5649d476e0361832833fd8ea1bb91f9c5666b4e60c274ef08a95a1b93cb25",
+      "limitation": "Automatic reproduction only; visual review and classifier class reliability remain necessary."
+    }
+  ],
+  "visual_limitation": "Assess coarse length and visible beard separately from judge predictions; this single seed is diagnostic."
+}

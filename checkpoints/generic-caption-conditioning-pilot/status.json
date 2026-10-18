@@ -1,0 +1,8 @@
+{
+  "stage": "complete",
+  "training_complete": true,
+  "relative_promising_candidate": true,
+  "absolute_goal": false,
+  "human_review": "pending",
+  "demo_changed": false
+}

@@ -1,0 +1,134 @@
+{
+  "scores": {
+    "candidate": {
+      "metrics": {
+        "face_color": {
+          "correct": 16,
+          "uncertain": 0,
+          "total": 16,
+          "accuracy": 1.0
+        },
+        "face_shape": {
+          "correct": 12,
+          "uncertain": 4,
+          "total": 16,
+          "accuracy": 0.75
+        },
+        "facial_hair": {
+          "correct": 6,
+          "uncertain": 10,
+          "total": 16,
+          "accuracy": 0.375
+        },
+        "glasses": {
+          "correct": 8,
+          "uncertain": 2,
+          "total": 16,
+          "accuracy": 0.5
+        },
+        "hair": {
+          "correct": 16,
+          "uncertain": 0,
+          "total": 16,
+          "accuracy": 1.0
+        },
+        "hair_color": {
+          "correct": 15,
+          "uncertain": 1,
+          "total": 16,
+          "accuracy": 0.9375
+        }
+      },
+      "long_accuracy": 1.0,
+      "all_fields_70": false
+    },
+    "reference": {
+      "metrics": {
+        "face_color": {
+          "correct": 11,
+          "uncertain": 0,
+          "total": 16,
+          "accuracy": 0.6875
+        },
+        "face_shape": {
+          "correct": 5,
+          "uncertain": 5,
+          "total": 16,
+          "accuracy": 0.3125
+        },
+        "facial_hair": {
+          "correct": 7,
+          "uncertain": 8,
+          "total": 16,
+          "accuracy": 0.4375
+        },
+        "glasses": {
+          "correct": 8,
+          "uncertain": 0,
+          "total": 16,
+          "accuracy": 0.5
+        },
+        "hair": {
+          "correct": 12,
+          "uncertain": 0,
+          "total": 16,
+          "accuracy": 0.75
+        },
+        "hair_color": {
+          "correct": 11,
+          "uncertain": 2,
+          "total": 16,
+          "accuracy": 0.6875
+        }
+      },
+      "long_accuracy": 0.5,
+      "all_fields_70": false
+    },
+    "control": {
+      "metrics": {
+        "face_color": {
+          "correct": 13,
+          "uncertain": 0,
+          "total": 16,
+          "accuracy": 0.8125
+        },
+        "face_shape": {
+          "correct": 9,
+          "uncertain": 5,
+          "total": 16,
+          "accuracy": 0.5625
+        },
+        "facial_hair": {
+          "correct": 4,
+          "uncertain": 11,
+          "total": 16,
+          "accuracy": 0.25
+        },
+        "glasses": {
+          "correct": 8,
+          "uncertain": 0,
+          "total": 16,
+          "accuracy": 0.5
+        },
+        "hair": {
+          "correct": 13,
+          "uncertain": 0,
+          "total": 16,
+          "accuracy": 0.8125
+        },
+        "hair_color": {
+          "correct": 13,
+          "uncertain": 1,
+          "total": 16,
+          "accuracy": 0.8125
+        }
+      },
+      "long_accuracy": 0.625,
+      "all_fields_70": false
+    }
+  },
+  "ratings_sha256": "f069c38d0a64c4840624e40b2cab1f39ae794072089d31c0c7c7daa1818385cd",
+  "all_288_ratings_saved_before_key": true,
+  "human_review": "pending",
+  "limitation": "Exploratory assistant visual assessment, not independent human review. Previous model familiarity may compromise masking. Closely spaced palette/shape categories and weak facial-hair borders are marked uncertain."
+}

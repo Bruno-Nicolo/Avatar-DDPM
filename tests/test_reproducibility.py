@@ -66,13 +66,17 @@ class ReproducibilityTests(unittest.TestCase):
         self.check_resume(True, semantic_teacher=True, semantic_partial=True, initialized=True,
                           semantic_floor=True, semantic_coverage=True)
 
+    def test_practical_caption_sampling_resume_matches_exactly(self):
+        self.check_resume(True, semantic_teacher=True, semantic_partial=True, initialized=True,
+                          semantic_floor=True, semantic_practical=True, conditioning_sampling=True)
+
     def test_conditioning_sampling_resume_matches_exactly(self):
         self.check_resume(True, semantic_teacher=True, semantic_partial=True, initialized=True,
                           semantic_floor=True, semantic_coverage=True, conditioning_sampling=True)
 
     def check_resume(self, conditional, partial_captions=False, cfg=False, selection=False, color_teacher=False,
                      semantic_teacher=False, device="cpu", semantic_partial=False, initialized=False, semantic_floor=False,
-                     semantic_coverage=False, conditioning_sampling=False) -> None:
+                     semantic_coverage=False, conditioning_sampling=False, semantic_practical=False) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             pixels = np.full((32, 32, 3), 255, dtype=np.uint8)
@@ -104,14 +108,20 @@ class ReproducibilityTests(unittest.TestCase):
                 from avatar_diffusion.captions import Vocabulary, caption_from_attributes
                 from avatar_diffusion.data import ATTRIBUTE_VARIANTS
                 attributes = {name: 0 for name in ATTRIBUTE_VARIANTS}
+                if semantic_practical:
+                    attributes['hair'] = 40
                 for name in (("a", "b", "c", "v") if semantic_teacher else ("a", "b", "v")):
                     image_attributes = dict(attributes)
                     if semantic_partial and name == 'b':
                         image_attributes['facial_hair'] = ATTRIBUTE_VARIANTS['facial_hair'] - 1
+                    if semantic_practical and name == 'b':
+                        image_attributes['hair'] = 18
                     (root / f"{name}.csv").write_text("\n".join(
                         f"{key},{image_attributes[key]},{count}" for key, count in ATTRIBUTE_VARIANTS.items()))
                 vocab = Vocabulary.from_training_captions([caption_from_attributes(attributes),
-                    caption_from_attributes(dict(attributes, facial_hair=ATTRIBUTE_VARIANTS['facial_hair'] - 1))])
+                    caption_from_attributes(dict(attributes, facial_hair=ATTRIBUTE_VARIANTS['facial_hair'] - 1)),
+                    caption_from_attributes(dict(attributes, hair=18 if semantic_practical else attributes['hair'],
+                                                facial_hair=ATTRIBUTE_VARIANTS['facial_hair'] - 1))])
                 (root / "vocab.json").write_text(json.dumps({"tokens": vocab.tokens, "max_length": vocab.max_length}))
                 common += ["--conditional", "--vocab", str(root / "vocab.json")]
 
@@ -132,7 +142,7 @@ class ReproducibilityTests(unittest.TestCase):
                             "training_images": dataset.names, "train_fingerprint": dataset.fingerprint(),
                             "manifest_sha256": hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest()}, root / "semantic.pt")
                 common += ["--attribute-teacher", str(root / "semantic.pt"), "--attribute-weights",
-                           json.dumps({"face_color": .01, "hair": .01}), "--cache-images"]
+                           json.dumps({field: .01 for field in LABELS} if semantic_practical else {"face_color": .01, "hair": .01}), "--cache-images"]
 
             def run(output, steps, resume=None, extra=()):
                 args = common + ["--output", str(root / output), "--steps", str(steps)]
@@ -167,7 +177,7 @@ class ReproducibilityTests(unittest.TestCase):
                     initialize_model(None, path, hashlib.sha256(path.read_bytes()).hexdigest(), bad,
                                      parent['training_images'], parent['validation_images'])
             if semantic_partial:
-                common += ['--training-captions', 'covered' if semantic_coverage else 'partial']
+                common += ['--training-captions', 'practical' if semantic_practical else 'covered' if semantic_coverage else 'partial']
             if semantic_floor:
                 common += ['--attribute-alpha-floor', '0.001']
             if conditioning_sampling:

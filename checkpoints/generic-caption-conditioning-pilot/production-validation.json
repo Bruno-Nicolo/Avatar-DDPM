@@ -1,0 +1,15 @@
+{
+  "tests_passed": 156,
+  "source_sha256": {
+    "avatar_diffusion/attribute_conditioning.py": "6bde7f12d25cac9f03db5fecd0b7abf7bea77f7e9a247f5da342800f0b925c39",
+    "avatar_diffusion/train.py": "51c7c540411d0530fe4b41c70239363b96069c0afea5810d51a8650c6e391a10",
+    "avatar_diffusion/training_captions.py": "33d475a65d7ccbb3df6365816fe1d7fb9ffd0a25b52b601cdf3cc01487bcaf2e",
+    "experiments/generic_caption_conditioning.py": "019059636d4947fbcf8659f0e89319f222f6358e69b4fae61531280a0650e059",
+    "experiments/check_coarse_prompt.py": "fc4ffa599990e33ca6afc940c2a27aae8610911bbcada0bd0cf1f3e36dd2fc91",
+    "tests/test_generic_conditioning.py": "7a5a8f5b63512f200bad51ab292aa9f1021b8a7498e1dfca6b4e8698e4607038",
+    "tests/test_generic_report.py": "5e28bbfc0d8f0d947a7e2e60b759bc4a2a305a80c78361ed61fb9a5591eb40bc",
+    "tests/test_reproducibility.py": "67cb68327ccadc89887ad6439a11fffc75e5fd0f06ec009bd4e902868bc65dbd",
+    "tests/test_training_captions.py": "7335c66fc2b5947d071b8812fad197e438c281826a0cdba2becd62e7977cfbf5"
+  },
+  "frozen_original_driver_archived_and_hash_verified": true
+}
