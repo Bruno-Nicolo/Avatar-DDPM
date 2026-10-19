@@ -6,19 +6,19 @@ import math
 
 import torch
 from torch import nn
-from torch.nn import functional as F
+from torch.nn import functional
 
 
 def timestep_embedding(timesteps: torch.Tensor, width: int) -> torch.Tensor:
     """Encode integer diffusion steps with sinusoidal frequencies."""
 
+    # GroupNorm requires width divisible by eight, so the two halves need no padding.
     half = width // 2
     frequencies = torch.exp(
-        -math.log(10_000) * torch.arange(half, device=timesteps.device) / max(half - 1, 1)
+        -math.log(10_000) * torch.arange(half, device=timesteps.device) / (half - 1)
     )
     angles = timesteps[:, None].float() * frequencies[None]
-    embedding = torch.cat((angles.sin(), angles.cos()), dim=1)
-    return F.pad(embedding, (0, width - embedding.shape[1]))
+    return torch.cat((angles.sin(), angles.cos()), dim=1)
 
 
 class ResidualBlock(nn.Module):
@@ -47,15 +47,15 @@ class ResidualBlock(nn.Module):
 
 
 class UNet(nn.Module):
-    """Predict noise using GELU and 32×32, 16×16, and 8×8 features.
+    """Predict noise with an encoder, an 8×8 bottleneck and a decoder.
 
-    The activation argument is reserved for the explicitly frozen reference model.
-    The final convolution has no activation because Gaussian noise is unbounded."""
+    Each decoder block receives the encoder features at the same resolution.
+    GELU is used for training; frozen SiLU experiments supply their activation.
+    The output has no activation because Gaussian noise is unbounded.
+    """
 
     def __init__(self, base_channels: int = 32, activation=nn.GELU):
         super().__init__()
-        if base_channels < 8 or base_channels % 8:
-            raise ValueError("base_channels must be a multiple of 8 and at least 8")
         c = base_channels
         self.time = nn.Sequential(
             nn.Linear(c, c * 4),
@@ -79,24 +79,24 @@ class UNet(nn.Module):
         self.downsample = nn.AvgPool2d(2)
 
     def forward(self, image: torch.Tensor, timesteps: torch.Tensor, context=None) -> torch.Tensor:
-        if image.ndim != 4 or image.shape[1:] != (3, 32, 32):
-            raise ValueError("Expected images with shape (batch, 3, 32, 32)")
+        """Map (B, 3, 32, 32) noisy pixels and diffusion steps to predicted noise."""
         time = self.time(timestep_embedding(timesteps, self.input.out_channels))
-        positioned = torch.cat((image, self.coordinates.expand(image.shape[0], -1, -1, -1)), dim=1)
-        high = self.down32(self.input(positioned), time)
-        low = self.down16(self.downsample(high), time)
-        middle = self.middle(self.downsample(low), time)
-        middle = self.condition(middle, context)
-        upsampled = F.interpolate(middle, scale_factor=2, mode="nearest")
-        low = self.up16(torch.cat((upsampled, low), dim=1), time)
-        upsampled = F.interpolate(low, scale_factor=2, mode="nearest")
-        high = self.up32(torch.cat((upsampled, high), dim=1), time)
-        return self.output(high)
+        coordinates = self.coordinates.expand(image.shape[0], -1, -1, -1)
+        positioned = torch.cat((image, coordinates), dim=1)
+
+        encoded32 = self.down32(self.input(positioned), time)
+        encoded16 = self.down16(self.downsample(encoded32), time)
+        bottleneck = self.middle(self.downsample(encoded16), time)
+        bottleneck = self.condition(bottleneck, context)
+
+        upsampled16 = functional.interpolate(bottleneck, scale_factor=2, mode="nearest")
+        decoded16 = self.up16(torch.cat((upsampled16, encoded16), dim=1), time)
+        upsampled32 = functional.interpolate(decoded16, scale_factor=2, mode="nearest")
+        decoded32 = self.up32(torch.cat((upsampled32, encoded32), dim=1), time)
+        return self.output(decoded32)
 
     def condition(self, features, context):
         """Leave the unconditional baseline features unchanged."""
-        if context is not None:
-            raise ValueError("Use a conditional denoiser for text context")
         return features
 
 
@@ -105,25 +105,25 @@ class DDPM(nn.Module):
 
     def __init__(self, denoiser: UNet, timesteps: int = 100):
         super().__init__()
-        if timesteps < 2:
-            raise ValueError("timesteps must be at least 2")
         self.denoiser = denoiser
         scale = 1000 / timesteps
         betas = torch.linspace(1e-4 * scale, 0.02 * scale, timesteps)
-        if betas[-1] >= 1:
-            raise ValueError("timesteps must be at least 21 for the scaled linear schedule")
         alphas = 1 - betas
         cumulative = torch.cumprod(alphas, dim=0)
-        previous = F.pad(cumulative[:-1], (1, 0), value=1.0)
-        for name, value in {
-            "betas": betas,
-            "alphas": alphas,
-            "cumulative_alphas": cumulative,
-            "posterior_variance": betas * (1 - previous) / (1 - cumulative),
-            "posterior_clean_coefficient": betas * previous.sqrt() / (1 - cumulative),
-            "posterior_noisy_coefficient": (1 - previous) * alphas.sqrt() / (1 - cumulative),
-        }.items():
-            self.register_buffer(name, value, persistent=name not in ("posterior_clean_coefficient", "posterior_noisy_coefficient"))
+        previous = functional.pad(cumulative[:-1], (1, 0), value=1.0)
+
+        self.register_buffer("betas", betas)
+        self.register_buffer("alphas", alphas)
+        self.register_buffer("cumulative_alphas", cumulative)
+        self.register_buffer("posterior_variance", betas * (1 - previous) / (1 - cumulative))
+        self.register_buffer(
+            "posterior_clean_coefficient", betas * previous.sqrt() / (1 - cumulative),
+            persistent=False,
+        )
+        self.register_buffer(
+            "posterior_noisy_coefficient", (1 - previous) * alphas.sqrt() / (1 - cumulative),
+            persistent=False,
+        )
 
     def noisy_image(self, clean: torch.Tensor, timesteps: torch.Tensor, noise: torch.Tensor) -> torch.Tensor:
         """Draw x_t from q(x_t | x_0) with supplied noise for repeatable probes."""
@@ -136,7 +136,7 @@ class DDPM(nn.Module):
 
         noisy = self.noisy_image(clean, timesteps, noise)
         predicted_noise = self.predict(noisy, timesteps, context)
-        return F.mse_loss(predicted_noise, noise)
+        return functional.mse_loss(predicted_noise, noise)
 
     def predict(self, image, timesteps, context=None):
         """Predict noise with optional encoded text and its validity mask."""
@@ -145,13 +145,14 @@ class DDPM(nn.Module):
         return self.denoiser(image, timesteps, context)
 
     @torch.no_grad()
-    def sample(self, count: int, device: torch.device, generator: torch.Generator | None = None, context=None) -> torch.Tensor:
-        """Run the learned reverse chain from Gaussian noise to clipped RGB pixels."""
+    def sample(self, generator: torch.Generator | None = None, context=None) -> torch.Tensor:
+        """Generate one image as a (1, 3, 32, 32) tensor in [-1, 1]."""
 
+        device = self.betas.device
         noise_device = generator.device if generator is not None else device
-        image = torch.randn((count, 3, 32, 32), device=noise_device, generator=generator).to(device)
+        image = torch.randn((1, 3, 32, 32), device=noise_device, generator=generator).to(device)
         for step in reversed(range(len(self.betas))):
-            timesteps = torch.full((count,), step, device=device, dtype=torch.long)
+            timesteps = torch.full((1,), step, device=device, dtype=torch.long)
             cumulative = self.cumulative_alphas[step]
             predicted_clean = (
                 image - (1 - cumulative).sqrt() * self.predict(image, timesteps, context)
@@ -161,10 +162,10 @@ class DDPM(nn.Module):
                 self.posterior_clean_coefficient[step] * predicted_clean
                 + self.posterior_noisy_coefficient[step] * image
             )
-            if step:
-                image = mean + self.posterior_variance[step].sqrt() * torch.randn(
+            image = mean
+            if step > 0:
+                noise = torch.randn(
                     image.shape, device=noise_device, generator=generator
                 ).to(device)
-            else:
-                image = mean
+                image = image + self.posterior_variance[step].sqrt() * noise
         return image.clamp(-1, 1)

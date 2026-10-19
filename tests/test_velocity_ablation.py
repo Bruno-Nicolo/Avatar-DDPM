@@ -53,5 +53,5 @@ class VelocityAblationTests(unittest.TestCase):
                 cumulative = model.cumulative_alphas[steps, None, None, None]
                 return (cumulative.sqrt() * image - clean) / (1 - cumulative).sqrt()
         model = VelocityDDPM(Oracle())
-        generated = model.sample(1, torch.device("cpu"), torch.Generator().manual_seed(42))
+        generated = model.sample(torch.Generator().manual_seed(42))
         torch.testing.assert_close(generated, clean, rtol=1e-5, atol=1e-5)

@@ -20,12 +20,15 @@ class ConditionalUNet(UNet):
         self.cross_attention = nn.MultiheadAttention(width, 4, kdim=64, vdim=64, batch_first=True)
 
     def encode_text(self, ids, valid):
-        """Return token features and mask; cache this pair during reverse sampling."""
+        """Encode the caption once, then reuse features and mask at every diffusion step."""
         return self.text_encoder(ids, valid), valid
 
     def condition(self, features, context):
-        if context is None:
-            raise ValueError("ConditionalUNet requires encoded text")
+        """Let each 8×8 image position attend to the valid caption tokens.
+
+        Flatten (B, C, 8, 8) into (B, 64, C) queries, add the attention result,
+        then restore the image layout for the decoder.
+        """
         tokens, valid = context
         queries = features.flatten(2).transpose(1, 2)
         attended, _ = self.cross_attention(

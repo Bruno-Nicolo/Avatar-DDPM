@@ -46,7 +46,7 @@ class DiffusionMathTests(unittest.TestCase):
                 a = model.cumulative_alphas[steps, None, None, None]
                 return (image - a.sqrt() * clean) / (1 - a).sqrt()
         model = DDPM(Oracle(), 100)
-        generated = model.sample(1, torch.device('cpu'), generator)
+        generated = model.sample(generator)
         beta = model.betas.double()
         alpha = 1 - beta
         cumulative = alpha.cumprod(0)

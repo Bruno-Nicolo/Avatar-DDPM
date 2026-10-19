@@ -23,12 +23,8 @@ from avatar_diffusion.training_metrics import memory_usage, sample_grid, validat
 CHECKPOINT_VERSION = 3
 
 
-def train(args: argparse.Namespace) -> dict:
-    """Train in shuffled epochs with fixed validation, samples, and resumable cursors."""
-    if min(args.steps, args.batch_size, args.log_every, args.checkpoint_every, args.eval_every, args.samples) < 1:
-        raise ValueError("Counts and intervals must be positive")
-    if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
-        raise ValueError("learning-rate must be finite and positive")
+def validate_training_options(args: argparse.Namespace) -> dict:
+    """Check combinations of supervision, caption policies and initialization."""
     if not math.isfinite(args.color_weight) or args.color_weight < 0:
         raise ValueError("color-weight must be finite and nonnegative")
     if bool(args.color_teacher) != (args.color_weight > 0) or (args.color_teacher and not args.conditional):
@@ -49,11 +45,11 @@ def train(args: argparse.Namespace) -> dict:
         raise ValueError("Partial semantic captions require the qualified attribute teacher")
     if bool(args.initialize_from) != bool(args.initialize_sha256):
         raise ValueError("Initialization requires both a parent checkpoint and its declared SHA256")
-    configure(args.seed, args.threads)
-    if args.device == "auto":
-        device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
-    else:
-        device = torch.device(args.device)
+    return attribute_weights
+
+
+def load_training_data(args: argparse.Namespace):
+    """Load train/validation datasets and the optional training vocabulary."""
     vocabulary = Vocabulary.load(args.vocab) if args.conditional else None
     selection = json.loads(args.training_selection.read_text())["images"] if args.training_selection else None
     train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images, vocabulary, selection)
@@ -63,7 +59,11 @@ def train(args: argparse.Namespace) -> dict:
         validation_data.cache_images()
     if set(train_data.names) & set(validation_data.names):
         raise ValueError("Train and validation splits overlap")
-    arguments = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
+    return vocabulary, train_data, validation_data
+
+
+def training_config(args, device, vocabulary, train_data, validation_data) -> dict:
+    """Record architecture, data identities and source hashes for exact resume."""
     config = {
         "architecture": "gelu_course",
         "base_channels": args.base_channels, "timesteps": args.timesteps,
@@ -95,6 +95,80 @@ def train(args: argparse.Namespace) -> dict:
     if vocabulary is not None:
         config["text"] = {"tokens": list(vocabulary.tokens), "max_length": vocabulary.max_length,
                           "width": 64, "layers": 2, "heads": 4, "conditioning": "cross_attention_8x8"}
+    return config
+
+
+def prepare_color_teacher(args, device, train_data, config):
+    """Load color supervision and its targets without consuming the training RNG."""
+    rng_before_teacher = capture_rng(device, torch.Generator().manual_seed(args.seed))
+    from avatar_diffusion.color_conditioning import load_teacher
+    teacher = load_teacher(args.color_teacher, device)
+    config["color_conditioning"] = {
+        "teacher_sha256": hashlib.sha256(args.color_teacher.read_bytes()).hexdigest(),
+        "weight": args.color_weight, "objective": "mean(alpha_bar_t * CE(teacher(clamp(x0_hat)), face_color))",
+        "source_sha256": hashlib.sha256((Path(__file__).parent / "color_conditioning.py").read_bytes()).hexdigest(),
+        "probe_source_sha256": hashlib.sha256((Path(__file__).parent / "attribute_probe.py").read_bytes()).hexdigest(),
+    }
+    from avatar_diffusion.data import read_attributes
+    color_targets = {}
+    for name, (ids, valid) in zip(train_data.names, train_data.encoded):
+        key = tuple(ids.tolist())
+        target = read_attributes((args.data_root / name).with_suffix(".csv"))["face_color"]
+        if key in color_targets and color_targets[key] != target:
+            raise ValueError("Identical encoded captions have conflicting color targets")
+        color_targets[key] = target
+    # Loading an independent teacher must not alter the generator initialization or dropout RNG.
+    restore_rng(rng_before_teacher, device, torch.Generator().manual_seed(args.seed))
+    return teacher, color_targets
+
+
+def prepare_semantic_teacher(args, device, vocabulary, train_data, config, attribute_weights):
+    """Verify semantic supervision and record its provenance in the run config."""
+    from avatar_diffusion.attribute_conditioning import load_teacher as load_semantic_teacher, semantic_targets, COARSE_LABELS
+    from avatar_diffusion.data import read_attributes
+    rng_before_teacher = capture_rng(device, torch.Generator().manual_seed(args.seed))
+    semantic_teacher, teacher_saved = load_semantic_teacher(args.attribute_teacher, device, attribute_weights)
+    teacher_data = AvatarDataset(args.manifest, args.data_root, "train", vocabulary=vocabulary)
+    teacher_fingerprint = teacher_data.fingerprint()
+    if (teacher_saved["training_images"] != teacher_data.names or
+            teacher_saved["manifest_sha256"] != config["manifest_sha256"] or
+            teacher_saved["train_fingerprint"] != teacher_fingerprint):
+        raise ValueError("Semantic teacher uses different training data or metadata")
+    config["attribute_conditioning"] = {
+        "teacher_sha256": hashlib.sha256(args.attribute_teacher.read_bytes()).hexdigest(),
+        "weights": attribute_weights, "alpha_floor": args.attribute_alpha_floor,
+        "objective": "sum(lambda_a * mean(max(alpha_bar_t, floor) * CE_a)); fine or coarse visible constraints; omitted targets ignored",
+        "coarse_labels": {field: list(labels) for field, labels in COARSE_LABELS.items()},
+        "teacher_training_policy": "complete manifest train split; validation and test excluded",
+        "teacher_training_images": len(teacher_data), "teacher_train_source_sha256": teacher_fingerprint,
+        "source_sha256": hashlib.sha256((Path(__file__).parent / "attribute_conditioning.py").read_bytes()).hexdigest(),
+    }
+    attribute_targets = {}
+    attributes_by_ids = {}
+    for name, (ids, valid) in zip(train_data.names, train_data.encoded):
+        key = tuple(ids.tolist())
+        attributes = read_attributes((args.data_root / name).with_suffix(".csv"))
+        target = semantic_targets(attributes)
+        if key in attribute_targets and attribute_targets[key] != target:
+            raise ValueError("Identical captions have conflicting semantic targets")
+        attribute_targets[key] = target
+        attributes_by_ids[key] = attributes
+    restore_rng(rng_before_teacher, device, torch.Generator().manual_seed(args.seed))
+    return semantic_teacher, attribute_targets, attributes_by_ids
+
+
+def train(args: argparse.Namespace) -> dict:
+    """Train in shuffled epochs with fixed validation, samples, and resumable cursors."""
+    attribute_weights = validate_training_options(args)
+    configure(args.seed, args.threads)
+    if args.device == "auto":
+        device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+    else:
+        device = torch.device(args.device)
+    vocabulary, train_data, validation_data = load_training_data(args)
+    arguments = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
+    config = training_config(args, device, vocabulary, train_data, validation_data)
+    if vocabulary is not None:
         denoiser = ConditionalUNet(len(vocabulary.tokens), vocabulary.max_length, args.base_channels)
     else:
         denoiser = UNet(args.base_channels)
@@ -115,57 +189,11 @@ def train(args: argparse.Namespace) -> dict:
     config["initial_model_sha256"] = initial_state.hexdigest()
     teacher = None
     if args.color_teacher:
-        rng_before_teacher = capture_rng(device, torch.Generator().manual_seed(args.seed))
-        from avatar_diffusion.color_conditioning import load_teacher
-        teacher = load_teacher(args.color_teacher, device)
-        config["color_conditioning"] = {
-            "teacher_sha256": hashlib.sha256(args.color_teacher.read_bytes()).hexdigest(),
-            "weight": args.color_weight, "objective": "mean(alpha_bar_t * CE(teacher(clamp(x0_hat)), face_color))",
-            "source_sha256": hashlib.sha256((Path(__file__).parent / "color_conditioning.py").read_bytes()).hexdigest(),
-            "probe_source_sha256": hashlib.sha256((Path(__file__).parent / "attribute_probe.py").read_bytes()).hexdigest(),
-        }
-        from avatar_diffusion.data import read_attributes
-        color_targets = {}
-        for name, (ids, valid) in zip(train_data.names, train_data.encoded):
-            key = tuple(ids.tolist())
-            target = read_attributes((args.data_root / name).with_suffix(".csv"))["face_color"]
-            if key in color_targets and color_targets[key] != target:
-                raise ValueError("Identical encoded captions have conflicting color targets")
-            color_targets[key] = target
-        # Loading an independent teacher must not alter the generator initialization or dropout RNG.
-        restore_rng(rng_before_teacher, device, torch.Generator().manual_seed(args.seed))
+        teacher, color_targets = prepare_color_teacher(args, device, train_data, config)
     semantic_teacher = None
     if args.attribute_teacher:
-        from avatar_diffusion.attribute_conditioning import load_teacher as load_semantic_teacher, semantic_targets, COARSE_LABELS
-        from avatar_diffusion.data import read_attributes
-        rng_before_teacher = capture_rng(device, torch.Generator().manual_seed(args.seed))
-        semantic_teacher, teacher_saved = load_semantic_teacher(args.attribute_teacher, device, attribute_weights)
-        teacher_data = AvatarDataset(args.manifest, args.data_root, "train", vocabulary=vocabulary)
-        teacher_fingerprint = teacher_data.fingerprint()
-        if (teacher_saved["training_images"] != teacher_data.names or
-                teacher_saved["manifest_sha256"] != config["manifest_sha256"] or
-                teacher_saved["train_fingerprint"] != teacher_fingerprint):
-            raise ValueError("Semantic teacher uses different training data or metadata")
-        config["attribute_conditioning"] = {
-            "teacher_sha256": hashlib.sha256(args.attribute_teacher.read_bytes()).hexdigest(),
-            "weights": attribute_weights, "alpha_floor": args.attribute_alpha_floor,
-            "objective": "sum(lambda_a * mean(max(alpha_bar_t, floor) * CE_a)); fine or coarse visible constraints; omitted targets ignored",
-            "coarse_labels": {field: list(labels) for field, labels in COARSE_LABELS.items()},
-            "teacher_training_policy": "complete manifest train split; validation and test excluded",
-            "teacher_training_images": len(teacher_data), "teacher_train_source_sha256": teacher_fingerprint,
-            "source_sha256": hashlib.sha256((Path(__file__).parent / "attribute_conditioning.py").read_bytes()).hexdigest(),
-        }
-        attribute_targets = {}
-        attributes_by_ids = {}
-        for name, (ids, valid) in zip(train_data.names, train_data.encoded):
-            key = tuple(ids.tolist())
-            attributes = read_attributes((args.data_root / name).with_suffix(".csv"))
-            target = semantic_targets(attributes)
-            if key in attribute_targets and attribute_targets[key] != target:
-                raise ValueError("Identical captions have conflicting semantic targets")
-            attribute_targets[key] = target
-            attributes_by_ids[key] = attributes
-        restore_rng(rng_before_teacher, device, torch.Generator().manual_seed(args.seed))
+        semantic_teacher, attribute_targets, attributes_by_ids = prepare_semantic_teacher(
+            args, device, vocabulary, train_data, config, attribute_weights)
     sampling_weights = None
     if args.balance_conditioning_sampling:
         from avatar_diffusion.training_sampling import conditioning_sampling_weights

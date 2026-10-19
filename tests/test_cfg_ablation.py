@@ -75,8 +75,8 @@ class CFGTests(unittest.TestCase):
         base, guided = DDPM(denoiser, 25).eval(), GuidedDDPM(denoiser, 25, 1).eval()
         context = denoiser.encode_text(self.ids, self.valid)
         with torch.no_grad():
-            a = base.sample(1, torch.device("cpu"), torch.Generator().manual_seed(17), context)
-            b = guided.sample(1, torch.device("cpu"), torch.Generator().manual_seed(17), context)
+            a = base.sample(torch.Generator().manual_seed(17), context)
+            b = guided.sample(torch.Generator().manual_seed(17), context)
         self.assertTrue(torch.equal(a, b))
         self.assertEqual(sum(p.numel() for p in base.parameters()), sum(p.numel() for p in guided.parameters()))
 

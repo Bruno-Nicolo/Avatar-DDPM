@@ -104,7 +104,7 @@ def evaluate(args: argparse.Namespace) -> dict:
     samples = []
     for seed in range(args.seed, args.seed + args.count):
         generator = torch.Generator().manual_seed(seed)
-        samples.append(model.sample(1, torch.device("cpu"), generator=generator)[0])
+        samples.append(model.sample(generator=generator)[0])
     samples = torch.stack(samples)
     result = compare_targets(samples, targets)
     for index, row in enumerate(result["samples"]):

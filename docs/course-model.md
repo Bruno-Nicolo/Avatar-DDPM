@@ -33,6 +33,52 @@ evaluation metrics, not additional training losses.
 
 ## Readability changes
 
+The model can be read in this order:
+
+1. `TextEncoder.forward`: sum token and position embeddings, run two Transformer
+   layers with a padding mask, and normalize the resulting token features.
+2. `UNet.forward`: encode the noisy image at 32×32 and 16×16, process the 8×8
+   bottleneck, then decode with the saved encoder features. Local names include
+   their resolution (`encoded16`, `decoded32`) so skip connections are explicit.
+3. `ConditionalUNet.condition`: turn the 8×8 grid into 64 queries, attend to the
+   caption tokens, add the attention output, and restore the spatial layout.
+4. `DDPM.loss`: create a noisy image, predict the injected noise, and compute MSE.
+5. `DDPM.sample`: start with Gaussian noise and repeat the reverse step. Estimate
+   and clip the clean image, compute the posterior mean, then add posterior noise
+   unless this is the final step.
+
+For the forward process, `cumulative_alphas[t]` is the product of `1 - beta`
+through step `t`. A noisy image is
+`sqrt(cumulative_alpha) * clean + sqrt(1 - cumulative_alpha) * noise`.
+Sampling solves the same equation for the estimated clean image. The two
+posterior coefficients weight that estimate and the current noisy image.
+These schedule tensors are declared explicitly as PyTorch buffers: they move
+with the model but are not learned parameters. The two derived mean coefficients
+are recomputed when constructing the DDPM and are not stored in checkpoints.
+
+The model assumes 32×32 RGB images, matching token IDs and Boolean masks, at
+least one valid token per caption, and at least 21 diffusion steps for this
+scaled schedule. Redundant input checks are omitted; tensor operations use
+PyTorch's usual errors. Device placement uses the input tensor's device, with no
+hardware detection. Supplying a generator keeps the sampling noise reproducible.
+`sample(generator=None, context=None)` always generates one image, keeping the
+batch dimension: `(1, 3, 32, 32)`. It uses the DDPM buffers' device. Grids and
+evaluations call it once per seed, so each image has its own random stream.
+
+The timestep embedding assumes the U-Net's channel width is a multiple of eight,
+as required by its GroupNorm layers. It directly concatenates equal sine and
+cosine halves; there is no separate odd-width padding path.
+
+`train.py` separates option validation, dataset loading, run configuration and
+teacher preparation into named functions. The `train` function then constructs
+the model and optimizer, restores an optional checkpoint and runs the updates.
+Teacher preparation records supervision metadata in the run configuration and
+restores RNG state after loading the teacher. Numerical checks on counts and
+learning rate are left to the operations that use them; supervision combination
+checks, data separation, architecture checks and exact resume provenance remain.
+The checkpoint loader takes one explicit reference choice and selects the
+matching GELU or SiLU class. Output directory creation belongs to `save_image`.
+
 `train.py` replaces `train_unconditional.py`; the same entry point supports the
 unconditional baseline and conditional model. `conditional_unet.py` owns the
 conditioning path, while `text_encoder.py` owns the Transformer. The U-Net forward

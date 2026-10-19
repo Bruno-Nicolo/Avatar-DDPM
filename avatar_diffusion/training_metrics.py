@@ -68,7 +68,7 @@ def sample_grid(model, seeds: list[int], device: torch.device, path, encoded_cap
             if encoded_captions is not None:
                 ids, valid = encoded_captions[index % len(encoded_captions)]
                 context = model.denoiser.encode_text(ids[None].to(device), valid[None].to(device))
-            image = model.sample(1, device, generator=torch.Generator().manual_seed(seed), context=context)[0]
+            image = model.sample(generator=torch.Generator().manual_seed(seed), context=context)[0]
             pixels = ((image.cpu().clamp(-1, 1) + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
             grid.paste(Image.fromarray(pixels).resize((96, 96), Image.Resampling.NEAREST),
                        ((index % columns) * 96, (index // columns) * 96))

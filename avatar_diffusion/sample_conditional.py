@@ -12,14 +12,17 @@ from avatar_diffusion.conditional_unet import ConditionalUNet
 from avatar_diffusion.reference_model import ReferenceConditionalUNet
 
 
-def _load_model(path: Path, denoiser_class, reference: bool):
+def _load_model(path: Path, reference: bool):
     saved = torch.load(path, map_location="cpu", weights_only=True)
     config = saved["config"]
     if reference:
         if "architecture" in config:
             raise ValueError("Reference loading requires an original SiLU checkpoint")
+        denoiser_class = ReferenceConditionalUNet
     elif config.get("architecture") != "gelu_course":
         raise ValueError("Expected a GELU course checkpoint; use --reference for original SiLU weights")
+    else:
+        denoiser_class = ConditionalUNet
     text = config["text"]
     vocabulary = Vocabulary(tuple(text["tokens"]), text["max_length"])
     denoiser = denoiser_class(len(vocabulary.tokens), vocabulary.max_length, config["base_channels"])
@@ -30,12 +33,12 @@ def _load_model(path: Path, denoiser_class, reference: bool):
 
 def load_model(path: Path):
     """Load only the GELU architecture recorded by a new training run."""
-    return _load_model(path, ConditionalUNet, reference=False)
+    return _load_model(path, reference=False)
 
 
 def load_reference_model(path: Path):
-    """Reconstruct the explicitly selected SiLU demo or a historical checkpoint."""
-    return _load_model(path, ReferenceConditionalUNet, reference=True)
+    """Reconstruct a historical SiLU checkpoint for explicit comparisons."""
+    return _load_model(path, reference=True)
 
 
 def save_image(image: torch.Tensor, path: Path) -> None:
@@ -50,7 +53,7 @@ def sample_prompt(model, vocabulary, prompt: str, seed: int):
     """Use the same CPU noise stream for a chosen seed, independently of prompt."""
     ids, valid = (torch.from_numpy(value)[None] for value in vocabulary.encode(prompt))
     context = model.denoiser.encode_text(ids, valid)
-    return model.sample(1, torch.device("cpu"), torch.Generator().manual_seed(seed), context)[0]
+    return model.sample(torch.Generator().manual_seed(seed), context)[0]
 
 
 def main():
