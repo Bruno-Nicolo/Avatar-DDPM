@@ -1,0 +1,7 @@
+{
+  "train_png_csv_sha256": "8c9442e5d27a689159726e046d10d42365a7f182f44af3afd393294320a67848",
+  "validation_png_csv_sha256": "6a8acd96273d7c737f6134834a959b24d63059fe9fba226d9a60ef371cb24a08",
+  "matches_final_conditional_sources": true,
+  "train_count": 5000,
+  "validation_count": 128
+}

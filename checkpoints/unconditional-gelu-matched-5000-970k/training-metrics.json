@@ -1,0 +1,93 @@
+{
+  "phases": [
+    {
+      "phase": 0,
+      "examples_seen": 500000,
+      "updates": 31300,
+      "training_seconds": 3322.045220936896,
+      "initial_validation_mse": 1.218730374379883,
+      "final_validation_mse": 0.012206197226603412,
+      "process_peak_rss_mib": 499.46875
+    },
+    {
+      "phase": 1,
+      "examples_seen": 100000,
+      "updates": 6260,
+      "training_seconds": 657.6630744720424,
+      "initial_validation_mse": 0.012206197226603412,
+      "final_validation_mse": 0.010536492815863873,
+      "process_peak_rss_mib": 499.46875
+    },
+    {
+      "phase": 2,
+      "examples_seen": 50000,
+      "updates": 3130,
+      "training_seconds": 333.47998501099937,
+      "initial_validation_mse": 0.010536492815863873,
+      "final_validation_mse": 0.01034909339955346,
+      "process_peak_rss_mib": 499.46875
+    },
+    {
+      "phase": 3,
+      "examples_seen": 50000,
+      "updates": 3130,
+      "training_seconds": 329.32668510187796,
+      "initial_validation_mse": 0.01034909339955346,
+      "final_validation_mse": 0.010272051317051766,
+      "process_peak_rss_mib": 499.46875
+    },
+    {
+      "phase": 4,
+      "examples_seen": 50000,
+      "updates": 3130,
+      "training_seconds": 341.1003459639069,
+      "initial_validation_mse": 0.010272051317051766,
+      "final_validation_mse": 0.010194145249984608,
+      "process_peak_rss_mib": 499.46875
+    },
+    {
+      "phase": 5,
+      "examples_seen": 80000,
+      "updates": 5008,
+      "training_seconds": 540.8219906760605,
+      "initial_validation_mse": 0.010194145249984608,
+      "final_validation_mse": 0.01032072722494516,
+      "process_peak_rss_mib": 499.46875
+    },
+    {
+      "phase": 6,
+      "examples_seen": 80000,
+      "updates": 5008,
+      "training_seconds": 528.0726037620007,
+      "initial_validation_mse": 0.01032072722494516,
+      "final_validation_mse": 0.01090927496015627,
+      "process_peak_rss_mib": 499.46875
+    },
+    {
+      "phase": 7,
+      "examples_seen": 60000,
+      "updates": 3756,
+      "training_seconds": 397.4115129510137,
+      "initial_validation_mse": 0.008628866810882653,
+      "final_validation_mse": 0.008035667344323257,
+      "process_peak_rss_mib": 499.46875
+    }
+  ],
+  "total_examples": 970000,
+  "total_updates": 60722,
+  "training_seconds": 6449.921418874797,
+  "parameters": 283075,
+  "environment": {
+    "python": "3.13.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "torch": "2.14.0",
+    "numpy": "2.5.3",
+    "pillow": "12.3.0",
+    "threads": 4,
+    "interop_threads": 8,
+    "deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8"
+  },
+  "checkpoint_sha256": "96bc3094c45bf1ad9cc388236b94fabcfecd578612c47f6810fad89d6ed9b6d4",
+  "protocol_sha256": "1653b26b4fe84d2ced6ab02a74d8f4ae2fded6bbadb7e9f138f4865bc9e43b82"
+}

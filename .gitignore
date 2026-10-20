@@ -7,3 +7,4 @@ data/runs/
 data/cache/
 
 .DS_Store
+report*

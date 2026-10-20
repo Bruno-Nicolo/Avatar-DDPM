@@ -1,0 +1,9 @@
+{
+  "same_real_features": true,
+  "bootstrap_direct_resampling_checks": 5,
+  "maximum_absolute_error": 9.102961440188295e-16,
+  "baseline_weights_finite": true,
+  "baseline_has_no_text_or_attention_parameters": true,
+  "conditional_checkpoint_unchanged": true,
+  "baseline_visual_check": "First32 fixed quality seeds inspected; recognizable avatars with variable hair and accessories, some blur and malformed details. No quantitative human-review claim."
+}
