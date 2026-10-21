@@ -1,3 +1,9 @@
+> Delivery note: development tests and experimental Python runners were removed.
+> References to them below describe the development environment; recover the
+> matching sources and hashes from the archives or the pre-cleanup revision
+> `90d0b2ad28bfcbb724009cc17781f7368c0b3b9a`.
+> Current report reproduction commands are in [the report guide](../report/README.md).
+
 # CrossEntropy dei capelli bilanciata per classe
 
 Il peso minimo della CE al rumore alto migliora la texture automatica dal50%

@@ -79,9 +79,20 @@ failed decisions. Frozen historical protocols refer to the sources at commit
 `43e6995070623fc1f047941345a479920baae15a`; use that revision to reproduce those
 experiments. Their source hashes and acceptance decisions remain unchanged.
 
-```sh
-.venv/bin/python -m unittest discover -s tests
-```
+The delivery omits the development test suite and experimental Python runners.
+Their removal does not change the saved results or the selected demo checkpoint.
+The final report's 156-test verification log is retained at
+`report/evidence/final-evaluation/code-tests.log`. Tests and runners can be
+recovered from the pre-cleanup revision
+`90d0b2ad28bfcbb724009cc17781f7368c0b3b9a`; reproducing a particular experiment
+still requires its declared sources and hashes. The final pilot also includes
+its frozen tests and runners in
+`checkpoints/generic-caption-conditioning-pilot/frozen-experiment.zip`.
+
+Use the six scripts documented in [the report guide](report/README.md) to
+reproduce the final evaluation, baseline, resource measurements and report assets.
+Commands invoking `experiments.*` in development notes and checkpoint records
+are historical and require the corresponding archived source environment.
 
 The subsequent [generic-caption pilot](docs/generic-caption-conditioning.md)
 improves short-prompt hair control and matched KID, with complete-caption

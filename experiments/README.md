@@ -1,3 +1,12 @@
+> Delivery cleanup: experimental Python runners and the development test suite
+> have been removed. Commands below document historical runs and require their
+> archived source environment. The pre-cleanup source tree is available at
+> revision `90d0b2ad28bfcbb724009cc17781f7368c0b3b9a`; each experiment still requires its declared hashes.
+> Results and protocols in `results/` are retained unchanged. The final pilot
+> includes frozen tests and runners in
+> `../checkpoints/generic-caption-conditioning-pilot/frozen-experiment.zip`.
+> Use [the report scripts](../report/README.md) for the final reported evaluation.
+
 > Historical experiment record. Commands and frozen hashes below refer to the
 > SiLU implementation at commit `43e6995070623fc1f047941345a479920baae15a`.
 > Reproduce those runs at that revision. New course-model training uses GELU;

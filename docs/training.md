@@ -1,3 +1,9 @@
+> Delivery note: development tests and experimental Python runners were removed.
+> References to them below describe the development environment; recover the
+> matching sources and hashes from the archives or the pre-cleanup revision
+> `90d0b2ad28bfcbb724009cc17781f7368c0b3b9a`.
+> Current report reproduction commands are in [the report guide](../report/README.md).
+
 # Full-split unconditional training
 
 New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
@@ -69,9 +75,8 @@ Logging-window statistics include data-loading seconds, update seconds, images/s
 
 Run the checks with:
 
-```sh
-.venv/bin/python -m unittest discover -s tests -v
-```
+The development suite was run before delivery cleanup. Its recorded final
+result is retained in `report/evidence/final-evaluation/code-tests.log`.
 
 ## Pilot results — 2026-09-26
 

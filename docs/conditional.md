@@ -1,3 +1,9 @@
+> Delivery note: development tests and experimental Python runners were removed.
+> References to them below describe the development environment; recover the
+> matching sources and hashes from the archives or the pre-cleanup revision
+> `90d0b2ad28bfcbb724009cc17781f7368c0b3b9a`.
+> Current report reproduction commands are in [the report guide](../report/README.md).
+
 # Text-conditioned DDPM
 
 New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
@@ -97,6 +103,6 @@ The command saves a native 32×32 PNG. For this tiny experiment, use an exact tr
 
 ## Verification
 
-The test suite checks that padding cannot affect valid token representations, gradients reach the text encoder and cross-attention, changing text affects fixed-seed samples, and conditional training resumes exactly. The unconditional continuation tests remain active.
+The development test suite checked that padding cannot affect valid token representations, gradients reach the text encoder and cross-attention, changing text affects fixed-seed samples, and conditional training resumes exactly. The unconditional continuation checks were included in that suite.
 
 The [ordinary and compositional conditioning evaluation](conditioning-evaluation.md) of the 5,000-step full-split model finds weak control despite a slightly lower validation noise MSE than the unconditional baseline.

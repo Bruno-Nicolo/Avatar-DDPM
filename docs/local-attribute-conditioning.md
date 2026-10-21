@@ -1,3 +1,9 @@
+> Delivery note: development tests and experimental Python runners were removed.
+> References to them below describe the development environment; recover the
+> matching sources and hashes from the archives or the pre-cleanup revision
+> `90d0b2ad28bfcbb724009cc17781f7368c0b3b9a`.
+> Current report reproduction commands are in [the report guide](../report/README.md).
+
 > Primo tentativo chiuso con qualificazione fallita. I sorgenti storici sono nel relativo archivio; il runner attuale esegue la [nuova prova spaziale](local-attribute-conditioning-spatial.md). I comandi sottostanti descrivono il tentativo storico.
 
 # Loss di conditioning su più attributi, training locale

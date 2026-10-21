@@ -32,8 +32,7 @@ The manifest is the saved split for later training and evaluation; the vocabular
 
 ## Verification
 
-```sh
-.venv/bin/python -m unittest discover -s tests -v
-```
+The development suite was run before delivery cleanup. Its recorded final
+result is retained in `report/evidence/final-evaluation/code-tests.log`.
 
-The checks cover the compositional boundary, deterministic assignments, missing metadata rejection, transparency handling, normalized range, and tensor layout. The preparation command validates all 10,000 metadata files; it does not load every image into memory.
+The development checks covered the compositional boundary, deterministic assignments, missing metadata rejection, transparency handling, normalized range, and tensor layout. The preparation command validates all 10,000 metadata files; it does not load every image into memory.

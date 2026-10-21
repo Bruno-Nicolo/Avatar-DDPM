@@ -26,8 +26,7 @@ The [conditional model](conditional.md) converts the ID and mask arrays into ten
 
 ## Verification
 
-```sh
-.venv/bin/python -m unittest discover -s tests -v
-```
+The development suite was run before delivery cleanup. Its recorded final
+result is retained in `report/evidence/final-evaluation/code-tests.log`.
 
-The text tests check label coverage, numeric-free captions, distinct OOD attribute phrases, stable caption order, padding, and a validation-only color word that must stay outside the vocabulary.
+The development text tests checked label coverage, numeric-free captions, distinct OOD attribute phrases, stable caption order, padding, and a validation-only color word that must stay outside the vocabulary.
