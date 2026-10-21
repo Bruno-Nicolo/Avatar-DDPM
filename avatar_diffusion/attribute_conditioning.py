@@ -79,6 +79,7 @@ def semantic_cross_entropy(logits, targets, field, coarse=None):
         if field not in COARSE_LABELS or ((coarse[field] >= 0) & (actual >= 0)).any():
             raise ValueError("A coarse constraint requires an omitted fine label in the same row")
         mapping = COARSE_CLASS_IDS[field]
+        # Summing exp(logits) within each group makes softmax sum its fine-class probabilities.
         grouped = torch.stack([torch.logsumexp(logits[:, [i for i, value in enumerate(mapping) if value == category]], dim=1)
                                for category in range(len(COARSE_LABELS[field]))], dim=1)
         ce = ce + F.cross_entropy(grouped, coarse[field], ignore_index=-1, reduction="none")
@@ -91,6 +92,7 @@ def conditioning_loss(model, teacher, clean, timesteps, noise, context, targets,
     prediction = model.predict(noisy, timesteps, context)
     alpha = model.cumulative_alphas[timesteps, None, None, None]
     reconstructed = (noisy - (1 - alpha).sqrt() * prediction) / alpha.sqrt()
+    # Keep autograd through the frozen teacher: its image gradients train the denoiser.
     logits = teacher(reconstructed.clamp(-1, 1))
     components = {}
     for field in weights:

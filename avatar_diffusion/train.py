@@ -227,6 +227,7 @@ def train(args: argparse.Namespace) -> dict:
         best_validation = saved["best_validation"]
         if args.steps <= step:
             raise ValueError("steps must exceed the checkpoint step")
+        # Restore RNGs last: constructing the model already consumed random numbers.
         restore_rng(saved["rng"], device, training_generator)
     elif (args.output / "checkpoint.pt").exists():
         raise ValueError("Output already has a checkpoint; use --resume or a new output directory")
@@ -328,6 +329,7 @@ def train(args: argparse.Namespace) -> dict:
             raise FloatingPointError(f"Non-finite training loss at step {step + 1}")
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
+        # An infinite threshold measures the gradient norm without clipping updates.
         gradient_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), float("inf"), error_if_nonfinite=True).item()
         optimizer.step()
         loss_history.append(loss.item())

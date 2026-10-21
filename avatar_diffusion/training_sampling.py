@@ -15,6 +15,7 @@ def conditioning_sampling_weights(targets):
     keys = torch.stack((selected[:, 0], selected[:, 1],
         (selected[:, 2] != LABELS['facial_hair'].index('no facial hair')).long()), dim=1)
     cells, inverse, counts = torch.unique(keys, dim=0, return_inverse=True, return_counts=True)
+    # Each image gets 1 / cell size, so every observed cell has the same total weight.
     weights = counts.double().reciprocal()[inverse]
     metadata = {'policy': 'uniform_observed_shape_hair_beard_presence_cells',
         'fields': ['face_shape', 'hair', 'facial_hair_presence'], 'replacement': True,

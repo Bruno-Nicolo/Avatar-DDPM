@@ -28,6 +28,8 @@ class ConditionalUNet(UNet):
 
         Flatten (B, C, 8, 8) into (B, 64, C) queries, add the attention result,
         then restore the image layout for the decoder.
+        Image positions supply queries; text supplies keys and values. PyTorch's
+        padding mask uses True for ignored tokens, the opposite of our valid mask.
         """
         tokens, valid = context
         queries = features.flatten(2).transpose(1, 2)

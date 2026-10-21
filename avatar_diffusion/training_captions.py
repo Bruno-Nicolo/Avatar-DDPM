@@ -12,7 +12,10 @@ CAPTION_POLICIES = {'partial': 'half_complete_half_partial_semantic_aliases',
 
 
 def training_example(attributes, included, hair_alias, beard_alias):
-    """Return a faithful short caption, fine labels and optional beard-presence constraint."""
+    """Return a faithful short caption, fine labels and optional beard-presence constraint.
+
+    A target of -1 omits supervision: an unmentioned attribute is not a negative label.
+    """
     if not included or set(included) - set(FIELDS):
         raise ValueError('Short captions require known semantic attributes')
     targets = [-1] * len(FIELDS)

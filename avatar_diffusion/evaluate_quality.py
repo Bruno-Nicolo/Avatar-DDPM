@@ -70,6 +70,7 @@ def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512, r
         features.append(torch.cat([extractor(batch)[0] for batch in images.split(8)]))
         print(f"extracted {len(images)} {label} features", flush=True)
     torch.save({"real": features[0], "generated": features[1]}, output / "features.pt")
+    # KID compares feature distributions; it does not check whether each prompt was followed.
     metric = kid_features_to_metric(features[0], features[1], kid_subsets=100,
                                     kid_subset_size=128, rng_seed=42, verbose=False)
     result = {"checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),

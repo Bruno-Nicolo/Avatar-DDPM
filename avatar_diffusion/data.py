@@ -135,7 +135,11 @@ def choose_heldout_combinations(
 def assign_splits(
     records: list[AvatarRecord], heldout_pairs: list[tuple[int, int]], seed: int
 ) -> dict[str, str]:
-    """Assign IDs to train/validation/ordinary test/compositional OOD."""
+    """Assign IDs to train/validation/ordinary test/compositional OOD.
+
+    OOD reserves entire color-shape pairs to test unseen combinations of known
+    attributes; ordinary test images use pairs also eligible for training.
+    """
 
     heldout = set(heldout_pairs)
     in_distribution = [

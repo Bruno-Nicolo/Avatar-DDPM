@@ -23,6 +23,7 @@ class TextEncoder(nn.Module):
 
         Token and position embeddings are summed before self-attention. Padding
         is excluded from attention keys and its output vectors are set to zero.
+        There is no causal mask: each word can attend to the whole caption.
         """
         positions = torch.arange(ids.shape[1], device=ids.device)
         hidden = self.tokens(ids) + self.positions(positions)[None]

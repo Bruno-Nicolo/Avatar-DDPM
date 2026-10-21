@@ -10,7 +10,7 @@ from torch.nn import functional
 
 
 def timestep_embedding(timesteps: torch.Tensor, width: int) -> torch.Tensor:
-    """Encode integer diffusion steps with sinusoidal frequencies."""
+    """Encode diffusion steps with slow and fast sinusoids so the network can distinguish noise levels."""
 
     # GroupNorm requires width divisible by eight, so the two halves need no padding.
     half = width // 2
@@ -22,7 +22,7 @@ def timestep_embedding(timesteps: torch.Tensor, width: int) -> torch.Tensor:
 
 
 class ResidualBlock(nn.Module):
-    """Apply two convolutions and add a learned diffusion-time bias."""
+    """Apply two convolutions with a diffusion-time bias shared by all spatial positions."""
 
     def __init__(self, in_channels: int, out_channels: int, time_channels: int, activation=nn.GELU):
         super().__init__()
@@ -50,6 +50,8 @@ class UNet(nn.Module):
     """Predict noise with an encoder, an 8×8 bottleneck and a decoder.
 
     Each decoder block receives the encoder features at the same resolution.
+    These skip connections retain details lost through downsampling; the two
+    coordinate channels tell convolutions where each pixel lies in the image.
     GELU is used for training; frozen SiLU experiments supply their activation.
     The output has no activation because Gaussian noise is unbounded.
     """
@@ -101,7 +103,11 @@ class UNet(nn.Module):
 
 
 class DDPM(nn.Module):
-    """Scaled linear variance schedule, noise-prediction loss, and ancestral sampling."""
+    """Scaled linear variance schedule, noise-prediction loss, and ancestral sampling.
+
+    beta_t is the noise variance added at step t; alpha_bar_t is the cumulative
+    product of (1 - beta_t), the fraction of the original signal variance retained.
+    """
 
     def __init__(self, denoiser: UNet, timesteps: int = 100):
         super().__init__()
@@ -126,7 +132,7 @@ class DDPM(nn.Module):
         )
 
     def noisy_image(self, clean: torch.Tensor, timesteps: torch.Tensor, noise: torch.Tensor) -> torch.Tensor:
-        """Draw x_t from q(x_t | x_0) with supplied noise for repeatable probes."""
+        """Mix clean pixels and noise directly at step t, without simulating earlier steps."""
 
         cumulative = self.cumulative_alphas[timesteps, None, None, None]
         return cumulative.sqrt() * clean + (1 - cumulative).sqrt() * noise
@@ -154,6 +160,7 @@ class DDPM(nn.Module):
         for step in reversed(range(len(self.betas))):
             timesteps = torch.full((1,), step, device=device, dtype=torch.long)
             cumulative = self.cumulative_alphas[step]
+            # Invert the forward noise mixture to estimate clean pixels, then compute x_{t-1}.
             predicted_clean = (
                 image - (1 - cumulative).sqrt() * self.predict(image, timesteps, context)
             ) / cumulative.sqrt()
@@ -163,6 +170,7 @@ class DDPM(nn.Module):
                 + self.posterior_noisy_coefficient[step] * image
             )
             image = mean
+            # The final transition returns the clean estimate without adding fresh noise.
             if step > 0:
                 noise = torch.randn(
                     image.shape, device=noise_device, generator=generator

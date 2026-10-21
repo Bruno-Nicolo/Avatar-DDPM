@@ -92,7 +92,11 @@ class Vocabulary:
         return {token: index for index, token in enumerate(self.tokens)}
 
     def encode(self, prompt: str) -> tuple[np.ndarray, np.ndarray]:
-        """Return padded token IDs and an attention mask of length max_length."""
+        """Return fixed-length IDs and a mask that marks real tokens, including BOS/EOS.
+
+        BOS/EOS mark the caption boundaries; padding only fills unused positions.
+        Unknown words retain their position as <unk>; long prompts are rejected.
+        """
 
         mapping = self.token_to_id
         ids = [mapping["<bos>"]]
