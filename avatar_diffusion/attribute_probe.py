@@ -10,8 +10,12 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from avatar_diffusion.data import load_normalized_image, read_attributes
+from avatar_diffusion.data import load_normalized_image, read_attributes, split_names
 from avatar_diffusion.reproducibility import configure, environment
+
+
+MANIFEST = Path("data/prepared/manifest.json")
+DATA_ROOT = Path("data/raw/cartoonset10k")
 
 
 class AttributeProbe(nn.Module):
@@ -36,19 +40,13 @@ class AttributeProbe(nn.Module):
 
 
 def load_probe(path: Path):
-    """Load a trained GELU attribute judge."""
+    """Load the attribute judge and the results saved with its weights."""
     saved = torch.load(path, map_location="cpu", weights_only=True)
     if saved.get("activation") != "gelu":
         raise ValueError("Expected a GELU judge")
     model = AttributeProbe()
     model.load_state_dict(saved["model"])
-    return model.eval()
-
-
-def split_names(manifest: dict, split: str) -> list[str]:
-    if split not in ("train", "validation", "test", "compositional_ood"):
-        raise ValueError(f"Unknown split: {split}")
-    return sorted(row["image"] for row in manifest["records"] if row["split"] == split)
+    return model.eval(), saved
 
 
 def load_split(manifest: dict, data_root: Path, split: str):
@@ -122,12 +120,10 @@ def train_probe(manifest_path: Path, data_root: Path, output: Path, epochs: int 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, default=Path("data/prepared/manifest.json"))
-    parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, default=Path("data/runs/attribute-probe"))
     parser.add_argument("--epochs", type=int, default=10)
     args = parser.parse_args()
-    print(json.dumps(train_probe(args.manifest, args.data_root, args.output, args.epochs), indent=2))
+    print(json.dumps(train_probe(MANIFEST, DATA_ROOT, args.output, args.epochs), indent=2))
 
 
 if __name__ == "__main__":

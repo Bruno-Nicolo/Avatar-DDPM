@@ -1,78 +1,116 @@
 # Training
 
-The current trainer starts from scratch on each run. It uses a normal PyTorch
-`DataLoader`, an initial random seed and compact checkpoints for inference.
-Hashing, saved RNG states and exact training continuation have been removed to
-keep the implementation focused on diffusion. The historical results below use
-the original trainer and remain unchanged; reproduce them from their archived
-sources, as described in [the report guide](../report/README.md).
+Each run starts from scratch with a standard PyTorch DataLoader and compact
+checkpoints for inference. The CLI exposes eight options. Hashing, saved RNG
+states and exact continuation are omitted. Historical results at the end of this
+page retain their original protocols and archived sources.
+
+## Arguments
+
+| Argument | Purpose | Default |
+| --- | --- | --- |
+| `--conditional` | Train the text encoder and cross-attention with the U-Net | Unconditional baseline |
+| `--attribute-teacher` | Enable the fixed semantic training recipe with this teacher checkpoint | Disabled |
+| `--images` | Limit the number of training images for a smaller run | Full training split |
+| `--output` | Select the run's output directory | `data/runs/training` |
+| `--steps` | Number of optimizer updates | 1,000 |
+| `--batch-size` | Number of images per batch | 32 |
+| `--learning-rate` | AdamW learning rate | 0.0002 |
+| `--device` | Use `auto`, `cpu`, `mps` or `cuda` | `auto` |
+
+Model width, diffusion steps, seed, paths and monitoring intervals are fixed
+project settings at the top of `train.py`, rather than additional CLI switches:
+
+- Raw images: `data/raw/cartoonset10k/`; prepared files: `data/prepared/manifest.json` and `vocab.json`.
+- Base width: 32; diffusion steps: 100; initial seed: 42; CPU threads: 4.
+- Log every 25 updates; validate, generate samples and save every 250 updates, and at the final update.
+- Four fixed-seed sample images per evaluation; use the entire validation split.
+
+Run [data preparation](data.md) first. It generates the vocabulary exclusively
+from the train split. The generator and text encoder do not require pretrained
+weights. The optional semantic recipe requires its qualified training teacher.
 
 ## Data and batches
 
-`AvatarDataset` reads the manifest and loads 32×32 RGB images in `[-1, 1]`.
-Conditional training also returns token IDs and their validity masks. Train and
-validation are separate; neither ordinary test nor compositional OOD is used
-for training. Images are decoded and normalized once when each dataset is
-created, then always kept in RAM. Captions and token IDs are also prepared once.
-There is no cache option to enable or disable.
+`AvatarDataset` loads normalized 32×32 images into RAM once. Conditional datasets
+also prepare caption IDs and validity masks once. Train and validation remain
+separate; ordinary test and compositional OOD do not enter the training loop.
 
-The default `DataLoader(shuffle=True)` visits each selected training image once
-per epoch and keeps the last partial batch. The loop starts a new iterator when
-an epoch ends and stops after `--steps` optimizer updates. An optional
-`--balance-conditioning-sampling` uses PyTorch's `WeightedRandomSampler` with
-replacement to balance observed semantic cells; this changes how often images
-are drawn, rather than changing the dataset.
+Without a teacher, `DataLoader(shuffle=True)` visits each selected image once per
+epoch. The last partial batch is retained, and a new iterator starts the next
+epoch until the update budget is reached. `--images` selects the first N sorted
+training IDs; it is not the historical stratified selection procedure.
 
-`--images` and `--validation-images` restrict the sorted image lists for small
-runs. `--training-selection` accepts explicit training IDs instead of `--images`.
-
-## Training loop
+## Training loop and optional supervision
 
 1. Load a batch and encode its captions when using text conditioning.
-2. Sample a diffusion timestep and Gaussian noise for each image.
-3. Mix the clean images with noise and predict that noise with the U-Net.
-4. Compute the noise MSE, backpropagate and update weights with AdamW.
+2. Sample a timestep and Gaussian noise for every image.
+3. Mix clean pixels with noise and predict the injected noise.
+4. Compute noise MSE, backpropagate and update the weights with AdamW.
 
-Optional color or semantic teachers add attribute Cross Entropy through the
-estimated clean image. They remain frozen, and semantic teachers must use the
-manifest's training split. Partial-caption policies supervise only attributes
-mentioned in the generated training caption. These additions do not change
-inference text or promote new weights to the demo.
+When `--attribute-teacher` is supplied with `--conditional`, training always uses
+PyTorch's `WeightedRandomSampler` to balance observed shape/hair/beard-presence
+cells, and the `practical` caption policy. The frozen teacher adds attribute
+Cross Entropy through the estimated clean images. Only requested attributes
+receive supervision. The teacher must have been trained on the manifest's train
+split and must pass the existing label and head qualification checks.
+
+This is the single semantic recipe retained from the selected demo. Its fixed
+weights are face color 0.02, face shape 0.01, hair 0.03, hair color 0.01, facial
+hair 0.01 and glasses 0.01; its alpha floor is 0.001. These values are explicit
+constants in `train.py` and recorded in the run configuration. The old color-only
+teacher path and configurable experimental variants have been removed from the
+training code. `training_captions.py` now contains only the practical recipe;
+the former partial and covered variants remain in the original archived sources.
+
+A new from-scratch run does not reproduce the selected demo's multi-phase
+history or establish its quality and conditioning scores. Inference still uses
+the exact requested text, and training never promotes weights to the demo.
 
 ## Run
 
 ```sh
 .venv/bin/python -m avatar_diffusion.train --conditional \
-  --images 32 --validation-images 8 --batch-size 8 --steps 100 \
-  --device cpu --eval-every 50 --checkpoint-every 50 --log-every 25 \
-  --samples 4 --output data/runs/conditional-example
+  --images 128 --batch-size 16 --steps 1000 \
+  --output data/runs/conditional-example
 ```
 
-Omit `--conditional` for the unconditional baseline. Use a new output directory
-for each run; the trainer refuses to overwrite an existing `checkpoint.pt`.
-There is no `--resume` or parent-initialization option. Interrupted training must
-be restarted. Python, NumPy and PyTorch are seeded before model construction;
-identical results across different devices or library versions are not promised.
+To enable semantic supervision, add:
+
+```sh
+--attribute-teacher checkpoints/semantic-probes-full-train/teacher.pt
+```
+
+Use a new output directory for each run. Existing checkpoints are protected from
+overwriting. Interrupted training must be restarted; Python, NumPy and PyTorch
+are seeded initially, without promising identical results across devices or
+library versions.
 
 ## Validation and outputs
 
-Validation uses a fixed corruption and timestep per validation image, so losses
-at different training steps can be compared. The final partial batch is weighted
-by its actual pixel count. Fixed-seed sample grids show how generation changes.
-Validation MSE measures noise prediction, not image quality or prompt adherence.
+Validation prepares fixed CPU tensors of timesteps and Gaussian noise for the
+whole validation split before batching. Each image keeps the same corruption
+when changing batch size, and the last partial batch is weighted by image count.
+A local generator keeps validation separate from the training random stream.
+This vectorized panel differs from the earlier per-image seed schedule; archived
+validation results must be reproduced with their original sources.
 
-- `config.json`: training arguments, model dimensions and evaluation seeds.
+Validation MSE measures noise prediction, not quality or prompt adherence. Logs
+average training loss and MSE by image count, with attribute CE components when
+the teacher is enabled. Sample grids retain their independent fixed seeds and
+nearest-neighbor enlargement. Memory counters describe the whole process and
+backend allocations rather than isolated model memory.
+
+- `config.json`: CLI arguments, model settings, semantic recipe and evaluation seeds.
 - `checkpoint.pt`: latest model; `best.pt`: model with the lowest validation MSE.
 - `history.json`: training losses, batch sizes, logs and validation measurements.
-- `metrics.json`: final losses, examples processed, timing and memory measurements.
-- `samples/step-NNNNNN.png`: generated grids, including the untrained model.
-- `sample-prompts.json`: exact captions and seeds used for conditional sample grids.
+- `metrics.json`: final losses, example counts, timing and memory measurements.
+- `samples/step-NNNNNN.png`: sample grids, including the untrained model.
+- `sample-prompts.json`: exact captions and seeds used for conditional grids.
 
-Checkpoints save the model state, configuration and vocabulary, update and example
-counts, and train/validation image names used by the evaluators. The optimizer,
-RNG states and histories are not embedded in the checkpoint. Histories remain
-separate JSON files. `sample_conditional.load_model` reconstructs the conditional
-model for generation; the demo continues to use its explicitly selected weights.
+Checkpoints contain weights, configuration, vocabulary and evaluation metadata,
+without optimizer or RNG state. `sample_conditional.load_model` loads conditional
+checkpoints for generation. The demo keeps its explicitly selected checkpoint.
 
 ## Historical measurements
 

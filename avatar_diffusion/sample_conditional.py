@@ -3,11 +3,11 @@
 from pathlib import Path
 
 import torch
-from PIL import Image
 
 from avatar_diffusion.captions import Vocabulary
 from avatar_diffusion.ddpm import DDPM
 from avatar_diffusion.conditional_unet import ConditionalUNet
+from avatar_diffusion.images import to_pil
 
 
 def load_model(path: Path):
@@ -25,10 +25,8 @@ def load_model(path: Path):
 
 def save_image(image: torch.Tensor, path: Path) -> None:
     """Save a CHW image normalized to [-1, 1] as an RGB PNG."""
-    # Convert [-1, 1] floats to [0, 255] bytes and move channels last for Pillow.
-    pixels = ((image + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
     path.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(pixels).save(path)
+    to_pil(image).save(path)
 
 
 @torch.no_grad()

@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 from avatar_diffusion.captions import caption_from_attributes
 from avatar_diffusion.data import read_attributes, load_normalized_image
 from avatar_diffusion.evaluate_overfit import compare_targets
+from avatar_diffusion.images import to_pil
 from avatar_diffusion.sample_conditional import load_model, sample_prompt
 from avatar_diffusion.training_metrics import memory_usage
 
@@ -74,8 +75,7 @@ def evaluate(checkpoint: Path, data_root: Path, output: Path, count: int = 16):
     draw = ImageDraw.Draw(sheet)
     for row, target in enumerate(targets):
         for column, image in enumerate([target, *samples[row * count:(row + 1) * count]]):
-            pixels = ((image + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
-            sheet.paste(Image.fromarray(pixels).resize((96, 96), Image.Resampling.NEAREST), (column * 96, row * 120))
+            sheet.paste(to_pil(image).resize((96, 96), Image.Resampling.NEAREST), (column * 96, row * 120))
             draw.text((column * 96, row * 120 + 98), f"target {row}" if column == 0 else f"seed {column - 1}", fill="black")
     sheet.save(output / "samples.png")
     print(json.dumps({key: result[key] for key in ("nearest_prompt_accuracy", "accepted_prompt_accuracy", "confusion", "sampling_seconds")}, indent=2))

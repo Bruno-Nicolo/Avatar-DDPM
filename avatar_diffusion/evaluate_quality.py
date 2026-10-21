@@ -1,4 +1,4 @@
-"""Measure validation KID with a fixed prompt panel and torch-fidelity Inception."""
+"""Compare real and generated images with the KID quality metric."""
 
 import argparse
 from importlib.metadata import version
@@ -10,21 +10,21 @@ import time
 import torch
 
 from avatar_diffusion.captions import caption_from_attributes
-from avatar_diffusion.data import load_normalized_image, read_attributes
+from avatar_diffusion.data import load_normalized_image, read_attributes, split_names
+from avatar_diffusion.images import quantize
 from avatar_diffusion.sample_conditional import load_model, sample_prompt
 
 
+MANIFEST = Path("data/prepared/manifest.json")
+DATA_ROOT = Path("data/raw/cartoonset10k")
+
+
 def select_names(manifest, count, seed):
-    """Select distinct validation IDs without reading other splits' metadata."""
-    names = sorted(row["image"] for row in manifest["records"] if row["split"] == "validation")
+    """Choose a fixed random set of validation images."""
+    names = split_names(manifest, "validation")
     if count < 1 or count > len(names):
         raise ValueError("Quality sample count must fit the validation split")
     return random.Random(seed).sample(names, count)
-
-
-def quantize(images):
-    """Convert normalized model pixels to the RGB uint8 contract used by Inception."""
-    return ((images.clamp(-1, 1) + 1) * 127.5).round().to(torch.uint8)
 
 
 @torch.no_grad()
@@ -38,10 +38,13 @@ def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512):
         raise ValueError("Use a new quality evaluation output directory")
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
+
+    # Use the same validation images and generation seeds in every comparison.
     manifest = json.loads(manifest_path.read_text())
     names = select_names(manifest, count, 31415)
     model, vocabulary, saved = load_model(checkpoint)
     output.mkdir(parents=True)
+
     real, generated, prompts = [], [], []
     started = time.perf_counter()
     for index, name in enumerate(names):
@@ -53,18 +56,22 @@ def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512):
         if (index + 1) % 64 == 0:
             print(f"quality samples {index + 1}/{count}", flush=True)
     sampling_seconds = time.perf_counter() - started
+
     real, generated = quantize(torch.stack(real)), quantize(torch.stack(generated))
     torch.save(generated, output / "samples.pt")
+    # Inception turns each image into a vector used by the quality metric.
     extractor = FeatureExtractorInceptionV3(
         "inception-v3-compat", ["2048"], feature_extractor_weights_path=str(weights))
-    features = []
+    features = {}
     for label, images in (("real", real), ("generated", generated)):
-        features.append(torch.cat([extractor(batch)[0] for batch in images.split(8)]))
+        features[label] = torch.cat([extractor(batch)[0] for batch in images.split(8)])
         print(f"extracted {len(images)} {label} features", flush=True)
-    torch.save({"real": features[0], "generated": features[1]}, output / "features.pt")
-    # KID compares feature distributions; it does not check whether each prompt was followed.
-    metric = kid_features_to_metric(features[0], features[1], kid_subsets=100,
+    torch.save(features, output / "features.pt")
+
+    # KID compares image groups. Prompt accuracy is measured separately.
+    metric = kid_features_to_metric(features["real"], features["generated"], kid_subsets=100,
                                     kid_subset_size=128, rng_seed=42, verbose=False)
+
     result = {"checkpoint": str(checkpoint), "manifest": str(manifest_path),
               "training_steps": saved["step"],
               "training_examples_seen": saved["examples_seen"], "split": "validation",
@@ -88,12 +95,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--inception-weights", type=Path, required=True)
-    parser.add_argument("--manifest", type=Path, default=Path("data/prepared/manifest.json"))
-    parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--count", type=int, default=512)
+    parser.add_argument("--count", type=int, default=512, help="Number of real and generated images; minimum 128")
     args = parser.parse_args()
-    evaluate(args.checkpoint, args.inception_weights, args.manifest, args.data_root, args.output, args.count)
+    evaluate(args.checkpoint, args.inception_weights, MANIFEST, DATA_ROOT, args.output, args.count)
 
 
 if __name__ == "__main__":

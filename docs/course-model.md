@@ -76,7 +76,7 @@ as required by its GroupNorm layers. It directly concatenates equal sine and
 cosine halves; there is no separate odd-width padding path.
 
 `train.py` separates option validation, dataset loading, configuration and
-teacher preparation into named functions. It constructs a new model and
+semantic teacher preparation into named functions. It constructs a new model and
 optimizer for each run, then trains with a standard PyTorch `DataLoader`.
 Checkpoints save weights, model dimensions, vocabulary and evaluation metadata;
 optimizer state and random-state snapshots stay out of them. The checkpoint
@@ -90,10 +90,16 @@ pass exposes bottleneck conditioning, upsampling and skip concatenations as
 separate operations. Image export is shared by sampling and the demo. The README
 contains current commands; the original narrative is in `development-history.md`.
 
+`images.py` converts normalized tensors to rounded RGB bytes for PNG export,
+preview grids and KID. `data.split_names` supplies the same sorted manifest
+selection to datasets and evaluators. The vocabulary caches its token-to-ID map
+instead of rebuilding it for each caption.
+
 The custom epoch sampler, file fingerprints, RNG snapshots, parent-initialization
 checks and exact resume path have been removed for teaching simplicity. The
-initial seed is still set. Optional balancing uses PyTorch's
-`WeightedRandomSampler`. AdamW, normalization, coordinate channels, caption
+initial seed is still set. The optional teacher uses a fixed semantic recipe
+with practical captions and PyTorch's `WeightedRandomSampler`. The CLI exposes
+only the eight run options documented in [training](training.md). AdamW, normalization, coordinate channels, caption
 rules, tokenizer, schedule and reverse diffusion equations are unchanged.
 
 ## Checkpoint loading and historical evidence

@@ -12,7 +12,13 @@ This evaluation follows the [conditional training run](conditional.md). It measu
 .venv/bin/python -m avatar_diffusion.attribute_probe --epochs 10
 ```
 
+The following numerical scores describe the historical saved judge; a newly
+trained judge needs its own measured validation scores.
+
 The selected epoch was 10. On the 969 real validation images, the judge correctly predicts face color for 98.66% and face shape for 72.65%. Face-shape judgments on generated samples must be interpreted in light of this weaker reference accuracy. The evaluator also reports accuracy on all real ordinary test and OOD images; those results reveal whether the judge transfers to the held-out combinations before its scores are used for model comparison.
+
+The judge's training CLI only exposes `--epochs` and `--output`; it reads the
+same standard manifest and raw-data directory as the generator.
 
 ## Paired prompt intervention
 
@@ -20,19 +26,41 @@ The selected epoch was 10. On the 969 real validation images, the judge correctl
 .venv/bin/python -m avatar_diffusion.evaluate_conditioning \
   --checkpoint data/runs/conditional-full/checkpoint.pt \
   --probe data/runs/attribute-probe/probe.pt \
-  --split test --seeds 0 1 \
-  --ordinary 32 --per-ood-pair 16
+  --split test --ordinary 32 \
+  --output data/runs/conditioning-evaluation
 ```
 
-The command above uses the current evaluator. The historical results below
-used one seed for each edit and two for the original (256 samples). The current
-two-seed command edits both attributes at both seeds (384 unique samples), so
-its aggregates are not the historical 256-sample result. Use a fresh output
-directory when preserving a comparison.
+The evaluator exposes five CLI options: `--checkpoint`, `--probe`, `--output`,
+`--ordinary` and `--split`. Model, judge and output are explicit choices. Prompt
+count controls the evaluation cost, and split selects validation or final testing.
+Data paths are fixed to `data/prepared/manifest.json` and
+`data/raw/cartoonset10k/`. Prompt selection uses seed 42; generation always uses
+seeds 0–7. Test mode adds 16 prompts per held-out pair. These settings are explicit
+constants in the module, rather than CLI options.
+
+The historical results below used one seed for each edit and two for the
+original (256 samples). The current command uses eight seeds for 64 prompts,
+producing 1,536 unique samples. Its aggregates are not the historical result.
+Use a fresh output directory when preserving a comparison.
 
 The command selects 32 ordinary test records and 16 records from **each** held-out color–shape pair using Python RNG seed 42 and sorted split IDs. Source metadata yields each structured caption. The evaluator builds two new captions by changing just face color or just face shape to the next variant whose pair appears in training. Everything else in the sentence remains identical.
 
-For each selected record, it generates four images: the original caption with seeds 0 and 1, a color edit with seed 0, and a shape edit with seed 0. Thus every text intervention shares its entire DDPM noise stream with the original. It reports the fraction of generated images whose judged attribute matches the caption, the fraction of edits that change the judge's prediction, and pixel RMSE for each edit versus the seed change. Original-caption accuracy uses both seeds; edit accuracy uses one seed per prompt. These are sampled estimates, not exhaustive test-set scores. The manifest and checkpoint paths, selected IDs, captions, labels, judge predictions, and individual pixel distances are saved in the JSON output.
+For every selected record and seed, the evaluator stores four images in this
+order: original caption, original caption with the next seed, color edit, shape
+edit. Both edits use the current seed. Original images are reused across seed
+pairs, so each prompt needs three unique generations per seed.
+
+The generation loop handles one source record at a time. `score_samples` then
+adds attribute predictions and pixel distances, and `summarize` averages the
+results. An edit succeeds when it reaches a target different from the original
+prediction. Preservation compares the other predicted attribute with the
+original image. Pixel RMSE is measured on the [0, 1] scale. These definitions and
+the generated samples are unchanged by the readability refactor.
+
+The JSON output keeps the exact captions, source IDs, seeds, requested labels,
+judge predictions and individual scores. The example grid shows source images,
+original generations and edits. Both `--checkpoint` and `--probe` are required:
+the model and evaluation judge are chosen explicitly.
 
 The judge was trained on real images. Its accuracy on real test/OOD images does **not** guarantee that its predictions are calibrated on generated images. The paired pixel distances provide a separate, classifier-free measure of text sensitivity, but do not identify whether the change is semantically correct. The contact sheet shows the real source, both original seeds, and paired edits for four prompts per group.
 

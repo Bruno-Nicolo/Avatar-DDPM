@@ -7,12 +7,12 @@ import json
 import time
 from pathlib import Path
 
-import numpy as np
 import torch
 from PIL import Image, ImageDraw
 
 from avatar_diffusion.data import load_normalized_image
 from avatar_diffusion.ddpm import DDPM, UNet
+from avatar_diffusion.images import to_pil
 
 
 def compare_targets(samples: torch.Tensor, targets: torch.Tensor) -> dict:
@@ -60,8 +60,7 @@ def save_contact_sheet(samples: torch.Tensor, targets: torch.Tensor, rows: list[
     draw = ImageDraw.Draw(sheet)
 
     def paste(image: torch.Tensor, x: int, y: int) -> None:
-        pixels = ((image.clamp(-1, 1) + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
-        sheet.paste(Image.fromarray(pixels).resize((96, 96), Image.Resampling.NEAREST), (x, y))
+        sheet.paste(to_pil(image).resize((96, 96), Image.Resampling.NEAREST), (x, y))
 
     if len(targets) > columns:
         raise ValueError("Contact sheet supports at most eight overfit targets")
@@ -92,7 +91,7 @@ def evaluate(args: argparse.Namespace) -> dict:
     model.load_state_dict(checkpoint["model"])
     model.eval()
     names = checkpoint["training_images"]
-    targets = torch.from_numpy(np.stack([load_normalized_image(args.data_root / name) for name in names]))
+    targets = torch.stack([torch.from_numpy(load_normalized_image(args.data_root / name)) for name in names])
     started = time.monotonic()
     samples = []
     for seed in range(args.seed, args.seed + args.count):

@@ -61,6 +61,13 @@ def load_split(data_root: Path) -> tuple[list[AvatarRecord], list[tuple[int, int
     return records, heldout, assignments
 
 
+def split_names(manifest: dict, split: str) -> list[str]:
+    """Return image names in stable order for one saved split."""
+    if split not in ("train", "validation", "test", "compositional_ood"):
+        raise ValueError(f"Unknown split: {split}")
+    return sorted(row["image"] for row in manifest["records"] if row["split"] == split)
+
+
 def read_attributes(csv_path: Path) -> dict[str, int]:
     """Validate one metadata CSV against the documented Cartoon Set schema."""
 
@@ -116,6 +123,7 @@ def choose_heldout_combinations(
         (pair for pair, count in counts.items() if count >= min_examples),
         key=lambda pair: (-counts[pair], pair),
     )
+    observed_values = _values_present(records)
     for index, first in enumerate(candidates):
         for second in candidates[index + 1 :]:
             # Held-out pairs must differ in both attributes.
@@ -127,7 +135,7 @@ def choose_heldout_combinations(
                 if (record.attributes["face_color"], record.attributes["face_shape"]) not in heldout
             ]
             # Keep every observed attribute value in the remaining records.
-            if _values_present(remaining) ==  _values_present(records):
+            if _values_present(remaining) == observed_values:
                 return [first, second]
     raise ValueError("No two populated, distinct held-out pairs preserve all attribute values")
 

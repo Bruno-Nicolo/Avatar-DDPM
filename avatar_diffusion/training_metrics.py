@@ -1,53 +1,56 @@
-"""Fixed validation corruptions, image grids, and runtime measurements."""
+"""Validation loss, sample images, and memory use."""
 
 import math
 import resource
 import sys
+import time
 
 import torch
 from PIL import Image
 from torch.utils.data import DataLoader
 
 from avatar_diffusion.dataset import AvatarDataset
+from avatar_diffusion.images import to_pil
 
 
 def prepare_batch(model, batch, device):
-    """Move pixels and optional caption tensors, encoding text once per batch."""
+    """Move a batch to the device and encode its captions, if present."""
+    # Batches without text contain only images.
     if isinstance(batch, torch.Tensor):
         return batch.to(device), None
+
     clean, ids, valid = (value.to(device) for value in batch)
     return clean, model.denoiser.encode_text(ids, valid)
 
 
 @torch.no_grad()
 def validation_loss(model, dataset: AvatarDataset, batch_size: int, seed: int, device: torch.device) -> float:
-    """Average noise MSE over all validation pixels, with one fixed corruption per ID.
+    """Measure noise prediction error on the validation images."""
+    # Use the same random numbers at every validation.
+    generator = torch.Generator().manual_seed(seed)
+    # Choose a noise level and random noise for each image.
+    timesteps = torch.randint(len(model.betas), (len(dataset),), generator=generator)
+    noise = torch.randn(dataset.images.shape, generator=generator)
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, generator=generator)
 
-    Each sorted image index has its own CPU generator, independent of batch size,
-    training RNGs, and previous validation calls. The last batch is weighted by size.
-    """
+    # Switch to evaluation mode. No gradients are needed here.
     was_training = model.training
     model.eval()
-    total_error, total_pixels, offset = 0.0, 0, 0
-    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=0,
-                        generator=torch.Generator().manual_seed(seed))
+    total_error, offset = 0.0, 0
     try:
         for batch in loader:
             clean, context = prepare_batch(model, batch, device)
-            steps, noises = [], []
-            for index in range(offset, offset + len(clean)):
-                generator = torch.Generator().manual_seed(seed + index)
-                steps.append(torch.randint(len(model.betas), (1,), generator=generator))
-                noises.append(torch.randn((3, 32, 32), generator=generator))
-            timesteps = torch.cat(steps).to(device)
-            noise = torch.stack(noises).to(device)
-            prediction = model.predict(model.noisy_image(clean, timesteps, noise), timesteps, context)
-            total_error += (prediction - noise).square().cpu().double().sum().item()
-            total_pixels += clean.numel()
-            offset += len(clean)
+            # Use the noise and timesteps assigned to this batch.
+            end = offset + len(clean)
+            loss = model.loss(clean, timesteps[offset:end].to(device), noise[offset:end].to(device), context)
+            # Count smaller batches according to their number of images.
+            total_error += loss.item() * len(clean)
+            offset = end
     finally:
+        # Return to the previous mode, even if validation fails.
         model.train(was_training)
-    result = total_error / total_pixels
+
+    result = total_error / len(dataset)
     if not math.isfinite(result):
         raise FloatingPointError("Non-finite validation loss")
     return result
@@ -55,35 +58,43 @@ def validation_loss(model, dataset: AvatarDataset, batch_size: int, seed: int, d
 
 @torch.no_grad()
 def sample_grid(model, seeds: list[int], device: torch.device, path, encoded_captions=None) -> float:
-    """Generate the same independently seeded samples at every evaluation."""
-    import time
+    """Generate sample images and save them in a grid."""
     was_training = model.training
     model.eval()
     start = time.perf_counter()
+    cell_size = 96
     columns = min(8, len(seeds))
-    grid = Image.new("RGB", (columns * 96, math.ceil(len(seeds) / columns) * 96), "white")
+    rows = math.ceil(len(seeds) / columns)
+    grid = Image.new("RGB", (columns * cell_size, rows * cell_size), "white")
+
     try:
         for index, seed in enumerate(seeds):
             context = None
             if encoded_captions is not None:
+                # Reuse captions when there are more seeds than captions.
                 ids, valid = encoded_captions[index % len(encoded_captions)]
                 context = model.denoiser.encode_text(ids[None].to(device), valid[None].to(device))
+            # Start from the same noise to compare training progress.
             image = model.sample(generator=torch.Generator().manual_seed(seed), context=context)[0]
-            pixels = ((image.cpu().clamp(-1, 1) + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
-            grid.paste(Image.fromarray(pixels).resize((96, 96), Image.Resampling.NEAREST),
-                       ((index % columns) * 96, (index // columns) * 96))
+            preview = to_pil(image).resize((cell_size, cell_size), Image.Resampling.NEAREST)
+            column, row = index % columns, index // columns
+            grid.paste(preview, (column * cell_size, row * cell_size))
         grid.save(path)
     finally:
         model.train(was_training)
+
     return time.perf_counter() - start
 
 
 def memory_usage(device: torch.device) -> dict:
-    """Report process peak RSS and backend memory with explicit measurement semantics."""
+    """Report memory use in MiB for the process and the selected device."""
+    # macOS reports RAM in bytes; Linux reports it in KiB.
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     result = {"process_peak_rss_mib": rss / (1024 ** 2 if sys.platform == "darwin" else 1024)}
+
     if device.type == "cuda":
         result["cuda_peak_allocated_mib"] = torch.cuda.max_memory_allocated(device) / 1024 ** 2
     elif device.type == "mps":
         result["mps_current_allocated_mib"] = torch.mps.current_allocated_memory() / 1024 ** 2
+
     return result

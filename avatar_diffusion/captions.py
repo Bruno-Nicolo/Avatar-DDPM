@@ -6,6 +6,7 @@ import json
 import re
 from collections import Counter
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from typing import Iterable
 
@@ -21,8 +22,8 @@ TOKEN_PATTERN = re.compile(r"[a-z]+|[,.]")
 def caption_from_attributes(attributes: dict[str, int]) -> str:
     """Describe all 18 metadata values with fixed visual phrases."""
 
-    if len(attributes.keys()) != 18:
-        raise ValueError("Caption attributes must contain 18 attributes")
+    if attributes.keys() != ATTRIBUTE_VARIANTS.keys():
+        raise ValueError("Caption attributes must match the Cartoon Set schema")
     parts = []
     for name, variants in ATTRIBUTE_VARIANTS.items():
         value = attributes[name]
@@ -49,12 +50,9 @@ def maximum_caption_length() -> int:
 
     longest_values = {}
     for name, labels in ATTRIBUTE_LABELS.items():
-        longest_value = max(labels, key=lambda label: len(tokenize(label)))
-        longest_values[name] = labels.index(longest_value)
-
-    caption = caption_from_attributes(longest_values)
-    caption_tokens = tokenize(caption)
-    return len(caption_tokens) + 2
+        longest = max(labels, key=lambda label: len(tokenize(label)))
+        longest_values[name] = labels.index(longest)
+    return len(tokenize(caption_from_attributes(longest_values))) + 2
 
 
 @dataclass(frozen=True)
@@ -81,12 +79,9 @@ class Vocabulary:
         """Load the fixed tokenizer used by a training or sampling run."""
 
         saved = json.loads(path.read_text(encoding="utf-8"))
-        tokens = tuple(saved["tokens"])
-        max_length = saved["max_length"]
-        
-        return cls(tokens, max_length)
+        return cls(tuple(saved["tokens"]), saved["max_length"])
 
-    @property
+    @cached_property
     def token_to_id(self) -> dict[str, int]:
         """Map each token to a unique integer ID for model input."""
         return {token: index for index, token in enumerate(self.tokens)}

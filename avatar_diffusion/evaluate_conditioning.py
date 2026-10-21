@@ -1,4 +1,4 @@
-"""Measure face-color and face-shape control on ordinary and compositional prompts."""
+"""Check how face color and shape respond to changes in the prompt."""
 
 from __future__ import annotations
 
@@ -12,21 +12,33 @@ from pathlib import Path
 import torch
 from PIL import Image, ImageDraw
 
-from avatar_diffusion.attribute_probe import load_probe, accuracy, load_split, split_names
+from avatar_diffusion.attribute_probe import load_probe, accuracy, load_split
 from avatar_diffusion.captions import caption_from_attributes
-from avatar_diffusion.data import load_normalized_image, read_attributes
+from avatar_diffusion.data import load_normalized_image, read_attributes, split_names
+from avatar_diffusion.images import to_pil
 from avatar_diffusion.sample_conditional import load_model, sample_prompt
 from avatar_diffusion.training_metrics import memory_usage
 
 
+# Use the same data paths and seeds for every comparison.
+MANIFEST = Path("data/prepared/manifest.json")
+DATA_ROOT = Path("data/raw/cartoonset10k")
+SELECTION_SEED = 42
+GENERATION_SEEDS = tuple(range(8))
+OOD_PROMPTS_PER_PAIR = 16
+
+
 def choose_prompts(manifest: dict, data_root: Path, seed: int, ordinary: int, per_ood_pair: int, split: str = "test"):
-    """Select reproducible random IDs, balanced across the two held-out pairs."""
+    """Choose fixed prompts from validation, or from test and unseen combinations."""
     if split not in ("validation", "test"):
         raise ValueError("Prompt split must be validation or test")
+    # A local seed keeps prompt selection repeatable.
     rng = random.Random(seed)
     selected = [(split, name) for name in rng.sample(split_names(manifest, split), ordinary)]
     if split == "validation":
         return selected
+
+    # Test mode also checks color-shape pairs excluded from training.
     heldout = [tuple(pair) for pair in manifest["split"]["heldout_pairs"]]
     ood_by_pair = defaultdict(list)
     for name in split_names(manifest, "compositional_ood"):
@@ -41,7 +53,7 @@ def choose_prompts(manifest: dict, data_root: Path, seed: int, ordinary: int, pe
 
 
 def alternate(value: int, count: int, other: int, pairs: set[tuple[int, int]], field: str):
-    """Pick the next single-attribute variant whose pair occurs in training."""
+    """Choose an edited color or shape that has a matching pair in training."""
     for distance in range(1, count):
         candidate = (value + distance) % count
         pair = (candidate, other) if field == "face_color" else (other, candidate)
@@ -50,13 +62,8 @@ def alternate(value: int, count: int, other: int, pairs: set[tuple[int, int]], f
     raise ValueError(f"No in-distribution {field} edit available")
 
 
-def _pixels(image: torch.Tensor) -> Image.Image:
-    array = ((image.clamp(-1, 1) + 1) * 127.5).round().byte().permute(1, 2, 0).numpy()
-    return Image.fromarray(array)
-
-
 def save_examples(rows: list[dict], images: torch.Tensor, targets: list[torch.Tensor], path: Path):
-    """Show source avatars and paired generations for the first four prompts per group."""
+    """Save a grid of real images, generated images and prompt edits."""
     picked = []
     for group in dict.fromkeys(row["group"] for row in rows):
         picked.extend([index for index, row in enumerate(rows)
@@ -72,7 +79,7 @@ def save_examples(rows: list[dict], images: torch.Tensor, targets: list[torch.Te
         offset = 4 * index
         sequence = (targets[index], images[offset], images[offset + 2], images[offset + 3], images[offset + 1])
         for col, image in enumerate(sequence):
-            sheet.paste(_pixels(image).resize((96, 96), Image.Resampling.NEAREST),
+            sheet.paste(to_pil(image).resize((96, 96), Image.Resampling.NEAREST),
                         (col * cell_width, row_number * cell_height))
         draw.text((0, row_number * cell_height + 99),
                   f"{row['group']} c{row['requested']['face_color']} s{row['requested']['face_shape']}",
@@ -81,29 +88,71 @@ def save_examples(rows: list[dict], images: torch.Tensor, targets: list[torch.Te
 
 
 def summarize(group_rows):
-    """Aggregate paired interventions without counting seeds as distinct prompts."""
+    """Average the scores while keeping prompt counts separate from seed counts."""
     n = len(group_rows)
+
+    def average(key):
+        return sum(row[key] for row in group_rows) / n
+
     return {"prompts": len({r["image"] for r in group_rows}), "seed_pairs": n,
             "unique_samples": 3 * n,
-            "color_edit_success_rate": sum(r["color_edit_success"] for r in group_rows) / n,
-            "shape_edit_success_rate": sum(r["shape_edit_success"] for r in group_rows) / n,
-            "color_edit_preserves_shape": sum(r["color_edit_preserves_shape"] for r in group_rows) / n,
-            "shape_edit_preserves_color": sum(r["shape_edit_preserves_color"] for r in group_rows) / n,
+            "color_edit_success_rate": average("color_edit_success"),
+            "shape_edit_success_rate": average("shape_edit_success"),
+            "color_edit_preserves_shape": average("color_edit_preserves_shape"),
+            "shape_edit_preserves_color": average("shape_edit_preserves_color"),
             "original_color_accuracy": sum(sum(r["original_color_correct"]) for r in group_rows) / (2 * n),
             "original_shape_accuracy": sum(sum(r["original_shape_correct"]) for r in group_rows) / (2 * n),
-            "color_edit_target_accuracy": sum(r["color_edit_correct"] for r in group_rows) / n,
-            "shape_edit_target_accuracy": sum(r["shape_edit_correct"] for r in group_rows) / n,
-            "color_edit_prediction_change_rate": sum(r["color_edit_changes_prediction"] for r in group_rows) / n,
-            "shape_edit_prediction_change_rate": sum(r["shape_edit_changes_prediction"] for r in group_rows) / n,
-            "mean_color_edit_rmse": sum(r["color_edit_rmse"] for r in group_rows) / n,
-            "mean_shape_edit_rmse": sum(r["shape_edit_rmse"] for r in group_rows) / n,
-            "mean_seed_change_rmse": sum(r["seed_change_rmse"] for r in group_rows) / n,
+            "color_edit_target_accuracy": average("color_edit_correct"),
+            "shape_edit_target_accuracy": average("shape_edit_correct"),
+            "color_edit_prediction_change_rate": average("color_edit_changes_prediction"),
+            "shape_edit_prediction_change_rate": average("shape_edit_changes_prediction"),
+            "mean_color_edit_rmse": average("color_edit_rmse"),
+            "mean_shape_edit_rmse": average("shape_edit_rmse"),
+            "mean_seed_change_rmse": average("seed_change_rmse"),
             "original_predicted_color_counts": {
                 str(value): sum(r["predicted"][0]["face_color"] == value for r in group_rows)
                 for value in range(11)},
             "original_predicted_shape_counts": {
                 str(value): sum(r["predicted"][0]["face_shape"] == value for r in group_rows)
                 for value in range(7)}}
+
+
+@torch.no_grad()
+def score_samples(probe, images, rows):
+    """Add attribute scores and pixel distances to each prompt case."""
+    color_logits, shape_logits = [], []
+    for batch in images.split(128):
+        color, shape = probe(batch)
+        color_logits.append(color)
+        shape_logits.append(shape)
+    colors = torch.cat(color_logits).argmax(1)
+    shapes = torch.cat(shape_logits).argmax(1)
+
+    for index, row in enumerate(rows):
+        offset = index * 4
+        # Each case stores: original, next seed, color edit, shape edit.
+        row["predicted"] = [
+            {"face_color": int(colors[offset + j]), "face_shape": int(shapes[offset + j])}
+            for j in range(4)
+        ]
+        original = row["predicted"][0]
+        for name, position in (("color_edit", 2), ("shape_edit", 3), ("seed_change", 1)):
+            # Divide squared error by four to measure pixels on the [0, 1] scale.
+            row[f"{name}_rmse"] = ((images[offset] - images[offset + position]).square().mean() / 4).sqrt().item()
+
+        for attribute, other, position in (("color", "shape", 2), ("shape", "color", 3)):
+            field, other_field = f"face_{attribute}", f"face_{other}"
+            edited = row["predicted"][position]
+            row[f"original_{attribute}_correct"] = [
+                prediction[field] == row["requested"][field] for prediction in row["predicted"][:2]
+            ]
+            row[f"{attribute}_edit_correct"] = edited[field] == row[f"edited_{attribute}"]
+            row[f"{attribute}_edit_preserves_{other}"] = edited[other_field] == original[other_field]
+            # Count success when the edit reaches a target different from the original prediction.
+            row[f"{attribute}_edit_success"] = (
+                row[f"{attribute}_edit_correct"] and original[field] != row[f"edited_{attribute}"]
+            )
+            row[f"{attribute}_edit_changes_prediction"] = edited[field] != original[field]
 
 
 def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root: Path,
@@ -117,8 +166,9 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
     torch.use_deterministic_algorithms(True)
     manifest = json.loads(manifest_path.read_text())
     model, vocabulary, saved = load_model(checkpoint)
-    probe_snapshot = torch.load(probe_path, map_location="cpu", weights_only=True)
-    probe = load_probe(probe_path)
+    probe, probe_snapshot = load_probe(probe_path)
+
+    # Check the judge on real images before interpreting its generated-image scores.
     real_accuracy = {}
     for real_split in (("validation",) if split == "validation" else ("test", "compositional_ood")):
         images, labels = load_split(manifest, data_root, real_split)
@@ -131,65 +181,39 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
                         for name in saved["training_images"]]
     train_pairs = {(attrs["face_color"], attrs["face_shape"]) for attrs in train_attributes}
     selected = choose_prompts(manifest, data_root, selection_seed, ordinary, per_ood_pair, split)
-    selected = [(group, name, seed, seeds[(i + 1) % len(seeds)])
-                for group, name in selected for i, seed in enumerate(seeds)]
     rows, generations, targets = [], [], []
+    total_cases = len(selected) * len(seeds)
     started = time.perf_counter()
-    cache = {}
-    for index, (group, name, seed, next_seed) in enumerate(selected):
+    for group, name in selected:
         attrs = read_attributes((data_root / name).with_suffix(".csv"))
         color = alternate(attrs["face_color"], 11, attrs["face_shape"], train_pairs, "face_color")
         shape = alternate(attrs["face_shape"], 7, attrs["face_color"], train_pairs, "face_shape")
         color_attrs, shape_attrs = attrs.copy(), attrs.copy()
         color_attrs["face_color"], shape_attrs["face_shape"] = color, shape
         captions = [caption_from_attributes(item) for item in (attrs, color_attrs, shape_attrs)]
-        # Pair each attribute edit with the complete noise stream of its original.
-        if index % len(seeds) == 0:
-            cache.clear()
-        for prompt, sample_seed in ((captions[0], seed), (captions[0], next_seed),
-                                    (captions[1], seed), (captions[2], seed)):
-            key = (prompt, sample_seed)
-            if key not in cache:
-                cache[key] = sample_prompt(model, vocabulary, prompt, sample_seed)
-            generations.append(cache[key])
-        targets.append(torch.from_numpy(load_normalized_image(data_root / name)))
-        rows.append({"group": group, "image": name, "seed": seed, "next_seed": next_seed,
-                     "requested": {"face_color": attrs["face_color"], "face_shape": attrs["face_shape"]},
-                     "edited_color": color, "edited_shape": shape, "captions": captions})
-        if (index + 1) % 8 == 0:
-            print(f"generated {index + 1}/{len(selected)} prompt sets", flush=True)
+        target = torch.from_numpy(load_normalized_image(data_root / name))
+        cache = {}
+
+        for index, seed in enumerate(seeds):
+            next_seed = seeds[(index + 1) % len(seeds)]
+            # Change one attribute at a time, using the same noise as the original.
+            requests = ((captions[0], seed), (captions[0], next_seed),
+                        (captions[1], seed), (captions[2], seed))
+            for prompt, sample_seed in requests:
+                key = (prompt, sample_seed)
+                if key not in cache:
+                    cache[key] = sample_prompt(model, vocabulary, prompt, sample_seed)
+                generations.append(cache[key])
+            targets.append(target)
+            rows.append({"group": group, "image": name, "seed": seed, "next_seed": next_seed,
+                         "requested": {"face_color": attrs["face_color"], "face_shape": attrs["face_shape"]},
+                         "edited_color": color, "edited_shape": shape, "captions": captions})
+            if len(rows) % 8 == 0:
+                print(f"generated {len(rows)}/{total_cases} prompt sets", flush=True)
     sampling_seconds = time.perf_counter() - started
+
     images = torch.stack(generations)
-    with torch.no_grad():
-        color_logits, shape_logits = [], []
-        for batch in images.split(128):
-            color, shape = probe(batch)
-            color_logits.append(color)
-            shape_logits.append(shape)
-        color_predictions = torch.cat(color_logits).argmax(1)
-        shape_predictions = torch.cat(shape_logits).argmax(1)
-    for index, row in enumerate(rows):
-        offset = index * 4
-        color_target = row["requested"]["face_color"]
-        shape_target = row["requested"]["face_shape"]
-        row["predicted"] = [
-            {"face_color": int(color_predictions[offset + j]),
-             "face_shape": int(shape_predictions[offset + j])}
-            for j in range(4)
-        ]
-        row["color_edit_rmse"] = ((images[offset] - images[offset + 2]).square().mean() / 4).sqrt().item()
-        row["shape_edit_rmse"] = ((images[offset] - images[offset + 3]).square().mean() / 4).sqrt().item()
-        row["seed_change_rmse"] = ((images[offset] - images[offset + 1]).square().mean() / 4).sqrt().item()
-        row["original_color_correct"] = [prediction["face_color"] == color_target for prediction in row["predicted"][:2]]
-        row["original_shape_correct"] = [prediction["face_shape"] == shape_target for prediction in row["predicted"][:2]]
-        row["color_edit_correct"] = row["predicted"][2]["face_color"] == row["edited_color"]
-        row["shape_edit_correct"] = row["predicted"][3]["face_shape"] == row["edited_shape"]
-        row["color_edit_preserves_shape"] = row["predicted"][2]["face_shape"] == row["predicted"][0]["face_shape"]
-        row["shape_edit_preserves_color"] = row["predicted"][3]["face_color"] == row["predicted"][0]["face_color"]
-        row["color_edit_success"] = row["color_edit_correct"] and row["predicted"][0]["face_color"] != row["edited_color"]
-        row["shape_edit_success"] = row["shape_edit_correct"] and row["predicted"][0]["face_shape"] != row["edited_shape"]
-        row["color_edit_changes_prediction"] = row["predicted"][2]["face_color"] != row["predicted"][0]["face_color"]
-        row["shape_edit_changes_prediction"] = row["predicted"][3]["face_shape"] != row["predicted"][0]["face_shape"]
+    score_samples(probe, images, rows)
 
     groups = list(dict.fromkeys(row["group"] for row in rows))
     result = {"checkpoint": str(checkpoint), "attribute_probe": str(probe_path),
@@ -218,20 +242,16 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", type=Path, default=Path("data/runs/conditional-full/checkpoint.pt"))
-    parser.add_argument("--probe", type=Path, default=Path("data/runs/attribute-probe/probe.pt"))
-    parser.add_argument("--manifest", type=Path, default=Path("data/prepared/manifest.json"))
-    parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
-    parser.add_argument("--output", type=Path, default=Path("data/runs/conditioning-evaluation"))
-    parser.add_argument("--ordinary", type=int, default=32)
-    parser.add_argument("--per-ood-pair", type=int, default=16)
-    parser.add_argument("--selection-seed", type=int, default=42)
-    parser.add_argument("--split", choices=("validation", "test"), default="validation")
-    parser.add_argument("--seeds", type=int, nargs="+", default=list(range(8)))
+    parser.add_argument("--checkpoint", type=Path, required=True, help="Conditional model to evaluate")
+    parser.add_argument("--probe", type=Path, required=True, help="Trained color and shape judge")
+    parser.add_argument("--output", type=Path, required=True, help="Directory for this evaluation")
+    parser.add_argument("--ordinary", type=int, default=32, help="Number of validation or ordinary test prompts")
+    parser.add_argument("--split", choices=("validation", "test"), default="validation",
+                        help="Test mode also checks unseen color-shape pairs")
     args = parser.parse_args()
-    evaluate(args.checkpoint, args.probe, args.manifest, args.data_root,
-             args.output, args.ordinary, args.per_ood_pair, args.selection_seed,
-             args.split, tuple(args.seeds))
+    evaluate(args.checkpoint, args.probe, MANIFEST, DATA_ROOT,
+             args.output, args.ordinary, OOD_PROMPTS_PER_PAIR, SELECTION_SEED,
+             args.split, GENERATION_SEEDS)
 
 
 if __name__ == "__main__":

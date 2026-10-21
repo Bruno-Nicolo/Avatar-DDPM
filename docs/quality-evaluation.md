@@ -9,9 +9,11 @@
 Training, sampling and evaluation use GELU. Frozen historical runs require their original revision; see [course model notes](course-model.md).
 
 `avatar_diffusion.evaluate_quality` computes polynomial KID through the installed
-`torch-fidelity` implementation. It evaluates the standard noise-prediction
-model; experimental architectures and objectives require their own matching
-loader. It does not train any model or select from test/OOD.
+`torch-fidelity` implementation. It loads a saved conditional model and compares
+generated images with validation images. The evaluator does not train the model
+or select images from test/OOD. Its steps are: generate images, convert pixels,
+extract Inception features, and compute KID. Feature tensors are named `real`
+and `generated`, including in the saved file.
 
 ## Fixed protocol
 
@@ -50,6 +52,12 @@ from the library's release URL and save them under the ignored `data/cache/metri
   --inception-weights data/cache/metrics/weights-inception-2015-12-05-6726825d.pth \
   --output data/runs/training-duration-control-quality
 ```
+
+The CLI has four options: `--checkpoint`, `--inception-weights`, `--output` and
+`--count`. The first three select the model, local metric weights and output
+folder. `--count` controls evaluation size and cost; its default is 512 and its
+minimum is 128. The manifest and raw-data paths are fixed to
+`data/prepared/manifest.json` and `data/raw/cartoonset10k/`.
 
 Use a new output directory for the 8,000-update checkpoint. The result records
 all prompt IDs and seeds, paths to the checkpoint, manifest and metric weights,

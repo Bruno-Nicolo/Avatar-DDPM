@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import DataLoader, WeightedRandomSampler
 
-from avatar_diffusion.data import read_attributes
+from avatar_diffusion.data import read_attributes, split_names
 from avatar_diffusion.dataset import AvatarDataset
 from avatar_diffusion.ddpm import DDPM, UNet
 from avatar_diffusion.captions import Vocabulary
@@ -20,38 +20,30 @@ from avatar_diffusion.reproducibility import configure
 from avatar_diffusion.training_metrics import memory_usage, sample_grid, validation_loss, prepare_batch
 
 
-def validate_training_options(args: argparse.Namespace) -> dict:
-    """Check training counts and combinations of supervision and caption policies."""
-    if any(value < 1 for value in (args.steps, args.batch_size, args.samples, args.log_every,
-                                   args.eval_every, args.checkpoint_every)):
-        raise ValueError("Training counts and intervals must be positive")
-    if not math.isfinite(args.color_weight) or args.color_weight < 0:
-        raise ValueError("color-weight must be finite and nonnegative")
-    if bool(args.color_teacher) != (args.color_weight > 0) or (args.color_teacher and not args.conditional):
-        raise ValueError("Color supervision requires conditional training, a teacher and positive weight")
-    attribute_weights = json.loads(args.attribute_weights)
-    if not isinstance(attribute_weights, dict):
-        raise ValueError("attribute-weights must be a JSON object")
-    if args.attribute_teacher and (args.color_teacher or not args.conditional or not attribute_weights):
-        raise ValueError("Semantic supervision requires conditional training, weights and no color-only teacher")
-    if attribute_weights and not args.attribute_teacher:
-        raise ValueError("Attribute weights require a semantic teacher")
-    if args.balance_conditioning_sampling and not args.attribute_teacher:
-        raise ValueError('Conditioning-cell sampling requires the qualified semantic teacher and labels')
-    if (not math.isfinite(args.attribute_alpha_floor) or not 0 <= args.attribute_alpha_floor <= 1
-            or (args.attribute_alpha_floor > 0 and not args.attribute_teacher)):
-        raise ValueError("Semantic alpha floor must be finite in [0,1] and requires an attribute teacher")
-    if args.training_captions != "complete" and not args.attribute_teacher:
-        raise ValueError("Partial semantic captions require the qualified attribute teacher")
-    return attribute_weights
+# Fixed project settings keep the CLI focused on the training run.
+DATA_ROOT = Path("data/raw/cartoonset10k")
+MANIFEST = Path("data/prepared/manifest.json")
+VOCABULARY = Path("data/prepared/vocab.json")
+BASE_CHANNELS = 32
+TIMESTEPS = 100
+SEED = 42
+LOG_EVERY = 25
+EVAL_EVERY = 250
+SAMPLE_COUNT = 4
+
+# Optional semantic training uses the recipe of the user-selected demo.
+ATTRIBUTE_WEIGHTS = {
+    "face_color": 0.02, "face_shape": 0.01, "hair": 0.03,
+    "hair_color": 0.01, "facial_hair": 0.01, "glasses": 0.01,
+}
+ATTRIBUTE_ALPHA_FLOOR = 0.001
 
 
 def load_training_data(args: argparse.Namespace):
     """Load train/validation datasets and the optional training vocabulary."""
-    vocabulary = Vocabulary.load(args.vocab) if args.conditional else None
-    selection = json.loads(args.training_selection.read_text())["images"] if args.training_selection else None
-    train_data = AvatarDataset(args.manifest, args.data_root, "train", args.images, vocabulary, selection)
-    validation_data = AvatarDataset(args.manifest, args.data_root, "validation", args.validation_images, vocabulary)
+    vocabulary = Vocabulary.load(VOCABULARY) if args.conditional else None
+    train_data = AvatarDataset(MANIFEST, DATA_ROOT, "train", args.images, vocabulary)
+    validation_data = AvatarDataset(MANIFEST, DATA_ROOT, "validation", vocabulary=vocabulary)
     if set(train_data.names) & set(validation_data.names):
         raise ValueError("Train and validation splits overlap")
     return vocabulary, train_data, validation_data
@@ -61,106 +53,103 @@ def training_config(args, vocabulary, train_data, validation_data) -> dict:
     """Describe the model, training data counts and fixed evaluation seeds."""
     config = {
         "architecture": "gelu_course",
-        "base_channels": args.base_channels, "timesteps": args.timesteps,
+        "base_channels": BASE_CHANNELS, "timesteps": TIMESTEPS,
         "batch_size": args.batch_size, "learning_rate": args.learning_rate,
-        "seed": args.seed, "train_count": len(train_data),
+        "seed": SEED, "train_count": len(train_data),
         "validation_count": len(validation_data),
-        "validation_seed": args.seed + 10_000,
-        "sample_seeds": list(range(args.seed + 20_000, args.seed + 20_000 + args.samples)),
+        "validation_seed": SEED + 10_000,
+        "sample_seeds": list(range(SEED + 20_000, SEED + 20_000 + SAMPLE_COUNT)),
     }
-    if args.training_captions != "complete":
+    if args.attribute_teacher:
         config["training_captions"] = {
-            "policy": args.training_captions,
+            "policy": "practical",
             "batches_per_epoch": math.ceil(len(train_data) / args.batch_size),
+        }
+        config["attribute_conditioning"] = {
+            "teacher": str(args.attribute_teacher), "weights": ATTRIBUTE_WEIGHTS,
+            "alpha_floor": ATTRIBUTE_ALPHA_FLOOR,
         }
     if vocabulary is not None:
         config["text"] = {"tokens": list(vocabulary.tokens), "max_length": vocabulary.max_length}
     return config
 
 
-def prepare_color_teacher(args, device, train_data):
-    """Load the frozen color classifier and match each caption to its target."""
-    from avatar_diffusion.color_conditioning import load_teacher
-    teacher = load_teacher(args.color_teacher, device)
+def prepare_teacher(args, device, train_data):
+    """Load the optional semantic teacher and map complete captions to their labels."""
+    if args.attribute_teacher is None:
+        return None, {}
 
-    color_targets = {}
-    for name, (ids, valid) in zip(train_data.names, train_data.encoded):
-        key = tuple(ids.tolist())
-        target = read_attributes((args.data_root / name).with_suffix(".csv"))["face_color"]
-        if key in color_targets and color_targets[key] != target:
-            raise ValueError("Identical encoded captions have conflicting color targets")
-        color_targets[key] = target
-    return teacher, color_targets
-
-
-def prepare_semantic_teacher(args, device, train_data, attribute_weights):
-    """Load semantic supervision and check that the teacher used only the train split."""
     from avatar_diffusion.attribute_conditioning import load_teacher, semantic_targets
-    semantic_teacher, teacher_saved = load_teacher(args.attribute_teacher, device, attribute_weights)
-    manifest = json.loads(args.manifest.read_text())
-    train_names = {row["image"] for row in manifest["records"] if row["split"] == "train"}
-    if set(teacher_saved["training_images"]) != train_names:
+    teacher, saved = load_teacher(args.attribute_teacher, device, ATTRIBUTE_WEIGHTS)
+    manifest = json.loads(MANIFEST.read_text())
+    train_names = set(split_names(manifest, "train"))
+    if set(saved["training_images"]) != train_names:
         raise ValueError("Semantic teacher must use the manifest train split")
 
-    attribute_targets = {}
     attributes_by_ids = {}
-    for name, (ids, valid) in zip(train_data.names, train_data.encoded):
+    for name, (ids, _) in zip(train_data.names, train_data.encoded):
         key = tuple(ids.tolist())
-        attributes = read_attributes((args.data_root / name).with_suffix(".csv"))
-        target = semantic_targets(attributes)
-        if key in attribute_targets and attribute_targets[key] != target:
-            raise ValueError("Identical captions have conflicting semantic targets")
-        attribute_targets[key] = target
+        attributes = read_attributes((DATA_ROOT / name).with_suffix(".csv"))
+        if key in attributes_by_ids and semantic_targets(attributes_by_ids[key]) != semantic_targets(attributes):
+            raise ValueError("Identical captions have conflicting targets")
         attributes_by_ids[key] = attributes
-    return semantic_teacher, attribute_targets, attributes_by_ids
+    return teacher, attributes_by_ids
 
 
 def train(args: argparse.Namespace) -> dict:
     """Train from scratch with shuffled batches, fixed validation and saved model weights."""
-    attribute_weights = validate_training_options(args)
-    configure(args.seed, args.threads)
+    if args.steps < 1 or args.batch_size < 1:
+        raise ValueError("steps and batch-size must be positive")
+    if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
+        raise ValueError("learning-rate must be finite and positive")
+    if args.attribute_teacher and not args.conditional:
+        raise ValueError("An attribute teacher requires --conditional")
+    if (args.output / "checkpoint.pt").exists():
+        raise ValueError("Output already has a checkpoint; choose a new output directory")
+
+    configure(SEED, threads=4)
     if args.device == "auto":
-        device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+        if torch.cuda.is_available():
+            device = torch.device("cuda")
+        elif torch.backends.mps.is_available():
+            device = torch.device("mps")
+        else:
+            device = torch.device("cpu")
     else:
         device = torch.device(args.device)
+
+    # Both splits load images into RAM; the vocabulary is used only with text conditioning.
     vocabulary, train_data, validation_data = load_training_data(args)
     arguments = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
     config = training_config(args, vocabulary, train_data, validation_data)
+
     if vocabulary is not None:
-        denoiser = ConditionalUNet(len(vocabulary.tokens), vocabulary.max_length, args.base_channels)
+        denoiser = ConditionalUNet(len(vocabulary.tokens), vocabulary.max_length, BASE_CHANNELS)
     else:
-        denoiser = UNet(args.base_channels)
-    model = DDPM(denoiser, args.timesteps).to(device)
+        denoiser = UNet(BASE_CHANNELS)
+    model = DDPM(denoiser, TIMESTEPS).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate,
                                   betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01)
-    teacher = None
-    if args.color_teacher:
-        teacher, color_targets = prepare_color_teacher(args, device, train_data)
-    semantic_teacher = None
-    if args.attribute_teacher:
-        semantic_teacher, attribute_targets, attributes_by_ids = prepare_semantic_teacher(
-            args, device, train_data, attribute_weights)
-    sampling_weights = None
-    if args.balance_conditioning_sampling:
-        from avatar_diffusion.training_sampling import conditioning_sampling_weights
-        selected_targets = torch.tensor([attribute_targets[tuple(ids.tolist())] for ids, _ in train_data.encoded])
-        sampling_weights, config['conditioning_sampling'] = conditioning_sampling_weights(selected_targets)
 
-    # PyTorch handles shuffling and batching; no saved epoch cursor is needed.
-    loader_generator = torch.Generator().manual_seed(args.seed)
+    teacher, attributes_by_ids = prepare_teacher(args, device, train_data)
+    weights = ATTRIBUTE_WEIGHTS if teacher is not None else {}
+
+    generator = torch.Generator().manual_seed(SEED)
     sampler = None
-    if sampling_weights is not None:
-        sampler = WeightedRandomSampler(sampling_weights, len(train_data), replacement=True,
-                                        generator=loader_generator)
+    if teacher is not None:
+        from avatar_diffusion.training_sampling import conditioning_sampling_weights
+        from avatar_diffusion.attribute_conditioning import semantic_targets
+        targets = torch.tensor([semantic_targets(attributes_by_ids[tuple(ids.tolist())])
+                                for ids, _ in train_data.encoded])
+        sampling_weights, config["conditioning_sampling"] = conditioning_sampling_weights(targets)
+        sampler = WeightedRandomSampler(sampling_weights, len(train_data), replacement=True, generator=generator)
     loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=sampler is None,
-                        sampler=sampler, num_workers=0, generator=loader_generator)
+                        sampler=sampler, num_workers=0, generator=generator)
 
     step, examples_seen, training_seconds = 0, 0, 0.0
     loss_history, batch_sizes, logs, validations = [], [], [], []
     best_validation = float("inf")
 
-    if (args.output / "checkpoint.pt").exists():
-        raise ValueError("Output already has a checkpoint; choose a new output directory")
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "samples").mkdir(exist_ok=True)
     (args.output / "config.json").write_text(json.dumps({"config": config, "arguments": arguments}, indent=2) + "\n")
@@ -208,88 +197,86 @@ def train(args: argparse.Namespace) -> dict:
     save_checkpoint(args.output / "checkpoint.pt")
     save_history()
     iterator = iter(loader)
-    data_window, update_window, images_window = 0.0, 0.0, 0
-    max_gradient_norm = 0.0
-    loss_window, mse_window, color_window = 0.0, 0.0, 0.0
-    attribute_windows = dict.fromkeys(attribute_weights, 0.0)
-    # Restart the loader at each epoch until the requested update budget is reached.
+    images_window = 0
+    loss_window, mse_window = 0.0, 0.0
+    attribute_windows = dict.fromkeys(weights, 0.0)
+
+    # A new iterator starts the next shuffled epoch, including its final partial batch.
     while step < args.steps:
         started = time.perf_counter()
         try:
-            clean = next(iterator)
+            batch = next(iterator)
         except StopIteration:
             iterator = iter(loader)
-            clean = next(iterator)
-        data_seconds = time.perf_counter() - started
-        started = time.perf_counter()
-        targets = None
-        coarse = None
+            batch = next(iterator)
+
+        targets, coarse = None, None
         if teacher is not None:
-            targets = torch.tensor([color_targets[tuple(ids.tolist())] for ids in clean[1]], device=device)
-        if semantic_teacher is not None:
-            targets = torch.tensor([attribute_targets[tuple(ids.tolist())] for ids in clean[1]], device=device)
-            if args.training_captions != "complete":
-                from avatar_diffusion.training_captions import augment_batch
-                clean, targets, coarse = augment_batch(clean, vocabulary, attributes_by_ids, args.seed, step,
-                    policy=args.training_captions,
-                    batches_per_epoch=config['training_captions']['batches_per_epoch'])
-                targets = targets.to(device)
-                coarse = {field: values.to(device) for field, values in coarse.items()}
-        clean, context = prepare_batch(model, clean, device)
-        timesteps = torch.randint(args.timesteps, (len(clean),), device=device)
+            # Regenerate training captions and labels together; inference prompts stay unchanged.
+            from avatar_diffusion.training_captions import augment_batch
+            batch, targets, coarse = augment_batch(
+                batch, vocabulary, attributes_by_ids, SEED, step,
+                batches_per_epoch=config["training_captions"]["batches_per_epoch"],
+            )
+            coarse = {field: values.to(device) for field, values in coarse.items()}
+            targets = targets.to(device)
+
+        clean, context = prepare_batch(model, batch, device)
+        # Each image gets its own noise level and Gaussian target for the network to predict.
+        timesteps = torch.randint(TIMESTEPS, (len(clean),), device=device)
         noise = torch.randn_like(clean)
+
         components = {}
-        if semantic_teacher is not None:
-            from avatar_diffusion.attribute_conditioning import conditioning_loss as semantic_loss
-            mse, components = semantic_loss(model, semantic_teacher, clean, timesteps, noise, context, targets,
-                                            attribute_weights, coarse, args.attribute_alpha_floor)
-            color_loss = mse.new_zeros(())
-        elif teacher is None:
-            mse = model.loss(clean, timesteps, noise, context)
-            color_loss = mse.new_zeros(())
+        if teacher is not None:
+            from avatar_diffusion.attribute_conditioning import conditioning_loss
+            mse, components = conditioning_loss(
+                model, teacher, clean, timesteps, noise, context, targets,
+                weights, coarse, ATTRIBUTE_ALPHA_FLOOR,
+            )
         else:
-            from avatar_diffusion.color_conditioning import conditioning_loss
-            mse, color_loss = conditioning_loss(model, teacher, clean, timesteps, noise, context, targets)
-        loss = mse + args.color_weight * color_loss + sum(attribute_weights[field] * value for field, value in components.items())
+            mse = model.loss(clean, timesteps, noise, context)
+
+        # Noise MSE is the base objective; teachers optionally add weighted attribute errors.
+        loss = mse + sum(weights[field] * value for field, value in components.items())
         if not torch.isfinite(loss).item():
             raise FloatingPointError(f"Non-finite training loss at step {step + 1}")
+
+        # Clear old gradients, differentiate this batch loss, then update the weights.
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
-        # An infinite threshold measures the gradient norm without clipping updates.
-        gradient_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), float("inf"), error_if_nonfinite=True).item()
         optimizer.step()
+
         loss_history.append(loss.item())
         batch_sizes.append(len(clean))
-        update_seconds = time.perf_counter() - started
         step += 1
         examples_seen += len(clean)
-        training_seconds += data_seconds + update_seconds
-        data_window += data_seconds
-        update_window += update_seconds
+        training_seconds += time.perf_counter() - started
+
+        # Weight averages by image count so a smaller final batch contributes proportionally.
         images_window += len(clean)
         loss_window += loss_history[-1] * len(clean)
         mse_window += mse.item() * len(clean)
-        color_window += color_loss.item() * len(clean)
         for field, value in components.items():
             attribute_windows[field] += value.item() * len(clean)
-        max_gradient_norm = max(max_gradient_norm, gradient_norm)
-        if step % args.log_every == 0 or step == args.steps:
-            row = {"step": step, "train_mse": mse_window / images_window,
-                   "train_loss": loss_window / images_window, "color_ce_alpha_weighted": color_window / images_window, "examples_seen": examples_seen,
-                   "epochs_seen": examples_seen / len(train_data), "data_seconds": data_window,
-                   "update_seconds": update_window, "images_per_second": images_window / (data_window + update_window),
-                   "max_gradient_norm": max_gradient_norm, **memory_usage(device)}
-            if attribute_weights:
-                row["attribute_ce_alpha_weighted"] = {field: value / images_window for field, value in attribute_windows.items()}
-                attribute_windows = dict.fromkeys(attribute_weights, 0.0)
+
+        if step % LOG_EVERY == 0 or step == args.steps:
+            row = {
+                "step": step, "train_mse": mse_window / images_window,
+                "train_loss": loss_window / images_window, "examples_seen": examples_seen,
+                "epochs_seen": examples_seen / len(train_data),
+            }
+            if weights:
+                row["attribute_ce_alpha_weighted"] = {
+                    field: value / images_window for field, value in attribute_windows.items()
+                }
             logs.append(row)
             print(json.dumps(row), flush=True)
-            data_window, update_window, images_window, max_gradient_norm = 0.0, 0.0, 0, 0.0
-            loss_window, mse_window, color_window = 0.0, 0.0, 0.0
-        evaluated = step % args.eval_every == 0 or step == args.steps
-        if evaluated:
+            images_window = 0
+            loss_window, mse_window = 0.0, 0.0
+            attribute_windows = dict.fromkeys(weights, 0.0)
+
+        if step % EVAL_EVERY == 0 or step == args.steps:
             evaluate()
-        if evaluated or step % args.checkpoint_every == 0:
             save_checkpoint(args.output / "checkpoint.pt")
             save_history()
 
@@ -297,7 +284,7 @@ def train(args: argparse.Namespace) -> dict:
         "device": str(device), "steps": step, "parameters": sum(p.numel() for p in model.parameters()),
         "train_images": len(train_data), "validation_images": len(validation_data),
         "examples_seen": examples_seen, "epochs_seen": examples_seen / len(train_data),
-        "sampling_with_replacement": sampling_weights is not None,
+        "sampling_with_replacement": sampler is not None,
         "initial_validation_mse": validations[0]["mse"], "final_validation_mse": validations[-1]["mse"],
         "best_validation_mse": best_validation, "training_seconds": training_seconds,
         "training_images_per_second": examples_seen / training_seconds,
@@ -312,34 +299,16 @@ def train(args: argparse.Namespace) -> dict:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--attribute-teacher", type=Path)
-    parser.add_argument("--attribute-weights", default="{}", help="JSON mapping qualified semantic heads to CE weights")
-    parser.add_argument("--attribute-alpha-floor", type=float, default=0., help="Minimum timestep weight for semantic image CE")
-    parser.add_argument('--balance-conditioning-sampling', action='store_true',
-                        help='Draw equally from observed shape/hair/beard-presence cells, with replacement')
-    parser.add_argument("--training-captions", choices=("complete", "partial", "covered", "practical"), default="complete")
-    parser.add_argument("--color-teacher", type=Path, help="Frozen training-only color classifier")
-    parser.add_argument("--color-weight", type=float, default=0.0)
-    parser.add_argument("--conditional", action="store_true", help="Train text encoder and cross-attention from scratch")
-    parser.add_argument("--vocab", type=Path, default=Path("data/prepared/vocab.json"))
-    parser.add_argument("--manifest", type=Path, default=Path("data/prepared/manifest.json"))
-    parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
-    parser.add_argument("--output", type=Path, default=Path("data/runs/unconditional-baseline"))
-    parser.add_argument("--images", type=int, help="Optional training subset size; default: all training images")
-    parser.add_argument("--training-selection", type=Path, help="JSON with explicit distinct train image IDs")
-    parser.add_argument("--validation-images", type=int, help="Optional validation subset size; default: all validation images")
-    parser.add_argument("--steps", type=int, default=1000)
+    parser.add_argument("--conditional", action="store_true", help="Condition generation on caption text")
+    parser.add_argument("--attribute-teacher", type=Path,
+                        help="Optional semantic teacher; enables balanced sampling and practical captions")
+    parser.add_argument("--images", type=int, help="Number of training images; default: the full train split")
+    parser.add_argument("--output", type=Path, default=Path("data/runs/training"), help="Directory for this run")
+
+    parser.add_argument("--steps", type=int, default=1000, help="Number of optimizer updates")
     parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--timesteps", type=int, default=100)
-    parser.add_argument("--base-channels", type=int, default=32)
     parser.add_argument("--learning-rate", type=float, default=2e-4)
-    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
-    parser.add_argument("--log-every", type=int, default=25)
-    parser.add_argument("--threads", type=int, default=4)
-    parser.add_argument("--checkpoint-every", type=int, default=250)
-    parser.add_argument("--eval-every", type=int, default=250)
-    parser.add_argument("--samples", type=int, default=16)
     return parser
 
 

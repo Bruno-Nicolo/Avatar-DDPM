@@ -140,14 +140,8 @@ class DDPM(nn.Module):
         """Mean squared error between injected and predicted Gaussian noise."""
 
         noisy = self.noisy_image(clean, timesteps, noise)
-        predicted_noise = self.predict(noisy, timesteps, context)
+        predicted_noise = self.denoiser(noisy, timesteps, context)
         return functional.mse_loss(predicted_noise, noise)
-
-    def predict(self, image, timesteps, context=None):
-        """Predict noise with optional encoded text and its validity mask."""
-        if context is None:
-            return self.denoiser(image, timesteps)
-        return self.denoiser(image, timesteps, context)
 
     @torch.no_grad()
     def sample(self, generator: torch.Generator | None = None, context=None) -> torch.Tensor:
@@ -161,7 +155,7 @@ class DDPM(nn.Module):
             cumulative = self.cumulative_alphas[step]
             # Invert the forward noise mixture to estimate clean pixels, then compute x_{t-1}.
             predicted_clean = (
-                image - (1 - cumulative).sqrt() * self.predict(image, timesteps, context)
+                image - (1 - cumulative).sqrt() * self.denoiser(image, timesteps, context)
             ) / cumulative.sqrt()
             predicted_clean = predicted_clean.clamp(-1, 1)
             mean = (

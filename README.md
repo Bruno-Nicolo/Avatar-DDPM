@@ -22,21 +22,27 @@ shapes and the current model architecture.
 
 ## Training
 
+First create the virtual environment, install the dependencies and download the
+dataset following [data preparation](docs/data.md). From the repository root:
+
 ```sh
 .venv/bin/python -m avatar_diffusion.prepare_data
 .venv/bin/python -m avatar_diffusion.train --conditional \
-  --training-selection experiments/results/stratified-1024-selection.json \
-  --validation-images 128 --batch-size 16 --steps 32000 \
-  --eval-every 2000 --checkpoint-every 2000 --log-every 500 --samples 4 \
-  --device cpu --output data/runs/course-gelu-1024-32000
+  --images 128 --batch-size 16 --steps 1000 \
+  --output data/runs/conditional-example
 ```
 
-Omit `--conditional` for a new unconditional GELU baseline. Use a separate output
-directory for every run. The [training guide](docs/training.md) documents the
-update budget and saved outputs. Each run starts from scratch with an initial
-seed and a standard shuffled `DataLoader`. Checkpoints contain weights, model
-configuration, vocabulary and evaluation metadata. Optimizer state, random-state
-snapshots, file hashes and exact training continuation are omitted for clarity.
+Omit `--conditional` for an unconditional baseline, or omit `--images` to use the
+full train split. Use a new output directory for each run. The
+[training guide](docs/training.md) lists the eight CLI arguments and fixed project
+settings. Each run starts from scratch with seed 42; images always stay in RAM.
+Checkpoints contain weights, model configuration, vocabulary and evaluation
+metadata. Hashing and exact continuation are omitted for clarity.
+
+`--attribute-teacher checkpoints/semantic-probes-full-train/teacher.pt` enables
+the fixed semantic recipe: balanced sampling, practical captions and weighted
+attribute losses. It requires `--conditional`. This command starts a new model;
+it does not reproduce the selected demo's multi-phase training history.
 
 ## Evaluated demo
 

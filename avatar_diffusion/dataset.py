@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import Dataset
 
-from avatar_diffusion.data import IMAGE_SIZE, load_normalized_image, read_attributes
+from avatar_diffusion.data import IMAGE_SIZE, load_normalized_image, read_attributes, split_names
 from avatar_diffusion.captions import caption_from_attributes
 
 
@@ -23,7 +23,7 @@ class AvatarDataset(Dataset):
             raise ValueError("Expected a 32×32 manifest")
 
         # Sort before selecting a subset so the same limit always picks the same images.
-        self.names = sorted(row["image"] for row in manifest["records"] if row["split"] == split)
+        self.names = split_names(manifest, split)
 
         if selection is not None:
             if split != "train" or limit is not None:
