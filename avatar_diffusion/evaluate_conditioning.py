@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import random
 import time
@@ -16,7 +15,7 @@ from PIL import Image, ImageDraw
 from avatar_diffusion.attribute_probe import load_probe, accuracy, load_split, split_names
 from avatar_diffusion.captions import caption_from_attributes
 from avatar_diffusion.data import load_normalized_image, read_attributes
-from avatar_diffusion.sample_conditional import load_model, load_reference_model, sample_prompt
+from avatar_diffusion.sample_conditional import load_model, sample_prompt
 from avatar_diffusion.training_metrics import memory_usage
 
 
@@ -109,23 +108,17 @@ def summarize(group_rows):
 
 def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root: Path,
              output: Path, ordinary: int = 32, per_ood_pair: int = 16, selection_seed: int = 42,
-             split: str = "validation", seeds: tuple[int, ...] = tuple(range(8)),
-             reference: bool = False, reference_probe: bool = False):
+             split: str = "validation", seeds: tuple[int, ...] = tuple(range(8))):
     if ordinary < 1 or per_ood_pair < 1:
         raise ValueError("Prompt counts must be positive")
     if len(seeds) < 2 or len(set(seeds)) != len(seeds):
         raise ValueError("Supply at least two distinct generation seeds")
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
-    manifest_bytes = manifest_path.read_bytes()
-    manifest_hash = hashlib.sha256(manifest_bytes).hexdigest()
-    manifest = json.loads(manifest_bytes)
-    loader = load_reference_model if reference else load_model
-    model, vocabulary, saved = loader(checkpoint)
+    manifest = json.loads(manifest_path.read_text())
+    model, vocabulary, saved = load_model(checkpoint)
     probe_snapshot = torch.load(probe_path, map_location="cpu", weights_only=True)
-    if saved["config"]["manifest_sha256"] != manifest_hash or probe_snapshot["manifest_sha256"] != manifest_hash:
-        raise ValueError("Model, attribute probe, and manifest must use the same split")
-    probe = load_probe(probe_path, reference=reference_probe)
+    probe = load_probe(probe_path)
     real_accuracy = {}
     for real_split in (("validation",) if split == "validation" else ("test", "compositional_ood")):
         images, labels = load_split(manifest, data_root, real_split)
@@ -199,12 +192,9 @@ def evaluate(checkpoint: Path, probe_path: Path, manifest_path: Path, data_root:
         row["shape_edit_changes_prediction"] = row["predicted"][3]["face_shape"] != row["predicted"][0]["face_shape"]
 
     groups = list(dict.fromkeys(row["group"] for row in rows))
-    result = {"checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
-              "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-              "training_config_sha256": hashlib.sha256(json.dumps(saved["config"], sort_keys=True).encode()).hexdigest(),
-              "training_steps": saved["step"], "training_examples_seen": saved["examples_seen"],
-              "attribute_probe_sha256": hashlib.sha256(probe_path.read_bytes()).hexdigest(),
-              "manifest_sha256": manifest_hash, "selection_seed": selection_seed,
+    result = {"checkpoint": str(checkpoint), "attribute_probe": str(probe_path),
+              "manifest": str(manifest_path), "training_steps": saved["step"],
+              "training_examples_seen": saved["examples_seen"], "selection_seed": selection_seed,
               "generation_seeds": list(seeds), "split": split, "heldout_pairs": manifest["split"]["heldout_pairs"],
               "attribute_probe_selected_epoch": probe_snapshot["selected_epoch"],
               "attribute_probe_validation": probe_snapshot["validation"],
@@ -238,12 +228,10 @@ def main():
     parser.add_argument("--selection-seed", type=int, default=42)
     parser.add_argument("--split", choices=("validation", "test"), default="validation")
     parser.add_argument("--seeds", type=int, nargs="+", default=list(range(8)))
-    parser.add_argument("--reference", action="store_true", help="Evaluate original SiLU checkpoints explicitly")
-    parser.add_argument("--reference-probe", action="store_true", help="Explicitly use the original SiLU attribute judge")
     args = parser.parse_args()
     evaluate(args.checkpoint, args.probe, args.manifest, args.data_root,
              args.output, args.ordinary, args.per_ood_pair, args.selection_seed,
-             args.split, tuple(args.seeds), args.reference, args.reference_probe)
+             args.split, tuple(args.seeds))
 
 
 if __name__ == "__main__":

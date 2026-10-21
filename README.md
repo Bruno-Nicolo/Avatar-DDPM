@@ -11,14 +11,14 @@ Read the pipeline in this order:
 1. `avatar_diffusion/data.py`, `captions.py`, `dataset.py`: images, deterministic captions, training-only vocabulary and compositional splits.
 2. `avatar_diffusion/text_encoder.py`: two Transformer layers with GELU and attention masks.
 3. `avatar_diffusion/conditional_unet.py` and `ddpm.py`: text cross-attention, residual U-Net, forward noising, MSE objective and reverse sampling.
-4. `avatar_diffusion/train.py`: dataset loaders, model and optimizer setup, exact resume, training updates and fixed validation.
+4. `avatar_diffusion/train.py`: dataset loaders, model and optimizer setup, training updates, fixed validation and model export.
 5. `avatar_diffusion/evaluate_quality.py` and `evaluate_conditioning.py`: KID, attribute control, diversity and runtime measurements.
 
 New training uses **GELU**, attention uses **Softmax**, the DDPM loss is **MSE**,
 and the independent attribute judge uses **Cross Entropy**. These functions
 appear in the supplied course notes. The final noise prediction has no activation.
 [Architecture and refactoring notes](docs/course-model.md) explain the tensor
-shapes and the distinction between the new model and the evaluated reference.
+shapes and the current model architecture.
 
 ## Training
 
@@ -33,8 +33,10 @@ shapes and the distinction between the new model and the evaluated reference.
 
 Omit `--conditional` for a new unconditional GELU baseline. Use a separate output
 directory for every run. The [training guide](docs/training.md) documents the
-update budget and exact continuation checks. Source and data provenance must
-match when resuming. Existing SiLU weights cannot resume a GELU run.
+update budget and saved outputs. Each run starts from scratch with an initial
+seed and a standard shuffled `DataLoader`. Checkpoints contain weights, model
+configuration, vocabulary and evaluation metadata. Optimizer state, random-state
+snapshots, file hashes and exact training continuation are omitted for clarity.
 
 ## Evaluated demo
 
@@ -60,16 +62,12 @@ Each invocation saves a new PNG under `data/runs/demo/`, without rewriting the
 prompt. See [complete demo prompts](docs/demo-prompts.md), the
 [selected checkpoint evidence](checkpoints/generic-caption-conditioning-pilot/README.md),
 and the [generic-caption evaluation](docs/generic-caption-conditioning.md).
-The original SiLU reference remains available for historical comparisons.
 
 ## Evaluation and historical evidence
 
-New sampling and evaluation commands require a GELU checkpoint. Use `--reference`
-explicitly when evaluating an original SiLU model; add `--reference-probe`
-when also using its original SiLU judge. Model and judge selections are independent
-so a comparison can evaluate both generators with the same validated GELU judge. A new
-GELU judge must be trained and validated before reporting its attribute metrics;
-its scores cannot silently replace scores from the old judge.
+Sampling and evaluation commands require a GELU checkpoint. The attribute judge
+must also be trained and validated with GELU before reporting its metrics;
+its scores cannot silently replace scores from historical judges.
 
 [Quality evaluation](docs/quality-evaluation.md),
 [conditioning evaluation](docs/conditioning-evaluation.md),

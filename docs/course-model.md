@@ -75,15 +75,13 @@ The timestep embedding assumes the U-Net's channel width is a multiple of eight,
 as required by its GroupNorm layers. It directly concatenates equal sine and
 cosine halves; there is no separate odd-width padding path.
 
-`train.py` separates option validation, dataset loading, run configuration and
-teacher preparation into named functions. The `train` function then constructs
-the model and optimizer, restores an optional checkpoint and runs the updates.
-Teacher preparation records supervision metadata in the run configuration and
-restores RNG state after loading the teacher. Numerical checks on counts and
-learning rate are left to the operations that use them; supervision combination
-checks, data separation, architecture checks and exact resume provenance remain.
-The checkpoint loader takes one explicit reference choice and selects the
-matching GELU or SiLU class. Output directory creation belongs to `save_image`.
+`train.py` separates option validation, dataset loading, configuration and
+teacher preparation into named functions. It constructs a new model and
+optimizer for each run, then trains with a standard PyTorch `DataLoader`.
+Checkpoints save weights, model dimensions, vocabulary and evaluation metadata;
+optimizer state and random-state snapshots stay out of them. The checkpoint
+loader reconstructs the GELU model and its saved vocabulary. Output directory
+creation belongs to `save_image`.
 
 `train.py` replaces `train_unconditional.py`; the same entry point supports the
 unconditional baseline and conditional model. `conditional_unet.py` owns the
@@ -92,23 +90,24 @@ pass exposes bottleneck conditioning, upsampling and skip concatenations as
 separate operations. Image export is shared by sampling and the demo. The README
 contains current commands; the original narrative is in `development-history.md`.
 
-The epoch sampler, RNG snapshots, data fingerprints and strict resume checks
-remain in place. Replacing them with an ordinary shuffled loader would lose exact
-continuation within an epoch. AdamW, normalization, coordinate channels, caption
+The custom epoch sampler, file fingerprints, RNG snapshots, parent-initialization
+checks and exact resume path have been removed for teaching simplicity. The
+initial seed is still set. Optional balancing uses PyTorch's
+`WeightedRandomSampler`. AdamW, normalization, coordinate channels, caption
 rules, tokenizer, schedule and reverse diffusion equations are unchanged.
 
-## Evaluated reference
+## Checkpoint loading and historical evidence
 
-The original checkpoint has SiLU activations. The parameter-free activation
-change cannot be detected by `load_state_dict` alone. New checkpoints therefore
-record `config.architecture = "gelu_course"`; the course loader rejects weights
-without that declaration. The explicit reference loader rejects course weights.
-The original judge is reconstructed by `ReferenceAttributeProbe`; a new judge
-records `activation = "gelu"`. No automatic architecture fallback is used.
+`sample_conditional.py` exposes `load_model`, `sample_prompt` and `save_image`
+for the demo and evaluators; it has no command-line entry point. Its loader
+reconstructs the GELU model from the saved dimensions and vocabulary, then loads
+the weights without checking the architecture label. The attribute judge loader
+still requires `activation = "gelu"`.
 
-The SiLU classes exist only in `reference_model.py` to reconstruct historical
-reference checkpoints. The user-selected demo now uses the GELU generic-caption
-candidate at `checkpoints/generic-caption-conditioning-pilot/candidate/checkpoint.pt`.
+Historical model loaders and their command-line switches have been removed.
+Use the original revision to reproduce archived comparisons. The user-selected
+demo uses the GELU generic-caption candidate at
+`checkpoints/generic-caption-conditioning-pilot/candidate/checkpoint.pt`.
 Against the previous semantic demo, measured short-prompt hair control and KID
 improve, while complete-caption face shape and beard regress. Generic targets
 use grouped Cross Entropy, with no added architecture or activation. See the

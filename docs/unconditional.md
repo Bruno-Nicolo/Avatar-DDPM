@@ -1,6 +1,6 @@
 # Unconditional DDPM and small-set overfit check
 
-New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
+Training, sampling and evaluation use GELU. Frozen historical runs require their original revision; see [course model notes](course-model.md).
 
 The first model stage predicts Gaussian noise from a noisy 32×32 RGB avatar and its diffusion timestep. It does not read captions or attributes. The U-Net uses residual blocks with learned sinusoidal time embeddings at 32×32, 16×16, and 8×8 resolution. Two fixed x/y coordinate maps tell the convolutional network where pixels are located. Images enter in `[-1, 1]`; the output has three unconstrained noise channels. The model and the reverse loop are implemented in `avatar_diffusion/ddpm.py` with PyTorch layers.
 
@@ -8,7 +8,11 @@ The forward process is `x_t = sqrt(alpha_bar_t) x_0 + sqrt(1 - alpha_bar_t) epsi
 
 ## Current training entry point
 
-The trainer now supports the full training split and fixed validation, using a lazy Dataset/DataLoader and checkpoint format 3. See [full-split training](training.md) for the current commands, measurements, and resume procedure. To run a small experiment, pass `--images 4`; new runs use shuffled epochs and an independent validation set. Historical overfit results below used the earlier tiny-set trainer and its fixed training probe.
+The trainer supports the full training split and fixed validation with images
+cached in RAM and a standard shuffled DataLoader. Each run starts from scratch; compact
+checkpoints are saved for inference. See [training](training.md) for current
+commands and outputs. Use `--images 4` for a small run. Historical results below
+used the earlier trainers and remain unchanged.
 
 ## Observed overfit run
 
@@ -44,4 +48,8 @@ All four targets are represented under this criterion: 46/64 samples are accepte
 
 `requirements.txt` pins the direct dependencies and `requirements.lock.txt` records the complete tested environment (Python 3.13.5 on macOS arm64). Install with `.venv/bin/python -m pip install -r requirements.lock.txt`.
 
-The earlier format-2 trainer passed a real-data 20-step versus 7+13-step continuation check; its report remains in `data/runs/resume-verification/verification.json`. The current epoch-based trainer requires format 3, including the sampler cursor, and its tests cover continuation across and within epochs. See [training.md](training.md) for the current procedure. Old checkpoints remain available for inference and the coverage analysis; they are not migrated into the new training order.
+Earlier trainers passed exact-continuation checks and saved optimizer, sampler
+and RNG state. Those results remain in the historical evidence. The current
+teaching implementation omits continuation and saves model weights and inference
+configuration instead. Archived checkpoints remain available for inference;
+reproducing their training requires the corresponding archived sources.

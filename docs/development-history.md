@@ -1,6 +1,6 @@
 # Development history before the course-style refactor
 
-This is the original implementation narrative at commit `43e6995070623fc1f047941345a479920baae15a`. Historical commands and results describe the SiLU architecture. The current user-selected GELU demo and its measured tradeoff are documented in the [current README](../README.md). Frozen experiments must be reproduced from that revision; their recorded source hashes have not been rewritten.
+This is the original implementation narrative at commit `43e6995070623fc1f047941345a479920baae15a`. Historical commands and results describe the original architecture. The current user-selected GELU demo and its measured tradeoff are documented in the [current README](../README.md). Frozen experiments must be reproduced from that revision; their recorded source hashes have not been rewritten.
 
 ## Implementation
 

@@ -1,7 +1,6 @@
 """Check prompt-to-target reconstruction on a tiny training subset across seeds."""
 
 import argparse
-import hashlib
 import json
 import time
 from pathlib import Path
@@ -12,16 +11,15 @@ from PIL import Image, ImageDraw
 from avatar_diffusion.captions import caption_from_attributes
 from avatar_diffusion.data import read_attributes, load_normalized_image
 from avatar_diffusion.evaluate_overfit import compare_targets
-from avatar_diffusion.sample_conditional import load_model, load_reference_model, sample_prompt
+from avatar_diffusion.sample_conditional import load_model, sample_prompt
 from avatar_diffusion.training_metrics import memory_usage
 
 
-def evaluate(checkpoint: Path, data_root: Path, output: Path, count: int = 16, reference: bool = False):
+def evaluate(checkpoint: Path, data_root: Path, output: Path, count: int = 16):
     """Pair every prompt with every seed and score matches to the requested target."""
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
-    loader = load_reference_model if reference else load_model
-    model, vocabulary, saved = loader(checkpoint)
+    model, vocabulary, saved = load_model(checkpoint)
     names = saved["training_images"]
     if not 2 <= len(names) <= 8 or count < 1:
         raise ValueError("Use 2–8 training targets and at least one seed")
@@ -64,7 +62,7 @@ def evaluate(checkpoint: Path, data_root: Path, output: Path, count: int = 16, r
                   checkpoint_step=saved["step"], device="cpu", torch_version=str(torch.__version__),
                   nearest_prompt_accuracy=correct / len(samples),
                   accepted_prompt_accuracy=accepted / len(samples), confusion=confusion,
-                  checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+                  checkpoint=str(checkpoint),
                   sampling_seconds=seconds, seconds_per_sample=seconds / len(samples),
                   parameters=sum(p.numel() for p in model.parameters()),
                   **memory_usage(torch.device("cpu")))
@@ -90,9 +88,8 @@ def main():
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, default=Path("data/runs/conditional-coverage"))
     parser.add_argument("--count", type=int, default=16)
-    parser.add_argument("--reference", action="store_true", help="Evaluate original SiLU checkpoints explicitly")
     args = parser.parse_args()
-    evaluate(args.checkpoint, args.data_root, args.output, args.count, args.reference)
+    evaluate(args.checkpoint, args.data_root, args.output, args.count)
 
 
 if __name__ == "__main__":

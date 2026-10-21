@@ -11,9 +11,9 @@ class ConditionalUNet(UNet):
 
     def __init__(
         self, vocabulary_size: int, max_length: int,
-        base_channels: int = 32, activation=nn.GELU,
+        base_channels: int = 32,
     ):
-        super().__init__(base_channels, activation)
+        super().__init__(base_channels)
         self.text_encoder = TextEncoder(vocabulary_size, max_length)
         width = base_channels * 2
         self.query_norm = nn.LayerNorm(width)

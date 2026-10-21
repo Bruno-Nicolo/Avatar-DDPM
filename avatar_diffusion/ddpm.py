@@ -24,18 +24,18 @@ def timestep_embedding(timesteps: torch.Tensor, width: int) -> torch.Tensor:
 class ResidualBlock(nn.Module):
     """Apply two convolutions with a diffusion-time bias shared by all spatial positions."""
 
-    def __init__(self, in_channels: int, out_channels: int, time_channels: int, activation=nn.GELU):
+    def __init__(self, in_channels: int, out_channels: int, time_channels: int):
         super().__init__()
         self.first = nn.Sequential(
             nn.GroupNorm(8, in_channels),
-            activation(),
+            nn.GELU(),
             nn.Conv2d(in_channels, out_channels, 3, padding=1),
         )
         self.time = nn.Linear(time_channels, out_channels)
-        self.time_activation = activation()
+        self.time_activation = nn.GELU()
         self.second = nn.Sequential(
             nn.GroupNorm(8, out_channels),
-            activation(),
+            nn.GELU(),
             nn.Conv2d(out_channels, out_channels, 3, padding=1),
         )
         self.skip = nn.Conv2d(in_channels, out_channels, 1) if in_channels != out_channels else nn.Identity()
@@ -52,30 +52,29 @@ class UNet(nn.Module):
     Each decoder block receives the encoder features at the same resolution.
     These skip connections retain details lost through downsampling; the two
     coordinate channels tell convolutions where each pixel lies in the image.
-    GELU is used for training; frozen SiLU experiments supply their activation.
     The output has no activation because Gaussian noise is unbounded.
     """
 
-    def __init__(self, base_channels: int = 32, activation=nn.GELU):
+    def __init__(self, base_channels: int = 32):
         super().__init__()
         c = base_channels
         self.time = nn.Sequential(
             nn.Linear(c, c * 4),
-            activation(),
+            nn.GELU(),
             nn.Linear(c * 4, c * 4),
         )
         self.input = nn.Conv2d(5, c, 3, padding=1)
         coordinates = torch.linspace(-1, 1, 32)
         y, x = torch.meshgrid(coordinates, coordinates, indexing="ij")
         self.register_buffer("coordinates", torch.stack((x, y))[None], persistent=False)
-        self.down32 = ResidualBlock(c, c, c * 4, activation)
-        self.down16 = ResidualBlock(c, c * 2, c * 4, activation)
-        self.middle = ResidualBlock(c * 2, c * 2, c * 4, activation)
-        self.up16 = ResidualBlock(c * 4, c, c * 4, activation)
-        self.up32 = ResidualBlock(c * 2, c, c * 4, activation)
+        self.down32 = ResidualBlock(c, c, c * 4)
+        self.down16 = ResidualBlock(c, c * 2, c * 4)
+        self.middle = ResidualBlock(c * 2, c * 2, c * 4)
+        self.up16 = ResidualBlock(c * 4, c, c * 4)
+        self.up32 = ResidualBlock(c * 2, c, c * 4)
         self.output = nn.Sequential(
             nn.GroupNorm(8, c),
-            activation(),
+            nn.GELU(),
             nn.Conv2d(c, 3, 3, padding=1),
         )
         self.downsample = nn.AvgPool2d(2)

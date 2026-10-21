@@ -6,7 +6,7 @@
 
 # Text-conditioned DDPM
 
-New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
+Training, sampling and evaluation use GELU. Frozen historical runs require their original revision; see [course model notes](course-model.md).
 
 ## Architecture and assignment scope
 
@@ -16,7 +16,7 @@ The encoder uses learned word and positional embeddings, hidden size 64, four at
 
 The U-Net retains base width 32 for the initial CPU experiment. The assignment recommends 64–128; this smaller model is the incremental 32×32 smoke test, with capacity to reassess after full-split training. The noise schedule, objective, image preprocessing, and reverse process match the unconditional baseline.
 
-The experiment uses Cartoon Set 10k, which the assignment permits, and the saved compositional split holding out face-color/face-shape pairs (0, 4) and (4, 6). The saved training-only vocabulary supplies token IDs and maximum length. Captions are read from the selected train/validation CSVs. No test or OOD images or captions are loaded by the trainer. Checkpoints embed the vocabulary and hash selected source images and metadata; changes invalidate resume. The shared trainer preserves optimizer, RNG, and epoch cursor for exact CPU continuation in the same environment.
+The experiment uses Cartoon Set 10k, which the assignment permits, and the saved compositional split holding out face-color/face-shape pairs (0, 4) and (4, 6). The saved training-only vocabulary supplies token IDs and maximum length. Captions are read from the selected train/validation CSVs. No test or OOD images or captions are loaded by the trainer. Current checkpoints embed the vocabulary, weights, model configuration and evaluation metadata. Training starts from scratch with a shuffled DataLoader; hashing and exact continuation are no longer part of the teaching implementation. The completed experiments below retain their original archived checkpoints and results.
 
 ## Four-image experiment
 
@@ -71,13 +71,14 @@ Checkpoint SHA256: `c153804635b2e3d8b474a220468806381765b61a3d586731e797e12992ff
 ## Prompt inference
 
 ```sh
-.venv/bin/python -m avatar_diffusion.sample_conditional \
-  --checkpoint data/runs/conditional-overfit/checkpoint.pt \
-  --prompt 'a cartoon avatar with blue eyes.' --seed 42 \
-  --output data/runs/prompt.png
+./demo.sh 'a cartoon avatar with blue eyes.' 42
 ```
 
-The command saves a native 32×32 PNG. For this tiny experiment, use an exact training caption from the evaluation JSON to reproduce a learned target. Free-form or partial descriptions are outside the structured training distribution; unknown words map to `<unk>` and overlong prompts fail explicitly.
+The demo uses the explicitly selected checkpoint and saves a native 32×32 PNG
+under `data/runs/demo/`. `sample_conditional.py` provides the shared loading,
+sampling and image-export functions. Inference uses the exact requested text;
+unknown words map to `<unk>` and overlong prompts fail explicitly. Reproducing
+the tiny historical experiment above requires its original revision and captions.
 
 ## Alignment with the README
 
@@ -88,7 +89,7 @@ The command saves a native 32×32 PNG. For this tiny experiment, use an exact tr
 | Text encoder trained from scratch | Two Transformer layers, width 64, four heads |
 | U-Net and conditioning trained from scratch | Three spatial resolutions and token cross-attention at 8×8 |
 | Unconditional baseline | Versioned 5,000-step checkpoint, retained unchanged |
-| Prompt and seed demonstration | `sample_conditional` writes a 32×32 PNG |
+| Prompt and seed demonstration | `demo.py` writes a 32×32 PNG |
 | Ordinary and compositional evaluation | Saved splits exist; final conditional evaluation remains pending |
 | Quality, conditioning, diversity, runtime metrics | Tiny-set diagnostics implemented; FID/KID and full-split measurements remain pending |
 | Report and oral presentation | Implementation notes exist; final report and slides remain pending |

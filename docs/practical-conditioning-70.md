@@ -15,7 +15,7 @@ Si confrontano la demo esplicitamente selezionata
 `checkpoints/conditional-corrected-labels-1024-32x32-step32000/checkpoint.pt`
 e il candidato finale del campionamento bilanciato
 `data/runs/resampled-semantic-conditioning/candidate/checkpoint.pt`.
-Il primo è il riferimento storico SiLU; il secondo è GELU. Dati, budget e
+Il primo è il riferimento storico; il secondo è GELU. Dati, budget e
 architettura differiscono: il confronto serve alla scelta pratica, non isola
 l'effetto causale della loss.
 

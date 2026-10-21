@@ -63,7 +63,7 @@ per successo degli edit del colore e accuratezza del colore originale, revisione
 visiva di preservazione e i 32 casi di prompt brevi/capelli/barba congelati nel
 protocollo. Gli intervalli sono appaiati per prompt; una singola run non misura
 la variabilità fra seed di training. Una MSE inferiore non sostituisce questi controlli.
-La demo rimane sul checkpoint SiLU selezionato; nessuna promozione automatica.
+Questo protocollo non modifica il checkpoint selezionato per la demo; nessuna promozione automatica.
 
 ## Run avviata
 

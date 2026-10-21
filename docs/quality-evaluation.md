@@ -6,7 +6,7 @@
 
 # Validation image quality
 
-New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
+Training, sampling and evaluation use GELU. Frozen historical runs require their original revision; see [course model notes](course-model.md).
 
 `avatar_diffusion.evaluate_quality` computes polynomial KID through the installed
 `torch-fidelity` implementation. It evaluates the standard noise-prediction
@@ -32,8 +32,8 @@ The Inception-2015-12-05 weights are converted from the TensorFlow weights and
 distributed by the [torch-fidelity authors](https://github.com/toshas/torch-fidelity).
 Expected SHA-256:
 `6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2`.
-The evaluator requires the local file and verifies the full hash. It never
-downloads weights implicitly. This pretrained network is used only for the
+The evaluator requires this local weights file; it does not verify its hash or
+download weights implicitly. This pretrained network is used only for the
 metric; the generator and text encoder remain trained from scratch.
 
 ## Run
@@ -52,7 +52,7 @@ from the library's release URL and save them under the ignored `data/cache/metri
 ```
 
 Use a new output directory for the 8,000-update checkpoint. The result records
-all prompt IDs and seeds, hashes of checkpoint/manifest/evaluator/metric weights,
+all prompt IDs and seeds, paths to the checkpoint, manifest and metric weights,
 the library version, sample counts, subset settings, sampling time and parameters.
 Generated pixels and real/generated feature tensors are saved alongside it.
 

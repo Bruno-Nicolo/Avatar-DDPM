@@ -1,7 +1,6 @@
 """Measure validation KID with a fixed prompt panel and torch-fidelity Inception."""
 
 import argparse
-import hashlib
 from importlib.metadata import version
 import json
 from pathlib import Path
@@ -12,7 +11,7 @@ import torch
 
 from avatar_diffusion.captions import caption_from_attributes
 from avatar_diffusion.data import load_normalized_image, read_attributes
-from avatar_diffusion.sample_conditional import load_model, load_reference_model, sample_prompt
+from avatar_diffusion.sample_conditional import load_model, sample_prompt
 
 
 def select_names(manifest, count, seed):
@@ -29,7 +28,7 @@ def quantize(images):
 
 
 @torch.no_grad()
-def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512, reference=False):
+def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512):
     from torch_fidelity.feature_extractor_inceptionv3 import FeatureExtractorInceptionV3
     from torch_fidelity.metric_kid import kid_features_to_metric
 
@@ -37,18 +36,11 @@ def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512, r
         raise ValueError("KID requires at least 128 samples for the fixed subset size")
     if output.exists():
         raise ValueError("Use a new quality evaluation output directory")
-    weights_hash = hashlib.sha256(weights.read_bytes()).hexdigest()
-    if weights_hash != "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2":
-        raise ValueError("Expected the official torch-fidelity Inception-2015-12-05 weights")
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
-    manifest_bytes = manifest_path.read_bytes()
-    manifest_hash = hashlib.sha256(manifest_bytes).hexdigest()
-    names = select_names(json.loads(manifest_bytes), count, 31415)
-    loader = load_reference_model if reference else load_model
-    model, vocabulary, saved = loader(checkpoint)
-    if saved["config"]["manifest_sha256"] != manifest_hash:
-        raise ValueError("Checkpoint and quality panel must use the same manifest")
+    manifest = json.loads(manifest_path.read_text())
+    names = select_names(manifest, count, 31415)
+    model, vocabulary, saved = load_model(checkpoint)
     output.mkdir(parents=True)
     real, generated, prompts = [], [], []
     started = time.perf_counter()
@@ -73,14 +65,13 @@ def evaluate(checkpoint, weights, manifest_path, data_root, output, count=512, r
     # KID compares feature distributions; it does not check whether each prompt was followed.
     metric = kid_features_to_metric(features[0], features[1], kid_subsets=100,
                                     kid_subset_size=128, rng_seed=42, verbose=False)
-    result = {"checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
-              "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-              "manifest_sha256": manifest_hash, "training_steps": saved["step"],
+    result = {"checkpoint": str(checkpoint), "manifest": str(manifest_path),
+              "training_steps": saved["step"],
               "training_examples_seen": saved["examples_seen"], "split": "validation",
               "prompt_ids": names, "prompts": prompts, "count_real": count, "count_generated": count,
               "selection_seed": 31415, "generation_seeds": list(range(42000, 42000 + count)),
               "metric": "unbiased polynomial KID", "torch_fidelity_version": version("torch-fidelity"),
-              "inception_weights_sha256": weights_hash, "feature_layer": "2048",
+              "inception_weights": str(weights), "feature_layer": "2048",
               "preprocessing": "32x32 normalized RGB -> rounded uint8 -> torch-fidelity TF-compatible 299x299 bilinear resize",
               "kernel": {"degree": 3, "gamma": "1/2048", "coef0": 1},
               "kid_subsets": 100, "kid_subset_size": 128, "kid_seed": 42,
@@ -101,9 +92,8 @@ def main():
     parser.add_argument("--data-root", type=Path, default=Path("data/raw/cartoonset10k"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--count", type=int, default=512)
-    parser.add_argument("--reference", action="store_true", help="Evaluate original SiLU checkpoints explicitly")
     args = parser.parse_args()
-    evaluate(args.checkpoint, args.inception_weights, args.manifest, args.data_root, args.output, args.count, args.reference)
+    evaluate(args.checkpoint, args.inception_weights, args.manifest, args.data_root, args.output, args.count)
 
 
 if __name__ == "__main__":

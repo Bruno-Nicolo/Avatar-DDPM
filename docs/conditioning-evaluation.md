@@ -1,6 +1,6 @@
 # Conditional control on ordinary and compositional prompts
 
-New training uses GELU. Results recorded before the course-style refactor describe the SiLU reference. Use `--reference` when sampling or evaluating original checkpoints. Frozen historical runs require the pre-refactor revision; see [course model notes](course-model.md).
+Training, sampling and evaluation use GELU. Frozen historical runs require their original revision; see [course model notes](course-model.md).
 
 This evaluation follows the [conditional training run](conditional.md). It measures whether changing text changes generated 32×32 pixels and the two attributes that define the held-out split. A lower DDPM noise MSE alone is insufficient evidence of prompt control.
 
@@ -32,7 +32,7 @@ directory when preserving a comparison.
 
 The command selects 32 ordinary test records and 16 records from **each** held-out color–shape pair using Python RNG seed 42 and sorted split IDs. Source metadata yields each structured caption. The evaluator builds two new captions by changing just face color or just face shape to the next variant whose pair appears in training. Everything else in the sentence remains identical.
 
-For each selected record, it generates four images: the original caption with seeds 0 and 1, a color edit with seed 0, and a shape edit with seed 0. Thus every text intervention shares its entire DDPM noise stream with the original. It reports the fraction of generated images whose judged attribute matches the caption, the fraction of edits that change the judge's prediction, and pixel RMSE for each edit versus the seed change. Original-caption accuracy uses both seeds; edit accuracy uses one seed per prompt. These are sampled estimates, not exhaustive test-set scores. The manifest and checkpoint hashes, selected IDs, captions, labels, judge predictions, and individual pixel distances are saved in the JSON output.
+For each selected record, it generates four images: the original caption with seeds 0 and 1, a color edit with seed 0, and a shape edit with seed 0. Thus every text intervention shares its entire DDPM noise stream with the original. It reports the fraction of generated images whose judged attribute matches the caption, the fraction of edits that change the judge's prediction, and pixel RMSE for each edit versus the seed change. Original-caption accuracy uses both seeds; edit accuracy uses one seed per prompt. These are sampled estimates, not exhaustive test-set scores. The manifest and checkpoint paths, selected IDs, captions, labels, judge predictions, and individual pixel distances are saved in the JSON output.
 
 The judge was trained on real images. Its accuracy on real test/OOD images does **not** guarantee that its predictions are calibrated on generated images. The paired pixel distances provide a separate, classifier-free measure of text sensitivity, but do not identify whether the change is semantically correct. The contact sheet shows the real source, both original seeds, and paired edits for four prompts per group.
 
