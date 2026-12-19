@@ -8,3 +8,9 @@ data/cache/
 
 .DS_Store
 report*
+
+# Local presentation and report exports
+/ppt_assets/
+/output/canva/
+/output/ppt/
+/output/pdf/DL_report_final_*
